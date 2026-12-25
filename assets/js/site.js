@@ -100,7 +100,10 @@
     const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
     const save = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { /* privát mód */ } updateNavList(); };
     const num = (n, d = 2) => new Intl.NumberFormat(doc.lang, { maximumFractionDigits: d }).format(n);
-    const describe = (i) => [
+    const describe = (i) => (i.mode === 'unique'
+      ? `${D.s.uniqueLabel} ${i.id}: ${[D.species[i.species], D.kinds[i.kind], i.size].filter(Boolean).join(', ')}`
+      : describeTimber(i));
+    const describeTimber = (i) => [
       D.species[i.species], D.types[i.type],
       i.mode === 'custom' ? `${[i.t, i.w, i.l].filter(Boolean).join(' × ')} mm` : `${i.size} mm`,
       i.mode === 'custom' ? null : D.dryings[i.drying],
@@ -127,6 +130,7 @@
       const stdBox = b.querySelector('.b-std');
       const customBox = b.querySelector('.b-custom');
       const stdRadio = b.querySelector('[name=mode][value=std]');
+      let syncUnique = () => {};
 
       const fillSizes = () => {
         const sizes = D.items.filter((i) => i.species === b.species.value && i.type === b.type.value);
@@ -175,6 +179,7 @@
         box.querySelector('.mylist-empty').hidden = items.length > 0;
         box.querySelector('.mylist-table').hidden = !items.length;
         box.querySelector('.mylist-foot').hidden = !items.length;
+        syncUnique();
       };
 
       b.species.addEventListener('change', fillSizes);
@@ -201,9 +206,35 @@
       document.getElementById('mylist-print').addEventListener('click', () => { doc.classList.add('print-list'); window.print(); });
       window.addEventListener('afterprint', () => doc.classList.remove('print-list'));
       // „Megadott méretek” link a terméknél: a fafaj előre kiválasztva
-      document.querySelectorAll('[data-species]').forEach((a) => a.addEventListener('click', () => {
+      document.querySelectorAll('a[data-species]').forEach((a) => a.addEventListener('click', () => {
         b.species.value = a.dataset.species; b.mode.value = 'std'; fillSizes();
       }));
+      // egyedi darabok: egy kattintással a listára; ami már rajta van, azt jelezzük
+      const uniqueBtns = [...document.querySelectorAll('[data-unique]')];
+      syncUnique = () => {
+        const ids = new Set(load().filter((i) => i.mode === 'unique').map((i) => i.id));
+        uniqueBtns.forEach((btn) => {
+          const on = ids.has(btn.dataset.unique);
+          btn.disabled = on;
+          btn.textContent = on ? btn.dataset.added : btn.dataset.add;
+          btn.hidden = false;
+        });
+      };
+      uniqueBtns.forEach((btn) => btn.addEventListener('click', () => {
+        const li = btn.closest('.piece');
+        save([...load(), { mode: 'unique', id: btn.dataset.unique, species: li.dataset.sp, kind: btn.dataset.kind, size: btn.dataset.size, qty: 1, unit: 'pcs' }]);
+        render();
+      }));
+      const pf = document.getElementById('piece-filter');
+      if (pf) {
+        pf.hidden = false;
+        pf.addEventListener('click', (e) => {
+          const f = e.target.closest('button');
+          if (!f) return;
+          pf.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
+          document.querySelectorAll('.piece').forEach((p) => { p.hidden = !!f.dataset.f && p.dataset.sp !== f.dataset.f; p.classList.add('is-in'); });
+        });
+      }
       document.querySelectorAll('[data-pick]').forEach((btn) => btn.addEventListener('click', () => {
         const d = btn.closest('tr').dataset;
         b.species.value = d.species; b.type.value = d.type;

@@ -39,16 +39,81 @@
 </header>
 <main id="main">
 
-  <section class="section products">
+  <section class="section products-head">
     <div class="wrap">
       <header class="section-head reveal">
         <h1>Produits</h1>
+        <p>Quatre grandes familles de produits, en sciages, plateaux, poutres ou débits sur mesure. Nous vous communiquons le stock disponible et les prix en réponse à votre demande de devis.</p>
+      </header>
+      <nav class="jump" aria-label="Produits"><a href="#egyedi">Pièces uniques</a><a href="#sorozat">Sciages en série et sur mesure</a><a href="#kereso">Composer votre liste de débit</a></nav>
+    </div>
+  </section>
+
+  <section class="section unique" id="egyedi">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>Pièces uniques</h2>
+        <p>Des pièces rares, dont il n'existe qu'un exemplaire. Chacune est présentée avec sa photo et ses dimensions exactes : la pièce que vous voyez est celle que vous recevez.</p>
+      </header>
+      <p class="draft">Pièces d'exemple : photos et dimensions illustrent le fonctionnement, les pièces réelles restent à saisir.</p>
+      <div class="piece-filter" id="piece-filter" hidden><button type="button" data-f="" aria-pressed="true">Toutes</button><button type="button" data-f="walnut" aria-pressed="false">Noyer noir</button><button type="button" data-f="oak" aria-pressed="false">Chêne européen</button><button type="button" data-f="acacia" aria-pressed="false">Robinier (acacia)</button></div>
+      <ul class="pieces">
+        <li class="piece reveal" data-sp="walnut" data-status="available">
+          <figure><img src="../../assets/img/prod-walnut-1200.webp" srcset="../../assets/img/prod-walnut-640.webp 640w, ../../assets/img/prod-walnut-1200.webp 1200w, ../../assets/img/prod-walnut-1800.webp 1800w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Noyer noir – Tranche de grume" loading="lazy" decoding="async"></figure>
+          <h3>Noyer noir – Tranche de grume</h3>
+          <p class="piece-meta">60 × 900 × 2400 mm · D-01</p>
+          <p class="piece-meta"><span class="piece-status">Disponible</span> · Prix sur demande</p>
+          <button type="button" class="btn btn-dark" data-unique="D-01" data-kind="slab" data-size="60 × 900 × 2400 mm" data-add="Cette pièce m'intéresse" data-added="Dans la liste" hidden>Cette pièce m'intéresse</button>
+        </li>
+        <li class="piece reveal" data-sp="oak" data-status="available">
+          <figure><img src="../../assets/img/prod-oak-1200.webp" srcset="../../assets/img/prod-oak-640.webp 640w, ../../assets/img/prod-oak-1200.webp 1200w, ../../assets/img/prod-oak-1800.webp 1800w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Chêne européen – Paire de plateaux assortis" loading="lazy" decoding="async"></figure>
+          <h3>Chêne européen – Paire de plateaux assortis</h3>
+          <p class="piece-meta">52 × 600 × 3200 mm · T-01</p>
+          <p class="piece-meta"><span class="piece-status">Disponible</span> · Prix sur demande</p>
+          <button type="button" class="btn btn-dark" data-unique="T-01" data-kind="pair" data-size="52 × 600 × 3200 mm" data-add="Cette pièce m'intéresse" data-added="Dans la liste" hidden>Cette pièce m'intéresse</button>
+        </li>
+        <li class="piece reveal" data-sp="acacia" data-status="reserved">
+          <figure><img src="../../assets/img/prod-acacia-1200.webp" srcset="../../assets/img/prod-acacia-640.webp 640w, ../../assets/img/prod-acacia-1200.webp 1200w, ../../assets/img/prod-acacia-1800.webp 1800w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Robinier (acacia) – Plateau large" loading="lazy" decoding="async"></figure>
+          <h3>Robinier (acacia) – Plateau large</h3>
+          <p class="piece-meta">52 × 450 × 2800 mm · A-01</p>
+          <p class="piece-meta"><span class="piece-status">Réservée</span> · Prix sur demande</p>
+          
+        </li>
+        <li class="piece reveal" data-sp="oak" data-status="available">
+          <figure><img src="../../assets/img/mat-grain-1200.webp" srcset="../../assets/img/mat-grain-640.webp 640w, ../../assets/img/mat-grain-1200.webp 1200w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Chêne européen – Plateau large" loading="lazy" decoding="async"></figure>
+          <h3>Chêne européen – Plateau large</h3>
+          <p class="piece-meta">65 × 700 × 3000 mm · T-02</p>
+          <p class="piece-meta"><span class="piece-status">Disponible</span> · Prix sur demande</p>
+          <button type="button" class="btn btn-dark" data-unique="T-02" data-kind="plank" data-size="65 × 700 × 3000 mm" data-add="Cette pièce m'intéresse" data-added="Dans la liste" hidden>Cette pièce m'intéresse</button>
+        </li>
+        <li class="piece reveal" data-sp="walnut" data-status="available">
+          <figure><img src="../../assets/img/mat-texture-1200.webp" srcset="../../assets/img/mat-texture-640.webp 640w, ../../assets/img/mat-texture-1200.webp 1200w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Noyer noir – Plateau large" loading="lazy" decoding="async"></figure>
+          <h3>Noyer noir – Plateau large</h3>
+          <p class="piece-meta">52 × 550 × 2600 mm · D-02</p>
+          <p class="piece-meta"><span class="piece-status">Disponible</span> · Prix sur demande</p>
+          <button type="button" class="btn btn-dark" data-unique="D-02" data-kind="plank" data-size="52 × 550 × 2600 mm" data-add="Cette pièce m'intéresse" data-added="Dans la liste" hidden>Cette pièce m'intéresse</button>
+        </li>
+        <li class="piece reveal" data-sp="oak" data-status="sold">
+          <figure><img src="../../assets/img/mat-durability-1200.webp" srcset="../../assets/img/mat-durability-640.webp 640w, ../../assets/img/mat-durability-1200.webp 1200w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Chêne européen – Tranche de grume" loading="lazy" decoding="async"></figure>
+          <h3>Chêne européen – Tranche de grume</h3>
+          <p class="piece-meta">80 × 850 × 1200 mm · T-03</p>
+          <p class="piece-meta"><span class="piece-status">Vendue</span></p>
+          
+        </li>
+      </ul>
+      
+    </div>
+  </section>
+  <section class="section products" id="sorozat">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>Sciages en série et sur mesure</h2>
         <div>
-          <p>Quatre grandes familles de produits, en sciages, plateaux, poutres ou débits sur mesure. Nous vous communiquons le stock disponible et les prix en réponse à votre demande de devis.</p>
+          <p>Les volumes importants, les dimensions répétitives et les camions complets ne se vendent pas à la pièce mais sur liste de débit. Choisissez l'essence, composez votre liste, nous établissons l'offre.</p>
           <a class="btn btn-dark head-btn" href="#kereso">Composer votre liste de débit</a>
         </div>
       </header>
-      <nav class="jump" aria-label="Produits"><a href="#oak">Chêne européen</a><a href="#walnut">Noyer noir</a><a href="#acacia">Robinier (acacia)</a><a href="#other">Autres essences feuillues</a></nav>
+      <nav class="jump" aria-label="Sciages en série et sur mesure"><a href="#oak">Chêne européen</a><a href="#walnut">Noyer noir</a><a href="#acacia">Robinier (acacia)</a><a href="#other">Autres essences feuillues</a></nav>
       <article class="product reveal" id="oak">
       <figure class="product-media"><img src="../../assets/img/prod-oak-1200.webp" srcset="../../assets/img/prod-oak-640.webp 640w, ../../assets/img/prod-oak-1200.webp 1200w, ../../assets/img/prod-oak-1800.webp 1800w" sizes="(min-width: 900px) 58vw, 100vw" alt="Plateaux de chêne non délignés, cerclés en paquets" loading="lazy" decoding="async"></figure>
       <div class="product-body">
@@ -154,7 +219,7 @@
           </div>
         </div>
       </div>
-      <script type="application/json" id="ml-data">{"species":{"oak":"Chêne européen","walnut":"Noyer noir","acacia":"Robinier (acacia)","other":"Autres essences feuillues"},"types":{"unedged":"Plateau non déligné","edged":"Avivé","beam":"Poutre"},"dryings":{"air":"Séché à l'air","kiln":"Séché en séchoir"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"s":{"unitM3":"m³","unitPcs":"pièces","customBadge":"Sur mesure – prix différent","remove":"Supprimer","total":"Total","truckHint":"soit environ {n} camion(s) complet(s)","invalid":"Indiquez la dimension et la quantité."}}</script>
+      <script type="application/json" id="ml-data">{"species":{"oak":"Chêne européen","walnut":"Noyer noir","acacia":"Robinier (acacia)","other":"Autres essences feuillues"},"types":{"unedged":"Plateau non déligné","edged":"Avivé","beam":"Poutre"},"dryings":{"air":"Séché à l'air","kiln":"Séché en séchoir"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"kinds":{"slab":"Tranche de grume","plank":"Plateau large","pair":"Paire de plateaux assortis"},"s":{"uniqueLabel":"Pièce unique","unitM3":"m³","unitPcs":"pièces","customBadge":"Sur mesure – prix différent","remove":"Supprimer","total":"Total","truckHint":"soit environ {n} camion(s) complet(s)","invalid":"Indiquez la dimension et la quantité."}}</script>
     </div>
   </section>
 

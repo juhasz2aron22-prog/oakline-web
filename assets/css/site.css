@@ -336,6 +336,31 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
   .print-list .mylist::before{content:"OAKLINE";display:block;font:800 1.3rem var(--head);letter-spacing:.16em;margin-bottom:24px}
 }
 
+/* egyedi darabok */
+.products-head{padding-bottom:0}
+.products-head .jump{margin-top:0;padding-bottom:0}
+.unique .draft{margin-bottom:32px;max-width:760px;background:var(--white)}
+.piece-filter{display:flex;flex-wrap:wrap;gap:6px 24px;margin-bottom:32px}
+.piece-filter[hidden]{display:none}
+.piece-filter button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;font:600 .95rem var(--head);color:var(--muted);cursor:pointer}
+.piece-filter button:hover{color:var(--ink)}
+.piece-filter button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--oak)}
+.pieces{display:grid;gap:48px 24px}
+.piece[hidden]{display:none}
+.piece figure{aspect-ratio:4/3;margin-bottom:18px}
+.piece h3{font-size:1.3rem;margin-bottom:6px}
+.piece-meta{margin:0;color:var(--muted);font-size:.97rem}
+.piece-status{font-weight:600;color:var(--forest)}
+.piece[data-status=reserved] .piece-status{color:var(--oak-deep)}
+.piece[data-status=sold] .piece-status{color:var(--muted)}
+.piece[data-status=sold] figure{opacity:.55}
+.piece .btn{margin-top:18px;min-height:46px;padding:0 22px}
+.piece .btn[hidden]{display:none}
+.piece .btn:disabled{background:none;color:var(--forest);border-color:var(--line);cursor:default}
+.pieces-more{margin:clamp(32px,4vw,56px) 0 0}
+@media(min-width:640px){.pieces{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.pieces{grid-template-columns:repeat(3,1fr);gap:64px 32px}}
+
 /* ajánlatkérő sáv */
 .cta-band{background:var(--ink);color:var(--paper)}
 .cta-in{display:grid;gap:32px;align-items:end}

@@ -39,16 +39,81 @@
 </header>
 <main id="main">
 
-  <section class="section products">
+  <section class="section products-head">
     <div class="wrap">
       <header class="section-head reveal">
         <h1>Termékek</h1>
+        <p>Négy fő termékcsoport, fűrészáruként, pallóként, gerendaként vagy egyedi méretre vágva. Az aktuális készletről és árakról ajánlatkérés után adunk pontos tájékoztatást.</p>
+      </header>
+      <nav class="jump" aria-label="Termékek"><a href="#egyedi">Egyedi darabok</a><a href="#sorozat">Fűrészáru sorozatban és méretre</a><a href="#kereso">Méretlista-összeállító</a></nav>
+    </div>
+  </section>
+
+  <section class="section unique" id="egyedi">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>Egyedi darabok</h2>
+        <p>Ritka, különleges darabok – mindegyikből egyetlen van. Fotóval és pontos mérettel kínáljuk őket; amit itt lát, azt a darabot kapja.</p>
+      </header>
+      <p class="draft">Mintadarabok: a képek és a méretek a működést mutatják, a valódi darabok feltöltésre várnak.</p>
+      <div class="piece-filter" id="piece-filter" hidden><button type="button" data-f="" aria-pressed="true">Összes</button><button type="button" data-f="walnut" aria-pressed="false">Fekete dió</button><button type="button" data-f="oak" aria-pressed="false">Európai tölgy</button><button type="button" data-f="acacia" aria-pressed="false">Akác</button></div>
+      <ul class="pieces">
+        <li class="piece reveal" data-sp="walnut" data-status="available">
+          <figure><img src="../assets/img/prod-walnut-1200.webp" srcset="../assets/img/prod-walnut-640.webp 640w, ../assets/img/prod-walnut-1200.webp 1200w, ../assets/img/prod-walnut-1800.webp 1800w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Fekete dió – Rönkszelet" loading="lazy" decoding="async"></figure>
+          <h3>Fekete dió – Rönkszelet</h3>
+          <p class="piece-meta">60 × 900 × 2400 mm · D-01</p>
+          <p class="piece-meta"><span class="piece-status">Elérhető</span> · Ár ajánlatkérésre</p>
+          <button type="button" class="btn btn-dark" data-unique="D-01" data-kind="slab" data-size="60 × 900 × 2400 mm" data-add="Érdekel ez a darab" data-added="A listán van" hidden>Érdekel ez a darab</button>
+        </li>
+        <li class="piece reveal" data-sp="oak" data-status="available">
+          <figure><img src="../assets/img/prod-oak-1200.webp" srcset="../assets/img/prod-oak-640.webp 640w, ../assets/img/prod-oak-1200.webp 1200w, ../assets/img/prod-oak-1800.webp 1800w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Európai tölgy – Összetartozó pallópár" loading="lazy" decoding="async"></figure>
+          <h3>Európai tölgy – Összetartozó pallópár</h3>
+          <p class="piece-meta">52 × 600 × 3200 mm · T-01</p>
+          <p class="piece-meta"><span class="piece-status">Elérhető</span> · Ár ajánlatkérésre</p>
+          <button type="button" class="btn btn-dark" data-unique="T-01" data-kind="pair" data-size="52 × 600 × 3200 mm" data-add="Érdekel ez a darab" data-added="A listán van" hidden>Érdekel ez a darab</button>
+        </li>
+        <li class="piece reveal" data-sp="acacia" data-status="reserved">
+          <figure><img src="../assets/img/prod-acacia-1200.webp" srcset="../assets/img/prod-acacia-640.webp 640w, ../assets/img/prod-acacia-1200.webp 1200w, ../assets/img/prod-acacia-1800.webp 1800w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Akác – Széles palló" loading="lazy" decoding="async"></figure>
+          <h3>Akác – Széles palló</h3>
+          <p class="piece-meta">52 × 450 × 2800 mm · A-01</p>
+          <p class="piece-meta"><span class="piece-status">Foglalt</span> · Ár ajánlatkérésre</p>
+          
+        </li>
+        <li class="piece reveal" data-sp="oak" data-status="available">
+          <figure><img src="../assets/img/mat-grain-1200.webp" srcset="../assets/img/mat-grain-640.webp 640w, ../assets/img/mat-grain-1200.webp 1200w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Európai tölgy – Széles palló" loading="lazy" decoding="async"></figure>
+          <h3>Európai tölgy – Széles palló</h3>
+          <p class="piece-meta">65 × 700 × 3000 mm · T-02</p>
+          <p class="piece-meta"><span class="piece-status">Elérhető</span> · Ár ajánlatkérésre</p>
+          <button type="button" class="btn btn-dark" data-unique="T-02" data-kind="plank" data-size="65 × 700 × 3000 mm" data-add="Érdekel ez a darab" data-added="A listán van" hidden>Érdekel ez a darab</button>
+        </li>
+        <li class="piece reveal" data-sp="walnut" data-status="available">
+          <figure><img src="../assets/img/mat-texture-1200.webp" srcset="../assets/img/mat-texture-640.webp 640w, ../assets/img/mat-texture-1200.webp 1200w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Fekete dió – Széles palló" loading="lazy" decoding="async"></figure>
+          <h3>Fekete dió – Széles palló</h3>
+          <p class="piece-meta">52 × 550 × 2600 mm · D-02</p>
+          <p class="piece-meta"><span class="piece-status">Elérhető</span> · Ár ajánlatkérésre</p>
+          <button type="button" class="btn btn-dark" data-unique="D-02" data-kind="plank" data-size="52 × 550 × 2600 mm" data-add="Érdekel ez a darab" data-added="A listán van" hidden>Érdekel ez a darab</button>
+        </li>
+        <li class="piece reveal" data-sp="oak" data-status="sold">
+          <figure><img src="../assets/img/mat-durability-1200.webp" srcset="../assets/img/mat-durability-640.webp 640w, ../assets/img/mat-durability-1200.webp 1200w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Európai tölgy – Rönkszelet" loading="lazy" decoding="async"></figure>
+          <h3>Európai tölgy – Rönkszelet</h3>
+          <p class="piece-meta">80 × 850 × 1200 mm · T-03</p>
+          <p class="piece-meta"><span class="piece-status">Elkelt</span></p>
+          
+        </li>
+      </ul>
+      
+    </div>
+  </section>
+  <section class="section products" id="sorozat">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>Fűrészáru sorozatban és méretre</h2>
         <div>
-          <p>Négy fő termékcsoport, fűrészáruként, pallóként, gerendaként vagy egyedi méretre vágva. Az aktuális készletről és árakról ajánlatkérés után adunk pontos tájékoztatást.</p>
+          <p>Nagyobb mennyiséget, ismétlődő méreteket és kamionos tételt nem darabonként, hanem méretlista alapján adunk. Válasszon fafajt, állítsa össze a listát, és ajánlatot adunk rá.</p>
           <a class="btn btn-dark head-btn" href="#kereso">Méretlista-összeállító</a>
         </div>
       </header>
-      <nav class="jump" aria-label="Termékek"><a href="#oak">Európai tölgy</a><a href="#walnut">Fekete dió</a><a href="#acacia">Akác</a><a href="#other">Egyéb keményfa fajok</a></nav>
+      <nav class="jump" aria-label="Fűrészáru sorozatban és méretre"><a href="#oak">Európai tölgy</a><a href="#walnut">Fekete dió</a><a href="#acacia">Akác</a><a href="#other">Egyéb keményfa fajok</a></nav>
       <article class="product reveal" id="oak">
       <figure class="product-media"><img src="../assets/img/prod-oak-1200.webp" srcset="../assets/img/prod-oak-640.webp 640w, ../assets/img/prod-oak-1200.webp 1200w, ../assets/img/prod-oak-1800.webp 1800w" sizes="(min-width: 900px) 58vw, 100vw" alt="Szélezetlen tölgy pallók kötegelve" loading="lazy" decoding="async"></figure>
       <div class="product-body">
@@ -154,7 +219,7 @@
           </div>
         </div>
       </div>
-      <script type="application/json" id="ml-data">{"species":{"oak":"Európai tölgy","walnut":"Fekete dió","acacia":"Akác","other":"Egyéb keményfa fajok"},"types":{"unedged":"Szélezetlen deszka, palló","edged":"Szélezett deszka, palló","beam":"Gerenda"},"dryings":{"air":"Légszáraz","kiln":"Műszárított"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"s":{"unitM3":"m³","unitPcs":"db","customBadge":"Egyedi méret – eltérő ár","remove":"Törlés","total":"Összesen","truckHint":"ez kb. {n} kamionrakomány","invalid":"Adja meg a méretet és a mennyiséget."}}</script>
+      <script type="application/json" id="ml-data">{"species":{"oak":"Európai tölgy","walnut":"Fekete dió","acacia":"Akác","other":"Egyéb keményfa fajok"},"types":{"unedged":"Szélezetlen deszka, palló","edged":"Szélezett deszka, palló","beam":"Gerenda"},"dryings":{"air":"Légszáraz","kiln":"Műszárított"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"kinds":{"slab":"Rönkszelet","plank":"Széles palló","pair":"Összetartozó pallópár"},"s":{"uniqueLabel":"Egyedi darab","unitM3":"m³","unitPcs":"db","customBadge":"Egyedi méret – eltérő ár","remove":"Törlés","total":"Összesen","truckHint":"ez kb. {n} kamionrakomány","invalid":"Adja meg a méretet és a mennyiséget."}}</script>
     </div>
   </section>
 

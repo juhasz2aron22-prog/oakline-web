@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "title": "OAKLINE – Bois feuillus européens de qualité : chêne, noyer noir, robinier",
+    "description": "Négociant et transformateur de bois feuillus basé en Hongrie. Sciages de chêne européen, de noyer noir et de robinier débités sur mesure, livrables en camion complet pour les revendeurs. Demande de devis réservée aux professionnels.",
+    "ogLocale": "fr_FR"
+  },
+  "nav": {
+    "home": "Accueil",
+    "products": "Produits",
+    "about": "À propos",
+    "processing": "Transformation",
+    "contact": "Contact",
+    "quote": "Demande de devis",
+    "details": "En savoir plus",
+    "menu": "Menu",
+    "close": "Fermer",
+    "language": "Langue",
+    "skip": "Aller au contenu"
+  },
+  "hero": {
+    "title": "La référence naturelle du bois feuillu.",
+    "sub": "Bois feuillus européens de qualité. Sélectionnés avec soin, transformés dans les règles de l'art, livrés de manière fiable.",
+    "ctaProducts": "Nos produits",
+    "ctaQuote": "Demande de devis",
+    "note": "Pour les revendeurs, nous livrons également en camion complet.",
+    "imgAlt": "Sciages de bois feuillus empilés sur baguettes"
+  },
+  "about": {
+    "title": "Tout repose sur la qualité du bois.",
+    "p1": "OAKLINE est un négociant et transformateur hongrois spécialisé dans les bois feuillus. Nous travaillons le chêne, le noyer noir, le robinier et d'autres essences feuillues, pour une clientèle professionnelle en Hongrie et à l'étranger.",
+    "p2": "Notre travail commence par le choix des grumes et des sciages. Nous connaissons le bois que nous vendons : son origine, la façon dont il a été débité, les usages auxquels il convient. Nous le disons aussi au client, avant qu'il ne passe commande.",
+    "p3": "Nous privilégions les relations durables. Ce que nous promettons, en dimensions, en qualité et en délais, nous le tenons.",
+    "imgAlt": "Sciages rangés en piles dans l'entrepôt"
+  },
+  "products": {
+    "title": "Produits",
+    "intro": "Quatre grandes familles de produits, en sciages, plateaux, poutres ou débits sur mesure. Nous vous communiquons le stock disponible et les prix en réponse à votre demande de devis.",
+    "specsTitle": "Caractéristiques",
+    "dimsTitle": "Dimensions disponibles",
+    "dimsFallback": "Épaisseur, largeur et longueur selon vos besoins. Les dimensions disponibles sont précisées lors de la demande de devis.",
+    "dimThickness": "Épaisseur",
+    "dimWidth": "Largeur",
+    "dimLength": "Longueur",
+    "labels": {
+      "botanical": "Nom botanique",
+      "colour": "Couleur",
+      "forms": "Présentation",
+      "uses": "Usages courants",
+      "grade": "Qualité, taux d'humidité"
+    },
+    "formsValue": "Sciages, plateaux, poutres, débits sur mesure",
+    "gradeValue": "Selon la commande, précisés dans le devis",
+    "cta": "Demander un devis",
+    "items": {
+      "oak": {
+        "name": "Chêne européen",
+        "desc": "Le feuillu européen le plus demandé. Dense, durable, facile à travailler ; son veinage marqué en fait un premier choix pour le meuble, le parquet et la menuiserie du bâtiment.",
+        "colour": "Brun clair à brun moyen, aux nuances miel",
+        "uses": "Meubles, parquet, escaliers, menuiseries extérieures, charpente",
+        "imgAlt": "Plateaux de chêne non délignés, cerclés en paquets"
+      },
+      "walnut": {
+        "name": "Noyer noir",
+        "desc": "Un bois noble, d'un brun chocolat profond. Grain fin, bonne stabilité dimensionnelle, surface qui se prête bien à la finition : on l'emploie là où le matériau fait à lui seul le décor.",
+        "colour": "Brun foncé, veiné de brun violacé, aubier clair",
+        "uses": "Meubles, plateaux de table, agencement intérieur, placage, pièces décoratives",
+        "imgAlt": "Tranche de grume de noyer à la scierie"
+      },
+      "acacia": {
+        "name": "Robinier (acacia)",
+        "desc": "L'une des essences européennes les plus durables. Dur, tenace, il résiste aux intempéries sans traitement, ce qui en fait un bois particulièrement fiable en extérieur.",
+        "colour": "Du jaune verdâtre au brun doré, fonce avec le temps",
+        "uses": "Bardage, terrasses, structures de jardin, poteaux, équipements d'aires de jeux",
+        "imgAlt": "Planches de robinier non délignées, fraîchement sciées"
+      },
+      "other": {
+        "name": "Autres essences feuillues",
+        "desc": "Outre le chêne, le noyer et le robinier, nous approvisionnons d'autres essences feuillues sur commande. Indiquez-nous l'essence, les dimensions et la quantité recherchées : nous vous dirons ce que nous pouvons fournir.",
+        "colour": "Selon l'essence",
+        "uses": "Selon la commande",
+        "botanical": "À convenir",
+        "imgAlt": "Planches de différentes essences côte à côte"
+      }
+    }
+  },
+  "extra": {
+    "list": "Liste de débit",
+    "langOffer": "Cette page existe aussi en français.",
+    "langGo": "Passer au français",
+    "sizesLink": "Dimensions proposées",
+    "print": "Imprimer la liste",
+    "approx": "env. {n} kg/m³",
+    "compare": {
+      "title": "Comparatif des essences",
+      "intro": "Valeurs indicatives issues de la littérature technique ; le bois livré peut varier d'un lot à l'autre.",
+      "density": "Masse volumique (à 12 % d'humidité)",
+      "durability": "Classe de durabilité (EN 350)",
+      "outdoor": "Usage extérieur",
+      "rows": {
+        "oak": { "durability": "2 – durable", "outdoor": "Oui, le duramen est durable" },
+        "walnut": { "durability": "3 – moyennement durable", "outdoor": "Plutôt en intérieur" },
+        "acacia": { "durability": "1–2 – très durable", "outdoor": "Oui, même sans traitement" }
+      }
+    },
+    "steps": {
+      "title": "Déroulement d'une demande",
+      "items": [
+        "Vous nous envoyez votre besoin, par le formulaire ou avec une liste de débit.",
+        "Nous établissons une offre détaillée : prix, qualité et délai de livraison.",
+        "Après commande, nous préparons le bois et convenons de la livraison."
+      ]
+    },
+    "notFound": { "title": "Page introuvable", "text": "La page demandée n'existe pas ou a été déplacée." }
+  },
+  "builder": {
+    "title": "Composer votre liste de débit",
+    "intro": "Composez votre besoin : choisissez parmi les dimensions proposées ou indiquez une dimension sur mesure. Vous envoyez ensuite la liste complète en une seule demande de devis.",
+    "sizeMode": "Dimension",
+    "standard": "Dimension proposée",
+    "custom": "Sur mesure",
+    "customNote": "Pour les dimensions sur mesure, le prix diffère de celui des dimensions proposées ; il est indiqué séparément dans l'offre.",
+    "thickness": "Épaisseur (mm)",
+    "width": "Largeur (mm)",
+    "length": "Longueur (mm)",
+    "quantity": "Quantité",
+    "unit": "Unité",
+    "unitM3": "m³",
+    "unitPcs": "pièces",
+    "add": "Ajouter à la liste",
+    "listTitle": "Votre liste",
+    "empty": "Votre liste est vide. Ajoutez des articles avec le formulaire ci-dessus ou depuis les dimensions courantes.",
+    "item": "Article",
+    "remove": "Supprimer",
+    "clear": "Vider la liste",
+    "customBadge": "Sur mesure – prix différent",
+    "total": "Total",
+    "send": "Envoyer la liste pour un devis",
+    "choose": "Ajouter",
+    "commonTitle": "Dimensions courantes",
+    "onContact": "Liste de débit jointe à la demande",
+    "edit": "Modifier la liste",
+    "truckHint": "soit environ {n} camion(s) complet(s)",
+    "invalid": "Indiquez la dimension et la quantité."
+  },
+  "catalog": {
+    "title": "Recherche de sciages",
+    "intro": "Filtrez par essence, type et épaisseur, ou saisissez ce que vous cherchez.",
+    "search": "Recherche",
+    "searchPlaceholder": "ex. chêne 52 non déligné",
+    "species": "Essence",
+    "type": "Type",
+    "size": "Épaisseur / section",
+    "drying": "Séchage",
+    "width": "Largeur",
+    "length": "Longueur",
+    "all": "Tous",
+    "types": { "unedged": "Plateau non déligné", "edged": "Avivé", "beam": "Poutre" },
+    "dryings": { "air": "Séché à l'air", "kiln": "Séché en séchoir" },
+    "results": "{n} articles",
+    "none": "Aucun article ne correspond à votre recherche. Indiquez-nous votre besoin : nous débitons aussi sur mesure.",
+    "reset": "Réinitialiser les filtres",
+    "quote": "Devis",
+    "sample": "Données d'exemple : cette liste illustre le fonctionnement de la recherche, l'offre réelle reste à saisir."
+  },
+  "materials": {
+    "title": "Le bois, de près",
+    "intro": "Aucun bois feuillu ne ressemble à un autre. Chaque planche est différente : c'est ce qui fait sa valeur, et c'est pourquoi il faut savoir le lire.",
+    "items": {
+      "grain": {
+        "title": "Veinage",
+        "text": "Le sens du débit détermine si la planche présentera un fil droit ou un dessin flammé. Nous en tenons compte lors du tri."
+      },
+      "colour": {
+        "title": "Teintes",
+        "text": "Du brun miel du chêne au brun sombre du noyer. Au sein d'un même lot, nous réunissons les tons qui s'accordent."
+      },
+      "texture": {
+        "title": "Surface",
+        "text": "Les pores, les cernes et le fil donnent au bois son toucher, et déterminent la façon dont il prend la finition."
+      },
+      "durability": {
+        "title": "Durabilité",
+        "text": "Un bois feuillu au grain serré sert pendant des décennies. Le robinier et le duramen de chêne tiennent aussi en extérieur."
+      },
+      "applications": {
+        "title": "Usages",
+        "text": "Meuble, parquet, escalier, structure, bardage : le bon choix du bois part toujours de l'usage."
+      }
+    }
+  },
+  "processing": {
+    "title": "Transformation et qualité",
+    "intro": "Nous préparons le bois de façon à ce que le client puisse l'employer directement dans son atelier.",
+    "imgAlt": "Grume sur la scie à ruban",
+    "items": {
+      "sawn": {
+        "title": "Préparation des sciages",
+        "text": "Préparation de planches, de plateaux et de poutres dans la qualité convenue."
+      },
+      "custom": {
+        "title": "Dimensions sur mesure",
+        "text": "Pour une section ou une longueur hors standard, nous travaillons d'après votre liste de débit."
+      },
+      "cutting": {
+        "title": "Coupe et mise à dimension",
+        "text": "Mise à longueur et à largeur, pour un bois directement utilisable."
+      },
+      "selection": {
+        "title": "Tri",
+        "text": "Nous trions selon la qualité, le veinage et la couleur, en fonction de l'usage prévu."
+      },
+      "quality": {
+        "title": "Contrôle qualité",
+        "text": "Avant expédition, chaque lot est vérifié : dimensions, qualité et quantité conformes à la commande."
+      }
+    }
+  },
+  "why": {
+    "title": "Pourquoi OAKLINE ?",
+    "items": {
+      "sourcing": {
+        "title": "Un approvisionnement fondé sur la qualité",
+        "text": "Nous n'acceptons que le bois que nous mettrions nous-mêmes en œuvre."
+      },
+      "processing": {
+        "title": "Une transformation maîtrisée",
+        "text": "La préparation, la mise à dimension et le tri restent sous notre contrôle."
+      },
+      "relations": {
+        "title": "Une relation commerciale fiable",
+        "text": "Des échanges directs, des engagements tenus, un interlocuteur attitré."
+      },
+      "supply": {
+        "title": "Un service souple pour les professionnels",
+        "text": "Du petit lot mixte au camion complet, en livraison ponctuelle ou régulière."
+      }
+    }
+  },
+  "b2b": {
+    "title": "Votre partenaire en bois feuillus en Europe.",
+    "text": "Depuis la Hongrie, nous servons une clientèle professionnelle nationale et internationale. Nous livrons des entreprises pour lesquelles la qualité de la matière première et la régularité de l'approvisionnement conditionnent le travail quotidien.",
+    "listTitle": "Nos clients",
+    "list": [
+      "Fabricants de meubles",
+      "Menuiseries",
+      "Entreprises du bâtiment",
+      "Négociants en bois, revendeurs",
+      "Industriels de la transformation du bois"
+    ],
+    "cta": "Prenez contact avec nous"
+  },
+  "truck": {
+    "title": "En camion complet pour les revendeurs.",
+    "text": "Nous livrons également des camions complets aux négociants en bois et aux revendeurs. Le chargement est composé par essence, dimensions et qualité selon la demande du client, pour la Hongrie comme pour l'étranger.",
+    "points": [
+      "Camion complet en une seule essence ou en chargement mixte",
+      "Commande ponctuelle ou livraisons régulières planifiées",
+      "Chargement composé d'après la liste de débit du client"
+    ],
+    "cta": "Demander un devis pour un camion complet",
+    "imgAlt": "Camion transportant du bois sur la route"
+  },
+  "contact": {
+    "title": "Demande de devis",
+    "text": "Indiquez-nous le bois dont vous avez besoin. Plus les dimensions et les quantités sont précises, plus notre offre le sera.",
+    "directTitle": "Contact direct",
+    "form": {
+      "company": "Société",
+      "person": "Interlocuteur",
+      "email": "Adresse e-mail",
+      "country": "Pays",
+      "product": "Objet de la demande",
+      "productPlaceholder": "Sélectionnez",
+      "volume": "Volume de la commande",
+      "volumeOptions": {
+        "truck": "Camion complet",
+        "partial": "Chargement partiel",
+        "unsure": "À préciser ensemble"
+      },
+      "dimensions": "Dimensions souhaitées",
+      "dimensionsHint": "p. ex. épaisseur × largeur × longueur",
+      "quantity": "Quantité estimée",
+      "quantityHint": "p. ex. m³ ou nombre de pièces",
+      "message": "Message",
+      "consent": "J'ai lu la politique de confidentialité et j'accepte qu'OAKLINE traite les données fournies afin d'établir un devis.",
+      "privacyLink": "Politique de confidentialité",
+      "required": "obligatoire",
+      "submit": "Envoyer la demande de devis",
+      "sending": "Envoi en cours…",
+      "success": "Merci, nous avons bien reçu votre demande de devis. Nous reviendrons vers vous rapidement.",
+      "mailto": "Votre messagerie s'est ouverte avec le texte de la demande de devis. Merci d'envoyer le message depuis celle-ci.",
+      "error": "Le message n'a pas pu être envoyé. Merci de nous écrire directement par e-mail.",
+      "invalid": "Merci de remplir les champs obligatoires.",
+      "subject": "Demande de devis"
+    }
+  },
+  "footer": {
+    "tagline": "Bois feuillus européens de qualité, depuis la Hongrie.",
+    "navTitle": "Plan du site",
+    "contactTitle": "Contact",
+    "privacy": "Politique de confidentialité",
+    "rights": "Tous droits réservés.",
+    "cookieNote": "Ce site n'utilise aucun cookie de suivi ni cookie publicitaire."
+  },
+  "privacy": {
+    "slug": "confidentialite",
+    "title": "Politique de confidentialité",
+    "metaDescription": "Politique de confidentialité d'OAKLINE : quelles données nous traitons lors des demandes de devis, à quelles fins et pendant combien de temps.",
+    "back": "Retour à l'accueil",
+    "draft": "Projet : à finaliser une fois les informations de la société complétées et après relecture juridique.",
+    "placeholder": "[à compléter]",
+    "sections": [
+      {
+        "title": "Le responsable du traitement",
+        "text": "Le responsable du traitement est l'entreprise qui exerce son activité sous la marque OAKLINE. Dénomination sociale, siège, numéro d'immatriculation au registre du commerce et numéro fiscal : {placeholder}. Pour toute question relative à la protection des données, vous pouvez nous joindre à l'adresse suivante : {email}."
+      },
+      {
+        "title": "Les données que nous traitons",
+        "text": "Uniquement les données que vous nous communiquez par le formulaire de demande de devis ou par e-mail : nom de la société, nom de l'interlocuteur, adresse e-mail, pays, ainsi que le contenu de la demande (produit, dimensions, quantité, message)."
+      },
+      {
+        "title": "Finalité et base juridique du traitement",
+        "text": "Nous utilisons ces données pour établir le devis et pour les échanges liés à votre demande. La base juridique est l'exécution de mesures précontractuelles prises à la demande de la personne concernée (article 6, paragraphe 1, point b) du RGPD), ainsi que notre intérêt légitime à entretenir des relations commerciales (point f))."
+      },
+      {
+        "title": "Durée de conservation",
+        "text": "Les demandes de devis sont conservées jusqu'à la clôture de la demande et, en cas de conclusion d'un contrat, jusqu'au terme de la durée de conservation imposée par la loi. Durée de conservation exacte : {placeholder}."
+      },
+      {
+        "title": "Destinataires des données",
+        "text": "Nous ne vendons pas vos données et ne les transmettons pas à des tiers à des fins de marketing. Les prestataires qui participent à l'exploitation du site et de la messagerie peuvent y accéder en qualité de sous-traitants : {placeholder}."
+      },
+      {
+        "title": "Cookies",
+        "text": "Le site n'utilise aucun cookie de suivi, de statistiques ou de publicité ; nous n'affichons donc pas de bandeau de gestion des cookies. Si cela venait à changer, les cookies ne seraient activés qu'avec votre consentement préalable."
+      },
+      {
+        "title": "Vos droits",
+        "text": "Vous pouvez demander l'accès aux données vous concernant, leur rectification, leur effacement ou la limitation de leur traitement, et vous opposer au traitement. Votre demande peut être adressée à l'adresse e-mail indiquée ci-dessus. Vous pouvez introduire une réclamation auprès de l'autorité de protection des données de votre lieu de résidence (en France : la CNIL) ; en Hongrie, il s'agit de l'Autorité nationale de protection des données et de la liberté de l'information (NAIH, naih.hu)."
+      }
+    ]
+  }
+}

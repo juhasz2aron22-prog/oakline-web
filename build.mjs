@@ -1,0 +1,561 @@
+// OAKLINE – statikus oldalgenerátor (többoldalas, többnyelvű).
+// Szöveg: locales/<nyelv>.json · Termékek: data/products.json · Cégadatok, címek: data/site.json
+// Futtatás: npm run build  →  dist/
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+const site = read('data/site.json');
+// Próba-építés: PREVIEW_URL=https://… npm run build → a próbacímre szól, és a keresők elől rejtve marad.
+const preview = process.env.PREVIEW_URL || '';
+if (preview) site.baseUrl = preview.replace(/\/$/, '');
+const basePath = `${new URL(site.baseUrl).pathname.replace(/\/$/, '')}/`;
+const products = read('data/products.json');
+const catalog = read('data/catalog.json');
+const dist = join(root, 'dist');
+
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const langDir = (l) => (l === site.defaultLang ? '' : `${l}/`);
+const abs = (path) => `${site.baseUrl}/${path}`;
+const PAGES = ['home', 'products', 'about', 'processing', 'contact', 'privacy'];
+
+let locales = {};
+// Egy oldal útvonala a gyökértől (pl. "fr/produits/").
+const pathOf = (lang, page) => {
+  if (page === 'home') return langDir(lang);
+  const slug = page === 'privacy' ? locales[lang].privacy.slug : site.slugs[lang][page];
+  return `${langDir(lang)}${slug}/`;
+};
+
+// Kép: helyi fájlok az src/assets/img mappából, <név>-<szélesség>.webp formában (640, 1200 és ha van, 1800).
+function img(name, alt, { sizes = '100vw', eager = false, cls = '', r = '' } = {}) {
+  const widths = [640, 1200, 1800].filter((w) => existsSync(join(root, `src/assets/img/${name}-${w}.webp`)));
+  const u = (w) => `${r}assets/img/${name}-${w}.webp`;
+  return `<img src="${u(widths[Math.min(1, widths.length - 1)])}" srcset="${widths.map((w) => `${u(w)} ${w}w`).join(', ')}" sizes="${sizes}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+
+// ---- közös keret ----
+function layout(t, lang, page, { title, description, body, bodyClass = '', extra = '' }) {
+  const path = pathOf(lang, page);
+  const r = '../'.repeat(path.split('/').length - 1);
+  const href = (p, hash = '') => `${r}${pathOf(lang, p)}${hash}` || './';
+  const alternates = site.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(pathOf(l, page))}">`).join('\n  ');
+  const navItems = [['home', t.nav.home], ['products', t.nav.products], ['about', t.nav.about], ['processing', t.nav.processing], ['contact', t.nav.contact]];
+  const links = navItems.map(([p, label]) => `<li><a href="${href(p)}"${p === page ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`).join('');
+  const langs = site.languages.map((l) =>
+    `<li><a href="${`${r}${pathOf(l, page)}` || './'}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a></li>`).join('');
+  const contactItems = [
+    site.email && `<a href="mailto:${site.email}">${site.email}</a>`,
+    site.phone && `<a href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a>`,
+    site.address && `<span>${esc(site.address)}</span>`,
+  ].filter(Boolean).map((x) => `<li>${x}</li>`).join('');
+
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">${preview ? '\n  <meta name="robots" content="noindex, nofollow">' : ''}
+  <link rel="canonical" href="${abs(path)}">
+  ${alternates}
+  <link rel="alternate" hreflang="x-default" href="${abs(pathOf(site.defaultLang, page))}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${site.brand}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${abs(path)}">
+  <meta property="og:locale" content="${t.meta.ogLocale}">
+  <meta property="og:image" content="${abs('assets/img/hero-og.jpg')}">
+  <meta name="theme-color" content="#171918">
+  <link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="${r}assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  ${page === 'home' ? `<link rel="preload" as="image" type="image/webp" href="${r}assets/img/hero-1200.webp" imagesrcset="${[640, 1200, 1800].map((w) => `${r}assets/img/hero-${w}.webp ${w}w`).join(', ')}" imagesizes="100vw">` : ''}
+  <link rel="stylesheet" href="${r}assets/css/site.css">
+</head>
+<body class="${page === 'home' ? 'page-home' : 'page-plain'} ${bodyClass}">
+<a class="skip" href="#main">${esc(t.nav.skip)}</a>
+<header class="site-header" id="top">
+  <div class="wrap header-in">
+    <a class="logo" href="${href('home')}" aria-label="${site.brand}">${site.brand}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-open="${esc(t.nav.menu)}" data-close="${esc(t.nav.close)}"><span class="nav-toggle-label">${esc(t.nav.menu)}</span></button>
+    <nav class="nav" id="nav" aria-label="${esc(t.nav.menu)}">
+      <ul class="nav-links">${links}</ul>
+      <a class="nav-list" id="nav-list" href="${href('products', '#kereso')}" hidden>${esc(t.extra.list)} (<span>0</span>)</a>
+      <ul class="langs" aria-label="${esc(t.nav.language)}">${langs}</ul>    </nav>
+  </div>
+</header>
+<main id="main">
+${body({ r, href })}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <p class="logo logo-footer">${site.brand}</p>
+      <p>${esc(t.footer.tagline)}</p>
+    </div>
+    <nav aria-label="${esc(t.footer.navTitle)}">
+      <h2>${esc(t.footer.navTitle)}</h2>
+      <ul>${navItems.slice(1).map(([p, label]) => `<li><a href="${href(p)}">${esc(label)}</a></li>`).join('')}</ul>
+    </nav>
+    <div>
+      <h2>${esc(t.footer.contactTitle)}</h2>
+      <ul>${contactItems}<li><a href="${href('privacy')}">${esc(t.footer.privacy)}</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>© ${new Date().getFullYear()} ${site.brand}. ${esc(t.footer.rights)}</p>
+    <p>${esc(t.footer.cookieNote)}</p>
+  </div>
+</footer>
+<div class="lang-offer" id="lang-offer" hidden data-offers="${esc(JSON.stringify(Object.fromEntries(site.languages.filter((l) => l !== lang).map((l) => [l, { t: locales[l].extra.langOffer, g: locales[l].extra.langGo, h: `${r}${pathOf(l, page)}` || './' }]))))}">
+  <p></p><a class="btn btn-oak"></a><button type="button" aria-label="${esc(t.nav.close)}">×</button>
+</div>
+<script src="${r}assets/js/site.js" defer></script>
+${page === 'home' ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(pathOf(lang, 'home')) }, { '@type': 'ListItem', position: 2, name: title.split(' – ')[0], item: abs(path) }] })}</script>`}
+${extra}
+</body>
+</html>
+`;
+}
+
+// ---- szakaszok (H: a címsor szintje – aloldal tetején h1, egyébként h2) ----
+const aboutSection = (t, { r, href }, { H = 'h2', full = true } = {}) => `
+  <section class="section about">
+    <div class="wrap about-in">
+      <div class="about-text reveal">
+        <${H}>${esc(t.about.title)}</${H}>
+        <p class="lead">${esc(t.about.p1)}</p>
+        ${full ? `<p>${esc(t.about.p2)}</p>\n        <p>${esc(t.about.p3)}</p>` : `<a class="btn btn-dark" href="${href('about')}">${esc(t.nav.about)}</a>`}
+      </div>
+      <figure class="about-media reveal">${img(site.images.about, t.about.imgAlt, { sizes: '(min-width: 900px) 45vw, 100vw', r, eager: H === 'h1' })}</figure>
+    </div>
+  </section>`;
+
+function productBlock(t, p, { r, href }) {
+  const x = t.products.items[p.id];
+  const L = t.products.labels;
+  const rows = [
+    [L.botanical, p.botanical || x.botanical],
+    [L.colour, x.colour],
+    [L.forms, t.products.formsValue],
+    [L.uses, x.uses],
+    [L.grade, t.products.gradeValue],
+  ].filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd${k === L.botanical && p.botanical ? ' lang="la"' : ''}>${esc(v)}</dd></div>`).join('');
+  const dims = p.dimensions?.length
+    ? `<table class="dims"><thead><tr><th>${esc(t.products.dimThickness)}</th><th>${esc(t.products.dimWidth)}</th><th>${esc(t.products.dimLength)}</th></tr></thead><tbody>${p.dimensions.map((d) => `<tr><td>${esc(d.thickness)}</td><td>${esc(d.width)}</td><td>${esc(d.length)}</td></tr>`).join('')}</tbody></table>`
+    : `<p>${esc(t.products.dimsFallback)}</p>`;
+  return `<article class="product reveal" id="${p.id}">
+      <figure class="product-media">${img(p.image, x.imgAlt, { sizes: '(min-width: 900px) 58vw, 100vw', r })}</figure>
+      <div class="product-body">
+        <h2>${esc(x.name)}</h2>
+        <p class="lead">${esc(x.desc)}</p>
+        <h3>${esc(t.products.specsTitle)}</h3>
+        <dl class="specs">${rows}</dl>
+        <h3>${esc(t.products.dimsTitle)}</h3>
+        ${dims}
+        <div class="product-actions">
+          <a class="btn btn-dark" href="${href('contact', `?p=${p.id}`)}">${esc(t.products.cta)}</a>
+          ${catalog.items.some((i) => i.species === p.id) ? `<a class="text-link" href="#kereso" data-species="${p.id}">${esc(t.extra.sizesLink)}</a>` : ''}
+        </div>
+      </div>
+    </article>`;
+}
+
+const productsSection = (t, ctx) => `
+  <section class="section products">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h1>${esc(t.products.title)}</h1>
+        <div>
+          <p>${esc(t.products.intro)}</p>
+          <a class="btn btn-dark head-btn" href="#kereso">${esc(t.builder.title)}</a>
+        </div>
+      </header>
+      <nav class="jump" aria-label="${esc(t.products.title)}">${products.map((p) => `<a href="#${p.id}">${esc(t.products.items[p.id].name)}</a>`).join('')}</nav>
+      ${products.map((p) => productBlock(t, p, ctx)).join('\n      ')}
+    </div>
+  </section>`;
+
+// Fafajok összehasonlítása – KIKAPCSOLVA (nincs meghívva): a műszaki táblázat kérdéseket kelt a vevőben, nem elad.
+function compareSection(t) {
+  const c = t.extra.compare;
+  const rows = products.filter((p) => p.density && c.rows[p.id]);
+  if (!rows.length) return '';
+  return `
+  <section class="section compare" id="osszehasonlitas">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>${esc(c.title)}</h2>
+        <p>${esc(c.intro)}</p>
+      </header>
+      <table class="cat-table reveal">
+        <thead><tr><th>${esc(t.catalog.species)}</th><th>${esc(c.density)}</th><th>${esc(c.durability)}</th><th>${esc(c.outdoor)}</th></tr></thead>
+        <tbody>${rows.map((p) => `<tr><td data-label="${esc(t.catalog.species)}">${esc(t.products.items[p.id].name)}</td><td data-label="${esc(c.density)}">${esc(t.extra.approx.replace('{n}', p.density))}</td><td data-label="${esc(c.durability)}">${esc(c.rows[p.id].durability)}</td><td data-label="${esc(c.outdoor)}">${esc(c.rows[p.id].outdoor)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+  </section>`;
+}
+
+// A méretlista feliratai és a megadott méretek – a böngészőoldali listakezelő ebből dolgozik.
+const listData = (t) => {
+  const b = t.builder;
+  const data = {
+    species: Object.fromEntries(products.map((p) => [p.id, t.products.items[p.id].name])),
+    types: t.catalog.types, dryings: t.catalog.dryings, items: catalog.items, truck: site.truckVolumeM3 || 0,
+    s: { unitM3: b.unitM3, unitPcs: b.unitPcs, customBadge: b.customBadge, remove: b.remove, total: b.total, truckHint: b.truckHint, invalid: b.invalid },
+  };
+  return `<script type="application/json" id="ml-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+};
+
+// Méretlista-összeállító: megadott méretből vagy egyedi mérettel (eltérő ár) rakható össze az ajánlatkérés.
+function builderSection(t, { href }) {
+  const b = t.builder, c = t.catalog;
+  const opt = (obj) => Object.entries(obj).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+  return `
+  <section class="section builder-section" id="kereso">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>${esc(b.title)}</h2>
+        <p>${esc(b.intro)}</p>
+      </header>
+      ${catalog.isSample ? `<p class="draft">${esc(c.sample)}</p>` : ''}
+      <form class="builder" id="builder" novalidate hidden>
+        <div class="field"><label for="b-species">${esc(c.species)}</label><select id="b-species" name="species">${products.map((p) => `<option value="${p.id}">${esc(t.products.items[p.id].name)}</option>`).join('')}</select></div>
+        <div class="field"><label for="b-type">${esc(c.type)}</label><select id="b-type" name="type">${opt(c.types)}</select></div>
+        <fieldset class="b-mode">
+          <legend>${esc(b.sizeMode)}</legend>
+          <label><input type="radio" name="mode" value="std" checked> ${esc(b.standard)}</label>
+          <label><input type="radio" name="mode" value="custom"> ${esc(b.custom)}</label>
+        </fieldset>
+        <div class="field b-std"><label for="b-size">${esc(b.standard)}</label><select id="b-size" name="size"></select></div>
+        <div class="b-custom" hidden>
+          <div class="field"><label for="b-t">${esc(b.thickness)}</label><input id="b-t" name="t" type="number" min="1" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="b-w">${esc(b.width)}</label><input id="b-w" name="w" type="number" min="1" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="b-l">${esc(b.length)}</label><input id="b-l" name="l" type="number" min="1" step="1" inputmode="numeric"></div>
+          <p class="b-note">${esc(b.customNote)}</p>
+        </div>
+        <div class="field b-qty"><label for="b-qty">${esc(b.quantity)}</label><input id="b-qty" name="qty" type="number" min="0" step="any" inputmode="decimal"></div>
+        <div class="field b-unit"><label for="b-unit">${esc(b.unit)}</label><select id="b-unit" name="unit"><option value="m3">${esc(b.unitM3)}</option><option value="m2">m²</option><option value="pcs">${esc(b.unitPcs)}</option></select></div>
+        <div class="b-foot">
+          <button class="btn btn-dark" type="submit">${esc(b.add)}</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="mylist" id="mylist" hidden>
+        <h3>${esc(b.listTitle)}</h3>
+        <p class="mylist-empty">${esc(b.empty)}</p>
+        <table class="cat-table mylist-table"><thead><tr><th>${esc(b.item)}</th><th>${esc(b.quantity)}</th><th></th></tr></thead><tbody></tbody></table>
+        <div class="mylist-foot">
+          <p class="mylist-total" role="status" aria-live="polite"></p>
+          <div class="mylist-actions">
+            <button type="button" class="cat-reset" id="mylist-clear">${esc(b.clear)}</button>
+            <button type="button" class="cat-reset" id="mylist-print">${esc(t.extra.print)}</button>
+            <a class="btn btn-oak" href="${href('contact')}">${esc(b.send)}</a>
+          </div>
+        </div>
+      </div>
+      ${listData(t)}
+    </div>
+  </section>`;
+}
+
+// Gyakori méretek: a sorok a data/catalog.json-ból jönnek; JS nélkül teljes listaként látszik.
+function catalogSection(t, { href }) {
+  const c = t.catalog;
+  const items = catalog.items;
+  const hasW = items.some((i) => i.width), hasL = items.some((i) => i.length);
+  const mm = (s) => `${s} mm`;
+  const uniq = (key) => [...new Set(items.map((i) => i[key]))];
+  const opts = (list, label) => `<option value="">${esc(c.all)}</option>${list.map((v) => `<option value="${esc(v)}">${esc(label(v))}</option>`).join('')}`;
+  const rows = items.map((i) => {
+    const cells = [
+      [c.species, t.products.items[i.species].name],
+      [c.type, c.types[i.type]],
+      [c.size, mm(i.size)],
+      ...(hasW ? [[c.width, i.width || '–']] : []),
+      ...(hasL ? [[c.length, i.length || '–']] : []),
+      [c.drying, c.dryings[i.drying]],
+    ];
+    const text = cells.map(([, v]) => v).join(', ');
+    return `<tr data-species="${i.species}" data-type="${i.type}" data-size="${esc(i.size)}" data-drying="${i.drying}">${cells.map(([k, v]) => `<td data-label="${esc(k)}">${esc(v)}</td>`).join('')}<td class="cat-act"><button type="button" class="cat-pick" data-pick aria-label="${esc(`${t.builder.choose}: ${text}`)}">${esc(t.builder.choose)}</button></td></tr>`;
+  }).join('\n          ');
+  return `
+  <section class="section catalog" id="gyakori">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>${esc(t.builder.commonTitle)}</h2>
+        <p>${esc(c.intro)}</p>
+      </header>
+      <form class="cat-filters" id="cat-filters" role="search" hidden>
+        <div class="field cat-search"><label for="c-q">${esc(c.search)}</label><input id="c-q" type="search" placeholder="${esc(c.searchPlaceholder)}" autocomplete="off"></div>
+        <div class="field"><label for="c-species">${esc(c.species)}</label><select id="c-species" data-filter="species">${opts(uniq('species'), (v) => t.products.items[v].name)}</select></div>
+        <div class="field"><label for="c-type">${esc(c.type)}</label><select id="c-type" data-filter="type">${opts(uniq('type'), (v) => c.types[v])}</select></div>
+        <div class="field"><label for="c-size">${esc(c.size)}</label><select id="c-size" data-filter="size">${opts(uniq('size'), mm)}</select></div>
+        <div class="field"><label for="c-drying">${esc(c.drying)}</label><select id="c-drying" data-filter="drying">${opts(uniq('drying'), (v) => c.dryings[v])}</select></div>
+      </form>
+      <p class="cat-meta"><span id="cat-count" role="status" aria-live="polite" data-tpl="${esc(c.results)}">${esc(c.results.replace('{n}', items.length))}</span> <button type="button" id="cat-reset" class="cat-reset" hidden>${esc(c.reset)}</button></p>
+      <table class="cat-table" id="cat-table">
+        <thead><tr><th>${esc(c.species)}</th><th>${esc(c.type)}</th><th>${esc(c.size)}</th>${hasW ? `<th>${esc(c.width)}</th>` : ''}${hasL ? `<th>${esc(c.length)}</th>` : ''}<th>${esc(c.drying)}</th><th></th></tr></thead>
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>
+      <p class="cat-none" id="cat-none" hidden>${esc(c.none)} <a href="${href('contact')}">${esc(t.nav.quote)}</a></p>
+    </div>
+  </section>`;
+}
+
+const categoriesSection =(t, { r, href }) => `
+  <section class="section cats-section">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>${esc(t.products.title)}</h2>
+        <p>${esc(t.products.intro)}</p>
+      </header>
+      <ul class="cats">
+        ${products.map((p) => { const x = t.products.items[p.id]; return `<li class="reveal"><a href="${href('products', `#${p.id}`)}">
+          <figure>${img(p.image, x.imgAlt, { sizes: '(min-width: 800px) 50vw, 100vw', r })}</figure>
+          <h3>${esc(x.name)}</h3>
+          <span class="more">${esc(t.nav.details)}</span>
+        </a></li>`; }).join('\n        ')}
+      </ul>
+    </div>
+  </section>`;
+
+const materialsSection = (t, { r }) => `
+  <section class="section materials">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>${esc(t.materials.title)}</h2>
+        <p>${esc(t.materials.intro)}</p>
+      </header>
+      <ul class="materials-grid">
+      ${Object.entries(t.materials.items).map(([k, m]) => `<li class="material material-${k} reveal">
+        <figure>${img(site.images.materials[k], m.title, { sizes: '(min-width: 900px) 45vw, 100vw', r })}</figure>
+        <h3>${esc(m.title)}</h3>
+        <p>${esc(m.text)}</p>
+      </li>`).join('\n      ')}
+      </ul>
+    </div>
+  </section>`;
+
+const processingSection = (t, { r }) => `
+  <section class="section processing">
+    <div class="wrap processing-in">
+      <div class="processing-side reveal">
+        <h1>${esc(t.processing.title)}</h1>
+        <p class="lead">${esc(t.processing.intro)}</p>
+        <figure>${img(site.images.processing, t.processing.imgAlt, { sizes: '(min-width: 900px) 40vw, 100vw', r, eager: true })}</figure>
+      </div>
+      <dl class="capabilities reveal">${Object.values(t.processing.items).map((m) => `<div><dt>${esc(m.title)}</dt><dd>${esc(m.text)}</dd></div>`).join('')}</dl>
+    </div>
+  </section>`;
+
+const whySection = (t) => `
+  <section class="section why">
+    <div class="wrap">
+      <h2 class="reveal">${esc(t.why.title)}</h2>
+      <ul class="pillars">${Object.values(t.why.items).map((m) => `<li class="reveal"><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></li>`).join('')}</ul>
+    </div>
+  </section>`;
+
+const b2bSection = (t, { href }) => `
+  <section class="section b2b">
+    <div class="wrap b2b-in">
+      <div class="reveal">
+        <h2>${esc(t.b2b.title)}</h2>
+        <p class="lead">${esc(t.b2b.text)}</p>
+        <a class="btn btn-dark" href="${href('contact')}">${esc(t.b2b.cta)}</a>
+      </div>
+      <div class="reveal">
+        <h3>${esc(t.b2b.listTitle)}</h3>
+        <ul class="plain-list">${t.b2b.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      </div>
+    </div>
+  </section>`;
+
+const truckSection = (t, { r, href }) => `
+  <section class="truck" id="kamion">
+    <figure class="truck-media">${img(site.images.truck, t.truck.imgAlt, { sizes: '(min-width: 900px) 50vw, 100vw', r })}</figure>
+    <div class="truck-body reveal">
+      <h2>${esc(t.truck.title)}</h2>
+      <p class="lead">${esc(t.truck.text)}</p>
+      <ul class="plain-list">${t.truck.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <a class="btn btn-oak" href="${href('contact', '?v=truck')}">${esc(t.truck.cta)}</a>
+    </div>
+  </section>`;
+
+const ctaSection = (t, { href }) => `
+  <section class="section cta-band">
+    <div class="wrap cta-in reveal">
+      <div>
+        <h2>${esc(t.contact.title)}</h2>
+        <p class="lead">${esc(t.contact.text)}</p>
+      </div>
+      <a class="btn btn-oak" href="${href('contact')}">${esc(t.nav.quote)}</a>
+    </div>
+  </section>`;
+
+function contactSection(t, { href }) {
+  const f = t.contact.form;
+  const productOptions = products.map((p) => `<option data-key="${p.id}">${esc(t.products.items[p.id].name)}</option>`).join('');
+  return `
+  <section class="section contact">
+    <div class="wrap contact-in">
+      <div class="contact-side">
+        <h1>${esc(t.contact.title)}</h1>
+        <p class="lead">${esc(t.contact.text)}</p>
+        <h2>${esc(t.extra.steps.title)}</h2>
+        <ul class="contact-steps">${t.extra.steps.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        ${site.email || site.phone ? `<h2>${esc(t.contact.directTitle)}</h2>
+        <ul class="contact-direct">
+          ${site.email ? `<li><a href="mailto:${site.email}">${site.email}</a></li>` : ''}
+          ${site.phone ? `<li><a href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a></li>` : ''}
+          ${site.address ? `<li>${esc(site.address)}</li>` : ''}
+        </ul>` : ''}
+      </div>
+      <form class="form" id="inquiry" novalidate data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"
+        data-subject="${esc(f.subject)}" data-success="${esc(f.success)}" data-mailto="${esc(f.mailto)}" data-error="${esc(f.error)}" data-invalid="${esc(f.invalid)}" data-sending="${esc(f.sending)}">
+        <div class="field-wide list-summary" id="list-summary" hidden>
+          <h2>${esc(t.builder.onContact)}</h2>
+          <ul></ul>
+          <a href="${href('products', '#kereso')}">${esc(t.builder.edit)}</a>
+        </div>
+        <div class="field"><label for="f-company">${esc(f.company)} <span aria-hidden="true">*</span></label><input id="f-company" name="company" autocomplete="organization" required></div>
+        <div class="field"><label for="f-person">${esc(f.person)} <span aria-hidden="true">*</span></label><input id="f-person" name="person" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">${esc(f.email)} <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-country">${esc(f.country)} <span aria-hidden="true">*</span></label><input id="f-country" name="country" autocomplete="country-name" required></div>
+        <div class="field"><label for="f-product">${esc(f.product)}</label><select id="f-product" name="product"><option value="">${esc(f.productPlaceholder)}</option>${productOptions}</select></div>
+        <div class="field"><label for="f-volume">${esc(f.volume)}</label><select id="f-volume" name="volume"><option value="">${esc(f.productPlaceholder)}</option><option data-key="truck">${esc(f.volumeOptions.truck)}</option><option data-key="partial">${esc(f.volumeOptions.partial)}</option><option data-key="unsure">${esc(f.volumeOptions.unsure)}</option></select></div>
+        <div class="field"><label for="f-dimensions">${esc(f.dimensions)}</label><input id="f-dimensions" name="dimensions" aria-describedby="h-dimensions"><small id="h-dimensions">${esc(f.dimensionsHint)}</small></div>
+        <div class="field"><label for="f-quantity">${esc(f.quantity)}</label><input id="f-quantity" name="quantity" aria-describedby="h-quantity"><small id="h-quantity">${esc(f.quantityHint)}</small></div>
+        <div class="field field-wide"><label for="f-message">${esc(f.message)}</label><textarea id="f-message" name="message" rows="5"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field field-wide consent"><input id="f-consent" name="consent" type="checkbox" required><label for="f-consent">${esc(f.consent)} <a href="${href('privacy')}">${esc(f.privacyLink)}</a></label></div>
+        <div class="field-wide form-foot">
+          <button class="btn btn-oak" type="submit">${esc(f.submit)}</button>
+          <p class="form-req">* ${esc(f.required)}</p>
+        </div>
+        <p class="form-status field-wide" role="status" aria-live="polite"></p>
+      </form>
+      ${listData(t)}
+    </div>
+  </section>`;
+}
+
+// ---- oldalak ----
+const sub = (t, key) => `${key} – ${site.brand}`;
+const pages = {
+  home(t, lang) {
+    const jsonLd = {
+      '@context': 'https://schema.org', '@type': 'Organization', name: site.brand, url: site.baseUrl,
+      description: t.meta.description, ...(site.email && { email: site.email }), ...(site.phone && { telephone: site.phone }),
+      address: { '@type': 'PostalAddress', addressCountry: 'HU', ...(site.address && { streetAddress: site.address }) },
+    };
+    return layout(t, lang, 'home', {
+      title: t.meta.title, description: t.meta.description,
+      extra: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
+      body: (c) => `
+  <section class="hero">
+    ${img(site.images.hero, t.hero.imgAlt, { eager: true, cls: 'hero-img', r: c.r })}
+    <div class="wrap hero-in">
+      <h1>${esc(t.hero.title)}</h1>
+      <p class="hero-sub">${esc(t.hero.sub)}</p>
+      <div class="hero-cta">
+        <a class="btn btn-oak" href="${c.href('products')}">${esc(t.hero.ctaProducts)}</a>
+        <a class="btn btn-line" href="${c.href('contact')}">${esc(t.hero.ctaQuote)}</a>
+      </div>
+      <p class="hero-note"><a href="#kamion">${esc(t.hero.note)}</a></p>
+    </div>
+  </section>
+${aboutSection(t, c, { full: false })}
+${categoriesSection(t, c)}
+${truckSection(t, c)}
+${whySection(t)}
+${ctaSection(t, c)}`,
+    });
+  },
+  products: (t, lang) => layout(t, lang, 'products', {
+    title: sub(t, t.products.title), description: t.products.intro,
+    body: (c) => `${productsSection(t, c)}\n${builderSection(t, c)}\n${catalogSection(t, c)}\n${materialsSection(t, c)}\n${truckSection(t, c)}`,
+  }),
+  about: (t, lang) => layout(t, lang, 'about', {
+    title: sub(t, t.nav.about), description: t.about.p1,
+    body: (c) => `${aboutSection(t, c, { H: 'h1' })}\n${whySection(t)}\n${b2bSection(t, c)}\n${truckSection(t, c)}`,
+  }),
+  processing: (t, lang) => layout(t, lang, 'processing', {
+    title: sub(t, t.processing.title), description: t.processing.intro,
+    body: (c) => `${processingSection(t, c)}\n${materialsSection(t, c)}\n${ctaSection(t, c)}`,
+  }),
+  contact: (t, lang) => layout(t, lang, 'contact', {
+    title: sub(t, t.contact.title), description: t.contact.text, bodyClass: 'page-contact',
+    body: (c) => contactSection(t, c),
+  }),
+  privacy(t, lang) {
+    const ph = `<mark>${esc(t.privacy.placeholder)}</mark>`;
+    const fill = (s) => esc(s).replaceAll('{placeholder}', ph).replaceAll('{email}', site.email ? `<a href="mailto:${site.email}">${site.email}</a>` : ph);
+    return layout(t, lang, 'privacy', {
+      title: sub(t, t.privacy.title), description: t.privacy.metaDescription,
+      body: () => `
+  <section class="section">
+    <div class="wrap prose">
+      <h1>${esc(t.privacy.title)}</h1>
+      <p class="draft">${esc(t.privacy.draft)}</p>
+      ${t.privacy.sections.map((s) => `<h2>${esc(s.title)}</h2>\n      <p>${fill(s.text)}</p>`).join('\n      ')}
+    </div>
+  </section>`,
+    });
+  },
+};
+
+// ---- build ----
+site.languages = site.languages.filter((l) => existsSync(join(root, `locales/${l}.json`)));
+locales = Object.fromEntries(site.languages.map((l) => [l, read(`locales/${l}.json`)]));
+
+if (existsSync(dist)) for (const e of readdirSync(dist)) rmSync(join(dist, e), { recursive: true, force: true });
+const out = (p, s) => { mkdirSync(dirname(join(dist, p)), { recursive: true }); writeFileSync(join(dist, p), s, 'utf8'); };
+
+cpSync(join(root, 'src/assets'), join(dist, 'assets'), { recursive: true });
+mkdirSync(join(dist, 'assets/fonts'), { recursive: true });
+for (const fam of ['manrope', 'inter'])
+  for (const subset of ['latin', 'latin-ext']) {
+    const file = `${fam}-${subset}-wght-normal.woff2`;
+    cpSync(join(root, `node_modules/@fontsource-variable/${fam}/files/${file}`), join(dist, 'assets/fonts', file));
+  }
+
+const urls = [];
+for (const lang of site.languages)
+  for (const page of PAGES) {
+    const p = pathOf(lang, page);
+    out(`${p}index.html`, pages[page](locales[lang], lang));
+    urls.push(p);
+  }
+out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${abs(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
+// 404: bármely mélységből kiszolgálható, ezért gyökérhöz kötött címekkel, mind a négy nyelven.
+out('404.html', `<!doctype html>
+<html lang="${site.defaultLang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 – ${site.brand}</title>
+  <link rel="stylesheet" href="${basePath}assets/css/site.css">
+</head>
+<body class="page-plain">
+<header class="site-header"><div class="wrap header-in"><a class="logo" href="${basePath}">${site.brand}</a></div></header>
+<main id="main">
+  <section class="section">
+    <div class="wrap notfound">
+      ${site.languages.map((l) => `<div lang="${l}"><h${l === site.defaultLang ? 1 : 2}>${esc(locales[l].extra.notFound.title)}</h${l === site.defaultLang ? 1 : 2}><p>${esc(locales[l].extra.notFound.text)}</p><a class="text-link" href="${basePath}${pathOf(l, 'home')}">${esc(locales[l].nav.home)}</a></div>`).join('\n      ')}
+    </div>
+  </section>
+</main>
+</body>
+</html>
+`);
+out('robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
+out('.nojekyll', '');
+console.log(`Kész: ${urls.length} oldal, nyelvek: ${site.languages.join(', ')}`);

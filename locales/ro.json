@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "title": "OAKLINE – Lemn european de esență tare, calitate premium: stejar, nuc negru, salcâm",
+    "description": "Comerciant și procesator de lemn de esență tare din Ungaria. Cherestea de stejar european, nuc negru și salcâm, la dimensiuni la comandă, pentru revânzători și în camioane complete. Cereri de ofertă pentru parteneri B2B.",
+    "ogLocale": "ro_RO"
+  },
+  "nav": {
+    "home": "Acasă",
+    "products": "Produse",
+    "about": "Despre noi",
+    "processing": "Prelucrare",
+    "contact": "Contact",
+    "quote": "Cerere de ofertă",
+    "details": "Detalii",
+    "menu": "Meniu",
+    "close": "Închide",
+    "language": "Limbă",
+    "skip": "Salt la conținut"
+  },
+  "hero": {
+    "title": "Etalonul natural al lemnului de esență tare.",
+    "sub": "Lemn european de esență tare, calitate premium. Sortat cu grijă, prelucrat profesionist, livrat la termen.",
+    "ctaProducts": "Produsele noastre",
+    "ctaQuote": "Cerere de ofertă",
+    "note": "Pentru revânzători livrăm și camioane complete.",
+    "imgAlt": "Cherestea de esență tare stivuită"
+  },
+  "about": {
+    "title": "Totul pornește de la calitatea lemnului.",
+    "p1": "OAKLINE este un comerciant și procesator din Ungaria, specializat în lemn de esență tare. Lucrăm cu stejar, nuc negru, salcâm și alte specii de foioase tari, pentru clienți comerciali din Ungaria și din străinătate.",
+    "p2": "Munca noastră începe cu alegerea bușteanului și a cherestelei. Cunoaștem materialul pe care îl vindem: știm de unde provine, cum a fost debitat și la ce este potrivit. Îi spunem toate acestea și clientului, înainte de a comanda.",
+    "p3": "Gândim în relații pe termen lung. Ce promitem – dimensiune, calitate, termen – respectăm.",
+    "imgAlt": "Cherestea așezată în stive în depozit"
+  },
+  "products": {
+    "title": "Produse",
+    "intro": "Patru grupe principale de produse, sub formă de cherestea, dulapi, grinzi sau debitate la dimensiuni la comandă. Despre stocul și prețurile actuale vă informăm exact în urma unei cereri de ofertă.",
+    "specsTitle": "Caracteristici",
+    "dimsTitle": "Dimensiuni disponibile",
+    "dimsFallback": "Grosime, lățime și lungime la cerere. Dimensiunile disponibile în prezent le stabilim împreună la cererea de ofertă.",
+    "dimThickness": "Grosime",
+    "dimWidth": "Lățime",
+    "dimLength": "Lungime",
+    "labels": {
+      "botanical": "Denumire botanică",
+      "colour": "Culoare",
+      "forms": "Sortimente",
+      "uses": "Utilizări tipice",
+      "grade": "Calitate, umiditate"
+    },
+    "formsValue": "Cherestea, dulapi, grinzi, dimensiuni la comandă",
+    "gradeValue": "Conform comenzii, le consemnăm în ofertă",
+    "cta": "Solicit ofertă",
+    "items": {
+      "oak": {
+        "name": "Stejar european",
+        "desc": "Cel mai căutat lemn european de esență tare. Dens, durabil, ușor de prelucrat; datorită desenului pronunțat este prima alegere atât pentru mobilă și pardoseli, cât și pentru tâmplăria de construcții.",
+        "colour": "Brun deschis până la brun mediu, cu nuanțe de miere",
+        "uses": "Mobilă, parchet, scări, uși și ferestre, structuri de construcții",
+        "imgAlt": "Dulapi de stejar netiviți, legați în pachete"
+      },
+      "walnut": {
+        "name": "Nuc negru",
+        "desc": "Lemn nobil, de un brun-ciocolatiu profund. Cu textură fină și stabil dimensional, se finisează frumos – este folosit acolo unde materialul însuși este cel care se vede.",
+        "colour": "Brun închis, cu fibră brun-violacee și alburn deschis",
+        "uses": "Mobilă, blaturi de masă, amenajări interioare, furnir, lucrări decorative",
+        "imgAlt": "Secțiune de buștean de nuc în fabrica de cherestea"
+      },
+      "acacia": {
+        "name": "Salcâm",
+        "desc": "Una dintre cele mai durabile specii europene. Dur și tenace, rezistă la intemperii chiar și netratat, de aceea este deosebit de sigur la exterior.",
+        "colour": "De la galben-verzui la brun-auriu, se închide cu timpul",
+        "uses": "Placări exterioare, terase, structuri de grădină, stâlpi, elemente pentru locuri de joacă",
+        "imgAlt": "Scânduri de salcâm netivite, proaspăt debitate"
+      },
+      "other": {
+        "name": "Alte specii de esență tare",
+        "desc": "Pe lângă stejar, nuc și salcâm, procurăm la comandă și alte specii de foioase tari. Scrieți-ne de ce specie, dimensiune și cantitate aveți nevoie – vă spunem ce ne putem asuma.",
+        "colour": "În funcție de specie",
+        "uses": "Conform comenzii",
+        "botanical": "Se stabilește de comun acord",
+        "imgAlt": "Scânduri din specii diferite, așezate una lângă alta"
+      }
+    }
+  },
+  "extra": {
+    "list": "Listă",
+    "langOffer": "Această pagină este disponibilă și în română.",
+    "langGo": "Treceți la română",
+    "sizesLink": "Dimensiuni disponibile",
+    "print": "Tipăriți lista",
+    "approx": "cca {n} kg/m³",
+    "compare": {
+      "title": "Comparație între specii",
+      "intro": "Valori orientative din literatura de specialitate; materialul livrat poate varia de la un lot la altul.",
+      "density": "Densitate (la 12% umiditate)",
+      "durability": "Clasa de durabilitate (EN 350)",
+      "outdoor": "Utilizare la exterior",
+      "rows": {
+        "oak": { "durability": "2 – durabil", "outdoor": "Da, duramenul este durabil" },
+        "walnut": { "durability": "3 – durabilitate medie", "outdoor": "În principal la interior" },
+        "acacia": { "durability": "1–2 – foarte durabil", "outdoor": "Da, chiar și netratat" }
+      }
+    },
+    "steps": {
+      "title": "Cum decurge cererea de ofertă",
+      "items": [
+        "Ne trimiteți necesarul – prin formular sau cu lista de dimensiuni.",
+        "Întocmim oferta: preț, calitate și termen de livrare pentru fiecare poziție.",
+        "După comandă pregătim materialul și stabilim livrarea."
+      ]
+    },
+    "notFound": { "title": "Pagina nu a fost găsită", "text": "Pagina căutată nu există sau a fost mutată." }
+  },
+  "builder": {
+    "title": "Alcătuiți lista de dimensiuni",
+    "intro": "Alcătuiți necesarul: alegeți dintre dimensiunile disponibile sau indicați o dimensiune la comandă. Lista completă o trimiteți într-o singură cerere de ofertă.",
+    "sizeMode": "Dimensiune",
+    "standard": "Dimensiune disponibilă",
+    "custom": "Dimensiune la comandă",
+    "customNote": "La dimensiunile la comandă prețul diferă de cel al dimensiunilor disponibile – îl indicăm separat în ofertă.",
+    "thickness": "Grosime (mm)",
+    "width": "Lățime (mm)",
+    "length": "Lungime (mm)",
+    "quantity": "Cantitate",
+    "unit": "Unitate",
+    "unitM3": "m³",
+    "unitPcs": "buc.",
+    "add": "Adăugați în listă",
+    "listTitle": "Lista dumneavoastră",
+    "empty": "Lista este goală. Adăugați articole cu formularul de mai sus sau din dimensiunile uzuale.",
+    "item": "Articol",
+    "remove": "Ștergeți",
+    "clear": "Goliți lista",
+    "customBadge": "La comandă – preț diferit",
+    "total": "Total",
+    "send": "Trimiteți lista pentru ofertă",
+    "choose": "În listă",
+    "commonTitle": "Dimensiuni uzuale",
+    "onContact": "Lista de dimensiuni atașată cererii",
+    "edit": "Modificați lista",
+    "truckHint": "adică aproximativ {n} camion(e) complet(e)",
+    "invalid": "Indicați dimensiunea și cantitatea."
+  },
+  "catalog": {
+    "title": "Căutare cherestea",
+    "intro": "Filtrați după specie, tip și grosime sau scrieți ce căutați.",
+    "search": "Căutare",
+    "searchPlaceholder": "ex. stejar 52 netivit",
+    "species": "Specie",
+    "type": "Tip",
+    "size": "Grosime / secțiune",
+    "drying": "Uscare",
+    "width": "Lățime",
+    "length": "Lungime",
+    "all": "Toate",
+    "types": { "unedged": "Cherestea netivită", "edged": "Cherestea tivită", "beam": "Grinzi" },
+    "dryings": { "air": "Uscată natural", "kiln": "Uscată în uscător" },
+    "results": "{n} articole",
+    "none": "Niciun articol nu corespunde căutării. Scrieți-ne de ce aveți nevoie – executăm și dimensiuni la comandă.",
+    "reset": "Resetați filtrele",
+    "quote": "Ofertă",
+    "sample": "Date exemplificative: lista arată cum funcționează căutarea, oferta reală urmează să fie încărcată."
+  },
+  "materials": {
+    "title": "Materialul, de aproape",
+    "intro": "Lemnul de esență tare nu este uniform. Fiecare piesă este diferită – de aici vine valoarea lui și de aceea trebuie cunoscut.",
+    "items": {
+      "grain": {
+        "title": "Desen",
+        "text": "Direcția de debitare hotărăște dacă piesa va avea desen drept sau flăcărat. La sortare ținem cont și de acest lucru."
+      },
+      "colour": {
+        "title": "Nuanțe",
+        "text": "De la brunul de miere al stejarului până la tonul închis al nucului. În cadrul unui lot punem laolaltă tonurile care se potrivesc."
+      },
+      "texture": {
+        "title": "Suprafață",
+        "text": "Porii, inelele anuale și direcția fibrei dau lemnului senzația la atingere – și felul în care primește finisajul."
+      },
+      "durability": {
+        "title": "Durabilitate",
+        "text": "Lemnul de esență tare, cu structură densă, servește zeci de ani. Salcâmul și duramenul de stejar își fac treaba și la exterior."
+      },
+      "applications": {
+        "title": "Utilizare",
+        "text": "Mobilă, pardoseli, scări, structuri, placări exterioare: alegerea corectă a materialului pornește de la utilizare."
+      }
+    }
+  },
+  "processing": {
+    "title": "Prelucrare și calitate",
+    "intro": "Pregătim materialul astfel încât clientul să îl poată folosi direct în propriul atelier.",
+    "imgAlt": "Buștean pe ferăstrăul panglică",
+    "items": {
+      "sawn": {
+        "title": "Pregătirea cherestelei",
+        "text": "Pregătirea scândurilor, dulapilor și grinzilor la calitatea convenită."
+      },
+      "custom": {
+        "title": "Dimensiuni la comandă",
+        "text": "Dacă aveți nevoie de o secțiune sau o lungime nestandard, lucrăm după lista de dimensiuni primită."
+      },
+      "cutting": {
+        "title": "Debitare la dimensiune",
+        "text": "Tăiere la lungime și la lățime, pentru ca materialul să poată fi prelucrat direct."
+      },
+      "selection": {
+        "title": "Sortare",
+        "text": "Sortăm după calitate, desen și culoare – în funcție de destinația materialului."
+      },
+      "quality": {
+        "title": "Controlul calității",
+        "text": "Înainte de livrare verificăm fiecare lot: dimensiunea, calitatea și cantitatea corespund comenzii."
+      }
+    }
+  },
+  "why": {
+    "title": "De ce OAKLINE?",
+    "items": {
+      "sourcing": {
+        "title": "Aprovizionare bazată pe calitate",
+        "text": "Recepționăm doar material pe care l-am folosi și noi în propriile lucrări."
+      },
+      "processing": {
+        "title": "Prelucrare profesionistă",
+        "text": "Pregătirea, debitarea la dimensiune și sortarea rămân sub controlul nostru."
+      },
+      "relations": {
+        "title": "Relație comercială de încredere",
+        "text": "Comunicare directă, înțelegeri respectate, persoană de contact permanentă."
+      },
+      "supply": {
+        "title": "Deservire B2B flexibilă",
+        "text": "De la loturi mici, mixte, până la camion complet, cu livrare unică sau periodică."
+      }
+    }
+  },
+  "b2b": {
+    "title": "Partenerul dumneavoastră pentru lemn de esență tare în Europa.",
+    "text": "Din Ungaria ne deservim clienții comerciali din țară și din străinătate. Livrăm firmelor pentru care calitatea materiei prime și aprovizionarea previzibilă sunt condiția muncii de zi cu zi.",
+    "listTitle": "Cui livrăm",
+    "list": [
+      "Producători de mobilă",
+      "Ateliere de tâmplărie",
+      "Firme de construcții",
+      "Comercianți de cherestea, revânzători",
+      "Procesatori industriali de lemn"
+    ],
+    "cta": "Contactați-ne"
+  },
+  "truck": {
+    "title": "Pentru revânzători, și în camioane complete.",
+    "text": "Comercianților de cherestea și revânzătorilor le livrăm și încărcături complete de camion. Alcătuim încărcătura pe specii, dimensiuni și calități, după cerințele clientului, atât pentru livrări interne, cât și externe.",
+    "points": [
+      "Camion complet dintr-o singură specie sau mixt",
+      "Comandă unică sau livrări periodice, planificate",
+      "Încărcătură alcătuită după lista de dimensiuni a clientului"
+    ],
+    "cta": "Solicit ofertă pentru camion complet",
+    "imgAlt": "Camion cu material lemnos pe șosea"
+  },
+  "contact": {
+    "title": "Cerere de ofertă",
+    "text": "Scrieți-ne de ce material aveți nevoie. Cu cât dimensiunile și cantitatea sunt mai precise, cu atât oferta noastră va fi mai exactă.",
+    "directTitle": "Contact direct",
+    "form": {
+      "company": "Denumirea firmei",
+      "person": "Persoană de contact",
+      "email": "Adresă de e-mail",
+      "country": "Țară",
+      "product": "Produsul de interes",
+      "productPlaceholder": "Alegeți",
+      "volume": "Mărimea lotului",
+      "volumeOptions": {
+        "truck": "Camion complet (încărcătură completă)",
+        "partial": "Încărcătură parțială",
+        "unsure": "Aș dori să discutăm"
+      },
+      "dimensions": "Dimensiuni solicitate",
+      "dimensionsHint": "de ex. grosime × lățime × lungime",
+      "quantity": "Cantitate estimată",
+      "quantityHint": "de ex. m³ sau număr de bucăți",
+      "message": "Mesaj",
+      "consent": "Am citit nota de informare privind prelucrarea datelor și sunt de acord ca OAKLINE să prelucreze datele furnizate în scopul întocmirii ofertei.",
+      "privacyLink": "Notă de informare privind prelucrarea datelor",
+      "required": "obligatoriu",
+      "submit": "Trimite cererea de ofertă",
+      "sending": "Se trimite…",
+      "success": "Vă mulțumim, am primit cererea dumneavoastră de ofertă. Vă contactăm în scurt timp.",
+      "mailto": "Am deschis programul dumneavoastră de e-mail cu textul cererii de ofertă. Vă rugăm să trimiteți mesajul de acolo.",
+      "error": "Mesajul nu a putut fi trimis. Vă rugăm să ne scrieți direct prin e-mail.",
+      "invalid": "Vă rugăm să completați câmpurile obligatorii.",
+      "subject": "Cerere de ofertă"
+    }
+  },
+  "footer": {
+    "tagline": "Lemn european de esență tare, calitate premium, din Ungaria.",
+    "navTitle": "Harta site-ului",
+    "contactTitle": "Contact",
+    "privacy": "Notă de informare privind prelucrarea datelor",
+    "rights": "Toate drepturile rezervate.",
+    "cookieNote": "Acest site nu folosește cookie-uri de urmărire sau de publicitate."
+  },
+  "privacy": {
+    "slug": "confidentialitate",
+    "title": "Notă de informare privind prelucrarea datelor",
+    "metaDescription": "Nota de informare OAKLINE privind prelucrarea datelor: ce date prelucrăm în cadrul cererilor de ofertă, în ce scop și pentru cât timp.",
+    "back": "Înapoi la pagina principală",
+    "draft": "Proiect – se finalizează după completarea datelor firmei și verificarea juridică.",
+    "placeholder": "[de completat]",
+    "sections": [
+      {
+        "title": "Operatorul de date",
+        "text": "Operatorul de date este întreprinderea care își desfășoară activitatea sub marca OAKLINE. Denumirea firmei, sediul, numărul de înregistrare în registrul comerțului și codul fiscal: {placeholder}. Pentru chestiuni legate de prelucrarea datelor ne puteți contacta la următoarea adresă de e-mail: {email}."
+      },
+      {
+        "title": "Ce date prelucrăm",
+        "text": "Exclusiv datele pe care le furnizați în formularul de cerere de ofertă sau prin e-mail: denumirea firmei, numele persoanei de contact, adresa de e-mail, țara, precum și conținutul cererii de ofertă (produs, dimensiuni, cantitate, mesaj)."
+      },
+      {
+        "title": "Scopul și temeiul juridic al prelucrării",
+        "text": "Folosim datele pentru întocmirea ofertei și pentru comunicarea legată de solicitarea dumneavoastră. Temeiul juridic îl constituie demersurile efectuate la cererea persoanei vizate înainte de încheierea unui contract (art. 6 alin. (1) lit. b) din GDPR), respectiv interesul nostru legitim de a întreține relațiile comerciale (lit. f))."
+      },
+      {
+        "title": "Cât timp păstrăm datele",
+        "text": "Păstrăm cererile de ofertă până la închiderea solicitării, iar în cazul încheierii unui contract, până la expirarea termenului de păstrare prevăzut de lege. Termenul exact de păstrare: {placeholder}."
+      },
+      {
+        "title": "Cui transmitem datele",
+        "text": "Nu vindem datele și nu le transmitem terților în scopuri de marketing. La date pot avea acces furnizorii de servicii care contribuie la operarea site-ului și a corespondenței electronice, în calitate de persoane împuternicite de operator: {placeholder}."
+      },
+      {
+        "title": "Cookie-uri",
+        "text": "Site-ul nu folosește cookie-uri de urmărire, de statistică sau de publicitate, de aceea nu afișăm nici fereastră de gestionare a cookie-urilor. Dacă acest lucru se va schimba, vom activa cookie-urile numai cu acordul dumneavoastră prealabil."
+      },
+      {
+        "title": "Drepturile dumneavoastră",
+        "text": "Puteți solicita accesul la datele prelucrate despre dumneavoastră, rectificarea, ștergerea acestora sau restricționarea prelucrării și vă puteți opune prelucrării. Cererea o puteți transmite la adresa de e-mail de mai sus. Cu o plângere vă puteți adresa autorității pentru protecția datelor de la locul dumneavoastră de reședință (în România: ANSPDCP); în Ungaria, aceasta este Autoritatea Națională pentru Protecția Datelor și Libertatea Informației (NAIH, naih.hu)."
+      }
+    ]
+  }
+}

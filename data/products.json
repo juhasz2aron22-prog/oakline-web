@@ -1,0 +1,29 @@
+[
+  {
+    "id": "oak",
+    "image": "prod-oak",
+    "botanical": "Quercus robur, Quercus petraea",
+    "dimensions": [],
+    "density": 700
+  },
+  {
+    "id": "walnut",
+    "image": "prod-walnut",
+    "botanical": "Juglans nigra",
+    "dimensions": [],
+    "density": 610
+  },
+  {
+    "id": "acacia",
+    "image": "prod-acacia",
+    "botanical": "Robinia pseudoacacia",
+    "dimensions": [],
+    "density": 750
+  },
+  {
+    "id": "other",
+    "image": "prod-other",
+    "botanical": "",
+    "dimensions": []
+  }
+]

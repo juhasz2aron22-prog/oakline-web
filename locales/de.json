@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "title": "OAKLINE – Europäisches Hartholz in Premiumqualität: Eiche, Schwarznuss, Robinie",
+    "description": "Hartholzhändler und -verarbeiter aus Ungarn. Schnittholz aus Europäischer Eiche, Schwarznuss und Robinie nach Maß, für Wiederverkäufer auch als komplette LKW-Ladung. Angebotsanfrage für B2B-Partner.",
+    "ogLocale": "de_DE"
+  },
+  "nav": {
+    "home": "Startseite",
+    "products": "Produkte",
+    "about": "Über uns",
+    "processing": "Verarbeitung",
+    "contact": "Kontakt",
+    "quote": "Angebot anfragen",
+    "details": "Mehr erfahren",
+    "menu": "Menü",
+    "close": "Schließen",
+    "language": "Sprache",
+    "skip": "Zum Inhalt springen"
+  },
+  "hero": {
+    "title": "Der natürliche Maßstab für Hartholz.",
+    "sub": "Europäisches Hartholz in Premiumqualität. Sorgfältig sortiert, fachgerecht verarbeitet, zuverlässig geliefert.",
+    "ctaProducts": "Unsere Produkte",
+    "ctaQuote": "Angebot anfragen",
+    "note": "Für Wiederverkäufer liefern wir auch komplette LKW-Ladungen.",
+    "imgAlt": "Gestapeltes Hartholz-Schnittholz"
+  },
+  "about": {
+    "title": "Alles beginnt mit der Qualität des Holzes.",
+    "p1": "OAKLINE ist ein auf Hartholz spezialisierter Händler und Verarbeiter aus Ungarn. Wir arbeiten mit Eiche, Schwarznuss, Robinie und weiteren Hartholzarten – für gewerbliche Kunden im In- und Ausland.",
+    "p2": "Unsere Arbeit beginnt bei der Auswahl von Rundholz und Schnittholz. Wir kennen das Material, das wir verkaufen: Wir wissen, woher es kommt, wie es eingeschnitten wurde und wofür es sich eignet. Das sagen wir auch dem Kunden, bevor er bestellt.",
+    "p3": "Wir denken in langfristigen Geschäftsbeziehungen. Was wir zusagen – Maße, Qualität, Termin –, halten wir ein.",
+    "imgAlt": "In Stapeln gelagertes Schnittholz im Lager"
+  },
+  "products": {
+    "title": "Produkte",
+    "intro": "Vier Hauptproduktgruppen – als Schnittholz, Bohlen, Balken oder im Zuschnitt nach Maß. Über aktuelle Lagerbestände und Preise informieren wir Sie verbindlich auf Anfrage.",
+    "specsTitle": "Eigenschaften",
+    "dimsTitle": "Lieferbare Abmessungen",
+    "dimsFallback": "Stärke, Breite und Länge nach Bedarf. Die aktuell lieferbaren Abmessungen stimmen wir bei der Angebotsanfrage mit Ihnen ab.",
+    "dimThickness": "Stärke",
+    "dimWidth": "Breite",
+    "dimLength": "Länge",
+    "labels": {
+      "botanical": "Botanischer Name",
+      "colour": "Farbe",
+      "forms": "Lieferformen",
+      "uses": "Typische Verwendung",
+      "grade": "Qualität, Holzfeuchte"
+    },
+    "formsValue": "Schnittholz, Bohlen, Balken, Sondermaße",
+    "gradeValue": "Nach Bestellung, im Angebot festgehalten",
+    "cta": "Angebot anfragen",
+    "items": {
+      "oak": {
+        "name": "Europäische Eiche",
+        "desc": "Das meistgefragte europäische Hartholz. Dicht, dauerhaft und gut zu bearbeiten; wegen ihrer markanten Zeichnung die erste Wahl für Möbel, Böden und Bautischlerarbeiten.",
+        "colour": "Hell- bis mittelbraun mit honigfarbenen Tönen",
+        "uses": "Möbel, Parkett, Treppen, Fenster und Türen, Baukonstruktionen",
+        "imgAlt": "Unbesäumte Eichenbohlen, gebündelt"
+      },
+      "walnut": {
+        "name": "Schwarznuss (Amerikanischer Nussbaum)",
+        "desc": "Ein Edelholz von tiefem, schokoladenbraunem Farbton. Feinporig, formstabil, mit gut zu behandelnder Oberfläche – eingesetzt dort, wo das Material selbst die Wirkung ausmacht.",
+        "colour": "Dunkelbraun mit violettbrauner Maserung und hellem Splint",
+        "uses": "Möbel, Tischplatten, Innenausbau, Furnier, Zierarbeiten",
+        "imgAlt": "Stammscheibe aus Nussbaum im Sägewerk"
+      },
+      "acacia": {
+        "name": "Robinie (Akazie)",
+        "desc": "Eine der dauerhaftesten europäischen Holzarten. Hart, zäh und auch unbehandelt witterungsbeständig, daher im Außenbereich besonders zuverlässig.",
+        "colour": "Gelbgrün bis goldbraun, dunkelt mit der Zeit nach",
+        "uses": "Fassaden und Beläge im Außenbereich, Terrassen, Gartenkonstruktionen, Pfähle, Spielplatzelemente",
+        "imgAlt": "Frisch eingeschnittene, unbesäumte Robinienbretter"
+      },
+      "other": {
+        "name": "Weitere Hartholzarten",
+        "desc": "Neben Eiche, Nussbaum und Robinie beschaffen wir auf Bestellung auch andere Hartholzarten. Teilen Sie uns mit, welche Holzart, Abmessung und Menge Sie benötigen – wir sagen Ihnen, was wir liefern können.",
+        "colour": "Je nach Holzart",
+        "uses": "Nach Bestellung",
+        "botanical": "Nach Absprache",
+        "imgAlt": "Bretter verschiedener Holzarten nebeneinander"
+      }
+    }
+  },
+  "extra": {
+    "list": "Maßliste",
+    "langOffer": "Diese Seite gibt es auch auf Deutsch.",
+    "langGo": "Auf Deutsch wechseln",
+    "sizesLink": "Angegebene Maße",
+    "print": "Liste drucken",
+    "approx": "ca. {n} kg/m³",
+    "compare": {
+      "title": "Holzarten im Vergleich",
+      "intro": "Richtwerte aus der Fachliteratur; das gelieferte Holz kann je Partie abweichen.",
+      "density": "Rohdichte (bei 12 % Holzfeuchte)",
+      "durability": "Dauerhaftigkeitsklasse (EN 350)",
+      "outdoor": "Außeneinsatz",
+      "rows": {
+        "oak": { "durability": "2 – dauerhaft", "outdoor": "Ja, das Kernholz ist dauerhaft" },
+        "walnut": { "durability": "3 – mäßig dauerhaft", "outdoor": "Vorwiegend im Innenbereich" },
+        "acacia": { "durability": "1–2 – sehr dauerhaft", "outdoor": "Ja, auch unbehandelt" }
+      }
+    },
+    "steps": {
+      "title": "So läuft Ihre Anfrage ab",
+      "items": [
+        "Sie senden uns Ihren Bedarf – per Formular oder mit fertiger Maßliste.",
+        "Wir erstellen ein Angebot mit Preis, Qualität und Liefertermin je Position.",
+        "Nach der Bestellung bereiten wir das Holz vor und stimmen die Lieferung ab."
+      ]
+    },
+    "notFound": { "title": "Seite nicht gefunden", "text": "Die gesuchte Seite existiert nicht oder wurde verschoben." }
+  },
+  "builder": {
+    "title": "Maßliste zusammenstellen",
+    "intro": "Stellen Sie Ihren Bedarf zusammen: Wählen Sie aus den angegebenen Maßen oder geben Sie ein Sondermaß an. Die fertige Liste senden Sie in einer Anfrage.",
+    "sizeMode": "Maß",
+    "standard": "Angegebenes Maß",
+    "custom": "Sondermaß",
+    "customNote": "Bei Sondermaßen weicht der Preis von dem der angegebenen Maße ab – im Angebot weisen wir ihn gesondert aus.",
+    "thickness": "Stärke (mm)",
+    "width": "Breite (mm)",
+    "length": "Länge (mm)",
+    "quantity": "Menge",
+    "unit": "Einheit",
+    "unitM3": "m³",
+    "unitPcs": "Stück",
+    "add": "Zur Liste hinzufügen",
+    "listTitle": "Ihre Liste",
+    "empty": "Die Liste ist noch leer. Fügen Sie Positionen über das Formular oben oder aus den gängigen Maßen hinzu.",
+    "item": "Position",
+    "remove": "Entfernen",
+    "clear": "Liste leeren",
+    "customBadge": "Sondermaß – abweichender Preis",
+    "total": "Gesamt",
+    "send": "Liste als Anfrage senden",
+    "choose": "Zur Liste",
+    "commonTitle": "Gängige Maße",
+    "onContact": "Der Anfrage beigefügte Maßliste",
+    "edit": "Liste bearbeiten",
+    "truckHint": "das entspricht etwa {n} LKW-Ladung(en)",
+    "invalid": "Bitte geben Sie Maß und Menge an."
+  },
+  "catalog": {
+    "title": "Schnittholz-Suche",
+    "intro": "Filtern Sie nach Holzart, Typ und Stärke oder geben Sie ein, was Sie suchen.",
+    "search": "Suche",
+    "searchPlaceholder": "z. B. Eiche 52 unbesäumt",
+    "species": "Holzart",
+    "type": "Typ",
+    "size": "Stärke / Querschnitt",
+    "drying": "Trocknung",
+    "width": "Breite",
+    "length": "Länge",
+    "all": "Alle",
+    "types": { "unedged": "Unbesäumte Bretter, Bohlen", "edged": "Besäumte Bretter, Bohlen", "beam": "Balken" },
+    "dryings": { "air": "Luftgetrocknet", "kiln": "Technisch getrocknet" },
+    "results": "{n} Artikel",
+    "none": "Kein Artikel entspricht Ihrer Suche. Schreiben Sie uns, was Sie benötigen – wir fertigen auch Sondermaße.",
+    "reset": "Filter zurücksetzen",
+    "quote": "Anfragen",
+    "sample": "Beispieldaten: Die Liste zeigt die Funktionsweise der Suche, das tatsächliche Sortiment wird noch eingepflegt."
+  },
+  "materials": {
+    "title": "Das Material aus der Nähe",
+    "intro": "Hartholz ist nicht gleich Hartholz. Jedes Brett ist anders – das macht es wertvoll, und deshalb muss man es kennen.",
+    "items": {
+      "grain": {
+        "title": "Zeichnung",
+        "text": "Die Schnittrichtung entscheidet, ob ein Brett streifig oder gefladert ausfällt. Auch darauf achten wir bei der Sortierung."
+      },
+      "colour": {
+        "title": "Farbtöne",
+        "text": "Vom Honigbraun der Eiche bis zum dunklen Ton des Nussbaums. Innerhalb einer Partie stellen wir zueinander passende Farbtöne zusammen."
+      },
+      "texture": {
+        "title": "Oberfläche",
+        "text": "Poren, Jahresringe und Faserverlauf bestimmen, wie sich das Holz anfühlt – und wie es die Oberflächenbehandlung annimmt."
+      },
+      "durability": {
+        "title": "Dauerhaftigkeit",
+        "text": "Dichtes Hartholz hält über Jahrzehnte. Das Kernholz von Robinie und Eiche bewährt sich auch im Außenbereich."
+      },
+      "applications": {
+        "title": "Verwendung",
+        "text": "Möbel, Boden, Treppe, Konstruktion, Außenbelag: Die richtige Materialwahl geht von der Verwendung aus."
+      }
+    }
+  },
+  "processing": {
+    "title": "Verarbeitung und Qualität",
+    "intro": "Wir bereiten das Material so vor, dass der Kunde es im eigenen Betrieb direkt einsetzen kann.",
+    "imgAlt": "Stamm auf der Bandsäge",
+    "items": {
+      "sawn": {
+        "title": "Schnittholzaufbereitung",
+        "text": "Aufbereitung von Brettern, Bohlen und Balken in der vereinbarten Qualität."
+      },
+      "custom": {
+        "title": "Sondermaße",
+        "text": "Wird ein nicht genormter Querschnitt oder eine Sonderlänge benötigt, arbeiten wir nach Ihrer Maßliste."
+      },
+      "cutting": {
+        "title": "Zuschnitt nach Maß",
+        "text": "Zuschnitt auf Länge und Breite, damit das Material direkt weiterverarbeitet werden kann."
+      },
+      "selection": {
+        "title": "Sortierung",
+        "text": "Wir sortieren nach Qualität, Zeichnung und Farbe – abgestimmt auf den Verwendungszweck."
+      },
+      "quality": {
+        "title": "Qualitätskontrolle",
+        "text": "Vor der Auslieferung prüfen wir jede Partie: Maße, Qualität und Menge stimmen mit der Bestellung überein."
+      }
+    }
+  },
+  "why": {
+    "title": "Warum OAKLINE?",
+    "items": {
+      "sourcing": {
+        "title": "Einkauf nach Qualität",
+        "text": "Wir übernehmen nur Material, das wir auch selbst verarbeiten würden."
+      },
+      "processing": {
+        "title": "Fachgerechte Verarbeitung",
+        "text": "Aufbereitung, Zuschnitt und Sortierung behalten wir in der eigenen Hand."
+      },
+      "relations": {
+        "title": "Verlässliche Geschäftsbeziehung",
+        "text": "Klare Kommunikation, eingehaltene Vereinbarungen, ein fester Ansprechpartner."
+      },
+      "supply": {
+        "title": "Flexible Belieferung im B2B",
+        "text": "Von der kleineren, gemischten Partie bis zur kompletten LKW-Ladung, einmalig oder in regelmäßigen Lieferungen."
+      }
+    }
+  },
+  "b2b": {
+    "title": "Ihr Hartholzpartner in Europa.",
+    "text": "Von Ungarn aus beliefern wir gewerbliche Kunden im In- und Ausland. Wir liefern an Unternehmen, für die Materialqualität und eine planbare Versorgung Voraussetzung der täglichen Arbeit sind.",
+    "listTitle": "Wen wir beliefern",
+    "list": [
+      "Möbelhersteller",
+      "Tischlereien und Schreinereien",
+      "Bauunternehmen",
+      "Holzhändler und Wiederverkäufer",
+      "Industrielle Holzverarbeiter"
+    ],
+    "cta": "Nehmen Sie Kontakt mit uns auf"
+  },
+  "truck": {
+    "title": "Für Wiederverkäufer auch als Komplettladung.",
+    "text": "Holzhändlern und Wiederverkäufern liefern wir auch komplette LKW-Ladungen. Die Ladung stellen wir nach Holzart, Abmessung und Qualität gemäß den Vorgaben des Kunden zusammen – für das Inland ebenso wie für das Ausland.",
+    "points": [
+      "Komplette LKW-Ladung aus einer Holzart oder gemischt",
+      "Einmalige Bestellung oder regelmäßige, terminierte Lieferung",
+      "Zusammenstellung der Ladung nach der Maßliste des Kunden"
+    ],
+    "cta": "Angebot für eine Komplettladung anfragen",
+    "imgAlt": "Mit Holz beladener LKW auf der Straße"
+  },
+  "contact": {
+    "title": "Angebot anfragen",
+    "text": "Teilen Sie uns mit, welches Material Sie benötigen. Je genauer Abmessungen und Menge angegeben sind, desto genauer fällt unser Angebot aus.",
+    "directTitle": "Direkter Kontakt",
+    "form": {
+      "company": "Firma",
+      "person": "Ansprechpartner",
+      "email": "E-Mail-Adresse",
+      "country": "Land",
+      "product": "Gegenstand der Anfrage",
+      "productPlaceholder": "Bitte wählen",
+      "volume": "Liefermenge",
+      "volumeOptions": {
+        "truck": "Komplette LKW-Ladung (Komplettladung)",
+        "partial": "Teilladung",
+        "unsure": "Noch abzustimmen"
+      },
+      "dimensions": "Gewünschte Abmessungen",
+      "dimensionsHint": "z. B. Stärke × Breite × Länge",
+      "quantity": "Geschätzte Menge",
+      "quantityHint": "z. B. m³ oder Stückzahl",
+      "message": "Nachricht",
+      "consent": "Ich habe die Datenschutzerklärung gelesen und willige ein, dass OAKLINE meine angegebenen Daten zum Zweck der Angebotserstellung verarbeitet.",
+      "privacyLink": "Datenschutzerklärung",
+      "required": "Pflichtfeld",
+      "submit": "Anfrage senden",
+      "sending": "Wird gesendet…",
+      "success": "Vielen Dank, Ihre Anfrage ist bei uns eingegangen. Wir melden uns in Kürze bei Ihnen.",
+      "mailto": "Wir haben Ihr E-Mail-Programm mit dem Text der Anfrage geöffnet. Bitte senden Sie die Nachricht dort ab.",
+      "error": "Die Nachricht konnte nicht gesendet werden. Bitte schreiben Sie uns direkt per E-Mail.",
+      "invalid": "Bitte füllen Sie die Pflichtfelder aus.",
+      "subject": "Angebotsanfrage"
+    }
+  },
+  "footer": {
+    "tagline": "Europäisches Hartholz in Premiumqualität aus Ungarn.",
+    "navTitle": "Seitenübersicht",
+    "contactTitle": "Kontakt",
+    "privacy": "Datenschutzerklärung",
+    "rights": "Alle Rechte vorbehalten.",
+    "cookieNote": "Diese Website verwendet keine Tracking- oder Werbe-Cookies."
+  },
+  "privacy": {
+    "slug": "datenschutz",
+    "title": "Datenschutzerklärung",
+    "metaDescription": "Datenschutzerklärung von OAKLINE: welche Daten wir bei Angebotsanfragen verarbeiten, zu welchem Zweck und wie lange.",
+    "back": "Zurück zur Startseite",
+    "draft": "Entwurf – nach Ergänzung der Unternehmensdaten und rechtlicher Prüfung fertigzustellen.",
+    "placeholder": "[bitte ergänzen]",
+    "sections": [
+      {
+        "title": "Verantwortlicher",
+        "text": "Verantwortlicher ist das unter der Marke OAKLINE tätige Unternehmen. Firma, Sitz, Handelsregisternummer und Steuernummer: {placeholder}. In Datenschutzfragen erreichen Sie uns unter folgender E-Mail-Adresse: {email}."
+      },
+      {
+        "title": "Welche Daten wir verarbeiten",
+        "text": "Ausschließlich die Daten, die Sie im Anfrageformular oder per E-Mail angeben: Firma, Name des Ansprechpartners, E-Mail-Adresse, Land sowie den Inhalt der Anfrage (Produkt, Abmessungen, Menge, Nachricht)."
+      },
+      {
+        "title": "Zweck und Rechtsgrundlage der Verarbeitung",
+        "text": "Wir verwenden die Daten zur Erstellung des Angebots und zur Kommunikation im Zusammenhang mit Ihrer Anfrage. Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen auf Anfrage der betroffenen Person (Art. 6 Abs. 1 lit. b DSGVO) sowie unser berechtigtes Interesse an der geschäftlichen Kommunikation (lit. f)."
+      },
+      {
+        "title": "Wie lange wir die Daten aufbewahren",
+        "text": "Angebotsanfragen speichern wir bis zum Abschluss der Anfrage, bei Vertragsschluss bis zum Ablauf der gesetzlich vorgeschriebenen Aufbewahrungsfrist. Die genaue Aufbewahrungsdauer: {placeholder}."
+      },
+      {
+        "title": "An wen wir Daten weitergeben",
+        "text": "Wir verkaufen die Daten nicht und geben sie nicht zu Marketingzwecken an Dritte weiter. Zugriff auf die Daten haben die Dienstleister, die am Betrieb der Website und des E-Mail-Verkehrs mitwirken, als Auftragsverarbeiter: {placeholder}."
+      },
+      {
+        "title": "Cookies",
+        "text": "Die Website verwendet keine Tracking-, Statistik- oder Werbe-Cookies; daher zeigen wir auch kein Cookie-Banner an. Sollte sich dies künftig ändern, aktivieren wir Cookies nur mit Ihrer vorherigen Einwilligung."
+      },
+      {
+        "title": "Ihre Rechte",
+        "text": "Sie können Auskunft über die zu Ihrer Person verarbeiteten Daten, deren Berichtigung, Löschung oder die Einschränkung der Verarbeitung verlangen und der Verarbeitung widersprechen. Ihr Anliegen können Sie uns unter der oben genannten E-Mail-Adresse mitteilen. Mit einer Beschwerde können Sie sich an die Datenschutzbehörde Ihres Wohnsitzes wenden; in Ungarn ist dies die Nationale Behörde für Datenschutz und Informationsfreiheit (NAIH, naih.hu)."
+      }
+    ]
+  }
+}

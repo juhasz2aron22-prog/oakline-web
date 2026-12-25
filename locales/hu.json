@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "title": "OAKLINE – Prémium európai keményfa: tölgy, fekete dió, akác",
+    "description": "Magyarországi keményfa-kereskedő és -feldolgozó. Európai tölgy, fekete dió és akác fűrészáru egyedi méretre, viszonteladóknak kamionos tételben is. Ajánlatkérés B2B partnereknek.",
+    "ogLocale": "hu_HU"
+  },
+  "nav": {
+    "home": "Főoldal",
+    "products": "Termékek",
+    "about": "Rólunk",
+    "processing": "Feldolgozás",
+    "contact": "Kapcsolat",
+    "quote": "Ajánlatkérés",
+    "details": "Részletek",
+    "menu": "Menü",
+    "close": "Bezárás",
+    "language": "Nyelv",
+    "skip": "Ugrás a tartalomra"
+  },
+  "hero": {
+    "title": "A keményfa természetes mércéje.",
+    "sub": "Prémium európai keményfa. Gondosan válogatva, szakszerűen feldolgozva, megbízhatóan szállítva.",
+    "ctaProducts": "Termékeink",
+    "ctaQuote": "Ajánlatkérés",
+    "note": "Viszonteladóknak kamionos tételben is szállítunk.",
+    "imgAlt": "Máglyázott keményfa fűrészáru"
+  },
+  "about": {
+    "title": "A fa minőségére épül minden.",
+    "p1": "Az OAKLINE keményfára szakosodott magyarországi kereskedő és feldolgozó. Tölggyel, fekete dióval, akáccal és más keményfa fajokkal dolgozunk – hazai és külföldi üzleti megrendelőknek.",
+    "p2": "A munkánk a rönk és a fűrészáru kiválasztásánál kezdődik. Ismerjük az anyagot, amit eladunk: tudjuk, honnan jön, hogyan lett felvágva, és mire alkalmas. Ezt a vevőnek is elmondjuk, mielőtt megrendel.",
+    "p3": "Hosszú távú kapcsolatokban gondolkodunk. Amit megígérünk – méretet, minőséget, határidőt –, azt tartjuk.",
+    "imgAlt": "Rakatokba rendezett fűrészáru a raktárban"
+  },
+  "products": {
+    "title": "Termékek",
+    "intro": "Négy fő termékcsoport, fűrészáruként, pallóként, gerendaként vagy egyedi méretre vágva. Az aktuális készletről és árakról ajánlatkérés után adunk pontos tájékoztatást.",
+    "specsTitle": "Jellemzők",
+    "dimsTitle": "Elérhető méretek",
+    "dimsFallback": "Vastagság, szélesség és hossz igény szerint. Az aktuálisan elérhető méreteket ajánlatkéréskor egyeztetjük.",
+    "dimThickness": "Vastagság",
+    "dimWidth": "Szélesség",
+    "dimLength": "Hossz",
+    "labels": {
+      "botanical": "Botanikai név",
+      "colour": "Szín",
+      "forms": "Kiszerelés",
+      "uses": "Jellemző felhasználás",
+      "grade": "Minőség, nedvességtartalom"
+    },
+    "formsValue": "Fűrészáru, palló, gerenda, egyedi méret",
+    "gradeValue": "Megrendelés szerint, az ajánlatban rögzítjük",
+    "cta": "Ajánlatot kérek",
+    "items": {
+      "oak": {
+        "name": "Európai tölgy",
+        "desc": "A legkeresettebb európai keményfa. Tömör, tartós, jól megmunkálható; markáns rajzolata miatt bútorhoz, padlóhoz és épületasztalos munkához egyaránt első választás.",
+        "colour": "Világos- és középbarna, mézes árnyalatokkal",
+        "uses": "Bútor, parketta, lépcső, nyílászáró, épületszerkezet",
+        "imgAlt": "Szélezetlen tölgy pallók kötegelve"
+      },
+      "walnut": {
+        "name": "Fekete dió",
+        "desc": "Mély, csokoládébarna színű, nemes fa. Finom szövetű, méretstabil, felülete szépen kezelhető – ott használják, ahol az anyag maga a látvány.",
+        "colour": "Sötétbarna, lilásbarna erezettel, világos szijáccsal",
+        "uses": "Bútor, asztallap, belsőépítészet, furnér, díszmunka",
+        "imgAlt": "Diófa rönkszelet a fűrészüzemben"
+      },
+      "acacia": {
+        "name": "Akác",
+        "desc": "Az egyik legtartósabb európai fafaj. Kemény, szívós, kezelés nélkül is ellenáll az időjárásnak, ezért kültéren különösen megbízható.",
+        "colour": "Sárgászöldtől az aranybarnáig, idővel mélyül",
+        "uses": "Kültéri burkolat, terasz, kerti szerkezet, oszlop, játszótéri elem",
+        "imgAlt": "Frissen vágott, szélezetlen akác deszkák"
+      },
+      "other": {
+        "name": "Egyéb keményfa fajok",
+        "desc": "A tölgyön, a dión és az akácon túl más keményfa fajokat is beszerzünk egyedi megrendelésre. Írja meg, milyen fajra, méretre és mennyiségre van szüksége – megmondjuk, mit tudunk vállalni.",
+        "colour": "Fafajtól függően",
+        "uses": "Megrendelés szerint",
+        "botanical": "Egyeztetés szerint",
+        "imgAlt": "Különböző fafajú deszkák egymás mellett"
+      }
+    }
+  },
+  "extra": {
+    "list": "Méretlista",
+    "langOffer": "Ez az oldal magyarul is elérhető.",
+    "langGo": "Váltás magyarra",
+    "sizesLink": "Megadott méretek",
+    "print": "Lista nyomtatása",
+    "approx": "kb. {n} kg/m³",
+    "compare": {
+      "title": "Fafajok összehasonlítása",
+      "intro": "Tájékoztató értékek a szakirodalom alapján; a tényleges anyag tételenként eltérhet.",
+      "density": "Sűrűség (12% nedvességnél)",
+      "durability": "Tartóssági osztály (EN 350)",
+      "outdoor": "Kültéri használat",
+      "rows": {
+        "oak": { "durability": "2 – tartós", "outdoor": "Igen, a geszt tartós" },
+        "walnut": { "durability": "3 – közepesen tartós", "outdoor": "Elsősorban beltérre" },
+        "acacia": { "durability": "1–2 – nagyon tartós", "outdoor": "Igen, kezelés nélkül is" }
+      }
+    },
+    "steps": {
+      "title": "Így zajlik az ajánlatkérés",
+      "items": [
+        "Elküldi az igényét – űrlapon vagy kész méretlistával.",
+        "Ajánlatot adunk: ár, minőség és szállítási határidő tételesen.",
+        "Megrendelés után előkészítjük az anyagot, és egyeztetjük a szállítást."
+      ]
+    },
+    "notFound": { "title": "Az oldal nem található", "text": "A keresett oldal nem létezik vagy átkerült." }
+  },
+  "builder": {
+    "title": "Méretlista-összeállító",
+    "intro": "Állítsa össze, mire van szüksége: válasszon a megadott méretekből, vagy adjon meg egyedi méretet. A kész listát egyben küldheti el ajánlatkérésre.",
+    "sizeMode": "Méret",
+    "standard": "Megadott méret",
+    "custom": "Egyedi méret",
+    "customNote": "Egyedi méretnél az ár eltér a megadott méretekétől – az ajánlatban külön tüntetjük fel.",
+    "thickness": "Vastagság (mm)",
+    "width": "Szélesség (mm)",
+    "length": "Hossz (mm)",
+    "quantity": "Mennyiség",
+    "unit": "Mértékegység",
+    "unitM3": "m³",
+    "unitPcs": "db",
+    "add": "Hozzáadás a listához",
+    "listTitle": "Az Ön listája",
+    "empty": "A lista még üres. Adjon hozzá tételeket a fenti űrlappal vagy a gyakori méretek közül.",
+    "item": "Tétel",
+    "remove": "Törlés",
+    "clear": "Lista ürítése",
+    "customBadge": "Egyedi méret – eltérő ár",
+    "total": "Összesen",
+    "send": "Lista elküldése ajánlatkérésre",
+    "choose": "Listára",
+    "commonTitle": "Gyakori méretek",
+    "onContact": "Az ajánlatkéréshez csatolt méretlista",
+    "edit": "Lista szerkesztése",
+    "truckHint": "ez kb. {n} kamionrakomány",
+    "invalid": "Adja meg a méretet és a mennyiséget."
+  },
+  "catalog": {
+    "title": "Fűrészáru-kereső",
+    "intro": "Szűrjön fafajra, típusra és vastagságra, vagy írja be, mit keres.",
+    "search": "Keresés",
+    "searchPlaceholder": "pl. tölgy 52 szélezetlen",
+    "species": "Fafaj",
+    "type": "Típus",
+    "size": "Vastagság / keresztmetszet",
+    "drying": "Szárítás",
+    "width": "Szélesség",
+    "length": "Hossz",
+    "all": "Mind",
+    "types": { "unedged": "Szélezetlen deszka, palló", "edged": "Szélezett deszka, palló", "beam": "Gerenda" },
+    "dryings": { "air": "Légszáraz", "kiln": "Műszárított" },
+    "results": "{n} tétel",
+    "none": "Nincs a keresésnek megfelelő tétel. Írja meg, mire van szüksége – egyedi méretet is vállalunk.",
+    "reset": "Szűrők törlése",
+    "quote": "Ajánlat",
+    "sample": "Mintaadatok: a lista a kereső működését mutatja, a tényleges kínálat feltöltésre vár."
+  },
+  "materials": {
+    "title": "Az anyag, közelről",
+    "intro": "A keményfa nem egyforma. Minden tábla más – ettől értékes, és ezért kell érteni hozzá.",
+    "items": {
+      "grain": {
+        "title": "Rajzolat",
+        "text": "A vágás iránya dönti el, hogy a tábla csíkos vagy lángos rajzolatú lesz. A válogatásnál erre is figyelünk."
+      },
+      "colour": {
+        "title": "Színárnyalatok",
+        "text": "A tölgy mézbarnájától a dió sötétjéig. Egy tételen belül az összeillő tónusokat rakjuk egybe."
+      },
+      "texture": {
+        "title": "Felület",
+        "text": "A pórusok, az évgyűrűk és a szálirány adják a fa tapintását – és azt, hogyan veszi fel a felületkezelést."
+      },
+      "durability": {
+        "title": "Tartósság",
+        "text": "A sűrű szövetű keményfa évtizedekig szolgál. Az akác és a tölgy geszt kültéren is megállja a helyét."
+      },
+      "applications": {
+        "title": "Felhasználás",
+        "text": "Bútor, padló, lépcső, szerkezet, kültéri burkolat: a jó anyagválasztás a felhasználásból indul ki."
+      }
+    }
+  },
+  "processing": {
+    "title": "Feldolgozás és minőség",
+    "intro": "Az anyagot úgy készítjük elő, ahogy a megrendelő a saját üzemében fel tudja használni.",
+    "imgAlt": "Rönk a szalagfűrészen",
+    "items": {
+      "sawn": {
+        "title": "Fűrészáru-előkészítés",
+        "text": "Deszka, palló és gerenda előkészítése a megbeszélt minőségben."
+      },
+      "custom": {
+        "title": "Egyedi méretek",
+        "text": "Ha nem szabványos keresztmetszet vagy hossz kell, a megadott méretlistából dolgozunk."
+      },
+      "cutting": {
+        "title": "Vágás, méretre szabás",
+        "text": "Hosszra és szélességre vágás, hogy az anyag közvetlenül feldolgozható legyen."
+      },
+      "selection": {
+        "title": "Válogatás",
+        "text": "Minőség, rajzolat és szín szerint válogatunk – a felhasználási célhoz igazítva."
+      },
+      "quality": {
+        "title": "Minőségellenőrzés",
+        "text": "Kiszállítás előtt minden tételt átnézünk: méret, minőség és mennyiség egyezik a megrendeléssel."
+      }
+    }
+  },
+  "why": {
+    "title": "Miért az OAKLINE?",
+    "items": {
+      "sourcing": {
+        "title": "Minőségre épülő beszerzés",
+        "text": "Csak olyan anyagot veszünk át, amelyet magunk is beépítenénk."
+      },
+      "processing": {
+        "title": "Szakszerű feldolgozás",
+        "text": "Az előkészítést, a méretre vágást és a válogatást kézben tartjuk."
+      },
+      "relations": {
+        "title": "Megbízható üzleti kapcsolat",
+        "text": "Egyenes kommunikáció, betartott megállapodások, állandó kapcsolattartó."
+      },
+      "supply": {
+        "title": "Rugalmas B2B kiszolgálás",
+        "text": "Kisebb, vegyes tételtől a teljes kamionrakományig, egyszeri vagy rendszeres szállítással."
+      }
+    }
+  },
+  "b2b": {
+    "title": "Keményfa-partnere Európában.",
+    "text": "Magyarországról szolgáljuk ki hazai és külföldi üzleti vevőinket. Olyan cégeknek szállítunk, amelyeknek az alapanyag minősége és a kiszámítható ellátás a napi munka feltétele.",
+    "listTitle": "Akiknek szállítunk",
+    "list": [
+      "Bútorgyártók",
+      "Asztalosüzemek",
+      "Építőipari cégek",
+      "Fakereskedők, viszonteladók",
+      "Ipari fafeldolgozók"
+    ],
+    "cta": "Vegye fel velünk a kapcsolatot"
+  },
+  "truck": {
+    "title": "Viszonteladóknak kamionos tételben is.",
+    "text": "Fakereskedőknek és viszonteladóknak teljes kamionrakományt is teljesítünk. A rakományt fafaj, méret és minőség szerint a megrendelő igénye alapján állítjuk össze, belföldre és külföldre egyaránt.",
+    "points": [
+      "Teljes kamionrakomány egy fafajból vagy vegyesen",
+      "Egyszeri megrendelés vagy rendszeres, ütemezett szállítás",
+      "Rakományösszeállítás a megrendelő méretlistája szerint"
+    ],
+    "cta": "Kamionos tételre kérek ajánlatot",
+    "imgAlt": "Faanyagot szállító kamion az úton"
+  },
+  "contact": {
+    "title": "Ajánlatkérés",
+    "text": "Írja meg, milyen anyagra van szüksége. Minél pontosabb a méret és a mennyiség, annál pontosabb ajánlatot tudunk adni.",
+    "directTitle": "Közvetlen elérhetőség",
+    "form": {
+      "company": "Cégnév",
+      "person": "Kapcsolattartó",
+      "email": "E-mail-cím",
+      "country": "Ország",
+      "product": "Érdeklődés tárgya",
+      "productPlaceholder": "Válasszon",
+      "volume": "Tétel nagysága",
+      "volumeOptions": {
+        "truck": "Kamionos tétel (teljes rakomány)",
+        "partial": "Részrakomány",
+        "unsure": "Még egyeztetném"
+      },
+      "dimensions": "Kért méretek",
+      "dimensionsHint": "pl. vastagság × szélesség × hossz",
+      "quantity": "Becsült mennyiség",
+      "quantityHint": "pl. m³ vagy darabszám",
+      "message": "Üzenet",
+      "consent": "Elolvastam az adatkezelési tájékoztatót, és hozzájárulok, hogy az OAKLINE az ajánlatadás céljából kezelje a megadott adataimat.",
+      "privacyLink": "Adatkezelési tájékoztató",
+      "required": "kötelező",
+      "submit": "Ajánlatkérés elküldése",
+      "sending": "Küldés…",
+      "success": "Köszönjük, megkaptuk az ajánlatkérését. Hamarosan jelentkezünk.",
+      "mailto": "Megnyitottuk a levelezőprogramját az ajánlatkérés szövegével. Kérjük, ott küldje el a levelet.",
+      "error": "Az üzenetet nem sikerült elküldeni. Kérjük, írjon nekünk közvetlenül e-mailben.",
+      "invalid": "Kérjük, töltse ki a kötelező mezőket.",
+      "subject": "Ajánlatkérés"
+    }
+  },
+  "footer": {
+    "tagline": "Prémium európai keményfa Magyarországról.",
+    "navTitle": "Oldaltérkép",
+    "contactTitle": "Kapcsolat",
+    "privacy": "Adatkezelési tájékoztató",
+    "rights": "Minden jog fenntartva.",
+    "cookieNote": "Ez a weboldal nem használ követő vagy hirdetési sütiket."
+  },
+  "privacy": {
+    "slug": "adatvedelem",
+    "title": "Adatkezelési tájékoztató",
+    "metaDescription": "Az OAKLINE adatkezelési tájékoztatója: milyen adatokat kezelünk az ajánlatkérések során, milyen célból és meddig.",
+    "back": "Vissza a főoldalra",
+    "draft": "Tervezet – a cégadatok kitöltése és jogi átnézés után véglegesítendő.",
+    "placeholder": "[kitöltendő]",
+    "sections": [
+      {
+        "title": "Az adatkezelő",
+        "text": "Az adatkezelő az OAKLINE márkanév alatt működő vállalkozás. Cégnév, székhely, cégjegyzékszám és adószám: {placeholder}. Adatkezelési ügyekben az alábbi e-mail-címen érhet el minket: {email}."
+      },
+      {
+        "title": "Milyen adatokat kezelünk",
+        "text": "Kizárólag azokat az adatokat, amelyeket az ajánlatkérő űrlapon vagy e-mailben megad: cégnév, kapcsolattartó neve, e-mail-cím, ország, valamint az ajánlatkérés tartalma (termék, méret, mennyiség, üzenet)."
+      },
+      {
+        "title": "Az adatkezelés célja és jogalapja",
+        "text": "Az adatokat az ajánlat elkészítéséhez és a megkereséssel kapcsolatos kapcsolattartáshoz használjuk. A jogalap a szerződés megkötését megelőző lépések megtétele az érintett kérésére (GDPR 6. cikk (1) bekezdés b) pont), illetve az üzleti kapcsolattartáshoz fűződő jogos érdekünk (f) pont)."
+      },
+      {
+        "title": "Meddig őrizzük meg az adatokat",
+        "text": "Az ajánlatkéréseket a megkeresés lezárásáig, szerződéskötés esetén a jogszabályban előírt megőrzési idő végéig tároljuk. A pontos megőrzési idő: {placeholder}."
+      },
+      {
+        "title": "Kinek adjuk át",
+        "text": "Az adatokat nem adjuk el, és marketingcélból nem adjuk át harmadik félnek. Az adatokhoz a weboldal és a levelezés üzemeltetésében közreműködő szolgáltatók férhetnek hozzá, adatfeldolgozóként: {placeholder}."
+      },
+      {
+        "title": "Sütik",
+        "text": "A weboldal nem használ követő, statisztikai vagy hirdetési sütiket, ezért sütikezelő felugró ablakot sem jelenítünk meg. Ha ez a jövőben változik, a sütiket csak az Ön előzetes hozzájárulásával kapcsoljuk be."
+      },
+      {
+        "title": "Az Ön jogai",
+        "text": "Kérheti az Önről kezelt adatokhoz való hozzáférést, azok helyesbítését, törlését vagy kezelésének korlátozását, és tiltakozhat az adatkezelés ellen. Kérését a fenti e-mail-címen jelezheti. Panaszával a lakóhelye szerinti adatvédelmi hatósághoz fordulhat; Magyarországon ez a Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH, naih.hu)."
+      }
+    ]
+  }
+}

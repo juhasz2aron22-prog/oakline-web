@@ -83,6 +83,21 @@
       }
     }
   },
+  "unique": {
+    "title": "Piese unicat",
+    "intro": "Piese rare, din care există un singur exemplar. Le prezentăm cu fotografie și dimensiuni exacte – primiți exact piesa pe care o vedeți.",
+    "bulkTitle": "Cherestea în serie și la comandă",
+    "bulkIntro": "Cantitățile mari, dimensiunile repetitive și camioanele complete nu se vând la bucată, ci pe baza listei de dimensiuni. Alegeți specia, alcătuiți lista și vă întocmim oferta.",
+    "kinds": { "slab": "Felie de buștean", "plank": "Dulap lat", "pair": "Pereche de dulapi asortați" },
+    "status": { "available": "Disponibilă", "reserved": "Rezervată", "sold": "Vândută" },
+    "add": "Mă interesează această piesă",
+    "added": "În listă",
+    "priceOnRequest": "Preț la cerere",
+    "all": "Toate",
+    "more": "Toate piesele unicat",
+    "listLabel": "Piesă unicat",
+    "sample": "Piese exemplificative: fotografiile și dimensiunile arată cum funcționează pagina, piesele reale urmează să fie încărcate."
+  },
   "extra": {
     "list": "Listă",
     "langOffer": "Această pagină este disponibilă și în română.",

@@ -83,6 +83,21 @@
       }
     }
   },
+  "unique": {
+    "title": "Egyedi darabok",
+    "intro": "Ritka, különleges darabok – mindegyikből egyetlen van. Fotóval és pontos mérettel kínáljuk őket; amit itt lát, azt a darabot kapja.",
+    "bulkTitle": "Fűrészáru sorozatban és méretre",
+    "bulkIntro": "Nagyobb mennyiséget, ismétlődő méreteket és kamionos tételt nem darabonként, hanem méretlista alapján adunk. Válasszon fafajt, állítsa össze a listát, és ajánlatot adunk rá.",
+    "kinds": { "slab": "Rönkszelet", "plank": "Széles palló", "pair": "Összetartozó pallópár" },
+    "status": { "available": "Elérhető", "reserved": "Foglalt", "sold": "Elkelt" },
+    "add": "Érdekel ez a darab",
+    "added": "A listán van",
+    "priceOnRequest": "Ár ajánlatkérésre",
+    "all": "Összes",
+    "more": "Minden egyedi darab",
+    "listLabel": "Egyedi darab",
+    "sample": "Mintadarabok: a képek és a méretek a működést mutatják, a valódi darabok feltöltésre várnak."
+  },
   "extra": {
     "list": "Méretlista",
     "langOffer": "Ez az oldal magyarul is elérhető.",

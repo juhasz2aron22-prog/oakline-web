@@ -83,6 +83,21 @@
       }
     }
   },
+  "unique": {
+    "title": "Einzelstücke",
+    "intro": "Seltene Stücke, die es nur einmal gibt. Jedes zeigen wir mit Foto und genauen Maßen – Sie erhalten genau das Stück, das Sie sehen.",
+    "bulkTitle": "Schnittholz in Serie und nach Maß",
+    "bulkIntro": "Größere Mengen, wiederkehrende Maße und komplette LKW-Ladungen bieten wir nicht stückweise, sondern nach Maßliste an. Wählen Sie die Holzart, stellen Sie Ihre Liste zusammen – wir erstellen das Angebot.",
+    "kinds": { "slab": "Stammscheibe", "plank": "Breite Bohle", "pair": "Zusammengehöriges Bohlenpaar" },
+    "status": { "available": "Verfügbar", "reserved": "Reserviert", "sold": "Verkauft" },
+    "add": "Dieses Stück interessiert mich",
+    "added": "Auf der Liste",
+    "priceOnRequest": "Preis auf Anfrage",
+    "all": "Alle",
+    "more": "Alle Einzelstücke",
+    "listLabel": "Einzelstück",
+    "sample": "Beispielstücke: Fotos und Maße zeigen die Funktionsweise, die tatsächlichen Stücke werden noch eingepflegt."
+  },
   "extra": {
     "list": "Maßliste",
     "langOffer": "Diese Seite gibt es auch auf Deutsch.",

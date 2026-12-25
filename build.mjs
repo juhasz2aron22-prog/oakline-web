@@ -14,6 +14,7 @@ if (preview) site.baseUrl = preview.replace(/\/$/, '');
 const basePath = `${new URL(site.baseUrl).pathname.replace(/\/$/, '')}/`;
 const products = read('data/products.json');
 const catalog = read('data/catalog.json');
+const unique = read('data/unique.json');
 const dist = join(root, 'dist');
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -31,6 +32,9 @@ const pathOf = (lang, page) => {
 
 // Kép: helyi fájlok az src/assets/img mappából, <név>-<szélesség>.webp formában (640, 1200 és ha van, 1800).
 function img(name, alt, { sizes = '100vw', eager = false, cls = '', r = '' } = {}) {
+  const attrs = `alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"`;
+  // kiterjesztéssel megadott fájl (pl. "unique/dio-01.jpg") úgy megy ki, ahogy van
+  if (/\.\w+$/.test(name)) return `<img src="${r}assets/img/${name}" ${attrs}>`;
   const widths = [640, 1200, 1800].filter((w) => existsSync(join(root, `src/assets/img/${name}-${w}.webp`)));
   const u = (w) => `${r}assets/img/${name}-${w}.webp`;
   return `<img src="${u(widths[Math.min(1, widths.length - 1)])}" srcset="${widths.map((w) => `${u(w)} ${w}w`).join(', ')}" sizes="${sizes}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
@@ -165,19 +169,63 @@ function productBlock(t, p, { r, href }) {
 }
 
 const productsSection = (t, ctx) => `
-  <section class="section products">
+  <section class="section products-head">
     <div class="wrap">
       <header class="section-head reveal">
         <h1>${esc(t.products.title)}</h1>
+        <p>${esc(t.products.intro)}</p>
+      </header>
+      <nav class="jump" aria-label="${esc(t.products.title)}"><a href="#egyedi">${esc(t.unique.title)}</a><a href="#sorozat">${esc(t.unique.bulkTitle)}</a><a href="#kereso">${esc(t.builder.title)}</a></nav>
+    </div>
+  </section>
+${uniqueSection(t, ctx)}
+  <section class="section products" id="sorozat">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>${esc(t.unique.bulkTitle)}</h2>
         <div>
-          <p>${esc(t.products.intro)}</p>
+          <p>${esc(t.unique.bulkIntro)}</p>
           <a class="btn btn-dark head-btn" href="#kereso">${esc(t.builder.title)}</a>
         </div>
       </header>
-      <nav class="jump" aria-label="${esc(t.products.title)}">${products.map((p) => `<a href="#${p.id}">${esc(t.products.items[p.id].name)}</a>`).join('')}</nav>
+      <nav class="jump" aria-label="${esc(t.unique.bulkTitle)}">${products.map((p) => `<a href="#${p.id}">${esc(t.products.items[p.id].name)}</a>`).join('')}</nav>
       ${products.map((p) => productBlock(t, p, ctx)).join('\n      ')}
     </div>
   </section>`;
+
+// Egyedi darabok: fotóval, darabonként (data/unique.json). limit: a főoldali ízelítőhöz.
+function uniqueSection(t, { r, href }, { limit = 0 } = {}) {
+  const u = t.unique;
+  const all = unique.items;
+  const items = limit ? all.filter((i) => i.status === 'available').slice(0, limit) : all;
+  if (!items.length) return '';
+  const species = [...new Set(all.map((i) => i.species))];
+  const cards = items.map((i) => {
+    const title = `${t.products.items[i.species].name} – ${u.kinds[i.kind]}`;
+    return `<li class="piece reveal" data-sp="${i.species}" data-status="${i.status}">
+          <figure>${img(i.image, title, { sizes: '(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw', r })}</figure>
+          <h3>${esc(title)}</h3>
+          <p class="piece-meta">${esc(i.size)} · ${esc(i.id)}</p>
+          <p class="piece-meta"><span class="piece-status">${esc(u.status[i.status])}</span>${i.status !== 'sold' ? ` · ${esc(i.price || u.priceOnRequest)}` : ''}</p>
+          ${limit || i.status !== 'available' ? '' : `<button type="button" class="btn btn-dark" data-unique="${esc(i.id)}" data-kind="${i.kind}" data-size="${esc(i.size)}" data-add="${esc(u.add)}" data-added="${esc(u.added)}" hidden>${esc(u.add)}</button>`}
+        </li>`;
+  }).join('\n        ');
+  return `
+  <section class="section unique" id="egyedi">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>${esc(u.title)}</h2>
+        <p>${esc(u.intro)}</p>
+      </header>
+      ${unique.isSample ? `<p class="draft">${esc(u.sample)}</p>` : ''}
+      ${limit || species.length < 2 ? '' : `<div class="piece-filter" id="piece-filter" hidden><button type="button" data-f="" aria-pressed="true">${esc(u.all)}</button>${species.map((s) => `<button type="button" data-f="${s}" aria-pressed="false">${esc(t.products.items[s].name)}</button>`).join('')}</div>`}
+      <ul class="pieces">
+        ${cards}
+      </ul>
+      ${limit ? `<p class="pieces-more"><a class="btn btn-dark" href="${href('products', '#egyedi')}">${esc(u.more)}</a></p>` : ''}
+    </div>
+  </section>`;
+}
 
 // Fafajok összehasonlítása – KIKAPCSOLVA (nincs meghívva): a műszaki táblázat kérdéseket kelt a vevőben, nem elad.
 function compareSection(t) {
@@ -205,7 +253,8 @@ const listData = (t) => {
   const data = {
     species: Object.fromEntries(products.map((p) => [p.id, t.products.items[p.id].name])),
     types: t.catalog.types, dryings: t.catalog.dryings, items: catalog.items, truck: site.truckVolumeM3 || 0,
-    s: { unitM3: b.unitM3, unitPcs: b.unitPcs, customBadge: b.customBadge, remove: b.remove, total: b.total, truckHint: b.truckHint, invalid: b.invalid },
+    kinds: t.unique.kinds,
+    s: { uniqueLabel: t.unique.listLabel, unitM3: b.unitM3, unitPcs: b.unitPcs, customBadge: b.customBadge, remove: b.remove, total: b.total, truckHint: b.truckHint, invalid: b.invalid },
   };
   return `<script type="application/json" id="ml-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 };
@@ -473,6 +522,7 @@ const pages = {
   </section>
 ${aboutSection(t, c, { full: false })}
 ${categoriesSection(t, c)}
+${uniqueSection(t, c, { limit: 3 })}
 ${truckSection(t, c)}
 ${whySection(t)}
 ${ctaSection(t, c)}`,

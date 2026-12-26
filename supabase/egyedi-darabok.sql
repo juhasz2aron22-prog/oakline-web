@@ -202,5 +202,6 @@ notify pgrst, 'reload schema';
 --    on conflict do nothing;
 --    select count(*) as szerkesztok from public.editors;
 --
+--    Az aposztrófok maradjanak a cím két oldalán: lower('te@pelda.hu').
 --    Az eredményben legalább 1-nek kell állnia. Ha 0, az e-mail cím nem egyezik a létrehozott felhasználóéval.
 -- ---------------------------------------------------------------------------

@@ -70,6 +70,9 @@ on conflict do nothing;
 select count(*) as szerkesztok from public.editors;
 ```
 
+Csak a nagybetűs részt cseréld ki, **az aposztrófok maradjanak** a cím két oldalán – így: `lower('te@pelda.hu')`.
+Ha lemaradnak, ezt a hibát kapod: `column "…" does not exist`.
+
 Az eredményben a `szerkesztok` alatt legalább **1**-nek kell állnia. Ha 0, az e-mail cím nem egyezik
 a 4. lépésben létrehozott felhasználóéval.
 

@@ -130,45 +130,19 @@
     </div>
   </section>
 
-  <section class="section unique" id="egyedi">
+  <section class="section unique" id="egyedi" data-live data-limit="3">
     <div class="wrap">
       <header class="section-head reveal">
         <h2>Einzelstücke</h2>
         <p>Seltene Stücke, die es nur einmal gibt. Jedes zeigen wir mit Foto und genauen Maßen – Sie erhalten genau das Stück, das Sie sehen.</p>
       </header>
-      <p class="draft">Beispielstücke: Fotos und Maße zeigen die Funktionsweise, die tatsächlichen Stücke werden noch eingepflegt.</p>
       
-      <ul class="pieces pieces-teaser">
-        <li class="piece reveal" style="--d:0s" data-sp="walnut" data-status="available">
-          <figure><img src="../assets/img/prod-walnut-1200.webp" srcset="../assets/img/prod-walnut-640.webp 640w, ../assets/img/prod-walnut-1200.webp 1200w, ../assets/img/prod-walnut-1800.webp 1800w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Schwarznuss (Amerikanischer Nussbaum) – Stammscheibe" loading="lazy" decoding="async"></figure>
-          
-          <h3>Schwarznuss (Amerikanischer Nussbaum) – Stammscheibe</h3>
-          <p class="piece-meta">60 × 900 × 2400 mm · Technisch getrocknet · D-01</p>
-          <p class="piece-note">Kurzer Riss an einem Ende, durchgehend gleichmäßige Maserung.</p>
-          <p class="piece-meta"><span class="piece-status">Verfügbar</span> · Preis auf Anfrage</p>
-          
-        </li>
-        <li class="piece reveal" style="--d:0.1s" data-sp="oak" data-status="available">
-          <figure><img src="../assets/img/prod-oak-1200.webp" srcset="../assets/img/prod-oak-640.webp 640w, ../assets/img/prod-oak-1200.webp 1200w, ../assets/img/prod-oak-1800.webp 1800w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Europäische Eiche – Zusammengehöriges Bohlenpaar" loading="lazy" decoding="async"></figure>
-          
-          <h3>Europäische Eiche – Zusammengehöriges Bohlenpaar</h3>
-          <p class="piece-meta">52 × 600 × 3200 mm · Luftgetrocknet · T-01</p>
-          
-          <p class="piece-meta"><span class="piece-status">Verfügbar</span> · Preis auf Anfrage</p>
-          
-        </li>
-        <li class="piece reveal" style="--d:0.2s" data-sp="oak" data-status="available">
-          <figure><img src="../assets/img/mat-grain-1200.webp" srcset="../assets/img/mat-grain-640.webp 640w, ../assets/img/mat-grain-1200.webp 1200w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Europäische Eiche – Breite Bohle" loading="lazy" decoding="async"></figure>
-          
-          <h3>Europäische Eiche – Breite Bohle</h3>
-          <p class="piece-meta">65 × 700 × 3000 mm · T-02</p>
-          
-          <p class="piece-meta"><span class="piece-status">Verfügbar</span> · Preis auf Anfrage</p>
-          
-        </li>
-      </ul>
+      <p class="pieces-state" id="pieces-state" role="status" hidden>Einzelstücke werden geladen …</p>
+      <noscript><p class="pieces-state">Die Liste der Einzelstücke ist im Moment nicht erreichbar. Bitte versuchen Sie es später erneut oder schreiben Sie uns über die Kontaktseite.</p></noscript>
+      <ul class="pieces pieces-teaser" id="pieces-live"></ul>
       <p class="pieces-more"><a class="btn btn-dark" href="../de/produkte/#egyedi">Alle Einzelstücke</a></p>
     </div>
+    <script type="application/json" id="pieces-data">{"api":"https://fntsobzwvrmqtzemgsvf.supabase.co","key":"sb_publishable_5-T9tpgIB-hv-kEMkzuZzQ_VU_Yxngg","bucket":"pieces","species":{"oak":"Europäische Eiche","walnut":"Schwarznuss (Amerikanischer Nussbaum)","acacia":"Robinie (Akazie)","other":"Weitere Hartholzarten"},"kinds":{"slab":"Stammscheibe","plank":"Breite Bohle","pair":"Zusammengehöriges Bohlenpaar"},"dryings":{"air":"Luftgetrocknet","kiln":"Technisch getrocknet"},"status":{"available":"Verfügbar","reserved":"Reserviert","sold":"Verkauft"},"s":{"priceOnRequest":"Preis auf Anfrage","add":"Dieses Stück interessiert mich","added":"Auf der Liste","remove":"Entfernen","photo":"Foto","all":"Alle","none":"Derzeit ist kein Einzelstück eingestellt. Wenn Sie ein besonderes Stück suchen, schreiben Sie uns, was Sie brauchen – wir sehen nach, was wir anbieten können.","unavailable":"Die Liste der Einzelstücke ist im Moment nicht erreichbar. Bitte versuchen Sie es später erneut oder schreiben Sie uns über die Kontaktseite."}}</script>
   </section>
 
   <section class="truck" id="kamion">

@@ -104,7 +104,8 @@
     "all": "Toutes",
     "more": "Toutes les pièces uniques",
     "listLabel": "Pièce unique",
-    "sample": "Pièces d'exemple : photos et dimensions illustrent le fonctionnement, les pièces réelles restent à saisir."
+    "sample": "Pièces d'exemple : photos et dimensions illustrent le fonctionnement, les pièces réelles restent à saisir.",
+    "photo": "photo"
   },
   "extra": {
     "list": "Liste de débit",
@@ -312,8 +313,13 @@
       "mailto": "Votre messagerie s'est ouverte avec le texte de la demande de devis. Merci d'envoyer le message depuis celle-ci.",
       "error": "Le message n'a pas pu être envoyé. Merci de nous écrire directement par e-mail.",
       "invalid": "Merci de remplir les champs obligatoires.",
-      "subject": "Demande de devis"
-    }
+      "subject": "Demande de devis",
+      "phone": "Téléphone",
+      "callback": "Je souhaite être rappelé",
+      "yes": "oui"
+    },
+    "teamTitle": "Vos interlocuteurs",
+    "teamLangs": "Langues"
   },
   "footer": {
     "tagline": "Bois feuillus européens de qualité, depuis la Hongrie.",
@@ -337,7 +343,7 @@
       },
       {
         "title": "Les données que nous traitons",
-        "text": "Uniquement les données que vous nous communiquez par le formulaire de demande de devis ou par e-mail : nom de la société, nom de l'interlocuteur, adresse e-mail, pays, ainsi que le contenu de la demande (produit, dimensions, quantité, message)."
+        "text": "Uniquement les données que vous nous communiquez par le formulaire de demande de devis ou par e-mail : nom de la société, nom de l'interlocuteur, adresse e-mail, numéro de téléphone (si vous l'indiquez), pays, ainsi que le contenu de la demande (produit, dimensions, quantité, message)."
       },
       {
         "title": "Finalité et base juridique du traitement",

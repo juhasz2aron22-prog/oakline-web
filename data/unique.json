@@ -1,12 +1,72 @@
 {
   "isSample": true,
-  "_help": "Egy sor = egy egyedi darab. id: saját azonosító · species: oak | walnut | acacia | other · kind: slab | plank | pair · image: fájl az src/assets/img mappában (pl. \"unique/dio-01.jpg\") · size: szabad szöveg · status: available | reserved | sold · price: szabad szöveg, üresen „Ár ajánlatkérésre”. Ha a valódi darabok fent vannak, az isSample legyen false.",
+  "_help": "Egy sor = egy egyedi darab. id: saját azonosító · species: oak | walnut | acacia | other · kind: slab | plank | pair · image: fő fotó az src/assets/img mappában (pl. \"unique/dio-01.jpg\") · images: további fotók listája (pl. hátoldal, részlet) – nem kötelező · size: szabad szöveg · drying: air | kiln – nem kötelező · note: rövid, őszinte megjegyzés a darabról (szöveg, vagy nyelvenként { \"hu\": \"…\", \"fr\": \"…\", \"de\": \"…\", \"ro\": \"…\" }) – nem kötelező · status: available | reserved | sold · price: szabad szöveg, üresen „Ár ajánlatkérésre”. Ha a valódi darabok fent vannak, az isSample legyen false.",
   "items": [
-    { "id": "D-01", "species": "walnut", "kind": "slab", "image": "prod-walnut", "size": "60 × 900 × 2400 mm", "status": "available", "price": "" },
-    { "id": "T-01", "species": "oak", "kind": "pair", "image": "prod-oak", "size": "52 × 600 × 3200 mm", "status": "available", "price": "" },
-    { "id": "A-01", "species": "acacia", "kind": "plank", "image": "prod-acacia", "size": "52 × 450 × 2800 mm", "status": "reserved", "price": "" },
-    { "id": "T-02", "species": "oak", "kind": "plank", "image": "mat-grain", "size": "65 × 700 × 3000 mm", "status": "available", "price": "" },
-    { "id": "D-02", "species": "walnut", "kind": "plank", "image": "mat-texture", "size": "52 × 550 × 2600 mm", "status": "available", "price": "" },
-    { "id": "T-03", "species": "oak", "kind": "slab", "image": "mat-durability", "size": "80 × 850 × 1200 mm", "status": "sold", "price": "" }
+    {
+      "id": "D-01",
+      "species": "walnut",
+      "kind": "slab",
+      "image": "prod-walnut",
+      "size": "60 × 900 × 2400 mm",
+      "status": "available",
+      "price": "",
+      "images": [
+        "mat-texture",
+        "mat-grain"
+      ],
+      "drying": "kiln",
+      "note": {
+        "hu": "Egyik végén rövid repedés, a rajzolat végig egységes.",
+        "fr": "Courte fente à une extrémité, veinage régulier sur toute la longueur.",
+        "de": "Kurzer Riss an einem Ende, durchgehend gleichmäßige Maserung.",
+        "ro": "Crăpătură scurtă la un capăt, desen uniform pe toată lungimea."
+      }
+    },
+    {
+      "id": "T-01",
+      "species": "oak",
+      "kind": "pair",
+      "image": "prod-oak",
+      "size": "52 × 600 × 3200 mm",
+      "status": "available",
+      "price": "",
+      "drying": "air"
+    },
+    {
+      "id": "A-01",
+      "species": "acacia",
+      "kind": "plank",
+      "image": "prod-acacia",
+      "size": "52 × 450 × 2800 mm",
+      "status": "reserved",
+      "price": ""
+    },
+    {
+      "id": "T-02",
+      "species": "oak",
+      "kind": "plank",
+      "image": "mat-grain",
+      "size": "65 × 700 × 3000 mm",
+      "status": "available",
+      "price": ""
+    },
+    {
+      "id": "D-02",
+      "species": "walnut",
+      "kind": "plank",
+      "image": "mat-texture",
+      "size": "52 × 550 × 2600 mm",
+      "status": "available",
+      "price": ""
+    },
+    {
+      "id": "T-03",
+      "species": "oak",
+      "kind": "slab",
+      "image": "mat-durability",
+      "size": "80 × 850 × 1200 mm",
+      "status": "sold",
+      "price": ""
+    }
   ]
 }

@@ -17,6 +17,8 @@ const catalog = read('data/catalog.json');
 const unique = read('data/unique.json');
 const dist = join(root, 'dist');
 
+// szöveg vagy nyelvenkénti { hu, fr, de, ro } – a hiányzó nyelv a magyarra esik vissza
+const pick = (v, lang) => (typeof v === 'string' ? v : v?.[lang] ?? v?.hu ?? '');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const langDir = (l) => (l === site.defaultLang ? '' : `${l}/`);
 const abs = (path) => `${site.baseUrl}/${path}`;
@@ -94,7 +96,7 @@ function layout(t, lang, page, { title, description: fullDescription, body, body
   </div>
 </header>
 <main id="main">
-${body({ r, href })}
+${body({ r, href, lang })}
 </main>
 <footer class="site-footer">
   <div class="wrap footer-in">
@@ -197,7 +199,7 @@ ${uniqueSection(t, ctx)}
   </section>`;
 
 // Egyedi darabok: fotóval, darabonként (data/unique.json). limit: a főoldali ízelítőhöz.
-function uniqueSection(t, { r, href }, { limit = 0 } = {}) {
+function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
   const u = t.unique;
   const all = unique.items;
   const items = limit ? all.filter((i) => i.status === 'available').slice(0, limit) : all;
@@ -207,8 +209,10 @@ function uniqueSection(t, { r, href }, { limit = 0 } = {}) {
     const title = `${t.products.items[i.species].name} – ${u.kinds[i.kind]}`;
     return `<li class="piece reveal" data-sp="${i.species}" data-status="${i.status}">
           <figure>${img(i.image, title, { sizes: '(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw', r })}</figure>
+          ${!limit && i.images?.length ? `<div class="piece-thumbs">${[i.image, ...i.images].map((n, k) => `<button type="button" aria-label="${esc(title)} – ${k + 1}. ${esc(u.photo)}" aria-pressed="${k === 0}">${img(n, '', { sizes: '80px', r })}</button>`).join('')}</div>` : ''}
           <h3>${esc(title)}</h3>
-          <p class="piece-meta">${esc(i.size)} · ${esc(i.id)}</p>
+          <p class="piece-meta">${esc(i.size)}${i.drying ? ` · ${esc(t.catalog.dryings[i.drying])}` : ''} · ${esc(i.id)}</p>
+          ${i.note && pick(i.note, lang) ? `<p class="piece-note">${esc(pick(i.note, lang))}</p>` : ''}
           <p class="piece-meta"><span class="piece-status">${esc(u.status[i.status])}</span>${i.status !== 'sold' ? ` · ${esc(i.price || u.priceOnRequest)}` : ''}</p>
           ${limit || i.status !== 'available' ? '' : `<button type="button" class="btn btn-dark" data-unique="${esc(i.id)}" data-kind="${i.kind}" data-size="${esc(i.size)}" data-add="${esc(u.add)}" data-added="${esc(u.added)}" hidden>${esc(u.add)}</button>`}
         </li>`;
@@ -432,7 +436,7 @@ const ctaSection = (t, { href }) => `
     </div>
   </section>`;
 
-function contactSection(t, { href }) {
+function contactSection(t, { href, r, lang }) {
   const f = t.contact.form;
   const productOptions = products.map((p) => `<option data-key="${p.id}">${esc(t.products.items[p.id].name)}</option>`).join('');
   return `
@@ -449,6 +453,12 @@ function contactSection(t, { href }) {
           ${site.phone ? `<li><a href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a></li>` : ''}
           ${site.address ? `<li>${esc(site.address)}</li>` : ''}
         </ul>` : ''}
+        ${(site.contacts || []).length ? `<h2>${esc(t.contact.teamTitle)}</h2>
+        <ul class="team">${site.contacts.map((p) => `<li>
+          ${p.photo ? img(p.photo, p.name, { sizes: '72px', r }) : ''}
+          <div><strong>${esc(p.name)}</strong>${p.role ? `<span>${esc(pick(p.role, lang))}</span>` : ''}${p.languages ? `<span>${esc(t.contact.teamLangs)}: ${esc(p.languages)}</span>` : ''}
+          ${p.phone ? `<a href="tel:${p.phone.replace(/\s/g, '')}">${esc(p.phone)}</a>` : ''}${p.email ? `<a href="mailto:${p.email}">${p.email}</a>` : ''}</div>
+        </li>`).join('')}</ul>` : ''}
       </div>
       <form class="form" id="inquiry" novalidate data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"
         data-subject="${esc(f.subject)}" data-success="${esc(f.success)}" data-mailto="${esc(f.mailto)}" data-error="${esc(f.error)}" data-invalid="${esc(f.invalid)}" data-sending="${esc(f.sending)}">
@@ -461,6 +471,8 @@ function contactSection(t, { href }) {
         <div class="field"><label for="f-person">${esc(f.person)} <span aria-hidden="true">*</span></label><input id="f-person" name="person" autocomplete="name" required></div>
         <div class="field"><label for="f-email">${esc(f.email)} <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-country">${esc(f.country)} <span aria-hidden="true">*</span></label><input id="f-country" name="country" autocomplete="country-name" required></div>
+        <div class="field"><label for="f-phone">${esc(f.phone)}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field field-check"><input id="f-callback" name="callback" type="checkbox" value="${esc(f.yes)}"><label for="f-callback">${esc(f.callback)}</label></div>
         <div class="field"><label for="f-product">${esc(f.product)}</label><select id="f-product" name="product"><option value="">${esc(f.productPlaceholder)}</option>${productOptions}</select></div>
         <div class="field"><label for="f-volume">${esc(f.volume)}</label><select id="f-volume" name="volume"><option value="">${esc(f.productPlaceholder)}</option><option data-key="truck">${esc(f.volumeOptions.truck)}</option><option data-key="partial">${esc(f.volumeOptions.partial)}</option><option data-key="unsure">${esc(f.volumeOptions.unsure)}</option></select></div>
         <div class="field"><label for="f-dimensions">${esc(f.dimensions)}</label><input id="f-dimensions" name="dimensions" aria-describedby="h-dimensions"><small id="h-dimensions">${esc(f.dimensionsHint)}</small></div>

@@ -104,7 +104,8 @@
     "all": "Összes",
     "more": "Minden egyedi darab",
     "listLabel": "Egyedi darab",
-    "sample": "Mintadarabok: a képek és a méretek a működést mutatják, a valódi darabok feltöltésre várnak."
+    "sample": "Mintadarabok: a képek és a méretek a működést mutatják, a valódi darabok feltöltésre várnak.",
+    "photo": "fotó"
   },
   "extra": {
     "list": "Méretlista",
@@ -312,8 +313,13 @@
       "mailto": "Megnyitottuk a levelezőprogramját az ajánlatkérés szövegével. Kérjük, ott küldje el a levelet.",
       "error": "Az üzenetet nem sikerült elküldeni. Kérjük, írjon nekünk közvetlenül e-mailben.",
       "invalid": "Kérjük, töltse ki a kötelező mezőket.",
-      "subject": "Ajánlatkérés"
-    }
+      "subject": "Ajánlatkérés",
+      "phone": "Telefonszám",
+      "callback": "Kérek visszahívást",
+      "yes": "igen"
+    },
+    "teamTitle": "Kihez fordulhat",
+    "teamLangs": "Nyelvek"
   },
   "footer": {
     "tagline": "Prémium európai keményfa Magyarországról.",
@@ -337,7 +343,7 @@
       },
       {
         "title": "Milyen adatokat kezelünk",
-        "text": "Kizárólag azokat az adatokat, amelyeket az ajánlatkérő űrlapon vagy e-mailben megad: cégnév, kapcsolattartó neve, e-mail-cím, ország, valamint az ajánlatkérés tartalma (termék, méret, mennyiség, üzenet)."
+        "text": "Kizárólag azokat az adatokat, amelyeket az ajánlatkérő űrlapon vagy e-mailben megad: cégnév, kapcsolattartó neve, e-mail-cím, telefonszám (ha megadja), ország, valamint az ajánlatkérés tartalma (termék, méret, mennyiség, üzenet)."
       },
       {
         "title": "Az adatkezelés célja és jogalapja",

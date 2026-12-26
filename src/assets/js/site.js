@@ -71,6 +71,17 @@
     reset.addEventListener('click', () => { cat.reset(); apply(); q.focus(); });
   }
 
+  // egyedi darab több fotóval: a kis képre kattintva az lesz a nagy kép
+  document.querySelectorAll('.piece-thumbs').forEach((box) => box.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const main = box.closest('.piece').querySelector('figure img');
+    const small = btn.querySelector('img');
+    main.src = small.src;
+    main.srcset = small.srcset;
+    box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  }));
+
   const openTarget = () => {
     const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (target && target.classList.contains('species')) target.querySelector('details').open = true;

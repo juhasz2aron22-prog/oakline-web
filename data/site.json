@@ -7,12 +7,37 @@
   "formEndpoint": "",
   "truckVolumeM3": 0,
   "defaultLang": "hu",
-  "languages": ["hu", "fr", "de", "ro"],
+  "languages": [
+    "hu",
+    "fr",
+    "de",
+    "ro"
+  ],
   "slugs": {
-    "hu": { "products": "termekek", "about": "rolunk", "processing": "feldolgozas", "contact": "kapcsolat" },
-    "fr": { "products": "produits", "about": "a-propos", "processing": "transformation", "contact": "contact" },
-    "de": { "products": "produkte", "about": "ueber-uns", "processing": "verarbeitung", "contact": "kontakt" },
-    "ro": { "products": "produse", "about": "despre-noi", "processing": "prelucrare", "contact": "contact" }
+    "hu": {
+      "products": "termekek",
+      "about": "rolunk",
+      "processing": "feldolgozas",
+      "contact": "kapcsolat"
+    },
+    "fr": {
+      "products": "produits",
+      "about": "a-propos",
+      "processing": "transformation",
+      "contact": "contact"
+    },
+    "de": {
+      "products": "produkte",
+      "about": "ueber-uns",
+      "processing": "verarbeitung",
+      "contact": "kontakt"
+    },
+    "ro": {
+      "products": "produse",
+      "about": "despre-noi",
+      "processing": "prelucrare",
+      "contact": "contact"
+    }
   },
   "images": {
     "hero": "hero",
@@ -26,5 +51,7 @@
       "durability": "mat-durability",
       "applications": "mat-applications"
     }
-  }
+  },
+  "contacts": [],
+  "_contactsHelp": "contacts: névvel vállalt kapcsolattartók a Kapcsolat oldalon. Egy elem: { \"name\": \"…\", \"role\": { \"hu\": \"…\", \"fr\": \"…\", \"de\": \"…\", \"ro\": \"…\" }, \"languages\": \"HU, DE\", \"phone\": \"+36 …\", \"email\": \"…\", \"photo\": \"fájlnév az src/assets/img mappában\" }. Üres listával a rész nem jelenik meg."
 }

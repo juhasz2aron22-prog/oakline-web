@@ -104,7 +104,8 @@
     "all": "Alle",
     "more": "Alle Einzelstücke",
     "listLabel": "Einzelstück",
-    "sample": "Beispielstücke: Fotos und Maße zeigen die Funktionsweise, die tatsächlichen Stücke werden noch eingepflegt."
+    "sample": "Beispielstücke: Fotos und Maße zeigen die Funktionsweise, die tatsächlichen Stücke werden noch eingepflegt.",
+    "photo": "Foto"
   },
   "extra": {
     "list": "Maßliste",
@@ -312,8 +313,13 @@
       "mailto": "Wir haben Ihr E-Mail-Programm mit dem Text der Anfrage geöffnet. Bitte senden Sie die Nachricht dort ab.",
       "error": "Die Nachricht konnte nicht gesendet werden. Bitte schreiben Sie uns direkt per E-Mail.",
       "invalid": "Bitte füllen Sie die Pflichtfelder aus.",
-      "subject": "Angebotsanfrage"
-    }
+      "subject": "Angebotsanfrage",
+      "phone": "Telefon",
+      "callback": "Bitte um Rückruf",
+      "yes": "ja"
+    },
+    "teamTitle": "Ihre Ansprechpartner",
+    "teamLangs": "Sprachen"
   },
   "footer": {
     "tagline": "Europäisches Hartholz in Premiumqualität aus Ungarn.",
@@ -337,7 +343,7 @@
       },
       {
         "title": "Welche Daten wir verarbeiten",
-        "text": "Ausschließlich die Daten, die Sie im Anfrageformular oder per E-Mail angeben: Firma, Name des Ansprechpartners, E-Mail-Adresse, Land sowie den Inhalt der Anfrage (Produkt, Abmessungen, Menge, Nachricht)."
+        "text": "Ausschließlich die Daten, die Sie im Anfrageformular oder per E-Mail angeben: Firma, Name des Ansprechpartners, E-Mail-Adresse, Telefonnummer (falls angegeben), Land sowie den Inhalt der Anfrage (Produkt, Abmessungen, Menge, Nachricht)."
       },
       {
         "title": "Zweck und Rechtsgrundlage der Verarbeitung",

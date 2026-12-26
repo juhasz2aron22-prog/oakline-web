@@ -94,7 +94,7 @@ function layout(t, lang, page, { title, description: fullDescription, body, body
   <meta name="theme-color" content="#171918">
   <link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${r}assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  ${page === 'home' ? `<link rel="preload" as="image" type="image/webp" href="${r}assets/img/hero-1200.webp" imagesrcset="${[640, 1200, 1800].map((w) => `${r}assets/img/hero-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width: 900px) 60vw, 100vw">` : ''}
+  ${page === 'home' ? `<link rel="preload" as="image" type="image/webp" href="${r}assets/img/hero-1200.webp" imagesrcset="${[640, 1200, 1800].map((w) => `${r}assets/img/hero-${w}.webp ${w}w`).join(', ')}" imagesizes="100vw">` : ''}
   <link rel="stylesheet" href="${r}assets/css/site.css?v=${cssV}">
 </head>
 <body class="${page === 'home' ? 'page-home' : 'page-plain'} ${bodyClass}">
@@ -555,7 +555,7 @@ const pages = {
       extra: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
       body: (c) => `
   <section class="hero">
-    <div class="hero-media"><figure class="hero-frame">${img(site.images.hero, t.hero.imgAlt, { eager: true, sizes: '(min-width: 900px) 60vw, 100vw', r: c.r })}</figure></div>
+    <div class="hero-media"><figure class="hero-frame">${img(site.images.hero, t.hero.imgAlt, { eager: true, sizes: '100vw', r: c.r })}</figure></div>
     <div class="hero-panel">
       <div class="hero-in">
         <h1>${esc(t.hero.title)}</h1>

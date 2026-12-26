@@ -32,7 +32,7 @@
     <a class="logo" href="../" aria-label="OAKLINE">OAKLINE</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-open="Menü" data-close="Bezárás"><span class="nav-toggle-label">Menü</span></button>
     <nav class="nav" id="nav" aria-label="Menü">
-      <ul class="nav-links"><li><a href="../">Főoldal</a></li><li><a href="../termekek/">Termékek</a></li><li><a href="../rolunk/">Rólunk</a></li><li><a href="../feldolgozas/">Feldolgozás</a></li><li><a href="../kapcsolat/" aria-current="page">Kapcsolat</a></li></ul>
+      <ul class="nav-links"><li><a href="../">Főoldal</a></li><li class="has-sub"><a href="../termekek/">Termékek</a><ul class="sub"><li><a href="../termekek/#egyedi">Egyedi darabok</a></li><li><a href="../termekek/#oak">Európai tölgy</a></li><li><a href="../termekek/#walnut">Fekete dió</a></li><li><a href="../termekek/#acacia">Akác</a></li><li><a href="../termekek/#other">Egyéb keményfa fajok</a></li><li><a href="../termekek/#kereso">Méretlista-összeállító</a></li></ul></li><li><a href="../rolunk/">Rólunk</a></li><li><a href="../feldolgozas/">Feldolgozás</a></li><li><a href="../kapcsolat/" aria-current="page">Kapcsolat</a></li></ul>
       <a class="nav-list" id="nav-list" href="../termekek/#kereso" hidden>Méretlista (<span>0</span>)</a>
       <ul class="langs" aria-label="Nyelv"><li><a href="../kapcsolat/" hreflang="hu" lang="hu" aria-current="true">HU</a></li><li><a href="../fr/contact/" hreflang="fr" lang="fr">FR</a></li><li><a href="../de/kontakt/" hreflang="de" lang="de">DE</a></li><li><a href="../ro/contact/" hreflang="ro" lang="ro">RO</a></li></ul>    </nav>
   </div>
@@ -73,7 +73,7 @@
         <div class="field"><label for="f-quantity">Becsült mennyiség</label><input id="f-quantity" name="quantity" aria-describedby="h-quantity"><small id="h-quantity">pl. m³ vagy darabszám</small></div>
         <div class="field field-wide"><label for="f-message">Üzenet</label><textarea id="f-message" name="message" rows="5"></textarea></div>
         <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="field field-wide consent"><input id="f-consent" name="consent" type="checkbox" required><label for="f-consent">Elolvastam az adatkezelési tájékoztatót, és hozzájárulok, hogy az OAKLINE az ajánlatadás céljából kezelje a megadott adataimat. <a href="../adatvedelem/">Adatkezelési tájékoztató</a></label></div>
+        <p class="field-wide form-privacy">Az űrlapon megadott adatokat az ajánlatadáshoz és a megkeresésével kapcsolatos kapcsolattartáshoz használjuk. Részletek: <a href="../adatvedelem/">Adatkezelési tájékoztató</a></p>
         <div class="field-wide form-foot">
           <button class="btn btn-oak" type="submit">Ajánlatkérés elküldése</button>
           <p class="form-req">* kötelező</p>
@@ -96,17 +96,20 @@
     </nav>
     <div>
       <h2>Kapcsolat</h2>
-      <ul><li><a href="mailto:info@oakline.hu">info@oakline.hu</a></li><li><a href="../adatvedelem/">Adatkezelési tájékoztató</a></li></ul>
+      <ul><li><a href="mailto:info@oakline.hu">info@oakline.hu</a></li></ul>
     </div>
   </div>
   <div class="wrap footer-base">
     <p>© 2026 OAKLINE. Minden jog fenntartva.</p>
-    <p>Ez a weboldal nem használ követő vagy hirdetési sütiket.</p>
+    <ul class="footer-legal"><li><a href="../impresszum/">Impresszum</a></li><li><a href="../adatvedelem/">Adatkezelési tájékoztató</a></li></ul>
+    <p>Ez a weboldal nem használ sütiket, és nem követi a látogatókat.</p>
   </div>
 </footer>
-<div class="lang-offer" id="lang-offer" hidden data-offers="{&quot;fr&quot;:{&quot;t&quot;:&quot;Cette page existe aussi en français.&quot;,&quot;g&quot;:&quot;Passer au français&quot;,&quot;h&quot;:&quot;../fr/contact/&quot;},&quot;de&quot;:{&quot;t&quot;:&quot;Diese Seite gibt es auch auf Deutsch.&quot;,&quot;g&quot;:&quot;Auf Deutsch wechseln&quot;,&quot;h&quot;:&quot;../de/kontakt/&quot;},&quot;ro&quot;:{&quot;t&quot;:&quot;Această pagină este disponibilă și în română.&quot;,&quot;g&quot;:&quot;Treceți la română&quot;,&quot;h&quot;:&quot;../ro/contact/&quot;}}">
-  <p></p><a class="btn btn-oak"></a><button type="button" aria-label="Bezárás">×</button>
-</div>
+<aside class="lang-offer" id="lang-offer" hidden aria-label="Nyelv" data-offers="{&quot;fr&quot;:{&quot;t&quot;:&quot;Cette page existe aussi en français.&quot;,&quot;g&quot;:&quot;Passer au français&quot;,&quot;c&quot;:&quot;Fermer&quot;,&quot;h&quot;:&quot;../fr/contact/&quot;},&quot;de&quot;:{&quot;t&quot;:&quot;Diese Seite gibt es auch auf Deutsch.&quot;,&quot;g&quot;:&quot;Auf Deutsch wechseln&quot;,&quot;c&quot;:&quot;Schließen&quot;,&quot;h&quot;:&quot;../de/kontakt/&quot;},&quot;ro&quot;:{&quot;t&quot;:&quot;Această pagină este disponibilă și în română.&quot;,&quot;g&quot;:&quot;Treceți la română&quot;,&quot;c&quot;:&quot;Închide&quot;,&quot;h&quot;:&quot;../ro/contact/&quot;}}">
+  <span class="lang-offer-code" aria-hidden="true"></span>
+  <div class="lang-offer-body"><p></p><a class="text-link"></a></div>
+  <button type="button" aria-label="Bezárás"></button>
+</aside>
 <script src="../assets/js/site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Főoldal","item":"https://juhasz2aron22-prog.github.io/oakline-web/"},{"@type":"ListItem","position":2,"name":"Ajánlatkérés","item":"https://juhasz2aron22-prog.github.io/oakline-web/kapcsolat/"}]}</script>
 

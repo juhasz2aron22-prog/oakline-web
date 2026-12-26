@@ -32,7 +32,7 @@
     <a class="logo" href="../de/" aria-label="OAKLINE">OAKLINE</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-open="Menü" data-close="Schließen"><span class="nav-toggle-label">Menü</span></button>
     <nav class="nav" id="nav" aria-label="Menü">
-      <ul class="nav-links"><li><a href="../de/" aria-current="page">Startseite</a></li><li><a href="../de/produkte/">Produkte</a></li><li><a href="../de/ueber-uns/">Über uns</a></li><li><a href="../de/verarbeitung/">Verarbeitung</a></li><li><a href="../de/kontakt/">Kontakt</a></li></ul>
+      <ul class="nav-links"><li><a href="../de/" aria-current="page">Startseite</a></li><li class="has-sub"><a href="../de/produkte/">Produkte</a><ul class="sub"><li><a href="../de/produkte/#egyedi">Einzelstücke</a></li><li><a href="../de/produkte/#oak">Europäische Eiche</a></li><li><a href="../de/produkte/#walnut">Schwarznuss (Amerikanischer Nussbaum)</a></li><li><a href="../de/produkte/#acacia">Robinie (Akazie)</a></li><li><a href="../de/produkte/#other">Weitere Hartholzarten</a></li><li><a href="../de/produkte/#kereso">Maßliste zusammenstellen</a></li></ul></li><li><a href="../de/ueber-uns/">Über uns</a></li><li><a href="../de/verarbeitung/">Verarbeitung</a></li><li><a href="../de/kontakt/">Kontakt</a></li></ul>
       <a class="nav-list" id="nav-list" href="../de/produkte/#kereso" hidden>Maßliste (<span>0</span>)</a>
       <ul class="langs" aria-label="Sprache"><li><a href="../" hreflang="hu" lang="hu">HU</a></li><li><a href="../fr/" hreflang="fr" lang="fr">FR</a></li><li><a href="../de/" hreflang="de" lang="de" aria-current="true">DE</a></li><li><a href="../ro/" hreflang="ro" lang="ro">RO</a></li></ul>    </nav>
   </div>
@@ -40,27 +40,63 @@
 <main id="main">
 
   <section class="hero">
-    <img src="../assets/img/hero-1200.webp" srcset="../assets/img/hero-640.webp 640w, ../assets/img/hero-1200.webp 1200w, ../assets/img/hero-1800.webp 1800w" sizes="100vw" alt="Gestapeltes Hartholz-Schnittholz" class="hero-img" fetchpriority="high" decoding="async">
-    <div class="wrap hero-in">
-      <h1>Der natürliche Maßstab für Hartholz.</h1>
-      <p class="hero-sub">Europäisches Hartholz in Premiumqualität. Sorgfältig sortiert, fachgerecht verarbeitet, zuverlässig geliefert.</p>
-      <div class="hero-cta">
-        <a class="btn btn-oak" href="../de/produkte/">Unsere Produkte</a>
-        <a class="btn btn-line" href="../de/kontakt/">Angebot anfragen</a>
+    <div class="hero-media"><figure class="hero-frame"><img src="../assets/img/hero-1200.webp" srcset="../assets/img/hero-640.webp 640w, ../assets/img/hero-1200.webp 1200w, ../assets/img/hero-1800.webp 1800w" sizes="(min-width: 900px) 50vw, 100vw" alt="Gestapeltes Hartholz-Schnittholz" fetchpriority="high" decoding="async"></figure></div>
+    <div class="hero-panel">
+      <div class="hero-in">
+        <h1>Der natürliche Maßstab für Hartholz.</h1>
+        <p class="hero-sub">Europäisches Hartholz in Premiumqualität. Sorgfältig sortiert, fachgerecht verarbeitet, zuverlässig geliefert.</p>
+        <div class="hero-cta">
+          <a class="btn btn-oak" href="../de/produkte/">Unsere Produkte</a>
+          <a class="btn btn-line" href="../de/kontakt/">Angebot anfragen</a>
+        </div>
+        <p class="hero-note"><a href="#kamion">Für Wiederverkäufer liefern wir auch komplette LKW-Ladungen.</a></p>
       </div>
-      <p class="hero-note"><a href="#kamion">Für Wiederverkäufer liefern wir auch komplette LKW-Ladungen.</a></p>
     </div>
   </section>
 
   <section class="section about">
     <div class="wrap about-in">
-      <div class="about-text reveal">
+      <div class="about-text reveal reveal-left">
         <h2>Alles beginnt mit der Qualität des Holzes.</h2>
         <p class="lead">OAKLINE ist ein auf Hartholz spezialisierter Händler und Verarbeiter aus Ungarn. Wir arbeiten mit Eiche, Schwarznuss, Robinie und weiteren Hartholzarten – für gewerbliche Kunden im In- und Ausland.</p>
         <a class="btn btn-dark" href="../de/ueber-uns/">Über uns</a>
       </div>
-      <figure class="about-media reveal"><img src="../assets/img/about-1200.webp" srcset="../assets/img/about-640.webp 640w, ../assets/img/about-1200.webp 1200w, ../assets/img/about-1800.webp 1800w" sizes="(min-width: 900px) 45vw, 100vw" alt="In Stapeln gelagertes Schnittholz im Lager" loading="lazy" decoding="async"></figure>
+      <div class="offset reveal reveal-right"><figure class="about-media"><img src="../assets/img/about-1200.webp" srcset="../assets/img/about-640.webp 640w, ../assets/img/about-1200.webp 1200w, ../assets/img/about-1800.webp 1800w" sizes="(min-width: 900px) 45vw, 100vw" alt="In Stapeln gelagertes Schnittholz im Lager" loading="lazy" decoding="async"></figure></div>
     </div>
+  </section>
+
+  <section class="section split">
+    <div class="wrap split-in">
+      <div class="offset reveal reveal-left"><figure class="split-media"><img src="../assets/img/prod-oak-1200.webp" srcset="../assets/img/prod-oak-640.webp 640w, ../assets/img/prod-oak-1200.webp 1200w, ../assets/img/prod-oak-1800.webp 1800w" sizes="(min-width: 900px) 45vw, 100vw" alt="Gebündelte, unbesäumte Eichenbohlen" loading="lazy" decoding="async"></figure></div>
+      <div class="split-text reveal reveal-right">
+        <h2>Maßliste in Minuten, Angebot in einem Schritt.</h2>
+        <p class="lead">Wählen Sie aus den angegebenen Maßen oder nennen Sie Ihr Sondermaß. Die fertige Liste senden Sie in einem Zug – wir antworten mit einem detaillierten Angebot: Preis, Qualität und Liefertermin.</p>
+        <a class="btn btn-dark" href="../de/produkte/#kereso">Maßliste zusammenstellen</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="audience" aria-label="Unsere Kunden">
+    <ul class="audience-grid">
+      <li class="reveal" style="--d:0s"><a href="#kamion">
+        <img src="../assets/img/truck-1200.webp" srcset="../assets/img/truck-640.webp 640w, ../assets/img/truck-1200.webp 1200w, ../assets/img/truck-1800.webp 1800w" sizes="(min-width: 900px) 34vw, 100vw" alt="" loading="lazy" decoding="async">
+        <h2>Für Wiederverkäufer</h2>
+        <p>Komplette LKW-Ladungen, sortenrein oder gemischt, einmalig oder im festen Lieferrhythmus – im Inland und im Export.</p>
+        <span class="btn btn-line">Komplettladung</span>
+      </a></li>
+      <li class="reveal" style="--d:0.15s"><a href="../de/produkte/#sorozat">
+        <img src="../assets/img/processing-1200.webp" srcset="../assets/img/processing-640.webp 640w, ../assets/img/processing-1200.webp 1200w, ../assets/img/processing-1800.webp 1800w" sizes="(min-width: 900px) 34vw, 100vw" alt="" loading="lazy" decoding="async">
+        <h2>Für Tischler und Möbelhersteller</h2>
+        <p>Schnittholz in Serie und nach Maß. Wählen Sie aus den angegebenen Maßen oder fragen Sie Ihr Sondermaß an.</p>
+        <span class="btn btn-line">Schnittholz und Maße</span>
+      </a></li>
+      <li class="reveal" style="--d:0.3s"><a href="../de/produkte/#egyedi">
+        <img src="../assets/img/mat-texture-1200.webp" srcset="../assets/img/mat-texture-640.webp 640w, ../assets/img/mat-texture-1200.webp 1200w" sizes="(min-width: 900px) 34vw, 100vw" alt="" loading="lazy" decoding="async">
+        <h2>Auf der Suche nach einem Einzelstück?</h2>
+        <p>Stammscheiben und breite Bohlen, einzeln fotografiert und genau vermessen. Jedes Stück gibt es nur einmal.</p>
+        <span class="btn btn-line">Einzelstücke</span>
+      </a></li>
+    </ul>
   </section>
 
   <section class="section cats-section">
@@ -70,22 +106,22 @@
         <p>Zwei Wege zum Holz: Seltene Einzelstücke bieten wir stückweise mit Foto an; Schnittholz in Serie und nach Maß liefern wir nach Maßliste – bis zur kompletten LKW-Ladung.</p>
       </header>
       <ul class="cats">
-        <li class="reveal"><a href="../de/produkte/#oak">
+        <li class="reveal" style="--d:0s"><a href="../de/produkte/#oak">
           <figure><img src="../assets/img/prod-oak-1200.webp" srcset="../assets/img/prod-oak-640.webp 640w, ../assets/img/prod-oak-1200.webp 1200w, ../assets/img/prod-oak-1800.webp 1800w" sizes="(min-width: 800px) 50vw, 100vw" alt="Unbesäumte Eichenbohlen, gebündelt" loading="lazy" decoding="async"></figure>
           <h3>Europäische Eiche</h3>
           <span class="more">Mehr erfahren</span>
         </a></li>
-        <li class="reveal"><a href="../de/produkte/#walnut">
+        <li class="reveal" style="--d:0.12s"><a href="../de/produkte/#walnut">
           <figure><img src="../assets/img/prod-walnut-1200.webp" srcset="../assets/img/prod-walnut-640.webp 640w, ../assets/img/prod-walnut-1200.webp 1200w, ../assets/img/prod-walnut-1800.webp 1800w" sizes="(min-width: 800px) 50vw, 100vw" alt="Stammscheibe aus Nussbaum im Sägewerk" loading="lazy" decoding="async"></figure>
           <h3>Schwarznuss (Amerikanischer Nussbaum)</h3>
           <span class="more">Mehr erfahren</span>
         </a></li>
-        <li class="reveal"><a href="../de/produkte/#acacia">
+        <li class="reveal" style="--d:0s"><a href="../de/produkte/#acacia">
           <figure><img src="../assets/img/prod-acacia-1200.webp" srcset="../assets/img/prod-acacia-640.webp 640w, ../assets/img/prod-acacia-1200.webp 1200w, ../assets/img/prod-acacia-1800.webp 1800w" sizes="(min-width: 800px) 50vw, 100vw" alt="Frisch eingeschnittene, unbesäumte Robinienbretter" loading="lazy" decoding="async"></figure>
           <h3>Robinie (Akazie)</h3>
           <span class="more">Mehr erfahren</span>
         </a></li>
-        <li class="reveal"><a href="../de/produkte/#other">
+        <li class="reveal" style="--d:0.12s"><a href="../de/produkte/#other">
           <figure><img src="../assets/img/prod-other-1200.webp" srcset="../assets/img/prod-other-640.webp 640w, ../assets/img/prod-other-1200.webp 1200w, ../assets/img/prod-other-1800.webp 1800w" sizes="(min-width: 800px) 50vw, 100vw" alt="Bretter verschiedener Holzarten nebeneinander" loading="lazy" decoding="async"></figure>
           <h3>Weitere Hartholzarten</h3>
           <span class="more">Mehr erfahren</span>
@@ -103,7 +139,7 @@
       <p class="draft">Beispielstücke: Fotos und Maße zeigen die Funktionsweise, die tatsächlichen Stücke werden noch eingepflegt.</p>
       
       <ul class="pieces">
-        <li class="piece reveal" data-sp="walnut" data-status="available">
+        <li class="piece reveal" style="--d:0s" data-sp="walnut" data-status="available">
           <figure><img src="../assets/img/prod-walnut-1200.webp" srcset="../assets/img/prod-walnut-640.webp 640w, ../assets/img/prod-walnut-1200.webp 1200w, ../assets/img/prod-walnut-1800.webp 1800w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Schwarznuss (Amerikanischer Nussbaum) – Stammscheibe" loading="lazy" decoding="async"></figure>
           
           <h3>Schwarznuss (Amerikanischer Nussbaum) – Stammscheibe</h3>
@@ -112,7 +148,7 @@
           <p class="piece-meta"><span class="piece-status">Verfügbar</span> · Preis auf Anfrage</p>
           
         </li>
-        <li class="piece reveal" data-sp="oak" data-status="available">
+        <li class="piece reveal" style="--d:0.1s" data-sp="oak" data-status="available">
           <figure><img src="../assets/img/prod-oak-1200.webp" srcset="../assets/img/prod-oak-640.webp 640w, ../assets/img/prod-oak-1200.webp 1200w, ../assets/img/prod-oak-1800.webp 1800w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Europäische Eiche – Zusammengehöriges Bohlenpaar" loading="lazy" decoding="async"></figure>
           
           <h3>Europäische Eiche – Zusammengehöriges Bohlenpaar</h3>
@@ -121,7 +157,7 @@
           <p class="piece-meta"><span class="piece-status">Verfügbar</span> · Preis auf Anfrage</p>
           
         </li>
-        <li class="piece reveal" data-sp="oak" data-status="available">
+        <li class="piece reveal" style="--d:0.2s" data-sp="oak" data-status="available">
           <figure><img src="../assets/img/mat-grain-1200.webp" srcset="../assets/img/mat-grain-640.webp 640w, ../assets/img/mat-grain-1200.webp 1200w" sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" alt="Europäische Eiche – Breite Bohle" loading="lazy" decoding="async"></figure>
           
           <h3>Europäische Eiche – Breite Bohle</h3>
@@ -137,18 +173,11 @@
 
   <section class="truck" id="kamion">
     <figure class="truck-media"><img src="../assets/img/truck-1200.webp" srcset="../assets/img/truck-640.webp 640w, ../assets/img/truck-1200.webp 1200w, ../assets/img/truck-1800.webp 1800w" sizes="(min-width: 900px) 50vw, 100vw" alt="Mit Holz beladener LKW auf der Straße" loading="lazy" decoding="async"></figure>
-    <div class="truck-body reveal">
+    <div class="truck-body reveal reveal-right">
       <h2>Für Wiederverkäufer auch als Komplettladung.</h2>
       <p class="lead">Holzhändlern und Wiederverkäufern liefern wir auch komplette LKW-Ladungen. Die Ladung stellen wir nach Holzart, Abmessung und Qualität gemäß den Vorgaben des Kunden zusammen – für das Inland ebenso wie für das Ausland.</p>
       <ul class="plain-list"><li>Komplette LKW-Ladung aus einer Holzart oder gemischt</li><li>Einmalige Bestellung oder regelmäßige, terminierte Lieferung</li><li>Zusammenstellung der Ladung nach der Maßliste des Kunden</li></ul>
       <a class="btn btn-oak" href="../de/kontakt/?v=truck">Angebot für eine Komplettladung anfragen</a>
-    </div>
-  </section>
-
-  <section class="section why">
-    <div class="wrap">
-      <h2 class="reveal">Warum OAKLINE?</h2>
-      <ul class="pillars"><li class="reveal"><h3>Einkauf nach Qualität</h3><p>Wir übernehmen nur Material, das wir auch selbst verarbeiten würden.</p></li><li class="reveal"><h3>Fachgerechte Verarbeitung</h3><p>Aufbereitung, Zuschnitt und Sortierung behalten wir in der eigenen Hand.</p></li><li class="reveal"><h3>Verlässliche Geschäftsbeziehung</h3><p>Klare Kommunikation, eingehaltene Vereinbarungen, ein fester Ansprechpartner.</p></li><li class="reveal"><h3>Flexible Belieferung im B2B</h3><p>Von der kleineren, gemischten Partie bis zur kompletten LKW-Ladung, einmalig oder in regelmäßigen Lieferungen.</p></li></ul>
     </div>
   </section>
 
@@ -174,17 +203,20 @@
     </nav>
     <div>
       <h2>Kontakt</h2>
-      <ul><li><a href="mailto:info@oakline.hu">info@oakline.hu</a></li><li><a href="../de/datenschutz/">Datenschutzerklärung</a></li></ul>
+      <ul><li><a href="mailto:info@oakline.hu">info@oakline.hu</a></li></ul>
     </div>
   </div>
   <div class="wrap footer-base">
     <p>© 2026 OAKLINE. Alle Rechte vorbehalten.</p>
-    <p>Diese Website verwendet keine Tracking- oder Werbe-Cookies.</p>
+    <ul class="footer-legal"><li><a href="../de/impressum/">Impressum</a></li><li><a href="../de/datenschutz/">Datenschutzerklärung</a></li></ul>
+    <p>Diese Website verwendet keine Cookies und kein Tracking.</p>
   </div>
 </footer>
-<div class="lang-offer" id="lang-offer" hidden data-offers="{&quot;hu&quot;:{&quot;t&quot;:&quot;Ez az oldal magyarul is elérhető.&quot;,&quot;g&quot;:&quot;Váltás magyarra&quot;,&quot;h&quot;:&quot;../&quot;},&quot;fr&quot;:{&quot;t&quot;:&quot;Cette page existe aussi en français.&quot;,&quot;g&quot;:&quot;Passer au français&quot;,&quot;h&quot;:&quot;../fr/&quot;},&quot;ro&quot;:{&quot;t&quot;:&quot;Această pagină este disponibilă și în română.&quot;,&quot;g&quot;:&quot;Treceți la română&quot;,&quot;h&quot;:&quot;../ro/&quot;}}">
-  <p></p><a class="btn btn-oak"></a><button type="button" aria-label="Schließen">×</button>
-</div>
+<aside class="lang-offer" id="lang-offer" hidden aria-label="Sprache" data-offers="{&quot;hu&quot;:{&quot;t&quot;:&quot;Ez az oldal magyarul is elérhető.&quot;,&quot;g&quot;:&quot;Váltás magyarra&quot;,&quot;c&quot;:&quot;Bezárás&quot;,&quot;h&quot;:&quot;../&quot;},&quot;fr&quot;:{&quot;t&quot;:&quot;Cette page existe aussi en français.&quot;,&quot;g&quot;:&quot;Passer au français&quot;,&quot;c&quot;:&quot;Fermer&quot;,&quot;h&quot;:&quot;../fr/&quot;},&quot;ro&quot;:{&quot;t&quot;:&quot;Această pagină este disponibilă și în română.&quot;,&quot;g&quot;:&quot;Treceți la română&quot;,&quot;c&quot;:&quot;Închide&quot;,&quot;h&quot;:&quot;../ro/&quot;}}">
+  <span class="lang-offer-code" aria-hidden="true"></span>
+  <div class="lang-offer-body"><p></p><a class="text-link"></a></div>
+  <button type="button" aria-label="Schließen"></button>
+</aside>
 <script src="../assets/js/site.js" defer></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"OAKLINE","url":"https://juhasz2aron22-prog.github.io/oakline-web","description":"Hartholzhandel und -verarbeitung aus Ungarn. Schnittholz aus Eiche, Schwarznuss und Robinie nach Maß – für Wiederverkäufer auch als LKW-Ladung.","email":"info@oakline.hu","address":{"@type":"PostalAddress","addressCountry":"HU"}}</script>

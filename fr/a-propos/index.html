@@ -32,7 +32,7 @@
     <a class="logo" href="../../fr/" aria-label="OAKLINE">OAKLINE</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-open="Menu" data-close="Fermer"><span class="nav-toggle-label">Menu</span></button>
     <nav class="nav" id="nav" aria-label="Menu">
-      <ul class="nav-links"><li><a href="../../fr/">Accueil</a></li><li><a href="../../fr/produits/">Produits</a></li><li><a href="../../fr/a-propos/" aria-current="page">À propos</a></li><li><a href="../../fr/transformation/">Transformation</a></li><li><a href="../../fr/contact/">Contact</a></li></ul>
+      <ul class="nav-links"><li><a href="../../fr/">Accueil</a></li><li class="has-sub"><a href="../../fr/produits/">Produits</a><ul class="sub"><li><a href="../../fr/produits/#egyedi">Pièces uniques</a></li><li><a href="../../fr/produits/#oak">Chêne européen</a></li><li><a href="../../fr/produits/#walnut">Noyer noir</a></li><li><a href="../../fr/produits/#acacia">Robinier (acacia)</a></li><li><a href="../../fr/produits/#other">Autres essences feuillues</a></li><li><a href="../../fr/produits/#kereso">Composer votre liste de débit</a></li></ul></li><li><a href="../../fr/a-propos/" aria-current="page">À propos</a></li><li><a href="../../fr/transformation/">Transformation</a></li><li><a href="../../fr/contact/">Contact</a></li></ul>
       <a class="nav-list" id="nav-list" href="../../fr/produits/#kereso" hidden>Liste de débit (<span>0</span>)</a>
       <ul class="langs" aria-label="Langue"><li><a href="../../rolunk/" hreflang="hu" lang="hu">HU</a></li><li><a href="../../fr/a-propos/" hreflang="fr" lang="fr" aria-current="true">FR</a></li><li><a href="../../de/ueber-uns/" hreflang="de" lang="de">DE</a></li><li><a href="../../ro/despre-noi/" hreflang="ro" lang="ro">RO</a></li></ul>    </nav>
   </div>
@@ -41,20 +41,20 @@
 
   <section class="section about">
     <div class="wrap about-in">
-      <div class="about-text reveal">
+      <div class="about-text reveal reveal-left">
         <h1>Tout repose sur la qualité du bois.</h1>
         <p class="lead">OAKLINE est un négociant et transformateur hongrois spécialisé dans les bois feuillus. Nous travaillons le chêne, le noyer noir, le robinier et d'autres essences feuillues, pour une clientèle professionnelle en Hongrie et à l'étranger.</p>
         <p>Notre travail commence par le choix des grumes et des sciages. Nous connaissons le bois que nous vendons : son origine, la façon dont il a été débité, les usages auxquels il convient. Nous le disons aussi au client, avant qu'il ne passe commande.</p>
         <p>Nous privilégions les relations durables. Ce que nous promettons, en dimensions, en qualité et en délais, nous le tenons.</p>
       </div>
-      <figure class="about-media reveal"><img src="../../assets/img/about-1200.webp" srcset="../../assets/img/about-640.webp 640w, ../../assets/img/about-1200.webp 1200w, ../../assets/img/about-1800.webp 1800w" sizes="(min-width: 900px) 45vw, 100vw" alt="Sciages rangés en piles dans l'entrepôt" fetchpriority="high" decoding="async"></figure>
+      <div class="offset reveal reveal-right"><figure class="about-media"><img src="../../assets/img/about-1200.webp" srcset="../../assets/img/about-640.webp 640w, ../../assets/img/about-1200.webp 1200w, ../../assets/img/about-1800.webp 1800w" sizes="(min-width: 900px) 45vw, 100vw" alt="Sciages rangés en piles dans l'entrepôt" fetchpriority="high" decoding="async"></figure></div>
     </div>
   </section>
 
   <section class="section why">
     <div class="wrap">
       <h2 class="reveal">Pourquoi OAKLINE ?</h2>
-      <ul class="pillars"><li class="reveal"><h3>Un approvisionnement fondé sur la qualité</h3><p>Nous n'acceptons que le bois que nous mettrions nous-mêmes en œuvre.</p></li><li class="reveal"><h3>Une transformation maîtrisée</h3><p>La préparation, la mise à dimension et le tri restent sous notre contrôle.</p></li><li class="reveal"><h3>Une relation commerciale fiable</h3><p>Des échanges directs, des engagements tenus, un interlocuteur attitré.</p></li><li class="reveal"><h3>Un service souple pour les professionnels</h3><p>Du petit lot mixte au camion complet, en livraison ponctuelle ou régulière.</p></li></ul>
+      <ul class="pillars"><li class="reveal" style="--d:0s"><h3>Un approvisionnement fondé sur la qualité</h3><p>Nous n'acceptons que le bois que nous mettrions nous-mêmes en œuvre.</p></li><li class="reveal" style="--d:0.1s"><h3>Une transformation maîtrisée</h3><p>La préparation, la mise à dimension et le tri restent sous notre contrôle.</p></li><li class="reveal" style="--d:0.2s"><h3>Une relation commerciale fiable</h3><p>Des échanges directs, des engagements tenus, un interlocuteur attitré.</p></li><li class="reveal" style="--d:0.30000000000000004s"><h3>Un service souple pour les professionnels</h3><p>Du petit lot mixte au camion complet, en livraison ponctuelle ou régulière.</p></li></ul>
     </div>
   </section>
 
@@ -74,7 +74,7 @@
 
   <section class="truck" id="kamion">
     <figure class="truck-media"><img src="../../assets/img/truck-1200.webp" srcset="../../assets/img/truck-640.webp 640w, ../../assets/img/truck-1200.webp 1200w, ../../assets/img/truck-1800.webp 1800w" sizes="(min-width: 900px) 50vw, 100vw" alt="Camion transportant du bois sur la route" loading="lazy" decoding="async"></figure>
-    <div class="truck-body reveal">
+    <div class="truck-body reveal reveal-right">
       <h2>En camion complet pour les revendeurs.</h2>
       <p class="lead">Nous livrons également des camions complets aux négociants en bois et aux revendeurs. Le chargement est composé par essence, dimensions et qualité selon la demande du client, pour la Hongrie comme pour l'étranger.</p>
       <ul class="plain-list"><li>Camion complet en une seule essence ou en chargement mixte</li><li>Commande ponctuelle ou livraisons régulières planifiées</li><li>Chargement composé d'après la liste de débit du client</li></ul>
@@ -94,17 +94,20 @@
     </nav>
     <div>
       <h2>Contact</h2>
-      <ul><li><a href="mailto:info@oakline.hu">info@oakline.hu</a></li><li><a href="../../fr/confidentialite/">Politique de confidentialité</a></li></ul>
+      <ul><li><a href="mailto:info@oakline.hu">info@oakline.hu</a></li></ul>
     </div>
   </div>
   <div class="wrap footer-base">
     <p>© 2026 OAKLINE. Tous droits réservés.</p>
-    <p>Ce site n'utilise aucun cookie de suivi ni cookie publicitaire.</p>
+    <ul class="footer-legal"><li><a href="../../fr/mentions-legales/">Mentions légales</a></li><li><a href="../../fr/confidentialite/">Politique de confidentialité</a></li></ul>
+    <p>Ce site n’utilise aucun cookie et ne suit pas ses visiteurs.</p>
   </div>
 </footer>
-<div class="lang-offer" id="lang-offer" hidden data-offers="{&quot;hu&quot;:{&quot;t&quot;:&quot;Ez az oldal magyarul is elérhető.&quot;,&quot;g&quot;:&quot;Váltás magyarra&quot;,&quot;h&quot;:&quot;../../rolunk/&quot;},&quot;de&quot;:{&quot;t&quot;:&quot;Diese Seite gibt es auch auf Deutsch.&quot;,&quot;g&quot;:&quot;Auf Deutsch wechseln&quot;,&quot;h&quot;:&quot;../../de/ueber-uns/&quot;},&quot;ro&quot;:{&quot;t&quot;:&quot;Această pagină este disponibilă și în română.&quot;,&quot;g&quot;:&quot;Treceți la română&quot;,&quot;h&quot;:&quot;../../ro/despre-noi/&quot;}}">
-  <p></p><a class="btn btn-oak"></a><button type="button" aria-label="Fermer">×</button>
-</div>
+<aside class="lang-offer" id="lang-offer" hidden aria-label="Langue" data-offers="{&quot;hu&quot;:{&quot;t&quot;:&quot;Ez az oldal magyarul is elérhető.&quot;,&quot;g&quot;:&quot;Váltás magyarra&quot;,&quot;c&quot;:&quot;Bezárás&quot;,&quot;h&quot;:&quot;../../rolunk/&quot;},&quot;de&quot;:{&quot;t&quot;:&quot;Diese Seite gibt es auch auf Deutsch.&quot;,&quot;g&quot;:&quot;Auf Deutsch wechseln&quot;,&quot;c&quot;:&quot;Schließen&quot;,&quot;h&quot;:&quot;../../de/ueber-uns/&quot;},&quot;ro&quot;:{&quot;t&quot;:&quot;Această pagină este disponibilă și în română.&quot;,&quot;g&quot;:&quot;Treceți la română&quot;,&quot;c&quot;:&quot;Închide&quot;,&quot;h&quot;:&quot;../../ro/despre-noi/&quot;}}">
+  <span class="lang-offer-code" aria-hidden="true"></span>
+  <div class="lang-offer-body"><p></p><a class="text-link"></a></div>
+  <button type="button" aria-label="Fermer"></button>
+</aside>
 <script src="../../assets/js/site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://juhasz2aron22-prog.github.io/oakline-web/fr/"},{"@type":"ListItem","position":2,"name":"À propos","item":"https://juhasz2aron22-prog.github.io/oakline-web/fr/a-propos/"}]}</script>
 

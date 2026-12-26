@@ -32,7 +32,7 @@
     <a class="logo" href="../" aria-label="OAKLINE">OAKLINE</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-open="Menü" data-close="Bezárás"><span class="nav-toggle-label">Menü</span></button>
     <nav class="nav" id="nav" aria-label="Menü">
-      <ul class="nav-links"><li><a href="../">Főoldal</a></li><li><a href="../termekek/">Termékek</a></li><li><a href="../rolunk/" aria-current="page">Rólunk</a></li><li><a href="../feldolgozas/">Feldolgozás</a></li><li><a href="../kapcsolat/">Kapcsolat</a></li></ul>
+      <ul class="nav-links"><li><a href="../">Főoldal</a></li><li class="has-sub"><a href="../termekek/">Termékek</a><ul class="sub"><li><a href="../termekek/#egyedi">Egyedi darabok</a></li><li><a href="../termekek/#oak">Európai tölgy</a></li><li><a href="../termekek/#walnut">Fekete dió</a></li><li><a href="../termekek/#acacia">Akác</a></li><li><a href="../termekek/#other">Egyéb keményfa fajok</a></li><li><a href="../termekek/#kereso">Méretlista-összeállító</a></li></ul></li><li><a href="../rolunk/" aria-current="page">Rólunk</a></li><li><a href="../feldolgozas/">Feldolgozás</a></li><li><a href="../kapcsolat/">Kapcsolat</a></li></ul>
       <a class="nav-list" id="nav-list" href="../termekek/#kereso" hidden>Méretlista (<span>0</span>)</a>
       <ul class="langs" aria-label="Nyelv"><li><a href="../rolunk/" hreflang="hu" lang="hu" aria-current="true">HU</a></li><li><a href="../fr/a-propos/" hreflang="fr" lang="fr">FR</a></li><li><a href="../de/ueber-uns/" hreflang="de" lang="de">DE</a></li><li><a href="../ro/despre-noi/" hreflang="ro" lang="ro">RO</a></li></ul>    </nav>
   </div>
@@ -41,20 +41,20 @@
 
   <section class="section about">
     <div class="wrap about-in">
-      <div class="about-text reveal">
+      <div class="about-text reveal reveal-left">
         <h1>A fa minőségére épül minden.</h1>
         <p class="lead">Az OAKLINE keményfára szakosodott magyarországi kereskedő és feldolgozó. Tölggyel, fekete dióval, akáccal és más keményfa fajokkal dolgozunk – hazai és külföldi üzleti megrendelőknek.</p>
         <p>A munkánk a rönk és a fűrészáru kiválasztásánál kezdődik. Ismerjük az anyagot, amit eladunk: tudjuk, honnan jön, hogyan lett felvágva, és mire alkalmas. Ezt a vevőnek is elmondjuk, mielőtt megrendel.</p>
         <p>Hosszú távú kapcsolatokban gondolkodunk. Amit megígérünk – méretet, minőséget, határidőt –, azt tartjuk.</p>
       </div>
-      <figure class="about-media reveal"><img src="../assets/img/about-1200.webp" srcset="../assets/img/about-640.webp 640w, ../assets/img/about-1200.webp 1200w, ../assets/img/about-1800.webp 1800w" sizes="(min-width: 900px) 45vw, 100vw" alt="Rakatokba rendezett fűrészáru a raktárban" fetchpriority="high" decoding="async"></figure>
+      <div class="offset reveal reveal-right"><figure class="about-media"><img src="../assets/img/about-1200.webp" srcset="../assets/img/about-640.webp 640w, ../assets/img/about-1200.webp 1200w, ../assets/img/about-1800.webp 1800w" sizes="(min-width: 900px) 45vw, 100vw" alt="Rakatokba rendezett fűrészáru a raktárban" fetchpriority="high" decoding="async"></figure></div>
     </div>
   </section>
 
   <section class="section why">
     <div class="wrap">
       <h2 class="reveal">Miért az OAKLINE?</h2>
-      <ul class="pillars"><li class="reveal"><h3>Minőségre épülő beszerzés</h3><p>Csak olyan anyagot veszünk át, amelyet magunk is beépítenénk.</p></li><li class="reveal"><h3>Szakszerű feldolgozás</h3><p>Az előkészítést, a méretre vágást és a válogatást kézben tartjuk.</p></li><li class="reveal"><h3>Megbízható üzleti kapcsolat</h3><p>Egyenes kommunikáció, betartott megállapodások, állandó kapcsolattartó.</p></li><li class="reveal"><h3>Rugalmas B2B kiszolgálás</h3><p>Kisebb, vegyes tételtől a teljes kamionrakományig, egyszeri vagy rendszeres szállítással.</p></li></ul>
+      <ul class="pillars"><li class="reveal" style="--d:0s"><h3>Minőségre épülő beszerzés</h3><p>Csak olyan anyagot veszünk át, amelyet magunk is beépítenénk.</p></li><li class="reveal" style="--d:0.1s"><h3>Szakszerű feldolgozás</h3><p>Az előkészítést, a méretre vágást és a válogatást kézben tartjuk.</p></li><li class="reveal" style="--d:0.2s"><h3>Megbízható üzleti kapcsolat</h3><p>Egyenes kommunikáció, betartott megállapodások, állandó kapcsolattartó.</p></li><li class="reveal" style="--d:0.30000000000000004s"><h3>Rugalmas B2B kiszolgálás</h3><p>Kisebb, vegyes tételtől a teljes kamionrakományig, egyszeri vagy rendszeres szállítással.</p></li></ul>
     </div>
   </section>
 
@@ -74,7 +74,7 @@
 
   <section class="truck" id="kamion">
     <figure class="truck-media"><img src="../assets/img/truck-1200.webp" srcset="../assets/img/truck-640.webp 640w, ../assets/img/truck-1200.webp 1200w, ../assets/img/truck-1800.webp 1800w" sizes="(min-width: 900px) 50vw, 100vw" alt="Faanyagot szállító kamion az úton" loading="lazy" decoding="async"></figure>
-    <div class="truck-body reveal">
+    <div class="truck-body reveal reveal-right">
       <h2>Viszonteladóknak kamionos tételben is.</h2>
       <p class="lead">Fakereskedőknek és viszonteladóknak teljes kamionrakományt is teljesítünk. A rakományt fafaj, méret és minőség szerint a megrendelő igénye alapján állítjuk össze, belföldre és külföldre egyaránt.</p>
       <ul class="plain-list"><li>Teljes kamionrakomány egy fafajból vagy vegyesen</li><li>Egyszeri megrendelés vagy rendszeres, ütemezett szállítás</li><li>Rakományösszeállítás a megrendelő méretlistája szerint</li></ul>
@@ -94,17 +94,20 @@
     </nav>
     <div>
       <h2>Kapcsolat</h2>
-      <ul><li><a href="mailto:info@oakline.hu">info@oakline.hu</a></li><li><a href="../adatvedelem/">Adatkezelési tájékoztató</a></li></ul>
+      <ul><li><a href="mailto:info@oakline.hu">info@oakline.hu</a></li></ul>
     </div>
   </div>
   <div class="wrap footer-base">
     <p>© 2026 OAKLINE. Minden jog fenntartva.</p>
-    <p>Ez a weboldal nem használ követő vagy hirdetési sütiket.</p>
+    <ul class="footer-legal"><li><a href="../impresszum/">Impresszum</a></li><li><a href="../adatvedelem/">Adatkezelési tájékoztató</a></li></ul>
+    <p>Ez a weboldal nem használ sütiket, és nem követi a látogatókat.</p>
   </div>
 </footer>
-<div class="lang-offer" id="lang-offer" hidden data-offers="{&quot;fr&quot;:{&quot;t&quot;:&quot;Cette page existe aussi en français.&quot;,&quot;g&quot;:&quot;Passer au français&quot;,&quot;h&quot;:&quot;../fr/a-propos/&quot;},&quot;de&quot;:{&quot;t&quot;:&quot;Diese Seite gibt es auch auf Deutsch.&quot;,&quot;g&quot;:&quot;Auf Deutsch wechseln&quot;,&quot;h&quot;:&quot;../de/ueber-uns/&quot;},&quot;ro&quot;:{&quot;t&quot;:&quot;Această pagină este disponibilă și în română.&quot;,&quot;g&quot;:&quot;Treceți la română&quot;,&quot;h&quot;:&quot;../ro/despre-noi/&quot;}}">
-  <p></p><a class="btn btn-oak"></a><button type="button" aria-label="Bezárás">×</button>
-</div>
+<aside class="lang-offer" id="lang-offer" hidden aria-label="Nyelv" data-offers="{&quot;fr&quot;:{&quot;t&quot;:&quot;Cette page existe aussi en français.&quot;,&quot;g&quot;:&quot;Passer au français&quot;,&quot;c&quot;:&quot;Fermer&quot;,&quot;h&quot;:&quot;../fr/a-propos/&quot;},&quot;de&quot;:{&quot;t&quot;:&quot;Diese Seite gibt es auch auf Deutsch.&quot;,&quot;g&quot;:&quot;Auf Deutsch wechseln&quot;,&quot;c&quot;:&quot;Schließen&quot;,&quot;h&quot;:&quot;../de/ueber-uns/&quot;},&quot;ro&quot;:{&quot;t&quot;:&quot;Această pagină este disponibilă și în română.&quot;,&quot;g&quot;:&quot;Treceți la română&quot;,&quot;c&quot;:&quot;Închide&quot;,&quot;h&quot;:&quot;../ro/despre-noi/&quot;}}">
+  <span class="lang-offer-code" aria-hidden="true"></span>
+  <div class="lang-offer-body"><p></p><a class="text-link"></a></div>
+  <button type="button" aria-label="Bezárás"></button>
+</aside>
 <script src="../assets/js/site.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Főoldal","item":"https://juhasz2aron22-prog.github.io/oakline-web/"},{"@type":"ListItem","position":2,"name":"Rólunk","item":"https://juhasz2aron22-prog.github.io/oakline-web/rolunk/"}]}</script>
 

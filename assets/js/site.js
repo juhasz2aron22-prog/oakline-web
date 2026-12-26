@@ -105,13 +105,22 @@
     const offers = JSON.parse(offer.dataset.offers);
     const want = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase())[0];
     if (offers[want] && !sessionStorage.getItem('oakline-lang')) {
+      offer.querySelector('.lang-offer-code').textContent = want.toUpperCase();
       offer.querySelector('p').textContent = offers[want].t;
       const go = offer.querySelector('a');
       go.textContent = offers[want].g; go.href = offers[want].h; go.lang = want;
+      const close = offer.querySelector('button');
+      close.setAttribute('aria-label', offers[want].c);
       offer.lang = want;
       offer.hidden = false;
-      const dismiss = () => { offer.hidden = true; sessionStorage.setItem('oakline-lang', '1'); };
-      offer.querySelector('button').addEventListener('click', dismiss);
+      // kis késleltetéssel úszik be, hogy ne az oldal betöltésével egyszerre villanjon fel
+      setTimeout(() => offer.classList.add('is-in'), 700);
+      const dismiss = () => {
+        sessionStorage.setItem('oakline-lang', '1');
+        offer.classList.remove('is-in');
+        setTimeout(() => { offer.hidden = true; }, 450);
+      };
+      close.addEventListener('click', dismiss);
       go.addEventListener('click', () => sessionStorage.setItem('oakline-lang', '1'));
       document.querySelectorAll('.langs a').forEach((a) => a.addEventListener('click', () => sessionStorage.setItem('oakline-lang', '1')));
     }

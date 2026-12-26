@@ -1,0 +1,228 @@
+{
+  "common": {
+    "draft": "Projet. Les passages surlignés en jaune seront complétés par les données de la société ; les phrases portant la mention « à confirmer » doivent être approuvées par la société. Une relecture juridique est recommandée avant la finalisation.",
+    "placeholder": "[à compléter]",
+    "confirm": "[à confirmer]",
+    "toc": "Sommaire",
+    "effective": "En vigueur depuis le",
+    "prevails": "Traduction ; en cas de divergence, la version hongroise fait foi."
+  },
+  "imprint": {
+    "slug": "mentions-legales",
+    "title": "Mentions légales",
+    "metaDescription": "Informations sur l’exploitant et l’hébergeur du site web OAKLINE, ainsi que mentions juridiques relatives à l’utilisation du site.",
+    "lead": "Informations relatives à l’exploitant du site web, conformément à l’article 4 de la loi hongroise n° CVIII de 2001 sur les services de commerce électronique.",
+    "sections": [
+      {
+        "id": "operator",
+        "title": "Exploitant du site web",
+        "body": [
+          {
+            "rows": [
+              ["Dénomination sociale", "{company}"],
+              ["Siège social", "{seat}"],
+              ["Numéro d’immatriculation au registre du commerce", "{regno}"],
+              ["Tribunal d’immatriculation", "{court}"],
+              ["Numéro fiscal", "{tax}"],
+              ["Numéro de TVA intracommunautaire", "{euvat}", "euvat"],
+              ["Représentant légal", "{rep}", "rep"],
+              ["E-mail", "{contactEmail}"],
+              ["Téléphone", "{phone}", "phone"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "Hébergeur",
+        "body": [
+          {
+            "rows": [
+              ["Nom", "{host}"],
+              ["Siège social", "{hostAddr}"],
+              ["E-mail", "{hostEmail}"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Informations publiées sur le site",
+        "body": [
+          "Le site a pour but de présenter notre gamme de produits et de faciliter les demandes de devis. Les informations qui y figurent – description des essences, dimensions, indications relatives à la disponibilité des pièces uniques et prix éventuellement indiqués – sont fournies à titre indicatif et ne constituent pas une offre ferme.",
+          "Aucun contrat n’est conclu par l’intermédiaire du site. En réponse à votre demande de devis, nous établissons une offre individuelle qui précise l’essence, les dimensions, la qualité, la quantité, le prix ainsi que les conditions et le délai de livraison. Entre les parties, c’est le contenu de l’offre acceptée ou, le cas échéant, du contrat conclu qui fait foi.{confirm}",
+          "Le bois est un matériau naturel : sa couleur, son veinage et sa structure varient d’une pièce à l’autre. Les images des sciages proposés en série sont donc des images d’illustration. Les photos des pièces uniques montrent la pièce même qui est proposée à la vente ; selon l’écran, le rendu des couleurs peut différer de la réalité.",
+          "Nous mettons régulièrement à jour la disponibilité des pièces uniques. Il peut toutefois arriver qu’une pièce soit déjà réservée ou vendue au moment de votre demande – nous vous en informons dans notre réponse.",
+          "Nous veillons à ce que les informations du site soient exactes et à jour. Si vous constatez néanmoins une erreur, merci de nous la signaler à l’adresse {contactEmail}."
+        ]
+      },
+      {
+        "id": "copyright",
+        "title": "Droits d’auteur",
+        "body": [
+          "Le contenu du site – textes, images, éléments graphiques et structure des pages – est protégé par le droit d’auteur (loi hongroise n° LXXVI de 1999 sur le droit d’auteur). Toute copie, reprise ou diffusion à des fins commerciales requiert l’autorisation écrite préalable de l’exploitant. La création de liens vers le site est libre."
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "Protection des données",
+        "body": [
+          "Notre {privacyLink} fournit des informations détaillées sur le traitement des données à caractère personnel. Le site n’utilise aucun cookie et ne suit pas ses visiteurs.{confirm}"
+        ]
+      },
+      {
+        "id": "law",
+        "title": "Droit applicable et langue",
+        "body": [
+          "L’utilisation du site est régie par le droit hongrois.",
+          "Le site est disponible en hongrois, en français, en allemand et en roumain. Les versions en langue étrangère des textes juridiques sont des traductions ; en cas de divergence, le texte hongrois fait foi."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "slug": "confidentialite",
+    "title": "Politique de confidentialité",
+    "metaDescription": "Comment OAKLINE traite les données communiquées dans les demandes de devis : à quelles fins, sur quelle base juridique, pendant combien de temps, et quels sont vos droits.",
+    "lead": "La présente politique de confidentialité explique comment OAKLINE traite les données à caractère personnel que vous communiquez lorsque vous utilisez le site web et lorsque vous demandez un devis. Elle se fonde sur le règlement général sur la protection des données (RGPD, règlement (UE) 2016/679) de l’Union européenne.",
+    "summary": {
+      "title": "En bref",
+      "items": [
+        "Nous ne traitons que les données que vous indiquez dans votre demande de devis, ainsi que les données de journalisation techniquement nécessaires à l’affichage du site (par exemple l’adresse IP).",
+        "Nous utilisons ces données pour établir notre devis et pour échanger avec vous au sujet de votre demande. Nous n’envoyons pas de lettre d’information et nous ne vendons pas les données.",
+        "Le site n’utilise aucun cookie, ne comporte pas de mesure d’audience et n’exécute aucun code de prestataire externe.",
+        "Vous pouvez à tout moment demander une copie, la rectification ou l’effacement de vos données à l’adresse {email}."
+      ]
+    },
+    "toc": true,
+    "sections": [
+      {
+        "id": "controller",
+        "title": "Responsable du traitement",
+        "body": [
+          {
+            "rows": [
+              ["Dénomination sociale", "{company}"],
+              ["Siège social", "{seat}"],
+              ["Numéro d’immatriculation au registre du commerce", "{regno}"],
+              ["Numéro fiscal", "{tax}"],
+              ["E-mail", "{email}"],
+              ["Téléphone", "{phone}", "phone"]
+            ]
+          },
+          "Pour toute question relative au traitement des données, vous pouvez nous joindre à l’adresse e-mail ci-dessus. Nous ne sommes pas tenus de désigner un délégué à la protection des données et n’en avons donc pas désigné.{confirm}"
+        ]
+      },
+      {
+        "id": "processing",
+        "title": "Quelles données nous traitons, dans quel but et pendant combien de temps",
+        "body": [
+          { "h": "Demande de devis et correspondance" },
+          {
+            "rows": [
+              ["Données traitées", "nom de la société, nom de l’interlocuteur, adresse e-mail, pays, numéro de téléphone (si vous l’indiquez), ainsi que le contenu de la demande de devis : produit recherché, dimensions, quantité, articles de la liste de débit et texte du message"],
+              ["Finalité", "établissement et envoi du devis, réponse à votre demande, rappel téléphonique si vous le souhaitez"],
+              ["Base juridique", "Si vous demandez un devis en votre nom propre (en tant que particulier ou entrepreneur individuel) : mesures précontractuelles prises à votre demande – article 6, paragraphe 1, point b), du RGPD. Si vous nous écrivez pour le compte d’une société, en tant qu’interlocuteur : notre intérêt légitime à répondre à une demande commerciale et à entretenir la relation avec votre société – article 6, paragraphe 1, point f), du RGPD."],
+              ["Durée de conservation", "Si la demande n’aboutit pas à une commande, nous effaçons les données {months} mois après le dernier échange de messages.{confirm} Si elle aboutit à une commande, nous procédons comme indiqué au point suivant."]
+            ]
+          },
+          "Sans les données marquées d’un astérisque, nous ne pouvons pas établir de devis ; la communication des autres données est facultative. Si vous indiquez les données d’une autre personne – par exemple le nom et les coordonnées d’un collègue –, merci de l’en informer.",
+          { "when": "mailto", "p": "Le formulaire de demande de devis ouvre votre propre logiciel de messagerie, avec le texte de la demande que vous avez remplie. Les données ne nous parviennent qu’au moment où vous envoyez le message ; jusque-là, le site ne transmet rien." },
+          { "when": "form", "p": "Les données du formulaire de demande de devis sont acheminées vers notre boîte de messagerie par un prestataire de transmission de formulaires ; vous trouverez les coordonnées de ce prestataire dans la partie consacrée aux destinataires des données." },
+          { "h": "Commande, exécution et facturation" },
+          {
+            "rows": [
+              ["Données traitées", "nom et coordonnées du client et de l’interlocuteur, adresses de livraison et de facturation, données relatives à la commande et à son exécution, données figurant sur la facture"],
+              ["Finalité", "conclusion et exécution du contrat, organisation de la livraison, facturation, traitement des réclamations éventuelles"],
+              ["Base juridique", "Exécution du contrat – article 6, paragraphe 1, point b), du RGPD ; pour les données de l’interlocuteur agissant pour le compte d’une société, notre intérêt légitime à l’exécution du contrat – point f). Pour la conservation des factures et des autres pièces comptables : obligation légale – point c), en vertu de l’article 169 de la loi hongroise n° C de 2000 sur la comptabilité."],
+              ["Durée de conservation", "Nous conservons les factures et les pièces comptables pendant 8 ans, conformément à la loi. Nous conservons la correspondance relative au contrat pendant 5 ans à compter de son exécution, soit jusqu’à l’expiration du délai général de prescription, afin de pouvoir prouver le contenu de l’accord en cas de litige.{confirm}"]
+            ]
+          },
+          { "h": "Visite du site" },
+          {
+            "rows": [
+              ["Données traitées", "adresse IP du visiteur, date et heure de la visite, adresse de la page demandée, type de navigateur et de système d’exploitation (journal du serveur)"],
+              ["Finalité", "exploitation sécurisée du site, détection des erreurs et des abus"],
+              ["Base juridique", "notre intérêt légitime au fonctionnement sécurisé du site – article 6, paragraphe 1, point f), du RGPD"],
+              ["Durée de conservation", "selon les règles de journalisation de l’hébergeur, pendant {logDays} jours au maximum"]
+            ]
+          },
+          "Nous ne recoupons pas les données de journal avec d’autres données et nous ne les utilisons pas pour identifier les visiteurs. Le site est accessible par une connexion chiffrée (HTTPS). Il ne contient aucun code de mesure d’audience, de publicité ou de réseaux sociaux ; les polices de caractères et les images sont chargées depuis notre propre hébergement."
+        ]
+      },
+      {
+        "id": "recipients",
+        "title": "Qui a accès aux données",
+        "body": [
+          "Chez OAKLINE, seuls ont accès aux données les collaborateurs qui en ont besoin pour établir un devis ou exécuter une commande. Nous ne vendons pas les données et ne les communiquons à personne à des fins de marketing.",
+          "Pour notre activité, nous faisons appel aux prestataires suivants. Ils traitent les données pour notre compte et uniquement selon nos instructions (sous-traitants) :",
+          [
+            "hébergeur – mise à disposition du site web : {hostFull} ;",
+            "prestataire de messagerie – exploitation de notre boîte de messagerie électronique : {mail} ;",
+            { "when": "form", "t": "prestataire de transmission de formulaires – acheminement des données du formulaire de demande de devis vers notre boîte de messagerie : {formProc}." }
+          ],
+          "En cas de commande, nous communiquons les données nécessaires à son exécution – le nom et le numéro de téléphone de la personne chargée de réceptionner la marchandise ainsi que l’adresse de livraison – au transporteur chargé de la livraison, et les données des factures au prestataire qui tient notre comptabilité.{confirm} Nous ne communiquons des données à une autorité ou à un tribunal que sur le fondement d’une obligation légale.",
+          "Nous ne transférons pas les données en dehors de l’Espace économique européen.{confirm} Si cela devait changer du fait de l’un de nos prestataires, le transfert ne pourrait avoir lieu que moyennant les garanties prévues au chapitre V du RGPD – décision d’adéquation ou clauses types de protection des données adoptées par la Commission européenne – et nous modifierions la présente politique en conséquence."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Cookies et données stockées dans le navigateur",
+        "body": [
+          "Le site n’utilise pas de cookies (témoins de connexion) – ni de suivi, ni statistiques, ni publicitaires –, c’est pourquoi nous n’affichons pas non plus de bandeau de gestion des cookies.{confirm}",
+          "Votre navigateur enregistre deux informations sur votre propre appareil, car la fonctionnalité que vous utilisez ne peut pas fonctionner sans elles :",
+          [
+            { "when": "mailto", "t": "les articles de votre liste de débit (dans le stockage local du navigateur, sous le nom « oakline-list »), afin qu’ils soient conservés lorsque vous changez de page et lors de votre prochaine visite. La liste reste sur votre appareil tant que vous ne la videz pas ; elle ne nous parvient que lorsque vous l’envoyez avec votre demande de devis ;" },
+            { "when": "form", "t": "les articles de votre liste de débit (dans le stockage local du navigateur, sous le nom « oakline-list »), afin qu’ils soient conservés lorsque vous changez de page et lors de votre prochaine visite. La liste reste sur votre appareil tant que vous ne la videz pas ou que la demande de devis n’a pas été envoyée avec succès ; elle ne nous parvient qu’avec la demande de devis ;" },
+            "l’indication que vous avez fermé le message de suggestion de langue ou changé de langue (dans le stockage de session du navigateur, sous le nom « oakline-lang »), afin que ce message ne s’affiche plus. Cette indication est effacée à la fermeture de l’onglet."
+          ],
+          "Nous n’avons pas accès à ces informations, et elles ne permettent pas de vous suivre. Comme elles sont strictement nécessaires à la fonctionnalité que vous avez demandée, leur stockage ne requiert pas de consentement distinct, conformément à l’article 5, paragraphe 3, de la directive « vie privée et communications électroniques » (directive 2002/58/CE)."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Vos droits",
+        "body": [
+          "En vertu du RGPD, vous pouvez :",
+          [
+            "obtenir des informations sur les données vous concernant que nous traitons, ainsi qu’une copie de celles-ci (droit d’accès, article 15) ;",
+            "demander la rectification des données inexactes (article 16) ;",
+            "demander l’effacement de vos données lorsque leur traitement n’est plus nécessaire ou qu’il est dépourvu de base juridique (article 17) ;",
+            "demander la limitation du traitement, par exemple le temps qu’un point litigieux soit clarifié (article 18) ;",
+            "vous opposer au traitement fondé sur l’intérêt légitime (article 21) ; dans ce cas, nous ne continuons à traiter les données que si des motifs légitimes et impérieux le justifient ;",
+            "demander à recevoir, dans un format lisible par machine, vos données traitées par voie électronique sur le fondement d’un contrat, ou demander que nous les transmettions à un autre responsable du traitement (droit à la portabilité des données, article 20)."
+          ],
+          "Vous pouvez nous adresser votre demande à l’adresse {email}. Nous y répondons dans les meilleurs délais et au plus tard dans un délai d’un mois à compter de sa réception. En cas de demandes complexes ou nombreuses, nous pouvons prolonger ce délai de deux mois au maximum ; nous vous en informons au cours du premier mois. Nous donnons suite à votre demande gratuitement.",
+          "Si nous avons des doutes quant à l’identité du demandeur, nous pouvons demander les informations supplémentaires nécessaires à son identification.",
+          "Nous ne recourons ni à la prise de décision automatisée ni au profilage."
+        ]
+      },
+      {
+        "id": "remedies",
+        "title": "Réclamation et voies de recours",
+        "body": [
+          "Si vous estimez que nous ne traitons pas vos données correctement, nous vous invitons à nous contacter d’abord – nous nous efforçons de régler la question rapidement.",
+          "Vous pouvez introduire une réclamation auprès de l’autorité de contrôle. En Hongrie, il s’agit de la Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH, autorité hongroise de protection des données et de la liberté d’information) :",
+          {
+            "rows": [
+              ["Adresse", "1055 Budapest, Falk Miksa utca 9–11."],
+              ["Adresse postale", "1363 Budapest, Pf. 9."],
+              ["Téléphone", "+36 1 391 1400"],
+              ["E-mail", "ugyfelszolgalat@naih.hu"],
+              ["Site web", "www.naih.hu"]
+            ]
+          },
+          "Si vous résidez ou travaillez dans un autre État membre de l’Union européenne, vous pouvez également vous adresser à l’autorité de protection des données du lieu de votre résidence habituelle ou de votre lieu de travail – par exemple, en France, la CNIL (www.cnil.fr).",
+          "En cas de violation de vos droits, vous pouvez également saisir la justice. L’action peut être intentée, à votre choix, devant les juridictions hongroises ou devant les juridictions de l’État membre dans lequel vous avez votre résidence habituelle."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Modification de la présente politique",
+        "body": [
+          "Nous modifions la présente politique lorsque nos traitements de données ou la législation évoluent. La version en vigueur est toujours disponible sur cette page."
+        ]
+      }
+    ]
+  }
+}

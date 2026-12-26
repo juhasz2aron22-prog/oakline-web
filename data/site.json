@@ -52,6 +52,34 @@
       "applications": "mat-applications"
     }
   },
+  "legal": {
+    "final": false,
+    "effective": "",
+    "companyName": "",
+    "seat": "",
+    "registryNumber": "",
+    "registryCourt": "",
+    "taxNumber": "",
+    "euVatNumber": "",
+    "representative": "",
+    "privacyEmail": "",
+    "inquiryRetentionMonths": 12,
+    "hosting": {
+      "name": "",
+      "address": "",
+      "email": "",
+      "logDays": ""
+    },
+    "mailProvider": {
+      "name": "",
+      "address": ""
+    },
+    "formProcessor": {
+      "name": "",
+      "address": ""
+    }
+  },
+  "_legalHelp": "legal: az Impresszum és az Adatkezelési tájékoztató cégadatai (a szövegek a legal/<nyelv>.json fájlokban vannak). companyName: teljes cégnév a cégformával. seat: székhely. registryNumber: cégjegyzékszám (egyéni vállalkozónál nyilvántartási szám). registryCourt: a nyilvántartó cégbíróság (egyéni vállalkozónál üres). taxNumber: adószám. euVatNumber: közösségi adószám (HU…). representative: a cég képviselője. privacyEmail: csak akkor, ha adatkezelési ügyekre külön cím van. inquiryRetentionMonths: hány hónapig őrizzük a megrendeléssé nem vált ajánlatkéréseket. hosting: a tárhelyszolgáltató neve, székhelye, e-mail-címe és az, hogy hány napig őrzi a szervernaplót. mailProvider: a levelezést üzemeltető szolgáltató. formProcessor: az űrlapot továbbító szolgáltató (csak ha a formEndpoint ki van töltve). effective: a hatálybalépés napja ÉÉÉÉ-HH-NN formában. final: true-ra állítva eltűnik a „Tervezet” jelzés és a „megerősítendő” megjegyzések – csak a cégadatok kitöltése és jogi átnézés után.",
   "contacts": [],
   "_contactsHelp": "contacts: névvel vállalt kapcsolattartók a Kapcsolat oldalon. Egy elem: { \"name\": \"…\", \"role\": { \"hu\": \"…\", \"fr\": \"…\", \"de\": \"…\", \"ro\": \"…\" }, \"languages\": \"HU, DE\", \"phone\": \"+36 …\", \"email\": \"…\", \"photo\": \"fájlnév az src/assets/img mappában\" }. Üres listával a rész nem jelenik meg."
 }

@@ -1,0 +1,228 @@
+{
+  "common": {
+    "draft": "Tervezet. A sárgával jelölt helyekre a cég adatai kerülnek; a „megerősítendő” jelzésű mondatokat a cégnek kell jóváhagynia. Véglegesítés előtt jogi átnézés javasolt.",
+    "placeholder": "[kitöltendő]",
+    "confirm": "[megerősítendő]",
+    "toc": "Tartalom",
+    "effective": "Hatályos:",
+    "prevails": ""
+  },
+  "imprint": {
+    "slug": "impresszum",
+    "title": "Impresszum",
+    "metaDescription": "Az OAKLINE weboldal üzemeltetőjének és tárhelyszolgáltatójának adatai, valamint a weboldal használatára vonatkozó jogi tudnivalók.",
+    "lead": "A weboldal üzemeltetőjének adatai az elektronikus kereskedelmi szolgáltatásokról szóló 2001. évi CVIII. törvény 4. §-a szerint.",
+    "sections": [
+      {
+        "id": "operator",
+        "title": "A weboldal üzemeltetője",
+        "body": [
+          {
+            "rows": [
+              ["Cégnév", "{company}"],
+              ["Székhely", "{seat}"],
+              ["Cégjegyzékszám", "{regno}"],
+              ["Nyilvántartó cégbíróság", "{court}"],
+              ["Adószám", "{tax}"],
+              ["Közösségi adószám", "{euvat}", "euvat"],
+              ["Képviselő", "{rep}", "rep"],
+              ["E-mail", "{contactEmail}"],
+              ["Telefon", "{phone}", "phone"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "Tárhelyszolgáltató",
+        "body": [
+          {
+            "rows": [
+              ["Név", "{host}"],
+              ["Székhely", "{hostAddr}"],
+              ["E-mail", "{hostEmail}"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "title": "A weboldalon közölt adatok",
+        "body": [
+          "A weboldal célja, hogy bemutassa a kínálatunkat és megkönnyítse az ajánlatkérést. Az itt közölt adatok – a fafajok leírása, a méretek, az egyedi darabok elérhetőségére vonatkozó jelzések és az esetleg feltüntetett árak – tájékoztató jellegűek, nem minősülnek kötelező érvényű ajánlatnak.",
+          "Szerződés nem a weboldalon keresztül jön létre. Az ajánlatkérésre egyedi ajánlatot adunk, amely rögzíti a fafajt, a méretet, a minőséget, a mennyiséget, az árat, valamint a szállítás feltételeit és határidejét. A felek között az elfogadott ajánlat, illetve a megkötött szerződés tartalma az irányadó.{confirm}",
+          "A fa természetes anyag: színe, rajzolata és szerkezete darabonként eltér. A sorozatban kínált fűrészáru képei ezért szemléltető képek. Az egyedi darabok fotói magát az eladásra kínált darabot mutatják; a színek megjelenése a képernyőtől függően eltérhet a valóságtól.",
+          "Az egyedi darabok elérhetőségét rendszeresen frissítjük. Előfordulhat azonban, hogy egy darab az Ön megkeresésekor már foglalt vagy elkelt – erről a válaszunkban tájékoztatjuk.",
+          "Arra törekszünk, hogy a weboldal adatai pontosak és naprakészek legyenek. Ha mégis hibát talál, kérjük, jelezze az {contactEmail} címen."
+        ]
+      },
+      {
+        "id": "copyright",
+        "title": "Szerzői jogok",
+        "body": [
+          "A weboldal tartalma – a szövegek, a képek, a grafikai elemek és az oldal felépítése – szerzői jogi védelem alatt áll (a szerzői jogról szóló 1999. évi LXXVI. törvény). Üzleti célú másolásához, átvételéhez vagy terjesztéséhez az üzemeltető előzetes írásbeli engedélye szükséges. A weboldalra mutató hivatkozás elhelyezése szabad."
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "Adatvédelem",
+        "body": [
+          "A személyes adatok kezeléséről részletesen az {privacyLink} szól. A weboldal nem használ sütiket, és nem követi a látogatókat.{confirm}"
+        ]
+      },
+      {
+        "id": "law",
+        "title": "Irányadó jog és nyelv",
+        "body": [
+          "A weboldal használatára a magyar jog irányadó.",
+          "A weboldal magyar, francia, német és román nyelven érhető el. A jogi szövegek idegen nyelvű változatai fordítások; eltérés esetén a magyar nyelvű szöveg az irányadó."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "slug": "adatvedelem",
+    "title": "Adatkezelési tájékoztató",
+    "metaDescription": "Hogyan kezeli az OAKLINE az ajánlatkérésekben megadott adatokat: milyen célból, milyen jogalapon, meddig, és milyen jogai vannak Önnek.",
+    "lead": "Ez a tájékoztató azt mutatja be, hogyan kezeli az OAKLINE azokat a személyes adatokat, amelyeket Ön a weboldal használata és az ajánlatkérés során megad. Alapja az Európai Unió általános adatvédelmi rendelete (GDPR, az (EU) 2016/679 rendelet).",
+    "summary": {
+      "title": "Röviden",
+      "items": [
+        "Csak azokat az adatokat kezeljük, amelyeket Ön az ajánlatkérésben megad, továbbá a weboldal kiszolgálásához technikailag szükséges naplóadatokat (például az IP-címet).",
+        "Az adatokat ajánlatadásra és a megkeresésével kapcsolatos kapcsolattartásra használjuk. Hírlevelet nem küldünk, az adatokat nem adjuk el.",
+        "A weboldal nem használ sütiket, nincs rajta látogatottságmérés, és külső szolgáltató kódja sem fut rajta.",
+        "Bármikor kérheti adatai másolatát, javítását vagy törlését az {email} címen."
+      ]
+    },
+    "toc": true,
+    "sections": [
+      {
+        "id": "controller",
+        "title": "Az adatkezelő",
+        "body": [
+          {
+            "rows": [
+              ["Cégnév", "{company}"],
+              ["Székhely", "{seat}"],
+              ["Cégjegyzékszám", "{regno}"],
+              ["Adószám", "{tax}"],
+              ["E-mail", "{email}"],
+              ["Telefon", "{phone}", "phone"]
+            ]
+          },
+          "Adatkezelési kérdésekben a fenti e-mail-címen érhet el minket. Adatvédelmi tisztviselő kijelölésére nem vagyunk kötelesek, ezért ilyet nem jelöltünk ki.{confirm}"
+        ]
+      },
+      {
+        "id": "processing",
+        "title": "Milyen adatokat kezelünk, mire és meddig",
+        "body": [
+          { "h": "Ajánlatkérés és kapcsolattartás" },
+          {
+            "rows": [
+              ["Kezelt adatok", "cégnév, a kapcsolattartó neve, e-mail-cím, ország, telefonszám (ha megadja), továbbá az ajánlatkérés tartalma: a keresett termék, a méretek, a mennyiség, a méretlista tételei és az üzenet szövege"],
+              ["Cél", "az ajánlat elkészítése és megküldése, a megkeresés megválaszolása, kérésre visszahívás"],
+              ["Jogalap", "Ha Ön a saját nevében kér ajánlatot (magánszemélyként vagy egyéni vállalkozóként): a szerződés megkötését megelőzően az Ön kérésére megtett lépések – GDPR 6. cikk (1) bekezdés b) pont. Ha egy cég kapcsolattartójaként ír nekünk: jogos érdekünk, hogy az üzleti megkeresésre válaszoljunk és a cégével kapcsolatot tartsunk – GDPR 6. cikk (1) bekezdés f) pont."],
+              ["Megőrzés", "Ha a megkeresésből nem lesz megrendelés, az adatokat az utolsó üzenetváltástól számított {months} hónap elteltével töröljük.{confirm} Ha megrendelés lesz belőle, a következő pont szerint járunk el."]
+            ]
+          },
+          "A csillaggal jelölt adatok nélkül nem tudunk ajánlatot adni; a többi adat megadása önkéntes. Ha más személy adatait adja meg – például egy kollégája nevét és elérhetőségét –, kérjük, tájékoztassa őt erről.",
+          { "when": "mailto", "p": "Az ajánlatkérő űrlap az Ön saját levelezőprogramját nyitja meg a kitöltött ajánlatkérés szövegével. Az adatok akkor jutnak el hozzánk, amikor Ön a levelet elküldi; addig a weboldal semmit nem továbbít." },
+          { "when": "form", "p": "Az ajánlatkérő űrlap adatait űrlaptovábbító szolgáltató juttatja el a postafiókunkba; a szolgáltató adatait a címzetteknél találja." },
+          { "h": "Megrendelés, teljesítés és számlázás" },
+          {
+            "rows": [
+              ["Kezelt adatok", "a megrendelő és a kapcsolattartó neve és elérhetősége, a szállítási és a számlázási cím, a megrendelés és a teljesítés adatai, a számla adatai"],
+              ["Cél", "a szerződés megkötése és teljesítése, a szállítás megszervezése, a számlázás, az esetleges igények kezelése"],
+              ["Jogalap", "A szerződés teljesítése – GDPR 6. cikk (1) bekezdés b) pont; céges kapcsolattartó adatainál jogos érdekünk a szerződés teljesítéséhez – f) pont. A számlák és más számviteli bizonylatok megőrzésénél jogi kötelezettség – c) pont, a számvitelről szóló 2000. évi C. törvény 169. §-a alapján."],
+              ["Megőrzés", "A számlákat és a számviteli bizonylatokat a törvény szerint 8 évig őrizzük meg. A szerződéssel kapcsolatos levelezést a teljesítéstől számított 5 évig tároljuk, az általános elévülési idő végéig, hogy egy esetleges jogvitában igazolni tudjuk a megállapodás tartalmát.{confirm}"]
+            ]
+          },
+          { "h": "A weboldal látogatása" },
+          {
+            "rows": [
+              ["Kezelt adatok", "a látogató IP-címe, a látogatás időpontja, a lekért oldal címe, a böngésző és az operációs rendszer típusa (szervernapló)"],
+              ["Cél", "a weboldal biztonságos üzemeltetése, a hibák és a visszaélések felderítése"],
+              ["Jogalap", "jogos érdekünk a weboldal biztonságos működéséhez – GDPR 6. cikk (1) bekezdés f) pont"],
+              ["Megőrzés", "a tárhelyszolgáltató naplózási rendje szerint, legfeljebb {logDays} napig"]
+            ]
+          },
+          "A naplóadatokat nem kapcsoljuk össze más adattal, és nem használjuk a látogatók azonosítására. A weboldal titkosított (HTTPS) kapcsolaton érhető el. Nincs rajta látogatottságmérő, hirdetési vagy közösségimédia-kód; a betűtípusokat és a képeket a saját tárhelyünkről töltjük be."
+        ]
+      },
+      {
+        "id": "recipients",
+        "title": "Kik férnek hozzá az adatokhoz",
+        "body": [
+          "Az adatokhoz az OAKLINE-nál csak azok a munkatársak férnek hozzá, akiknek az ajánlatadáshoz vagy a megrendelés teljesítéséhez szükségük van rájuk. Az adatokat nem adjuk el, és marketingcélra senkinek nem adjuk át.",
+          "Munkánkhoz a következő szolgáltatókat vesszük igénybe. Ők az adatokat a megbízásunkból, kizárólag az utasításaink szerint kezelik (adatfeldolgozók):",
+          [
+            "tárhelyszolgáltató – a weboldal kiszolgálása: {hostFull};",
+            "levelezési szolgáltató – az e-mail-postafiókunk üzemeltetése: {mail};",
+            { "when": "form", "t": "űrlaptovábbító szolgáltató – az ajánlatkérő űrlap adatainak eljuttatása a postafiókunkba: {formProc}." }
+          ],
+          "Megrendelés esetén a teljesítéshez szükséges adatokat – az átvevő nevét, telefonszámát és a szállítási címet – átadjuk a szállítást végző fuvarozónak, a számlák adatait pedig a könyvelésünket végző szolgáltatónak.{confirm} Hatóságnak vagy bíróságnak csak jogszabályi kötelezettség alapján adunk át adatot.",
+          "Az adatokat nem továbbítjuk az Európai Gazdasági Térségen kívülre.{confirm} Ha ez valamely szolgáltatónk miatt megváltozna, az adattovábbításra csak a GDPR V. fejezete szerinti garanciák – megfelelőségi határozat vagy az Európai Bizottság által elfogadott általános adatvédelmi kikötések – mellett kerülhet sor, és a tájékoztatót ennek megfelelően módosítjuk."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Sütik és a böngészőben tárolt adatok",
+        "body": [
+          "A weboldal nem használ sütiket (cookie-kat) – sem követő, sem statisztikai, sem hirdetési célút –, ezért sütikezelő ablakot sem jelenítünk meg.{confirm}",
+          "Két adatot az Ön böngészője tárol a saját eszközén, mert ezek nélkül az Ön által használt funkció nem működne:",
+          [
+            { "when": "mailto", "t": "a méretlista tételeit (a böngésző helyi tárolójában, „oakline-list” néven), hogy oldalváltáskor és a következő látogatáskor is megmaradjanak. A lista az Ön eszközén marad, amíg ki nem üríti; hozzánk csak akkor jut el, amikor az ajánlatkéréssel együtt elküldi;" },
+            { "when": "form", "t": "a méretlista tételeit (a böngésző helyi tárolójában, „oakline-list” néven), hogy oldalváltáskor és a következő látogatáskor is megmaradjanak. A lista az Ön eszközén marad, amíg ki nem üríti vagy az ajánlatkérést sikeresen el nem küldi; hozzánk csak az ajánlatkéréssel együtt jut el;" },
+            "azt a jelzést, hogy a nyelvajánló értesítést bezárta vagy nyelvet váltott (a böngésző munkamenet-tárolójában, „oakline-lang” néven), hogy az értesítés ne jelenjen meg újra. Ez a böngészőlap bezárásakor törlődik."
+          ],
+          "Ezekhez az adatokhoz mi nem férünk hozzá, és nem alkalmasak az Ön követésére. Mivel az Ön által kért funkció működéséhez feltétlenül szükségesek, tárolásukhoz az elektronikus hírközlési adatvédelmi irányelv (2002/58/EK irányelv) 5. cikk (3) bekezdése értelmében nem kell külön hozzájárulás."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Az Ön jogai",
+        "body": [
+          "A GDPR alapján Ön:",
+          [
+            "tájékoztatást és másolatot kérhet arról, hogy milyen adatait kezeljük (hozzáférés, 15. cikk);",
+            "kérheti a pontatlan adatok helyesbítését (16. cikk);",
+            "kérheti adatai törlését, ha kezelésükre már nincs szükség, vagy nincs jogalapja (17. cikk);",
+            "kérheti az adatkezelés korlátozását, például amíg egy vitás kérdés tisztázódik (18. cikk);",
+            "tiltakozhat a jogos érdeken alapuló adatkezelés ellen (21. cikk); ilyenkor az adatot csak akkor kezeljük tovább, ha ezt kényszerítő erejű jogos ok indokolja;",
+            "kérheti, hogy a szerződés alapján, elektronikusan kezelt adatait géppel olvasható formátumban megkapja, vagy azokat más adatkezelőnek továbbítsuk (adathordozhatóság, 20. cikk)."
+          ],
+          "Kérését az {email} címen jelezheti. Indokolatlan késedelem nélkül, legkésőbb a kérés beérkezésétől számított egy hónapon belül válaszolunk. Ezt a határidőt összetett vagy nagyszámú kérés esetén legfeljebb két hónappal meghosszabbíthatjuk; erről az első hónapon belül értesítjük. A kérés teljesítése díjmentes.",
+          "Ha kétségünk támad a kérelmező személyazonosságát illetően, az azonosításhoz szükséges további információt kérhetünk.",
+          "Automatizált döntéshozatalt és profilalkotást nem alkalmazunk."
+        ]
+      },
+      {
+        "id": "remedies",
+        "title": "Panasz és jogorvoslat",
+        "body": [
+          "Ha úgy látja, hogy az adatait nem megfelelően kezeljük, kérjük, először minket keressen meg – igyekszünk a kérdést gyorsan rendezni.",
+          "Panaszt tehet a felügyeleti hatóságnál. Magyarországon ez a Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH):",
+          {
+            "rows": [
+              ["Cím", "1055 Budapest, Falk Miksa utca 9–11."],
+              ["Postacím", "1363 Budapest, Pf. 9."],
+              ["Telefon", "+36 1 391 1400"],
+              ["E-mail", "ugyfelszolgalat@naih.hu"],
+              ["Weboldal", "www.naih.hu"]
+            ]
+          },
+          "Ha Ön az Európai Unió más tagállamában él vagy dolgozik, a szokásos tartózkodási helye vagy a munkahelye szerinti adatvédelmi hatósághoz is fordulhat.",
+          "Jogai megsértése esetén bírósághoz is fordulhat. A pert – választása szerint – a lakóhelye vagy a tartózkodási helye szerinti törvényszék előtt is megindíthatja."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "A tájékoztató módosítása",
+        "body": [
+          "A tájékoztatót módosítjuk, ha az adatkezelésünk vagy a jogszabályok változnak. A mindenkor hatályos változat ezen az oldalon érhető el."
+        ]
+      }
+    ]
+  }
+}

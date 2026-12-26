@@ -1,0 +1,228 @@
+{
+  "common": {
+    "draft": "Entwurf. An den gelb markierten Stellen werden die Angaben des Unternehmens eingesetzt; die mit „zu bestätigen“ gekennzeichneten Sätze müssen vom Unternehmen freigegeben werden. Vor der endgültigen Fassung wird eine rechtliche Prüfung empfohlen.",
+    "placeholder": "[bitte ergänzen]",
+    "confirm": "[zu bestätigen]",
+    "toc": "Inhalt",
+    "effective": "Stand:",
+    "prevails": "Übersetzung; bei Abweichungen ist die ungarische Fassung maßgeblich."
+  },
+  "imprint": {
+    "slug": "impressum",
+    "title": "Impressum",
+    "metaDescription": "Angaben zum Betreiber und zum Hosting-Anbieter der OAKLINE-Website sowie rechtliche Hinweise zur Nutzung der Website.",
+    "lead": "Angaben zum Betreiber der Website gemäß § 4 des ungarischen Gesetzes Nr. CVIII von 2001 über Dienste des elektronischen Geschäftsverkehrs.",
+    "sections": [
+      {
+        "id": "operator",
+        "title": "Betreiber der Website",
+        "body": [
+          {
+            "rows": [
+              ["Firma", "{company}"],
+              ["Sitz", "{seat}"],
+              ["Handelsregisternummer", "{regno}"],
+              ["Registergericht", "{court}"],
+              ["Steuernummer", "{tax}"],
+              ["USt-IdNr.", "{euvat}", "euvat"],
+              ["Vertreten durch", "{rep}", "rep"],
+              ["E-Mail", "{contactEmail}"],
+              ["Telefon", "{phone}", "phone"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "Hosting-Anbieter",
+        "body": [
+          {
+            "rows": [
+              ["Name", "{host}"],
+              ["Sitz", "{hostAddr}"],
+              ["E-Mail", "{hostEmail}"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Angaben auf der Website",
+        "body": [
+          "Die Website soll unser Sortiment vorstellen und die Angebotsanfrage erleichtern. Die hier gemachten Angaben – die Beschreibung der Holzarten, die Abmessungen, die Hinweise zur Verfügbarkeit der Einzelstücke und etwaige Preisangaben – dienen der Information und stellen kein verbindliches Angebot dar.",
+          "Über die Website kommt kein Vertrag zustande. Auf Ihre Angebotsanfrage erstellen wir ein individuelles Angebot, das Holzart, Abmessungen, Qualität, Menge und Preis sowie die Lieferbedingungen und den Liefertermin festhält. Zwischen den Parteien ist der Inhalt des angenommenen Angebots beziehungsweise des geschlossenen Vertrags maßgeblich.{confirm}",
+          "Holz ist ein Naturprodukt: Farbe, Maserung und Struktur sind bei jedem Stück anders. Die Bilder des in Serie angebotenen Schnittholzes sind daher Beispielbilder. Die Fotos der Einzelstücke zeigen genau das zum Verkauf angebotene Stück; die Farbwiedergabe kann je nach Bildschirm vom Original abweichen.",
+          "Die Verfügbarkeit der Einzelstücke aktualisieren wir regelmäßig. Es kann dennoch vorkommen, dass ein Stück zum Zeitpunkt Ihrer Anfrage bereits reserviert oder verkauft ist – darüber informieren wir Sie in unserer Antwort.",
+          "Wir bemühen uns, die Angaben auf der Website richtig und aktuell zu halten. Sollten Sie dennoch einen Fehler finden, teilen Sie uns dies bitte unter {contactEmail} mit."
+        ]
+      },
+      {
+        "id": "copyright",
+        "title": "Urheberrecht",
+        "body": [
+          "Die Inhalte der Website – Texte, Bilder, grafische Elemente und der Aufbau der Seiten – sind urheberrechtlich geschützt (ungarisches Gesetz Nr. LXXVI von 1999 über das Urheberrecht). Ihre Vervielfältigung, Übernahme oder Verbreitung zu geschäftlichen Zwecken bedarf der vorherigen schriftlichen Zustimmung des Betreibers. Links auf die Website dürfen frei gesetzt werden."
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "Datenschutz",
+        "body": [
+          "Ausführliche Informationen zur Verarbeitung personenbezogener Daten enthält die {privacyLink}. Die Website verwendet keine Cookies, und es findet kein Tracking der Besucher statt.{confirm}"
+        ]
+      },
+      {
+        "id": "law",
+        "title": "Anwendbares Recht und Sprache",
+        "body": [
+          "Für die Nutzung der Website gilt ungarisches Recht.",
+          "Die Website ist in ungarischer, französischer, deutscher und rumänischer Sprache verfügbar. Die fremdsprachigen Fassungen der Rechtstexte sind Übersetzungen; bei Abweichungen ist die ungarische Fassung maßgeblich."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "slug": "datenschutz",
+    "title": "Datenschutzerklärung",
+    "metaDescription": "Wie OAKLINE die in Angebotsanfragen angegebenen Daten verarbeitet: zu welchem Zweck, auf welcher Rechtsgrundlage, wie lange – und welche Rechte Sie haben.",
+    "lead": "Diese Datenschutzerklärung erläutert, wie OAKLINE die personenbezogenen Daten verarbeitet, die Sie bei der Nutzung der Website und bei einer Angebotsanfrage angeben. Grundlage ist die Datenschutz-Grundverordnung (DSGVO, Verordnung (EU) 2016/679) der Europäischen Union.",
+    "summary": {
+      "title": "Kurz gefasst",
+      "items": [
+        "Wir verarbeiten nur die Daten, die Sie in Ihrer Angebotsanfrage angeben, sowie die für die Auslieferung der Website technisch erforderlichen Protokolldaten (zum Beispiel die IP-Adresse).",
+        "Wir verwenden die Daten zur Angebotserstellung und zur Kommunikation zu Ihrer Anfrage. Wir versenden keinen Newsletter und verkaufen die Daten nicht.",
+        "Die Website verwendet keine Cookies, es findet keine Reichweitenmessung statt, und es wird kein Code externer Anbieter ausgeführt.",
+        "Unter {email} können Sie jederzeit eine Kopie, die Berichtigung oder die Löschung Ihrer Daten verlangen."
+      ]
+    },
+    "toc": true,
+    "sections": [
+      {
+        "id": "controller",
+        "title": "Verantwortlicher",
+        "body": [
+          {
+            "rows": [
+              ["Firma", "{company}"],
+              ["Sitz", "{seat}"],
+              ["Handelsregisternummer", "{regno}"],
+              ["Steuernummer", "{tax}"],
+              ["E-Mail", "{email}"],
+              ["Telefon", "{phone}", "phone"]
+            ]
+          },
+          "Bei Fragen zur Datenverarbeitung erreichen Sie uns unter der oben genannten E-Mail-Adresse. Zur Benennung eines Datenschutzbeauftragten sind wir nicht verpflichtet; wir haben daher keinen benannt.{confirm}"
+        ]
+      },
+      {
+        "id": "processing",
+        "title": "Welche Daten wir verarbeiten, wozu und wie lange",
+        "body": [
+          { "h": "Angebotsanfrage und Kommunikation" },
+          {
+            "rows": [
+              ["Verarbeitete Daten", "Firma, Name des Ansprechpartners, E-Mail-Adresse, Land, Telefonnummer (falls Sie sie angeben) sowie der Inhalt der Angebotsanfrage: das gesuchte Produkt, die Abmessungen, die Menge, die Positionen der Maßliste und der Text der Nachricht"],
+              ["Zweck", "Erstellung und Übermittlung des Angebots, Beantwortung der Anfrage, Rückruf auf Wunsch"],
+              ["Rechtsgrundlage", "Wenn Sie im eigenen Namen ein Angebot anfragen (als Privatperson oder als Einzelunternehmer): Durchführung vorvertraglicher Maßnahmen, die auf Ihre Anfrage hin erfolgen – Art. 6 Abs. 1 lit. b DSGVO. Wenn Sie uns als Ansprechpartner eines Unternehmens schreiben: unser berechtigtes Interesse daran, die geschäftliche Anfrage zu beantworten und mit Ihrem Unternehmen in Kontakt zu bleiben – Art. 6 Abs. 1 lit. f DSGVO."],
+              ["Speicherdauer", "Wird aus der Anfrage keine Bestellung, löschen wir die Daten {months} Monate nach dem letzten Nachrichtenaustausch.{confirm} Kommt es zu einer Bestellung, verfahren wir wie im folgenden Abschnitt beschrieben."]
+            ]
+          },
+          "Ohne die mit einem Stern gekennzeichneten Angaben können wir kein Angebot erstellen; alle übrigen Angaben sind freiwillig. Wenn Sie Daten einer anderen Person angeben – etwa den Namen und die Kontaktdaten einer Kollegin oder eines Kollegen –, informieren Sie diese Person bitte darüber.",
+          { "when": "mailto", "p": "Das Anfrageformular öffnet Ihr eigenes E-Mail-Programm mit dem Text der ausgefüllten Angebotsanfrage. Die Daten gelangen erst zu uns, wenn Sie die E-Mail absenden; bis dahin überträgt die Website nichts." },
+          { "when": "form", "p": "Die Daten des Anfrageformulars leitet ein Formulardienst an unser E-Mail-Postfach weiter; die Angaben zu diesem Dienstleister finden Sie im Abschnitt über die Empfänger der Daten." },
+          { "h": "Bestellung, Vertragserfüllung und Rechnungsstellung" },
+          {
+            "rows": [
+              ["Verarbeitete Daten", "Name und Kontaktdaten des Bestellers und des Ansprechpartners, Liefer- und Rechnungsanschrift, Daten zur Bestellung und zur Vertragserfüllung, Rechnungsdaten"],
+              ["Zweck", "Abschluss und Erfüllung des Vertrags, Organisation der Lieferung, Rechnungsstellung, Bearbeitung etwaiger Ansprüche"],
+              ["Rechtsgrundlage", "Erfüllung des Vertrags – Art. 6 Abs. 1 lit. b DSGVO; bei den Daten von Ansprechpartnern eines Unternehmens unser berechtigtes Interesse an der Vertragserfüllung – Art. 6 Abs. 1 lit. f DSGVO. Für die Aufbewahrung von Rechnungen und anderen Buchungsbelegen: rechtliche Verpflichtung – Art. 6 Abs. 1 lit. c DSGVO, auf Grundlage von § 169 des ungarischen Gesetzes Nr. C von 2000 über die Rechnungslegung."],
+              ["Speicherdauer", "Rechnungen und Buchungsbelege bewahren wir, wie gesetzlich vorgeschrieben, 8 Jahre lang auf. Die Korrespondenz zum Vertrag speichern wir 5 Jahre ab der Vertragserfüllung, bis zum Ablauf der allgemeinen Verjährungsfrist, damit wir in einem etwaigen Rechtsstreit den Inhalt der Vereinbarung nachweisen können.{confirm}"]
+            ]
+          },
+          { "h": "Besuch der Website" },
+          {
+            "rows": [
+              ["Verarbeitete Daten", "IP-Adresse des Besuchers, Zeitpunkt des Besuchs, Adresse der abgerufenen Seite, Typ des Browsers und des Betriebssystems (Serverprotokoll)"],
+              ["Zweck", "Sicherer Betrieb der Website, Erkennung von Fehlern und Missbrauch"],
+              ["Rechtsgrundlage", "Unser berechtigtes Interesse am sicheren Betrieb der Website – Art. 6 Abs. 1 lit. f DSGVO"],
+              ["Speicherdauer", "Nach den Protokollierungsregeln des Hosting-Anbieters, höchstens {logDays} Tage"]
+            ]
+          },
+          "Die Protokolldaten verknüpfen wir nicht mit anderen Daten und verwenden sie nicht, um Besucher zu identifizieren. Die Website ist über eine verschlüsselte Verbindung (HTTPS) erreichbar. Sie enthält keinen Code für Reichweitenmessung, Werbung oder soziale Medien; Schriftarten und Bilder laden wir von unserem eigenen Webspace."
+        ]
+      },
+      {
+        "id": "recipients",
+        "title": "Wer Zugriff auf die Daten hat",
+        "body": [
+          "Zugriff auf die Daten haben bei OAKLINE nur die Mitarbeiter, die sie für die Angebotserstellung oder die Ausführung der Bestellung benötigen. Wir verkaufen die Daten nicht und geben sie niemandem zu Marketingzwecken weiter.",
+          "Für unsere Arbeit setzen wir die folgenden Dienstleister ein. Sie verarbeiten die Daten in unserem Auftrag und ausschließlich nach unseren Weisungen (Auftragsverarbeiter):",
+          [
+            "Hosting-Anbieter – Bereitstellung der Website: {hostFull};",
+            "E-Mail-Anbieter – Betrieb unseres E-Mail-Postfachs: {mail};",
+            { "when": "form", "t": "Formulardienst – Weiterleitung der Daten des Anfrageformulars an unser Postfach: {formProc}." }
+          ],
+          "Im Fall einer Bestellung geben wir die für die Vertragserfüllung erforderlichen Daten – den Namen und die Telefonnummer der Person, die die Lieferung entgegennimmt, sowie die Lieferanschrift – an das mit der Lieferung beauftragte Transportunternehmen weiter und die Rechnungsdaten an den Dienstleister, der unsere Buchhaltung führt.{confirm} An Behörden oder Gerichte geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichtet sind.",
+          "Wir übermitteln die Daten nicht in Länder außerhalb des Europäischen Wirtschaftsraums.{confirm} Sollte sich dies wegen eines unserer Dienstleister ändern, erfolgt die Übermittlung nur unter den Garantien nach Kapitel V der DSGVO – Angemessenheitsbeschluss oder von der Europäischen Kommission erlassene Standarddatenschutzklauseln –, und wir passen diese Datenschutzerklärung entsprechend an."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Cookies und im Browser gespeicherte Daten",
+        "body": [
+          "Die Website verwendet keine Cookies – weder für Tracking noch für Statistik oder Werbung – und zeigt deshalb auch kein Cookie-Banner an.{confirm}",
+          "Zwei Informationen speichert Ihr Browser auf Ihrem eigenen Gerät, weil die von Ihnen genutzte Funktion ohne sie nicht möglich wäre:",
+          [
+            { "when": "mailto", "t": "die Positionen Ihrer Maßliste (im lokalen Speicher des Browsers unter dem Namen „oakline-list“), damit sie beim Seitenwechsel und bei Ihrem nächsten Besuch erhalten bleiben. Die Liste bleibt auf Ihrem Gerät, bis Sie sie leeren; zu uns gelangt sie erst, wenn Sie sie zusammen mit der Angebotsanfrage absenden;" },
+            { "when": "form", "t": "die Positionen Ihrer Maßliste (im lokalen Speicher des Browsers unter dem Namen „oakline-list“), damit sie beim Seitenwechsel und bei Ihrem nächsten Besuch erhalten bleiben. Die Liste bleibt auf Ihrem Gerät, bis Sie sie leeren oder die Angebotsanfrage erfolgreich abgesendet haben; zu uns gelangt sie nur zusammen mit der Angebotsanfrage;" },
+            "die Information, dass Sie den Hinweis auf eine andere Sprachversion geschlossen oder die Sprache gewechselt haben (im Sitzungsspeicher des Browsers unter dem Namen „oakline-lang“), damit der Hinweis nicht erneut erscheint. Diese Information wird gelöscht, sobald Sie den Browser-Tab schließen."
+          ],
+          "Auf diese Daten haben wir keinen Zugriff, und zum Tracking sind sie nicht geeignet. Da sie für die von Ihnen gewünschte Funktion unbedingt erforderlich sind, ist für ihre Speicherung nach Art. 5 Abs. 3 der Datenschutzrichtlinie für elektronische Kommunikation (Richtlinie 2002/58/EG) keine gesonderte Einwilligung nötig."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Ihre Rechte",
+        "body": [
+          "Nach der DSGVO können Sie:",
+          [
+            "Auskunft darüber verlangen, welche Ihrer Daten wir verarbeiten, und eine Kopie dieser Daten erhalten (Recht auf Auskunft, Art. 15 DSGVO);",
+            "die Berichtigung unrichtiger Daten verlangen (Art. 16 DSGVO);",
+            "die Löschung Ihrer Daten verlangen, wenn ihre Verarbeitung nicht mehr erforderlich ist oder es dafür keine Rechtsgrundlage gibt (Art. 17 DSGVO);",
+            "die Einschränkung der Verarbeitung verlangen, zum Beispiel solange eine strittige Frage geklärt wird (Art. 18 DSGVO);",
+            "einer Verarbeitung widersprechen, die auf einem berechtigten Interesse beruht (Art. 21 DSGVO); in diesem Fall verarbeiten wir die Daten nur dann weiter, wenn zwingende schutzwürdige Gründe dies rechtfertigen;",
+            "verlangen, dass Sie Ihre auf Grundlage des Vertrags elektronisch verarbeiteten Daten in einem maschinenlesbaren Format erhalten oder dass wir sie an einen anderen Verantwortlichen übermitteln (Recht auf Datenübertragbarkeit, Art. 20 DSGVO)."
+          ],
+          "Ihren Antrag können Sie unter {email} stellen. Wir antworten unverzüglich, spätestens innerhalb eines Monats nach Eingang des Antrags. Bei komplexen oder zahlreichen Anträgen können wir diese Frist um höchstens zwei Monate verlängern; darüber informieren wir Sie innerhalb des ersten Monats. Die Bearbeitung Ihres Antrags ist kostenlos.",
+          "Haben wir Zweifel an der Identität der antragstellenden Person, können wir zusätzliche Informationen anfordern, die zur Bestätigung der Identität erforderlich sind.",
+          "Wir setzen weder automatisierte Entscheidungsfindung noch Profiling ein."
+        ]
+      },
+      {
+        "id": "remedies",
+        "title": "Beschwerde und Rechtsbehelfe",
+        "body": [
+          "Wenn Sie der Ansicht sind, dass wir Ihre Daten nicht ordnungsgemäß verarbeiten, wenden Sie sich bitte zunächst an uns – wir bemühen uns, die Angelegenheit rasch zu klären.",
+          "Sie können Beschwerde bei der Aufsichtsbehörde einlegen. In Ungarn ist dies die Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH, ungarische Behörde für Datenschutz und Informationsfreiheit):",
+          {
+            "rows": [
+              ["Anschrift", "1055 Budapest, Falk Miksa utca 9–11."],
+              ["Postanschrift", "1363 Budapest, Pf. 9."],
+              ["Telefon", "+36 1 391 1400"],
+              ["E-Mail", "ugyfelszolgalat@naih.hu"],
+              ["Website", "www.naih.hu"]
+            ]
+          },
+          "Wenn Sie in einem anderen Mitgliedstaat der Europäischen Union leben oder arbeiten, können Sie sich auch an die für Ihren gewöhnlichen Aufenthaltsort oder Ihren Arbeitsplatz zuständige Aufsichtsbehörde wenden – in Deutschland an die Datenschutzaufsichtsbehörde Ihres Bundeslandes, in Österreich an die Datenschutzbehörde (www.dsb.gv.at).",
+          "Werden Ihre Rechte verletzt, können Sie auch ein Gericht anrufen. Die Klage können Sie – nach Ihrer Wahl – vor den ungarischen Gerichten oder vor den Gerichten des Mitgliedstaats erheben, in dem Sie Ihren gewöhnlichen Aufenthaltsort haben."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Änderungen dieser Datenschutzerklärung",
+        "body": [
+          "Wir passen diese Datenschutzerklärung an, wenn sich unsere Datenverarbeitung oder die Rechtsvorschriften ändern. Die jeweils gültige Fassung finden Sie auf dieser Seite."
+        ]
+      }
+    ]
+  }
+}

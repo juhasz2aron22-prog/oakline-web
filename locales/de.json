@@ -25,6 +25,32 @@
     "note": "Für Wiederverkäufer liefern wir auch komplette LKW-Ladungen.",
     "imgAlt": "Gestapeltes Hartholz-Schnittholz"
   },
+  "home": {
+    "list": {
+      "title": "Maßliste in Minuten, Angebot in einem Schritt.",
+      "text": "Wählen Sie aus den angegebenen Maßen oder nennen Sie Ihr Sondermaß. Die fertige Liste senden Sie in einem Zug – wir antworten mit einem detaillierten Angebot: Preis, Qualität und Liefertermin.",
+      "cta": "Maßliste zusammenstellen",
+      "imgAlt": "Gebündelte, unbesäumte Eichenbohlen"
+    },
+    "audienceLabel": "Unsere Kunden",
+    "audience": [
+      {
+        "title": "Für Wiederverkäufer",
+        "text": "Komplette LKW-Ladungen, sortenrein oder gemischt, einmalig oder im festen Lieferrhythmus – im Inland und im Export.",
+        "cta": "Komplettladung"
+      },
+      {
+        "title": "Für Tischler und Möbelhersteller",
+        "text": "Schnittholz in Serie und nach Maß. Wählen Sie aus den angegebenen Maßen oder fragen Sie Ihr Sondermaß an.",
+        "cta": "Schnittholz und Maße"
+      },
+      {
+        "title": "Auf der Suche nach einem Einzelstück?",
+        "text": "Stammscheiben und breite Bohlen, einzeln fotografiert und genau vermessen. Jedes Stück gibt es nur einmal.",
+        "cta": "Einzelstücke"
+      }
+    ]
+  },
   "about": {
     "title": "Alles beginnt mit der Qualität des Holzes.",
     "p1": "OAKLINE ist ein auf Hartholz spezialisierter Händler und Verarbeiter aus Ungarn. Wir arbeiten mit Eiche, Schwarznuss, Robinie und weiteren Hartholzarten – für gewerbliche Kunden im In- und Ausland.",
@@ -304,8 +330,6 @@
       "quantity": "Geschätzte Menge",
       "quantityHint": "z. B. m³ oder Stückzahl",
       "message": "Nachricht",
-      "consent": "Ich habe die Datenschutzerklärung gelesen und willige ein, dass OAKLINE meine angegebenen Daten zum Zweck der Angebotserstellung verarbeitet.",
-      "privacyLink": "Datenschutzerklärung",
       "required": "Pflichtfeld",
       "submit": "Anfrage senden",
       "sending": "Wird gesendet…",
@@ -316,7 +340,8 @@
       "subject": "Angebotsanfrage",
       "phone": "Telefon",
       "callback": "Bitte um Rückruf",
-      "yes": "ja"
+      "yes": "ja",
+      "privacyNote": "Die im Formular angegebenen Daten verwenden wir zur Angebotserstellung und zur Kommunikation zu Ihrer Anfrage. Näheres:"
     },
     "teamTitle": "Ihre Ansprechpartner",
     "teamLangs": "Sprachen"
@@ -325,46 +350,7 @@
     "tagline": "Europäisches Hartholz in Premiumqualität aus Ungarn.",
     "navTitle": "Seitenübersicht",
     "contactTitle": "Kontakt",
-    "privacy": "Datenschutzerklärung",
     "rights": "Alle Rechte vorbehalten.",
-    "cookieNote": "Diese Website verwendet keine Tracking- oder Werbe-Cookies."
-  },
-  "privacy": {
-    "slug": "datenschutz",
-    "title": "Datenschutzerklärung",
-    "metaDescription": "Datenschutzerklärung von OAKLINE: welche Daten wir bei Angebotsanfragen verarbeiten, zu welchem Zweck und wie lange.",
-    "back": "Zurück zur Startseite",
-    "draft": "Entwurf – nach Ergänzung der Unternehmensdaten und rechtlicher Prüfung fertigzustellen.",
-    "placeholder": "[bitte ergänzen]",
-    "sections": [
-      {
-        "title": "Verantwortlicher",
-        "text": "Verantwortlicher ist das unter der Marke OAKLINE tätige Unternehmen. Firma, Sitz, Handelsregisternummer und Steuernummer: {placeholder}. In Datenschutzfragen erreichen Sie uns unter folgender E-Mail-Adresse: {email}."
-      },
-      {
-        "title": "Welche Daten wir verarbeiten",
-        "text": "Ausschließlich die Daten, die Sie im Anfrageformular oder per E-Mail angeben: Firma, Name des Ansprechpartners, E-Mail-Adresse, Telefonnummer (falls angegeben), Land sowie den Inhalt der Anfrage (Produkt, Abmessungen, Menge, Nachricht)."
-      },
-      {
-        "title": "Zweck und Rechtsgrundlage der Verarbeitung",
-        "text": "Wir verwenden die Daten zur Erstellung des Angebots und zur Kommunikation im Zusammenhang mit Ihrer Anfrage. Rechtsgrundlage ist die Durchführung vorvertraglicher Maßnahmen auf Anfrage der betroffenen Person (Art. 6 Abs. 1 lit. b DSGVO) sowie unser berechtigtes Interesse an der geschäftlichen Kommunikation (lit. f)."
-      },
-      {
-        "title": "Wie lange wir die Daten aufbewahren",
-        "text": "Angebotsanfragen speichern wir bis zum Abschluss der Anfrage, bei Vertragsschluss bis zum Ablauf der gesetzlich vorgeschriebenen Aufbewahrungsfrist. Die genaue Aufbewahrungsdauer: {placeholder}."
-      },
-      {
-        "title": "An wen wir Daten weitergeben",
-        "text": "Wir verkaufen die Daten nicht und geben sie nicht zu Marketingzwecken an Dritte weiter. Zugriff auf die Daten haben die Dienstleister, die am Betrieb der Website und des E-Mail-Verkehrs mitwirken, als Auftragsverarbeiter: {placeholder}."
-      },
-      {
-        "title": "Cookies",
-        "text": "Die Website verwendet keine Tracking-, Statistik- oder Werbe-Cookies; daher zeigen wir auch kein Cookie-Banner an. Sollte sich dies künftig ändern, aktivieren wir Cookies nur mit Ihrer vorherigen Einwilligung. Die Positionen Ihrer Maßliste speichert Ihr Browser auf Ihrem eigenen Gerät, damit sie beim Seitenwechsel nicht verloren gehen; sie erreichen uns erst, wenn Sie die Anfrage absenden."
-      },
-      {
-        "title": "Ihre Rechte",
-        "text": "Sie können Auskunft über die zu Ihrer Person verarbeiteten Daten, deren Berichtigung, Löschung oder die Einschränkung der Verarbeitung verlangen und der Verarbeitung widersprechen. Ihr Anliegen können Sie uns unter der oben genannten E-Mail-Adresse mitteilen. Mit einer Beschwerde können Sie sich an die Datenschutzbehörde Ihres Wohnsitzes wenden; in Ungarn ist dies die Nationale Behörde für Datenschutz und Informationsfreiheit (NAIH, naih.hu)."
-      }
-    ]
+    "cookieNote": "Diese Website verwendet keine Cookies und kein Tracking."
   }
 }

@@ -1,0 +1,228 @@
+{
+  "common": {
+    "draft": "Proiect. În locurile marcate cu galben vor fi introduse datele societății; propozițiile marcate cu „de confirmat” trebuie aprobate de societate. Înainte de finalizare se recomandă o verificare juridică.",
+    "placeholder": "[de completat]",
+    "confirm": "[de confirmat]",
+    "toc": "Cuprins",
+    "effective": "În vigoare din",
+    "prevails": "Traducere; în caz de neconcordanță, prevalează versiunea în limba maghiară."
+  },
+  "imprint": {
+    "slug": "informatii-legale",
+    "title": "Informații legale",
+    "metaDescription": "Datele operatorului site-ului OAKLINE și ale furnizorului de servicii de găzduire, precum și informații juridice privind utilizarea site-ului.",
+    "lead": "Datele operatorului site-ului, potrivit art. 4 din Legea maghiară nr. CVIII din 2001 privind serviciile de comerț electronic.",
+    "sections": [
+      {
+        "id": "operator",
+        "title": "Operatorul site-ului",
+        "body": [
+          {
+            "rows": [
+              ["Denumirea societății", "{company}"],
+              ["Sediul social", "{seat}"],
+              ["Număr de înregistrare în registrul comerțului", "{regno}"],
+              ["Instanța de înregistrare", "{court}"],
+              ["Cod fiscal", "{tax}"],
+              ["Cod de TVA intracomunitar", "{euvat}", "euvat"],
+              ["Reprezentant legal", "{rep}", "rep"],
+              ["E-mail", "{contactEmail}"],
+              ["Telefon", "{phone}", "phone"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "Furnizorul de servicii de găzduire",
+        "body": [
+          {
+            "rows": [
+              ["Denumire", "{host}"],
+              ["Sediul social", "{hostAddr}"],
+              ["E-mail", "{hostEmail}"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "title": "Informațiile publicate pe site",
+        "body": [
+          "Scopul site-ului este de a prezenta gama noastră de produse și de a facilita transmiterea cererilor de ofertă. Informațiile publicate aici – descrierea speciilor de lemn, dimensiunile, mențiunile privind disponibilitatea pieselor unicat și prețurile eventual afișate – au caracter informativ și nu constituie o ofertă fermă.",
+          "Prin intermediul site-ului nu se încheie contracte. La cererea de ofertă răspundem cu o ofertă personalizată, în care sunt stabilite specia de lemn, dimensiunea, calitatea, cantitatea, prețul, precum și condițiile și termenul de livrare. Raporturile dintre părți sunt guvernate de conținutul ofertei acceptate, respectiv al contractului încheiat.{confirm}",
+          "Lemnul este un material natural: culoarea, desenul și structura lui diferă de la o piesă la alta. De aceea, imaginile cherestelei oferite în serie au caracter ilustrativ. Fotografiile pieselor unicat arată chiar piesa oferită spre vânzare; redarea culorilor poate diferi de realitate, în funcție de ecran.",
+          "Actualizăm cu regularitate disponibilitatea pieselor unicat. Se poate întâmpla totuși ca, în momentul solicitării dumneavoastră, o piesă să fie deja rezervată sau vândută – în acest caz vă informăm în răspunsul nostru.",
+          "Ne străduim ca informațiile de pe site să fie exacte și actualizate. Dacă totuși găsiți o eroare, vă rugăm să ne-o semnalați la adresa {contactEmail}."
+        ]
+      },
+      {
+        "id": "copyright",
+        "title": "Drepturi de autor",
+        "body": [
+          "Conținutul site-ului – textele, imaginile, elementele grafice și structura paginilor – este protejat prin drept de autor (Legea maghiară nr. LXXVI din 1999 privind dreptul de autor). Copierea, preluarea sau distribuirea lui în scopuri comerciale necesită acordul scris prealabil al operatorului site-ului. Inserarea de linkuri către site este permisă."
+        ]
+      },
+      {
+        "id": "privacy",
+        "title": "Protecția datelor",
+        "body": [
+          "Informații detaliate despre prelucrarea datelor cu caracter personal găsiți pe pagina „{privacyLink}”. Site-ul nu folosește cookie-uri și nu urmărește vizitatorii.{confirm}"
+        ]
+      },
+      {
+        "id": "law",
+        "title": "Legea aplicabilă și limba",
+        "body": [
+          "Utilizarea site-ului este guvernată de legea maghiară.",
+          "Site-ul este disponibil în limbile maghiară, franceză, germană și română. Versiunile textelor juridice în alte limbi decât maghiara sunt traduceri; în caz de neconcordanță, prevalează textul în limba maghiară."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "slug": "confidentialitate",
+    "title": "Notă de informare privind prelucrarea datelor",
+    "metaDescription": "Cum prelucrează OAKLINE datele furnizate în cererile de ofertă: în ce scop, pe ce temei juridic, pentru cât timp și ce drepturi aveți.",
+    "lead": "Această notă de informare prezintă modul în care OAKLINE prelucrează datele cu caracter personal pe care le furnizați atunci când utilizați site-ul și când transmiteți o cerere de ofertă. Are la bază legislația Uniunii Europene, și anume Regulamentul general privind protecția datelor (RGPD, Regulamentul (UE) 2016/679).",
+    "summary": {
+      "title": "Pe scurt",
+      "items": [
+        "Prelucrăm numai datele pe care ni le furnizați în cererea de ofertă, precum și datele de jurnal necesare din punct de vedere tehnic pentru afișarea site-ului (de exemplu adresa IP).",
+        "Folosim datele pentru întocmirea ofertei și pentru comunicarea legată de solicitarea dumneavoastră. Nu trimitem newslettere și nu vindem datele.",
+        "Site-ul nu folosește cookie-uri, nu are instrumente de măsurare a traficului și nu rulează cod al unor furnizori externi.",
+        "Puteți solicita oricând, la adresa {email}, o copie a datelor dumneavoastră, rectificarea sau ștergerea lor."
+      ]
+    },
+    "toc": true,
+    "sections": [
+      {
+        "id": "controller",
+        "title": "Operatorul de date",
+        "body": [
+          {
+            "rows": [
+              ["Denumirea societății", "{company}"],
+              ["Sediul social", "{seat}"],
+              ["Număr de înregistrare în registrul comerțului", "{regno}"],
+              ["Cod fiscal", "{tax}"],
+              ["E-mail", "{email}"],
+              ["Telefon", "{phone}", "phone"]
+            ]
+          },
+          "Pentru întrebări privind prelucrarea datelor ne puteți contacta la adresa de e-mail de mai sus. Nu avem obligația de a desemna un responsabil cu protecția datelor, de aceea nu am desemnat unul.{confirm}"
+        ]
+      },
+      {
+        "id": "processing",
+        "title": "Ce date prelucrăm, în ce scop și pentru cât timp",
+        "body": [
+          { "h": "Cererea de ofertă și comunicarea" },
+          {
+            "rows": [
+              ["Date prelucrate", "denumirea firmei, numele persoanei de contact, adresa de e-mail, țara, numărul de telefon (dacă îl indicați), precum și conținutul cererii de ofertă: produsul căutat, dimensiunile, cantitatea, articolele din lista de dimensiuni și textul mesajului"],
+              ["Scop", "întocmirea și transmiterea ofertei, răspunsul la solicitare, contactarea telefonică la cererea dumneavoastră"],
+              ["Temei juridic", "Dacă solicitați oferta în nume propriu (ca persoană fizică sau ca persoană fizică autorizată): demersuri făcute la cererea dumneavoastră înainte de încheierea unui contract – art. 6 alin. (1) lit. b) din RGPD. Dacă ne scrieți în calitate de persoană de contact a unei firme: interesul nostru legitim de a răspunde solicitării comerciale și de a menține legătura cu firma dumneavoastră – art. 6 alin. (1) lit. f) din RGPD."],
+              ["Perioadă de stocare", "Dacă solicitarea nu se finalizează cu o comandă, ștergem datele după {months} luni de la ultimul schimb de mesaje.{confirm} Dacă din solicitare rezultă o comandă, procedăm conform punctului următor."]
+            ]
+          },
+          "Fără datele marcate cu asterisc nu putem întocmi oferta; furnizarea celorlalte date este facultativă. Dacă indicați datele unei alte persoane – de exemplu numele și datele de contact ale unui coleg –, vă rugăm să o informați în acest sens.",
+          { "when": "mailto", "p": "Formularul de cerere de ofertă deschide propriul dumneavoastră program de e-mail, cu textul cererii de ofertă completate. Datele ajung la noi în momentul în care trimiteți mesajul; până atunci, site-ul nu transmite nimic." },
+          { "when": "form", "p": "Datele din formularul de cerere de ofertă ajung în căsuța noastră de e-mail prin intermediul unui furnizor de servicii de transmitere a formularelor; datele acestui furnizor le găsiți în secțiunea despre destinatari." },
+          { "h": "Comanda, executarea și facturarea" },
+          {
+            "rows": [
+              ["Date prelucrate", "numele și datele de contact ale clientului și ale persoanei de contact, adresa de livrare și adresa de facturare, datele comenzii și ale executării acesteia, datele din factură"],
+              ["Scop", "încheierea și executarea contractului, organizarea livrării, facturarea, gestionarea eventualelor pretenții"],
+              ["Temei juridic", "Executarea contractului – art. 6 alin. (1) lit. b) din RGPD; în cazul datelor persoanei de contact a unei firme, interesul nostru legitim privind executarea contractului – lit. f). Pentru păstrarea facturilor și a altor documente justificative contabile: obligație legală – lit. c), în temeiul art. 169 din Legea maghiară nr. C din 2000 privind contabilitatea."],
+              ["Perioadă de stocare", "Păstrăm facturile și documentele justificative contabile timp de 8 ani, conform legii. Corespondența legată de contract o stocăm timp de 5 ani de la executare, până la împlinirea termenului general de prescripție, pentru a putea dovedi conținutul înțelegerii într-un eventual litigiu.{confirm}"]
+            ]
+          },
+          { "h": "Vizitarea site-ului" },
+          {
+            "rows": [
+              ["Date prelucrate", "adresa IP a vizitatorului, data și ora vizitei, adresa paginii solicitate, tipul browserului și al sistemului de operare (jurnalul serverului)"],
+              ["Scop", "operarea în condiții de siguranță a site-ului, depistarea erorilor și a abuzurilor"],
+              ["Temei juridic", "interesul nostru legitim privind funcționarea în siguranță a site-ului – art. 6 alin. (1) lit. f) din RGPD"],
+              ["Perioadă de stocare", "conform regulilor de jurnalizare ale furnizorului de servicii de găzduire; durata maximă, în zile: {logDays}"]
+            ]
+          },
+          "Nu corelăm datele din jurnal cu alte date și nu le folosim pentru identificarea vizitatorilor. Site-ul este accesibil printr-o conexiune criptată (HTTPS). Pe site nu există cod de măsurare a traficului, de publicitate sau al rețelelor de socializare; fonturile și imaginile le încărcăm de pe propriul nostru spațiu de găzduire."
+        ]
+      },
+      {
+        "id": "recipients",
+        "title": "Cine are acces la date",
+        "body": [
+          "În cadrul OAKLINE, au acces la date numai membrii personalului care au nevoie de ele pentru întocmirea ofertei sau pentru executarea comenzii. Nu vindem datele și nu le transmitem nimănui în scopuri de marketing.",
+          "Pentru activitatea noastră apelăm la următorii furnizori de servicii. Aceștia prelucrează datele în numele nostru și exclusiv pe baza instrucțiunilor noastre (persoane împuternicite de operator):",
+          [
+            "furnizor de servicii de găzduire – găzduirea site-ului: {hostFull};",
+            "furnizor de servicii de e-mail – administrarea căsuței noastre de e-mail: {mail};",
+            { "when": "form", "t": "furnizor de servicii de transmitere a formularelor – transmiterea datelor din formularul de cerere de ofertă în căsuța noastră de e-mail: {formProc}." }
+          ],
+          "În cazul unei comenzi, datele necesare executării – numele și numărul de telefon ale persoanei care recepționează marfa și adresa de livrare – le transmitem transportatorului care efectuează livrarea, iar datele din facturi, furnizorului care ne ține contabilitatea.{confirm} Autorităților sau instanțelor le transmitem date numai în temeiul unei obligații legale.",
+          "Nu transferăm datele în afara Spațiului Economic European.{confirm} Dacă acest lucru s-ar schimba din cauza unuia dintre furnizorii noștri, transferul ar putea avea loc numai pe baza garanțiilor prevăzute în capitolul V din RGPD – o decizie privind caracterul adecvat al nivelului de protecție sau clauzele standard de protecție a datelor adoptate de Comisia Europeană –, iar nota de informare o vom modifica în mod corespunzător."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Cookie-uri și date stocate în browser",
+        "body": [
+          "Site-ul nu folosește cookie-uri – nici de urmărire, nici de statistică, nici de publicitate –, de aceea nici nu afișăm o fereastră de gestionare a cookie-urilor.{confirm}",
+          "Două informații sunt stocate de browser pe propriul dumneavoastră dispozitiv, deoarece fără ele funcția pe care o utilizați nu ar putea fi asigurată:",
+          [
+            { "when": "mailto", "t": "articolele din lista de dimensiuni (în spațiul de stocare local al browserului, sub denumirea „oakline-list”), pentru ca acestea să se păstreze la trecerea de la o pagină la alta și la următoarea vizită. Lista rămâne pe dispozitivul dumneavoastră până când o goliți; la noi ajunge numai atunci când o trimiteți împreună cu cererea de ofertă;" },
+            { "when": "form", "t": "articolele din lista de dimensiuni (în spațiul de stocare local al browserului, sub denumirea „oakline-list”), pentru ca acestea să se păstreze la trecerea de la o pagină la alta și la următoarea vizită. Lista rămâne pe dispozitivul dumneavoastră până când o goliți sau până când trimiteți cu succes cererea de ofertă; la noi ajunge numai împreună cu cererea de ofertă;" },
+            "informația că ați închis notificarea de recomandare a limbii sau că ați schimbat limba (în spațiul de stocare al sesiunii din browser, sub denumirea „oakline-lang”), pentru ca notificarea să nu mai apară. Această informație se șterge la închiderea filei de browser."
+          ],
+          "Noi nu avem acces la aceste date, iar ele nu pot fi folosite pentru a vă urmări. Întrucât sunt strict necesare pentru funcția pe care ați solicitat-o, pentru stocarea lor nu este nevoie de un consimțământ separat, potrivit art. 5 alin. (3) din Directiva asupra confidențialității și comunicațiilor electronice (Directiva 2002/58/CE)."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Drepturile dumneavoastră",
+        "body": [
+          "În temeiul RGPD, dumneavoastră:",
+          [
+            "puteți solicita informații despre datele dumneavoastră pe care le prelucrăm și o copie a acestora (dreptul de acces, art. 15);",
+            "puteți solicita rectificarea datelor inexacte (art. 16);",
+            "puteți solicita ștergerea datelor dumneavoastră, dacă prelucrarea lor nu mai este necesară sau nu are temei juridic (art. 17);",
+            "puteți solicita restricționarea prelucrării, de exemplu până la clarificarea unui aspect contestat (art. 18);",
+            "vă puteți opune prelucrării întemeiate pe interesul legitim (art. 21); în acest caz continuăm prelucrarea datelor numai dacă există motive legitime și imperioase care o justifică;",
+            "puteți solicita să primiți, într-un format care poate fi citit automat, datele prelucrate prin mijloace electronice în temeiul contractului sau să le transmitem unui alt operator (dreptul la portabilitatea datelor, art. 20)."
+          ],
+          "Ne puteți transmite cererea la adresa {email}. Răspundem fără întârzieri nejustificate și, în orice caz, în cel mult o lună de la primirea cererii. În cazul cererilor complexe sau numeroase, putem prelungi acest termen cu cel mult două luni; vă informăm despre prelungire în prima lună. Soluționarea cererii este gratuită.",
+          "Dacă avem îndoieli cu privire la identitatea solicitantului, putem cere informații suplimentare necesare pentru confirmarea identității.",
+          "Nu utilizăm procese decizionale automatizate și nu recurgem la crearea de profiluri."
+        ]
+      },
+      {
+        "id": "remedies",
+        "title": "Plângeri și căi de atac",
+        "body": [
+          "Dacă apreciați că nu prelucrăm datele dumneavoastră în mod corespunzător, vă rugăm să ne contactați mai întâi pe noi – ne străduim să rezolvăm rapid problema.",
+          "Puteți depune o plângere la autoritatea de supraveghere. În Ungaria, aceasta este Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH, Autoritatea Națională pentru Protecția Datelor și Libertatea Informației din Ungaria):",
+          {
+            "rows": [
+              ["Adresă", "1055 Budapest, Falk Miksa utca 9–11."],
+              ["Adresă poștală", "1363 Budapest, Pf. 9."],
+              ["Telefon", "+36 1 391 1400"],
+              ["E-mail", "ugyfelszolgalat@naih.hu"],
+              ["Site web", "www.naih.hu"]
+            ]
+          },
+          "Dacă locuiți sau lucrați într-un alt stat membru al Uniunii Europene, vă puteți adresa și autorității pentru protecția datelor din statul în care aveți reședința obișnuită sau locul de muncă; în România, aceasta este Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP, www.dataprotection.ro).",
+          "În cazul încălcării drepturilor dumneavoastră, vă puteți adresa și instanței. Acțiunea poate fi introdusă, la alegerea dumneavoastră, în fața instanțelor din Ungaria sau în fața instanțelor din statul membru în care aveți reședința obișnuită."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "Modificarea notei de informare",
+        "body": [
+          "Modificăm nota de informare dacă se schimbă modul în care prelucrăm datele sau legislația. Versiunea în vigoare este disponibilă întotdeauna pe această pagină."
+        ]
+      }
+    ]
+  }
+}

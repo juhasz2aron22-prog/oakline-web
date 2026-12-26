@@ -22,13 +22,16 @@ const pick = (v, lang) => (typeof v === 'string' ? v : v?.[lang] ?? v?.hu ?? '')
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const langDir = (l) => (l === site.defaultLang ? '' : `${l}/`);
 const abs = (path) => `${site.baseUrl}/${path}`;
-const PAGES = ['home', 'products', 'about', 'processing', 'contact', 'privacy'];
+const PAGES = ['home', 'products', 'about', 'processing', 'contact', 'imprint', 'privacy'];
+const LEGAL_PAGES = ['imprint', 'privacy'];
 
 let locales = {};
+// Jogi szövegek (impresszum, adatkezelési tájékoztató): legal/<nyelv>.json – a cégadatok a site.json "legal" részéből jönnek.
+let legalTexts = {};
 // Egy oldal útvonala a gyökértől (pl. "fr/produits/").
 const pathOf = (lang, page) => {
   if (page === 'home') return langDir(lang);
-  const slug = page === 'privacy' ? locales[lang].privacy.slug : site.slugs[lang][page];
+  const slug = LEGAL_PAGES.includes(page) ? legalTexts[lang][page].slug : site.slugs[lang][page];
   return `${langDir(lang)}${slug}/`;
 };
 
@@ -51,7 +54,13 @@ function layout(t, lang, page, { title, description: fullDescription, body, body
   const href = (p, hash = '') => `${r}${pathOf(lang, p)}${hash}` || './';
   const alternates = site.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(pathOf(l, page))}">`).join('\n  ');
   const navItems = [['home', t.nav.home], ['products', t.nav.products], ['about', t.nav.about], ['processing', t.nav.processing], ['contact', t.nav.contact]];
-  const links = navItems.map(([p, label]) => `<li><a href="${href(p)}"${p === page ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`).join('');
+  // a Termékek alatt lenyíló almenü: egyedi darabok, fafajok, méretlista
+  const subnav = [
+    [href('products', '#egyedi'), t.unique.title],
+    ...products.map((p) => [href('products', `#${p.id}`), t.products.items[p.id].name]),
+    [href('products', '#kereso'), t.builder.title],
+  ];
+  const links = navItems.map(([p, label]) => `<li${p === 'products' ? ' class="has-sub"' : ''}><a href="${href(p)}"${p === page ? ' aria-current="page"' : ''}>${esc(label)}</a>${p === 'products' ? `<ul class="sub">${subnav.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>` : ''}</li>`).join('');
   const langs = site.languages.map((l) =>
     `<li><a href="${`${r}${pathOf(l, page)}` || './'}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a></li>`).join('');
   const contactItems = [
@@ -110,17 +119,20 @@ ${body({ r, href, lang })}
     </nav>
     <div>
       <h2>${esc(t.footer.contactTitle)}</h2>
-      <ul>${contactItems}<li><a href="${href('privacy')}">${esc(t.footer.privacy)}</a></li></ul>
+      <ul>${contactItems}</ul>
     </div>
   </div>
   <div class="wrap footer-base">
     <p>© ${new Date().getFullYear()} ${site.brand}. ${esc(t.footer.rights)}</p>
+    <ul class="footer-legal">${LEGAL_PAGES.map((p) => `<li><a href="${href(p)}"${p === page ? ' aria-current="page"' : ''}>${esc(legalTexts[lang][p].title)}</a></li>`).join('')}</ul>
     <p>${esc(t.footer.cookieNote)}</p>
   </div>
 </footer>
-<div class="lang-offer" id="lang-offer" hidden data-offers="${esc(JSON.stringify(Object.fromEntries(site.languages.filter((l) => l !== lang).map((l) => [l, { t: locales[l].extra.langOffer, g: locales[l].extra.langGo, h: `${r}${pathOf(l, page)}` || './' }]))))}">
-  <p></p><a class="btn btn-oak"></a><button type="button" aria-label="${esc(t.nav.close)}">×</button>
-</div>
+<aside class="lang-offer" id="lang-offer" hidden aria-label="${esc(t.nav.language)}" data-offers="${esc(JSON.stringify(Object.fromEntries(site.languages.filter((l) => l !== lang).map((l) => [l, { t: locales[l].extra.langOffer, g: locales[l].extra.langGo, c: locales[l].nav.close, h: `${r}${pathOf(l, page)}` || './' }]))))}">
+  <span class="lang-offer-code" aria-hidden="true"></span>
+  <div class="lang-offer-body"><p></p><a class="text-link"></a></div>
+  <button type="button" aria-label="${esc(t.nav.close)}"></button>
+</aside>
 <script src="${r}assets/js/site.js" defer></script>
 ${page === 'home' ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(pathOf(lang, 'home')) }, { '@type': 'ListItem', position: 2, name: title.split(' – ')[0], item: abs(path) }] })}</script>`}
 ${extra}
@@ -133,14 +145,46 @@ ${extra}
 const aboutSection = (t, { r, href }, { H = 'h2', full = true } = {}) => `
   <section class="section about">
     <div class="wrap about-in">
-      <div class="about-text reveal">
+      <div class="about-text reveal reveal-left">
         <${H}>${esc(t.about.title)}</${H}>
         <p class="lead">${esc(t.about.p1)}</p>
         ${full ? `<p>${esc(t.about.p2)}</p>\n        <p>${esc(t.about.p3)}</p>` : `<a class="btn btn-dark" href="${href('about')}">${esc(t.nav.about)}</a>`}
       </div>
-      <figure class="about-media reveal">${img(site.images.about, t.about.imgAlt, { sizes: '(min-width: 900px) 45vw, 100vw', r, eager: H === 'h1' })}</figure>
+      <div class="offset reveal reveal-right"><figure class="about-media">${img(site.images.about, t.about.imgAlt, { sizes: '(min-width: 900px) 45vw, 100vw', r, eager: H === 'h1' })}</figure></div>
     </div>
   </section>`;
+
+// Főoldal: méretlista-ajánló (kép balra, szöveg jobbra) és a három vevőtípus-csempe.
+const listTeaserSection = (t, { r, href }) => `
+  <section class="section split">
+    <div class="wrap split-in">
+      <div class="offset reveal reveal-left"><figure class="split-media">${img(products[0].image, t.home.list.imgAlt, { sizes: '(min-width: 900px) 45vw, 100vw', r })}</figure></div>
+      <div class="split-text reveal reveal-right">
+        <h2>${esc(t.home.list.title)}</h2>
+        <p class="lead">${esc(t.home.list.text)}</p>
+        <a class="btn btn-dark" href="${href('products', '#kereso')}">${esc(t.home.list.cta)}</a>
+      </div>
+    </div>
+  </section>`;
+
+const audienceSection = (t, { r, href }) => {
+  const tiles = [
+    { ...t.home.audience[0], link: '#kamion', image: site.images.truck },
+    { ...t.home.audience[1], link: href('products', '#sorozat'), image: site.images.processing },
+    { ...t.home.audience[2], link: href('products', '#egyedi'), image: site.images.materials.texture },
+  ];
+  return `
+  <section class="audience" aria-label="${esc(t.home.audienceLabel)}">
+    <ul class="audience-grid">
+      ${tiles.map((x, i) => `<li class="reveal" style="--d:${i * 0.15}s"><a href="${x.link}">
+        ${img(x.image, '', { sizes: '(min-width: 900px) 34vw, 100vw', r })}
+        <h2>${esc(x.title)}</h2>
+        <p>${esc(x.text)}</p>
+        <span class="btn btn-line">${esc(x.cta)}</span>
+      </a></li>`).join('\n      ')}
+    </ul>
+  </section>`;
+};
 
 function productBlock(t, p, { r, href }) {
   const x = t.products.items[p.id];
@@ -205,9 +249,9 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
   const items = limit ? all.filter((i) => i.status === 'available').slice(0, limit) : all;
   if (!items.length) return '';
   const species = [...new Set(all.map((i) => i.species))];
-  const cards = items.map((i) => {
+  const cards = items.map((i, k) => {
     const title = `${t.products.items[i.species].name} – ${u.kinds[i.kind]}`;
-    return `<li class="piece reveal" data-sp="${i.species}" data-status="${i.status}">
+    return `<li class="piece reveal" style="--d:${(k % 3) * 0.1}s" data-sp="${i.species}" data-status="${i.status}">
           <figure>${img(i.image, title, { sizes: '(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw', r })}</figure>
           ${!limit && i.images?.length ? `<div class="piece-thumbs">${[i.image, ...i.images].map((n, k) => `<button type="button" aria-label="${esc(title)} – ${k + 1}. ${esc(u.photo)}" aria-pressed="${k === 0}">${img(n, '', { sizes: '80px', r })}</button>`).join('')}</div>` : ''}
           <h3>${esc(title)}</h3>
@@ -353,7 +397,7 @@ const categoriesSection =(t, { r, href }) => `
         <p>${esc(t.products.intro)}</p>
       </header>
       <ul class="cats">
-        ${products.map((p) => { const x = t.products.items[p.id]; return `<li class="reveal"><a href="${href('products', `#${p.id}`)}">
+        ${products.map((p, k) => { const x = t.products.items[p.id]; return `<li class="reveal" style="--d:${(k % 2) * 0.12}s"><a href="${href('products', `#${p.id}`)}">
           <figure>${img(p.image, x.imgAlt, { sizes: '(min-width: 800px) 50vw, 100vw', r })}</figure>
           <h3>${esc(x.name)}</h3>
           <span class="more">${esc(t.nav.details)}</span>
@@ -395,7 +439,7 @@ const whySection = (t) => `
   <section class="section why">
     <div class="wrap">
       <h2 class="reveal">${esc(t.why.title)}</h2>
-      <ul class="pillars">${Object.values(t.why.items).map((m) => `<li class="reveal"><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></li>`).join('')}</ul>
+      <ul class="pillars">${Object.values(t.why.items).map((m, k) => `<li class="reveal" style="--d:${k * 0.1}s"><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></li>`).join('')}</ul>
     </div>
   </section>`;
 
@@ -417,7 +461,7 @@ const b2bSection = (t, { href }) => `
 const truckSection = (t, { r, href }) => `
   <section class="truck" id="kamion">
     <figure class="truck-media">${img(site.images.truck, t.truck.imgAlt, { sizes: '(min-width: 900px) 50vw, 100vw', r })}</figure>
-    <div class="truck-body reveal">
+    <div class="truck-body reveal reveal-right">
       <h2>${esc(t.truck.title)}</h2>
       <p class="lead">${esc(t.truck.text)}</p>
       <ul class="plain-list">${t.truck.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -479,7 +523,7 @@ function contactSection(t, { href, r, lang }) {
         <div class="field"><label for="f-quantity">${esc(f.quantity)}</label><input id="f-quantity" name="quantity" aria-describedby="h-quantity"><small id="h-quantity">${esc(f.quantityHint)}</small></div>
         <div class="field field-wide"><label for="f-message">${esc(f.message)}</label><textarea id="f-message" name="message" rows="5"></textarea></div>
         <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="field field-wide consent"><input id="f-consent" name="consent" type="checkbox" required><label for="f-consent">${esc(f.consent)} <a href="${href('privacy')}">${esc(f.privacyLink)}</a></label></div>
+        <p class="field-wide form-privacy">${esc(f.privacyNote)} <a href="${href('privacy')}">${esc(legalTexts[lang].privacy.title)}</a></p>
         <div class="field-wide form-foot">
           <button class="btn btn-oak" type="submit">${esc(f.submit)}</button>
           <p class="form-req">* ${esc(f.required)}</p>
@@ -498,6 +542,7 @@ const pages = {
     const jsonLd = {
       '@context': 'https://schema.org', '@type': 'Organization', name: site.brand, url: site.baseUrl,
       description: t.meta.description, ...(site.email && { email: site.email }), ...(site.phone && { telephone: site.phone }),
+      ...(LG.companyName && { legalName: LG.companyName }), ...(LG.euVatNumber && { vatID: LG.euVatNumber }),
       address: { '@type': 'PostalAddress', addressCountry: 'HU', ...(site.address && { streetAddress: site.address }) },
     };
     return layout(t, lang, 'home', {
@@ -505,22 +550,25 @@ const pages = {
       extra: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
       body: (c) => `
   <section class="hero">
-    ${img(site.images.hero, t.hero.imgAlt, { eager: true, cls: 'hero-img', r: c.r })}
-    <div class="wrap hero-in">
-      <h1>${esc(t.hero.title)}</h1>
-      <p class="hero-sub">${esc(t.hero.sub)}</p>
-      <div class="hero-cta">
-        <a class="btn btn-oak" href="${c.href('products')}">${esc(t.hero.ctaProducts)}</a>
-        <a class="btn btn-line" href="${c.href('contact')}">${esc(t.hero.ctaQuote)}</a>
+    <div class="hero-media"><figure class="hero-frame">${img(site.images.hero, t.hero.imgAlt, { eager: true, sizes: '(min-width: 900px) 50vw, 100vw', r: c.r })}</figure></div>
+    <div class="hero-panel">
+      <div class="hero-in">
+        <h1>${esc(t.hero.title)}</h1>
+        <p class="hero-sub">${esc(t.hero.sub)}</p>
+        <div class="hero-cta">
+          <a class="btn btn-oak" href="${c.href('products')}">${esc(t.hero.ctaProducts)}</a>
+          <a class="btn btn-line" href="${c.href('contact')}">${esc(t.hero.ctaQuote)}</a>
+        </div>
+        <p class="hero-note"><a href="#kamion">${esc(t.hero.note)}</a></p>
       </div>
-      <p class="hero-note"><a href="#kamion">${esc(t.hero.note)}</a></p>
     </div>
   </section>
 ${aboutSection(t, c, { full: false })}
+${listTeaserSection(t, c)}
+${audienceSection(t, c)}
 ${categoriesSection(t, c)}
 ${uniqueSection(t, c, { limit: 3 })}
 ${truckSection(t, c)}
-${whySection(t)}
 ${ctaSection(t, c)}`,
     });
   },
@@ -540,26 +588,86 @@ ${ctaSection(t, c)}`,
     title: sub(t, t.contact.title), description: t.contact.text, bodyClass: 'page-contact',
     body: (c) => contactSection(t, c),
   }),
-  privacy(t, lang) {
-    const ph = `<mark>${esc(t.privacy.placeholder)}</mark>`;
-    const fill = (s) => esc(s).replaceAll('{placeholder}', ph).replaceAll('{email}', site.email ? `<a href="mailto:${site.email}">${site.email}</a>` : ph);
-    return layout(t, lang, 'privacy', {
-      title: sub(t, t.privacy.title), description: t.privacy.metaDescription,
-      body: () => `
-  <section class="section">
-    <div class="wrap prose">
-      <h1>${esc(t.privacy.title)}</h1>
-      <p class="draft">${esc(t.privacy.draft)}</p>
-      ${t.privacy.sections.map((s) => `<h2>${esc(s.title)}</h2>\n      <p>${fill(s.text)}</p>`).join('\n      ')}
-    </div>
-  </section>`,
-    });
-  },
+  imprint: (t, lang) => legalPage(t, lang, 'imprint'),
+  privacy: (t, lang) => legalPage(t, lang, 'privacy'),
 };
 
+// ---- jogi oldalak ----
+// A szöveg blokkokból áll: "szöveg" = bekezdés · [..] = felsorolás · { h } = alcím · { rows: [[címke, érték, nemKötelezőKulcs?]] } = adatsor.
+// A { when: "form" | "mailto" } blokk csak akkor jelenik meg, ha az űrlap szolgáltatón át megy / a levelezőprogramot nyitja.
+// A {kulcs} helyére a site.json "legal" adatai kerülnek; ami hiányzik, sárga jelölést kap. A {confirm} a cég által
+// megerősítendő állítást jelöli – a "final": true beállítás után eltűnik.
+const LG = site.legal || {};
+const legalValues = (lang) => {
+  const both = (o) => [o?.name, o?.address].filter(Boolean).join(', ');
+  return {
+    brand: site.brand,
+    company: LG.companyName, seat: LG.seat, regno: LG.registryNumber, court: LG.registryCourt,
+    tax: LG.taxNumber, euvat: LG.euVatNumber, rep: LG.representative, phone: site.phone,
+    host: LG.hosting?.name, hostAddr: LG.hosting?.address, hostEmail: LG.hosting?.email, logDays: LG.hosting?.logDays,
+    hostFull: both(LG.hosting), mail: both(LG.mailProvider), formProc: both(LG.formProcessor),
+    months: LG.inquiryRetentionMonths,
+    effective: LG.effective ? new Intl.DateTimeFormat(lang, { dateStyle: 'long' }).format(new Date(LG.effective)) : '',
+  };
+};
+function legalPage(t, lang, page) {
+  const lt = legalTexts[lang];
+  const doc = lt[page];
+  const c = lt.common;
+  const values = legalValues(lang);
+  const has = (k) => values[k] !== '' && values[k] != null;
+  const flags = { form: !!site.formEndpoint, mailto: !site.formEndpoint };
+  const on = (b) => !b.when || flags[b.when];
+  return layout(t, lang, page, {
+    title: sub(t, doc.title), description: doc.metaDescription,
+    body: ({ href }) => {
+      const missing = `<mark>${esc(c.placeholder)}</mark>`;
+      const mail = LG.privacyEmail || site.email;
+      const html = {
+        email: mail ? `<a href="mailto:${mail}">${mail}</a>` : missing,
+        contactEmail: site.email ? `<a href="mailto:${site.email}">${site.email}</a>` : missing,
+        privacyLink: `<a href="${href('privacy')}">${esc(lt.privacy.title)}</a>`,
+        imprintLink: `<a href="${href('imprint')}">${esc(lt.imprint.title)}</a>`,
+        confirm: LG.final ? '' : ` <mark>${esc(c.confirm)}</mark>`,
+      };
+      const fill = (s) => esc(s)
+        .replace(/\s*\{confirm\}/g, html.confirm)
+        .replace(/\{(\w+)\}/g, (m, k) => (k in html ? html[k] : k in values ? (has(k) ? esc(values[k]) : missing) : m));
+      const block = (b) => {
+        if (typeof b === 'string') return `<p>${fill(b)}</p>`;
+        if (Array.isArray(b)) return `<ul>${b.filter((i) => typeof i === 'string' || on(i)).map((i) => `<li>${fill(typeof i === 'string' ? i : i.t)}</li>`).join('')}</ul>`;
+        if (!on(b)) return '';
+        if (b.h) return `<h3>${fill(b.h)}</h3>`;
+        if (b.rows) return `<dl class="facts">${b.rows.filter(([, , opt]) => !opt || !LG.final || has(opt)).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${fill(v)}</dd></div>`).join('')}</dl>`;
+        if (b.p) return `<p>${fill(b.p)}</p>`;
+        if (b.list) return block(b.list);
+        return '';
+      };
+      const other = page === 'imprint' ? 'privacy' : 'imprint';
+      return `
+  <section class="section">
+    <div class="wrap prose">
+      <h1>${esc(doc.title)}</h1>
+      ${LG.final ? '' : `<p class="draft">${esc(c.draft)}</p>`}
+      ${doc.lead ? `<p class="lead">${fill(doc.lead)}</p>` : ''}
+      ${doc.summary ? `<div class="prose-summary"><h2>${esc(doc.summary.title)}</h2><ul>${doc.summary.items.map((x) => `<li>${fill(x)}</li>`).join('')}</ul></div>` : ''}
+      ${doc.toc ? `<nav class="prose-toc" aria-label="${esc(c.toc)}"><h2>${esc(c.toc)}</h2><ul>${doc.sections.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul></nav>` : ''}
+      ${doc.sections.map((s) => `<h2 id="${s.id}">${esc(s.title)}</h2>\n      ${s.body.map(block).filter(Boolean).join('\n      ')}`).join('\n      ')}
+      <p class="prose-foot">${esc(c.effective)} ${has('effective') ? esc(values.effective) : missing}${lang === site.defaultLang ? '' : ` · ${esc(c.prevails)}`}</p>
+      <p class="prose-foot"><a class="text-link" href="${href(other)}">${esc(lt[other].title)}</a></p>
+    </div>
+  </section>`;
+    },
+  });
+}
+
 // ---- build ----
-site.languages = site.languages.filter((l) => existsSync(join(root, `locales/${l}.json`)));
+const wantedLanguages = site.languages;
+site.languages = site.languages.filter((l) => existsSync(join(root, `locales/${l}.json`)) && existsSync(join(root, `legal/${l}.json`)));
+const skippedLanguages = wantedLanguages.filter((l) => !site.languages.includes(l));
+if (skippedLanguages.length) console.warn(`FIGYELEM: kimaradt nyelv (hiányzik a locales/ vagy a legal/ fájlja): ${skippedLanguages.join(', ')}`);
 locales = Object.fromEntries(site.languages.map((l) => [l, read(`locales/${l}.json`)]));
+legalTexts = Object.fromEntries(site.languages.map((l) => [l, read(`legal/${l}.json`)]));
 
 if (existsSync(dist)) for (const e of readdirSync(dist)) rmSync(join(dist, e), { recursive: true, force: true });
 const out = (p, s) => { mkdirSync(dirname(join(dist, p)), { recursive: true }); writeFileSync(join(dist, p), s, 'utf8'); };
@@ -605,3 +713,8 @@ out('404.html', `<!doctype html>
 out('robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
 out('.nojekyll', '');
 console.log(`Kész: ${urls.length} oldal, nyelvek: ${site.languages.join(', ')}`);
+// jogi oldalak: mi hiányzik még a site.json "legal" részéből
+const legalNeeds = { companyName: LG.companyName, seat: LG.seat, registryNumber: LG.registryNumber, registryCourt: LG.registryCourt, taxNumber: LG.taxNumber, 'hosting.name': LG.hosting?.name, 'hosting.address': LG.hosting?.address, 'hosting.email': LG.hosting?.email, 'hosting.logDays': LG.hosting?.logDays, 'mailProvider.name': LG.mailProvider?.name, effective: LG.effective, ...(site.formEndpoint && { 'formProcessor.name': LG.formProcessor?.name }) };
+const legalMissing = Object.keys(legalNeeds).filter((k) => !legalNeeds[k]);
+if (legalMissing.length) console.log(`Jogi oldalak – hiányzó adat: ${legalMissing.join(', ')}`);
+if (!LG.final) console.log('Jogi oldalak – tervezet ("legal.final": false): a „megerősítendő” jelzések látszanak.');

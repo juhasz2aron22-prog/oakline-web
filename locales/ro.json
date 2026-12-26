@@ -25,6 +25,32 @@
     "note": "Pentru revânzători livrăm și camioane complete.",
     "imgAlt": "Cherestea de esență tare stivuită"
   },
+  "home": {
+    "list": {
+      "title": "Lista de dimensiuni în câteva minute, oferta dintr-un singur pas.",
+      "text": "Alegeți dintre dimensiunile disponibile sau indicați o dimensiune la comandă. Trimiteți lista completă o singură dată, iar noi vă răspundem cu o ofertă detaliată: preț, calitate și termen de livrare.",
+      "cta": "Alcătuiți lista de dimensiuni",
+      "imgAlt": "Dulapi de stejar netiviți, în pachete"
+    },
+    "audienceLabel": "Clienții noștri",
+    "audience": [
+      {
+        "title": "Pentru revânzători",
+        "text": "Camioane complete, dintr-o singură specie sau mixte, cu livrare unică sau programată, în Ungaria și la export.",
+        "cta": "Camion complet"
+      },
+      {
+        "title": "Pentru tâmplari și producători de mobilă",
+        "text": "Cherestea în serie și la comandă. Alegeți dintre dimensiunile disponibile sau cereți o dimensiune la comandă.",
+        "cta": "Cherestea și dimensiuni"
+      },
+      {
+        "title": "Căutați o piesă unicat?",
+        "text": "Felii de buștean și dulapi lați, fotografiați și măsurați bucată cu bucată. Fiecare piesă există într-un singur exemplar.",
+        "cta": "Piese unicat"
+      }
+    ]
+  },
   "about": {
     "title": "Totul pornește de la calitatea lemnului.",
     "p1": "OAKLINE este un comerciant și procesator din Ungaria, specializat în lemn de esență tare. Lucrăm cu stejar, nuc negru, salcâm și alte specii de foioase tari, pentru clienți comerciali din Ungaria și din străinătate.",
@@ -304,8 +330,6 @@
       "quantity": "Cantitate estimată",
       "quantityHint": "de ex. m³ sau număr de bucăți",
       "message": "Mesaj",
-      "consent": "Am citit nota de informare privind prelucrarea datelor și sunt de acord ca OAKLINE să prelucreze datele furnizate în scopul întocmirii ofertei.",
-      "privacyLink": "Notă de informare privind prelucrarea datelor",
       "required": "obligatoriu",
       "submit": "Trimite cererea de ofertă",
       "sending": "Se trimite…",
@@ -316,7 +340,8 @@
       "subject": "Cerere de ofertă",
       "phone": "Telefon",
       "callback": "Doresc să fiu sunat înapoi",
-      "yes": "da"
+      "yes": "da",
+      "privacyNote": "Datele introduse în formular sunt folosite pentru întocmirea ofertei și pentru comunicarea legată de solicitarea dumneavoastră. Detalii:"
     },
     "teamTitle": "Persoane de contact",
     "teamLangs": "Limbi"
@@ -325,46 +350,7 @@
     "tagline": "Lemn european de esență tare, calitate premium, din Ungaria.",
     "navTitle": "Harta site-ului",
     "contactTitle": "Contact",
-    "privacy": "Notă de informare privind prelucrarea datelor",
     "rights": "Toate drepturile rezervate.",
-    "cookieNote": "Acest site nu folosește cookie-uri de urmărire sau de publicitate."
-  },
-  "privacy": {
-    "slug": "confidentialitate",
-    "title": "Notă de informare privind prelucrarea datelor",
-    "metaDescription": "Nota de informare OAKLINE privind prelucrarea datelor: ce date prelucrăm în cadrul cererilor de ofertă, în ce scop și pentru cât timp.",
-    "back": "Înapoi la pagina principală",
-    "draft": "Proiect – se finalizează după completarea datelor firmei și verificarea juridică.",
-    "placeholder": "[de completat]",
-    "sections": [
-      {
-        "title": "Operatorul de date",
-        "text": "Operatorul de date este întreprinderea care își desfășoară activitatea sub marca OAKLINE. Denumirea firmei, sediul, numărul de înregistrare în registrul comerțului și codul fiscal: {placeholder}. Pentru chestiuni legate de prelucrarea datelor ne puteți contacta la următoarea adresă de e-mail: {email}."
-      },
-      {
-        "title": "Ce date prelucrăm",
-        "text": "Exclusiv datele pe care le furnizați în formularul de cerere de ofertă sau prin e-mail: denumirea firmei, numele persoanei de contact, adresa de e-mail, numărul de telefon (dacă îl indicați), țara, precum și conținutul cererii de ofertă (produs, dimensiuni, cantitate, mesaj)."
-      },
-      {
-        "title": "Scopul și temeiul juridic al prelucrării",
-        "text": "Folosim datele pentru întocmirea ofertei și pentru comunicarea legată de solicitarea dumneavoastră. Temeiul juridic îl constituie demersurile efectuate la cererea persoanei vizate înainte de încheierea unui contract (art. 6 alin. (1) lit. b) din GDPR), respectiv interesul nostru legitim de a întreține relațiile comerciale (lit. f))."
-      },
-      {
-        "title": "Cât timp păstrăm datele",
-        "text": "Păstrăm cererile de ofertă până la închiderea solicitării, iar în cazul încheierii unui contract, până la expirarea termenului de păstrare prevăzut de lege. Termenul exact de păstrare: {placeholder}."
-      },
-      {
-        "title": "Cui transmitem datele",
-        "text": "Nu vindem datele și nu le transmitem terților în scopuri de marketing. La date pot avea acces furnizorii de servicii care contribuie la operarea site-ului și a corespondenței electronice, în calitate de persoane împuternicite de operator: {placeholder}."
-      },
-      {
-        "title": "Cookie-uri",
-        "text": "Site-ul nu folosește cookie-uri de urmărire, de statistică sau de publicitate, de aceea nu afișăm nici fereastră de gestionare a cookie-urilor. Dacă acest lucru se va schimba, vom activa cookie-urile numai cu acordul dumneavoastră prealabil. Articolele din lista de dimensiuni sunt stocate de browserul dumneavoastră pe propriul dispozitiv, pentru a nu se pierde la schimbarea paginii; ele ajung la noi doar la trimiterea cererii de ofertă."
-      },
-      {
-        "title": "Drepturile dumneavoastră",
-        "text": "Puteți solicita accesul la datele prelucrate despre dumneavoastră, rectificarea, ștergerea acestora sau restricționarea prelucrării și vă puteți opune prelucrării. Cererea o puteți transmite la adresa de e-mail de mai sus. Cu o plângere vă puteți adresa autorității pentru protecția datelor de la locul dumneavoastră de reședință (în România: ANSPDCP); în Ungaria, aceasta este Autoritatea Națională pentru Protecția Datelor și Libertatea Informației (NAIH, naih.hu)."
-      }
-    ]
+    "cookieNote": "Acest site nu folosește cookie-uri și nu urmărește vizitatorii."
   }
 }

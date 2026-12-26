@@ -25,6 +25,32 @@
     "note": "Viszonteladóknak kamionos tételben is szállítunk.",
     "imgAlt": "Máglyázott keményfa fűrészáru"
   },
+  "home": {
+    "list": {
+      "title": "Méretlista percek alatt, ajánlat egy lépésben.",
+      "text": "Válasszon a megadott méretekből, vagy adjon meg egyedi méretet. A kész listát egyben küldheti el, mi pedig tételes ajánlatot adunk rá: árral, minőséggel és szállítási határidővel.",
+      "cta": "Méretlista összeállítása",
+      "imgAlt": "Kötegelt, szélezetlen tölgy pallók"
+    },
+    "audienceLabel": "Kinek szállítunk",
+    "audience": [
+      {
+        "title": "Viszonteladóknak",
+        "text": "Teljes kamionrakomány egy fafajból vagy vegyesen, egyszeri vagy ütemezett szállítással, belföldre és külföldre.",
+        "cta": "Kamionos tétel"
+      },
+      {
+        "title": "Asztalosoknak, bútorgyártóknak",
+        "text": "Fűrészáru sorozatban és méretre. Válasszon a megadott méretekből, vagy kérjen egyedi méretet.",
+        "cta": "Fűrészáru és méretek"
+      },
+      {
+        "title": "Egyedi darabot keresőknek",
+        "text": "Rönkszeletek és széles pallók fotóval, pontos mérettel. Mindegyikből egyetlen van.",
+        "cta": "Egyedi darabok"
+      }
+    ]
+  },
   "about": {
     "title": "A fa minőségére épül minden.",
     "p1": "Az OAKLINE keményfára szakosodott magyarországi kereskedő és feldolgozó. Tölggyel, fekete dióval, akáccal és más keményfa fajokkal dolgozunk – hazai és külföldi üzleti megrendelőknek.",
@@ -304,8 +330,6 @@
       "quantity": "Becsült mennyiség",
       "quantityHint": "pl. m³ vagy darabszám",
       "message": "Üzenet",
-      "consent": "Elolvastam az adatkezelési tájékoztatót, és hozzájárulok, hogy az OAKLINE az ajánlatadás céljából kezelje a megadott adataimat.",
-      "privacyLink": "Adatkezelési tájékoztató",
       "required": "kötelező",
       "submit": "Ajánlatkérés elküldése",
       "sending": "Küldés…",
@@ -316,7 +340,8 @@
       "subject": "Ajánlatkérés",
       "phone": "Telefonszám",
       "callback": "Kérek visszahívást",
-      "yes": "igen"
+      "yes": "igen",
+      "privacyNote": "Az űrlapon megadott adatokat az ajánlatadáshoz és a megkeresésével kapcsolatos kapcsolattartáshoz használjuk. Részletek:"
     },
     "teamTitle": "Kihez fordulhat",
     "teamLangs": "Nyelvek"
@@ -325,46 +350,7 @@
     "tagline": "Prémium európai keményfa Magyarországról.",
     "navTitle": "Oldaltérkép",
     "contactTitle": "Kapcsolat",
-    "privacy": "Adatkezelési tájékoztató",
     "rights": "Minden jog fenntartva.",
-    "cookieNote": "Ez a weboldal nem használ követő vagy hirdetési sütiket."
-  },
-  "privacy": {
-    "slug": "adatvedelem",
-    "title": "Adatkezelési tájékoztató",
-    "metaDescription": "Az OAKLINE adatkezelési tájékoztatója: milyen adatokat kezelünk az ajánlatkérések során, milyen célból és meddig.",
-    "back": "Vissza a főoldalra",
-    "draft": "Tervezet – a cégadatok kitöltése és jogi átnézés után véglegesítendő.",
-    "placeholder": "[kitöltendő]",
-    "sections": [
-      {
-        "title": "Az adatkezelő",
-        "text": "Az adatkezelő az OAKLINE márkanév alatt működő vállalkozás. Cégnév, székhely, cégjegyzékszám és adószám: {placeholder}. Adatkezelési ügyekben az alábbi e-mail-címen érhet el minket: {email}."
-      },
-      {
-        "title": "Milyen adatokat kezelünk",
-        "text": "Kizárólag azokat az adatokat, amelyeket az ajánlatkérő űrlapon vagy e-mailben megad: cégnév, kapcsolattartó neve, e-mail-cím, telefonszám (ha megadja), ország, valamint az ajánlatkérés tartalma (termék, méret, mennyiség, üzenet)."
-      },
-      {
-        "title": "Az adatkezelés célja és jogalapja",
-        "text": "Az adatokat az ajánlat elkészítéséhez és a megkereséssel kapcsolatos kapcsolattartáshoz használjuk. A jogalap a szerződés megkötését megelőző lépések megtétele az érintett kérésére (GDPR 6. cikk (1) bekezdés b) pont), illetve az üzleti kapcsolattartáshoz fűződő jogos érdekünk (f) pont)."
-      },
-      {
-        "title": "Meddig őrizzük meg az adatokat",
-        "text": "Az ajánlatkéréseket a megkeresés lezárásáig, szerződéskötés esetén a jogszabályban előírt megőrzési idő végéig tároljuk. A pontos megőrzési idő: {placeholder}."
-      },
-      {
-        "title": "Kinek adjuk át",
-        "text": "Az adatokat nem adjuk el, és marketingcélból nem adjuk át harmadik félnek. Az adatokhoz a weboldal és a levelezés üzemeltetésében közreműködő szolgáltatók férhetnek hozzá, adatfeldolgozóként: {placeholder}."
-      },
-      {
-        "title": "Sütik",
-        "text": "A weboldal nem használ követő, statisztikai vagy hirdetési sütiket, ezért sütikezelő felugró ablakot sem jelenítünk meg. Ha ez a jövőben változik, a sütiket csak az Ön előzetes hozzájárulásával kapcsoljuk be. A méretlista tételeit az Ön böngészője tárolja a saját eszközén, hogy oldalváltáskor ne vesszenek el; ezek csak az ajánlatkérés elküldésekor jutnak el hozzánk."
-      },
-      {
-        "title": "Az Ön jogai",
-        "text": "Kérheti az Önről kezelt adatokhoz való hozzáférést, azok helyesbítését, törlését vagy kezelésének korlátozását, és tiltakozhat az adatkezelés ellen. Kérését a fenti e-mail-címen jelezheti. Panaszával a lakóhelye szerinti adatvédelmi hatósághoz fordulhat; Magyarországon ez a Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH, naih.hu)."
-      }
-    ]
+    "cookieNote": "Ez a weboldal nem használ sütiket, és nem követi a látogatókat."
   }
 }

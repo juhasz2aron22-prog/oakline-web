@@ -52,6 +52,7 @@
           
           
         </ul>
+        
       </div>
       <form class="form" id="inquiry" novalidate data-endpoint="" data-email="info@oakline.hu"
         data-subject="Demande de devis" data-success="Merci, nous avons bien reçu votre demande de devis. Nous reviendrons vers vous rapidement." data-mailto="Votre messagerie s'est ouverte avec le texte de la demande de devis. Merci d'envoyer le message depuis celle-ci." data-error="Le message n'a pas pu être envoyé. Merci de nous écrire directement par e-mail." data-invalid="Merci de remplir les champs obligatoires." data-sending="Envoi en cours…">
@@ -64,6 +65,8 @@
         <div class="field"><label for="f-person">Interlocuteur <span aria-hidden="true">*</span></label><input id="f-person" name="person" autocomplete="name" required></div>
         <div class="field"><label for="f-email">Adresse e-mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-country">Pays <span aria-hidden="true">*</span></label><input id="f-country" name="country" autocomplete="country-name" required></div>
+        <div class="field"><label for="f-phone">Téléphone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field field-check"><input id="f-callback" name="callback" type="checkbox" value="oui"><label for="f-callback">Je souhaite être rappelé</label></div>
         <div class="field"><label for="f-product">Objet de la demande</label><select id="f-product" name="product"><option value="">Sélectionnez</option><option data-key="oak">Chêne européen</option><option data-key="walnut">Noyer noir</option><option data-key="acacia">Robinier (acacia)</option><option data-key="other">Autres essences feuillues</option></select></div>
         <div class="field"><label for="f-volume">Volume de la commande</label><select id="f-volume" name="volume"><option value="">Sélectionnez</option><option data-key="truck">Camion complet</option><option data-key="partial">Chargement partiel</option><option data-key="unsure">À préciser ensemble</option></select></div>
         <div class="field"><label for="f-dimensions">Dimensions souhaitées</label><input id="f-dimensions" name="dimensions" aria-describedby="h-dimensions"><small id="h-dimensions">p. ex. épaisseur × largeur × longueur</small></div>

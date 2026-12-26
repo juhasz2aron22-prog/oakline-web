@@ -52,6 +52,7 @@
           
           
         </ul>
+        
       </div>
       <form class="form" id="inquiry" novalidate data-endpoint="" data-email="info@oakline.hu"
         data-subject="Ajánlatkérés" data-success="Köszönjük, megkaptuk az ajánlatkérését. Hamarosan jelentkezünk." data-mailto="Megnyitottuk a levelezőprogramját az ajánlatkérés szövegével. Kérjük, ott küldje el a levelet." data-error="Az üzenetet nem sikerült elküldeni. Kérjük, írjon nekünk közvetlenül e-mailben." data-invalid="Kérjük, töltse ki a kötelező mezőket." data-sending="Küldés…">
@@ -64,6 +65,8 @@
         <div class="field"><label for="f-person">Kapcsolattartó <span aria-hidden="true">*</span></label><input id="f-person" name="person" autocomplete="name" required></div>
         <div class="field"><label for="f-email">E-mail-cím <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-country">Ország <span aria-hidden="true">*</span></label><input id="f-country" name="country" autocomplete="country-name" required></div>
+        <div class="field"><label for="f-phone">Telefonszám</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field field-check"><input id="f-callback" name="callback" type="checkbox" value="igen"><label for="f-callback">Kérek visszahívást</label></div>
         <div class="field"><label for="f-product">Érdeklődés tárgya</label><select id="f-product" name="product"><option value="">Válasszon</option><option data-key="oak">Európai tölgy</option><option data-key="walnut">Fekete dió</option><option data-key="acacia">Akác</option><option data-key="other">Egyéb keményfa fajok</option></select></div>
         <div class="field"><label for="f-volume">Tétel nagysága</label><select id="f-volume" name="volume"><option value="">Válasszon</option><option data-key="truck">Kamionos tétel (teljes rakomány)</option><option data-key="partial">Részrakomány</option><option data-key="unsure">Még egyeztetném</option></select></div>
         <div class="field"><label for="f-dimensions">Kért méretek</label><input id="f-dimensions" name="dimensions" aria-describedby="h-dimensions"><small id="h-dimensions">pl. vastagság × szélesség × hossz</small></div>

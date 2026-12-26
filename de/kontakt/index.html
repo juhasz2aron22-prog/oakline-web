@@ -52,6 +52,7 @@
           
           
         </ul>
+        
       </div>
       <form class="form" id="inquiry" novalidate data-endpoint="" data-email="info@oakline.hu"
         data-subject="Angebotsanfrage" data-success="Vielen Dank, Ihre Anfrage ist bei uns eingegangen. Wir melden uns in Kürze bei Ihnen." data-mailto="Wir haben Ihr E-Mail-Programm mit dem Text der Anfrage geöffnet. Bitte senden Sie die Nachricht dort ab." data-error="Die Nachricht konnte nicht gesendet werden. Bitte schreiben Sie uns direkt per E-Mail." data-invalid="Bitte füllen Sie die Pflichtfelder aus." data-sending="Wird gesendet…">
@@ -64,6 +65,8 @@
         <div class="field"><label for="f-person">Ansprechpartner <span aria-hidden="true">*</span></label><input id="f-person" name="person" autocomplete="name" required></div>
         <div class="field"><label for="f-email">E-Mail-Adresse <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-country">Land <span aria-hidden="true">*</span></label><input id="f-country" name="country" autocomplete="country-name" required></div>
+        <div class="field"><label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field field-check"><input id="f-callback" name="callback" type="checkbox" value="ja"><label for="f-callback">Bitte um Rückruf</label></div>
         <div class="field"><label for="f-product">Gegenstand der Anfrage</label><select id="f-product" name="product"><option value="">Bitte wählen</option><option data-key="oak">Europäische Eiche</option><option data-key="walnut">Schwarznuss (Amerikanischer Nussbaum)</option><option data-key="acacia">Robinie (Akazie)</option><option data-key="other">Weitere Hartholzarten</option></select></div>
         <div class="field"><label for="f-volume">Liefermenge</label><select id="f-volume" name="volume"><option value="">Bitte wählen</option><option data-key="truck">Komplette LKW-Ladung (Komplettladung)</option><option data-key="partial">Teilladung</option><option data-key="unsure">Noch abzustimmen</option></select></div>
         <div class="field"><label for="f-dimensions">Gewünschte Abmessungen</label><input id="f-dimensions" name="dimensions" aria-describedby="h-dimensions"><small id="h-dimensions">z. B. Stärke × Breite × Länge</small></div>

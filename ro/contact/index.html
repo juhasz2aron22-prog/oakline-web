@@ -52,6 +52,7 @@
           
           
         </ul>
+        
       </div>
       <form class="form" id="inquiry" novalidate data-endpoint="" data-email="info@oakline.hu"
         data-subject="Cerere de ofertă" data-success="Vă mulțumim, am primit cererea dumneavoastră de ofertă. Vă contactăm în scurt timp." data-mailto="Am deschis programul dumneavoastră de e-mail cu textul cererii de ofertă. Vă rugăm să trimiteți mesajul de acolo." data-error="Mesajul nu a putut fi trimis. Vă rugăm să ne scrieți direct prin e-mail." data-invalid="Vă rugăm să completați câmpurile obligatorii." data-sending="Se trimite…">
@@ -64,6 +65,8 @@
         <div class="field"><label for="f-person">Persoană de contact <span aria-hidden="true">*</span></label><input id="f-person" name="person" autocomplete="name" required></div>
         <div class="field"><label for="f-email">Adresă de e-mail <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-country">Țară <span aria-hidden="true">*</span></label><input id="f-country" name="country" autocomplete="country-name" required></div>
+        <div class="field"><label for="f-phone">Telefon</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field field-check"><input id="f-callback" name="callback" type="checkbox" value="da"><label for="f-callback">Doresc să fiu sunat înapoi</label></div>
         <div class="field"><label for="f-product">Produsul de interes</label><select id="f-product" name="product"><option value="">Alegeți</option><option data-key="oak">Stejar european</option><option data-key="walnut">Nuc negru</option><option data-key="acacia">Salcâm</option><option data-key="other">Alte specii de esență tare</option></select></div>
         <div class="field"><label for="f-volume">Mărimea lotului</label><select id="f-volume" name="volume"><option value="">Alegeți</option><option data-key="truck">Camion complet (încărcătură completă)</option><option data-key="partial">Încărcătură parțială</option><option data-key="unsure">Aș dori să discutăm</option></select></div>
         <div class="field"><label for="f-dimensions">Dimensiuni solicitate</label><input id="f-dimensions" name="dimensions" aria-describedby="h-dimensions"><small id="h-dimensions">de ex. grosime × lățime × lungime</small></div>

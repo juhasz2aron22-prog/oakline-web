@@ -344,6 +344,23 @@ h1,h2,h3{overflow-wrap:break-word}
 .prose h1{font-size:clamp(1.6rem,7.2vw,3.4rem)}
 .site-header .logo,.hero-note a,.consent a{display:inline-block;padding-block:6px}
 
+/* visszahívás-kérés, kapcsolattartók, egyedi darab több fotóval */
+.field-check{flex-direction:row;align-items:center;gap:12px;align-self:end;min-height:50px}
+.field-check input{width:20px;height:20px;flex:none;accent-color:var(--oak)}
+.field-check label{font:600 .95rem var(--head)}
+.team{max-width:40ch}
+.team li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line-light)}
+.team li:last-child{border-bottom:1px solid var(--line-light)}
+.team img{width:72px;height:72px;object-fit:cover;flex:none}
+.team div{display:flex;flex-direction:column;gap:2px;font-size:.95rem;color:rgba(244,242,237,.8)}
+.team strong{font:600 1.05rem var(--head);color:var(--paper)}
+.team a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--line-light);align-self:flex-start;padding-block:3px}
+.piece-thumbs{display:flex;gap:8px;margin:-8px 0 16px}
+.piece-thumbs button{width:64px;aspect-ratio:4/3;padding:0;border:0;background:none;cursor:pointer;opacity:.6;outline-offset:2px}
+.piece-thumbs button[aria-pressed=true]{opacity:1;outline:2px solid var(--oak)}
+.piece-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.piece-note{margin:6px 0 0;font-size:.95rem;max-width:44ch}
+
 /* fafajok tömör kártyán, részletek kattintásra */
 .species-grid{display:grid;gap:48px 24px;align-items:start}
 .species{scroll-margin-top:100px}

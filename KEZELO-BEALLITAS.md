@@ -131,7 +131,12 @@ eltárolt belépést azok is elérnék. A végleges, saját címen a belépés m
 - **Szünetelés:** az ingyenes projekt egy hét tétlenség után leáll. A látogatók lekérései forgalomnak
   számítanak, de csendes időszakban előfordulhat. Ilyenkor az oldalon a darabok helyén ez áll: „Az egyedi
   darabok listája most nem érhető el”, az oldal többi része rendben működik. A szolgáltató felületén a
-  **Restore project** gombbal indítható újra. Megelőzhető napi automatikus lekéréssel vagy fizetős csomaggal.
+  **Restore project** gombbal indítható újra.
+- **Ébren tartás:** hogy ez ne forduljon elő, a tárolóban egy időzített feladat naponta egyszer lekéri a
+  darabok listáját (`.github/workflows/ebren-tartas.yml`, a GitHubon az **Actions** lapon látszik). Ha a
+  lekérés egyszer nem sikerül, a GitHub e-mailben szól. Egy dologra kell figyelni: ha a tárolóban 60 napig
+  semmi nem változik, a GitHub kikapcsolja az időzített feladatokat – erről is e-mailt küld, és az Actions
+  lapon egy kattintással visszakapcsolható.
 - **Jelszócsere, új munkatárs:** a szolgáltató felületén, az **Authentication → Users** résznél.
 - **Adatkezelési tájékoztató:** a látogató böngészője a darabok listáját és fotóit a háttérszolgáltató
   szerveréről kéri le, így az ő IP-címe oda is eljut. Ezt a tájékoztatóban a tárhelyszolgáltató mellett

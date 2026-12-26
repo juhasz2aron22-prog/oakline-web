@@ -1,0 +1,43 @@
+# Az egyedi darabok háttere (Supabase, ingyenes csomag) egy hét tétlenség után leáll.
+# Ez a feladat naponta egyszer lekéri a darabok listáját – ugyanazt, amit egy látogató böngészője –,
+# így a projekt csendes időszakban sem áll le. Ha a lekérés nem sikerül, a GitHub e-mailben szól a tároló gazdájának.
+#
+# Tudnivaló: ha a tárolóban 60 napig semmi nem változik, a GitHub magától kikapcsolja az időzített feladatokat
+# (erről is e-mailt küld). Ilyenkor a tároló Actions lapján egy kattintással visszakapcsolható.
+name: Egyedi darabok – a háttér ébren tartása
+
+on:
+  schedule:
+    - cron: '23 4 * * *' # naponta egyszer, hajnalban (az időpont UTC szerint értendő)
+  workflow_dispatch: # kézzel is indítható az Actions lapról
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ebren-tartas.yml'] # ha ez a fájl változik, egyszer rögtön lefut – így látszik, hogy működik
+
+permissions: {} # a feladat semmit nem ír és semmit nem olvas a tárolóból a nyilvános fájlokon kívül
+
+jobs:
+  lekeres:
+    name: Napi lekérés
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: A darabok listájának lekérése
+        run: |
+          set -euo pipefail
+          # a projekt címe és nyilvános kulcsa a data/site.json fájlból jön – ugyanonnan, ahonnan az oldal is veszi
+          curl -fsSL -m 30 --retry 3 --retry-delay 10 \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/data/site.json" -o site.json
+          url=$(jq -r '.pieces.supabaseUrl // ""' site.json)
+          key=$(jq -r '.pieces.supabaseKey // ""' site.json)
+          if [ -z "$url" ] || [ -z "$key" ]; then
+            echo "A kezelő nincs bekapcsolva (a site.json pieces része üres) – nincs mit ébren tartani."
+            exit 0
+          fi
+          code=$(curl -sS -m 30 --retry 3 --retry-delay 10 -o /dev/null -w '%{http_code}' \
+            -H "apikey: ${key}" "${url%/}/rest/v1/pieces?select=id&limit=1" || true)
+          echo "A háttér válasza: ${code}"
+          if [ "$code" != "200" ]; then
+            echo "::error::A háttér nem válaszolt rendesen (${code}). Ha a projekt szünetel, a szolgáltató felületén a „Restore project” gombbal indítható újra."
+            exit 1
+          fi

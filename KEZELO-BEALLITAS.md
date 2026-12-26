@@ -40,8 +40,9 @@ Ez a saját gépeden elindít egy próba-változatot: `http://localhost:8129/kez
 
 A fájl többször is lefuttatható, a meglévő adatokat nem bántja.
 
-Ha hibaüzenetet kapsz, másold ki a szövegét, és küldd el – a fájl valódi adatbázison még nem futott, csak
-egy helyi utánzattal lett kipróbálva.
+A fájl egy helyi próba-adatbázison (valódi Postgres-motoron, a szolgáltató környezetének utánzatával)
+hibátlanul lefutott, a jogosultságai és a megkötései ellenőrizve vannak. Magánál a szolgáltatónál még nem
+futott: ha ott mégis hibaüzenetet kapsz, másold ki a szövegét, és küldd el.
 
 ### 3. A nyilvános regisztráció kikapcsolása
 

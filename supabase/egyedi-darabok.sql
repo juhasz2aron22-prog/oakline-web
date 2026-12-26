@@ -110,6 +110,9 @@ as $$
   end;
 $$;
 
+-- a megkötést annak a nevében ellenőrzi az adatbázis, aki ír: a szerkesztőnek ezért futtatnia kell tudni a két függvényt
+grant execute on function public.piece_photos_ok(jsonb), public.piece_texts_ok(jsonb, integer) to authenticated;
+
 alter table public.pieces drop constraint if exists pieces_shape;
 alter table public.pieces add constraint pieces_shape check (
   public.piece_photos_ok(photos)

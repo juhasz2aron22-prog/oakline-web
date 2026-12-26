@@ -31,6 +31,8 @@ egy Supabase projekt; a jogosultságokat a `supabase/egyedi-darabok.sql` állít
   Amíg üres, a kezelő oldala csak annyit ír ki, hogy nincs bekapcsolva, és az oldal a mappás megoldást használja.
 - Kipróbálás fiók nélkül, a saját gépen: `node tools/kezelo-proba.mjs` → `http://localhost:8129/kezelo/`
   (a háttér utánzata; az adat a memóriában él, a próba-belépés a `.proba/belepes.txt` fájlban van)
+- A beállítófájl próbája valódi Postgres-motoron: `tools/sql-proba.mjs` (a fájl elején áll, hogyan indul).
+  Ha a `supabase/egyedi-darabok.sql` változik, ezt újra le kell futtatni.
 - Kód: `src/assets/js/kezelo.js`, `src/assets/css/kezelo.css`, a felület a `build.mjs` végén készül;
   a nyilvános oldal betöltője a `src/assets/js/site.js` „Egyedi darabok élőben” része.
 

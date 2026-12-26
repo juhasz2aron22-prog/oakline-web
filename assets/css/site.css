@@ -549,14 +549,7 @@ h1,h2,h3{overflow-wrap:break-word}
 /* ---------- finomhangolás a dizájn-átnézés után ---------- */
 [hidden]{display:none!important}
 
-/* nyitó: széles képernyőn is az oldal rácsához igazodik – a kép a logó vonalában indul */
-@media(min-width:900px){
-  .hero{--hw:min(100% - 2*var(--gut),var(--wrap));grid-template-columns:1fr calc(.46*var(--hw)) calc(.54*var(--hw)) 1fr}
-  .hero::before{content:"";grid-column:1/3;grid-row:1;background:#ddd6c7}
-  .hero-media{display:contents}
-  .hero-frame{grid-column:2;grid-row:1;align-self:center}
-  .hero-panel{grid-column:3/5;grid-row:1}
-}
+/* a nyitó képe szándékosan a bal szélhez közel indul és nagy marad széles képernyőn is */
 @media(max-width:479px),(min-width:900px) and (max-width:1080px){.hero-cta .btn{flex:1 1 auto}}
 
 /* vevőtípus-csempék: a szöveg és a gomb mindhárom csempén egy vonalban áll */

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "OAKLINE – Europäisches Hartholz in Premiumqualität: Eiche, Schwarznuss, Robinie",
-    "description": "Hartholzhändler und -verarbeiter aus Ungarn. Schnittholz aus Europäischer Eiche, Schwarznuss und Robinie nach Maß, für Wiederverkäufer auch als komplette LKW-Ladung. Angebotsanfrage für B2B-Partner.",
+    "title": "OAKLINE – Europäisches Hartholz: Eiche, Schwarznuss, Robinie",
+    "description": "Hartholzhandel und -verarbeitung aus Ungarn. Schnittholz aus Eiche, Schwarznuss und Robinie nach Maß – für Wiederverkäufer auch als LKW-Ladung.",
     "ogLocale": "de_DE"
   },
   "nav": {
@@ -34,7 +34,7 @@
   },
   "products": {
     "title": "Produkte",
-    "intro": "Vier Hauptproduktgruppen – als Schnittholz, Bohlen, Balken oder im Zuschnitt nach Maß. Über aktuelle Lagerbestände und Preise informieren wir Sie verbindlich auf Anfrage.",
+    "intro": "Zwei Wege zum Holz: Seltene Einzelstücke bieten wir stückweise mit Foto an; Schnittholz in Serie und nach Maß liefern wir nach Maßliste – bis zur kompletten LKW-Ladung.",
     "specsTitle": "Eigenschaften",
     "dimsTitle": "Lieferbare Abmessungen",
     "dimsFallback": "Stärke, Breite und Länge nach Bedarf. Die aktuell lieferbaren Abmessungen stimmen wir bei der Angebotsanfrage mit Ihnen ab.",
@@ -88,8 +88,16 @@
     "intro": "Seltene Stücke, die es nur einmal gibt. Jedes zeigen wir mit Foto und genauen Maßen – Sie erhalten genau das Stück, das Sie sehen.",
     "bulkTitle": "Schnittholz in Serie und nach Maß",
     "bulkIntro": "Größere Mengen, wiederkehrende Maße und komplette LKW-Ladungen bieten wir nicht stückweise, sondern nach Maßliste an. Wählen Sie die Holzart, stellen Sie Ihre Liste zusammen – wir erstellen das Angebot.",
-    "kinds": { "slab": "Stammscheibe", "plank": "Breite Bohle", "pair": "Zusammengehöriges Bohlenpaar" },
-    "status": { "available": "Verfügbar", "reserved": "Reserviert", "sold": "Verkauft" },
+    "kinds": {
+      "slab": "Stammscheibe",
+      "plank": "Breite Bohle",
+      "pair": "Zusammengehöriges Bohlenpaar"
+    },
+    "status": {
+      "available": "Verfügbar",
+      "reserved": "Reserviert",
+      "sold": "Verkauft"
+    },
     "add": "Dieses Stück interessiert mich",
     "added": "Auf der Liste",
     "priceOnRequest": "Preis auf Anfrage",
@@ -104,19 +112,6 @@
     "langGo": "Auf Deutsch wechseln",
     "sizesLink": "Angegebene Maße",
     "print": "Liste drucken",
-    "approx": "ca. {n} kg/m³",
-    "compare": {
-      "title": "Holzarten im Vergleich",
-      "intro": "Richtwerte aus der Fachliteratur; das gelieferte Holz kann je Partie abweichen.",
-      "density": "Rohdichte (bei 12 % Holzfeuchte)",
-      "durability": "Dauerhaftigkeitsklasse (EN 350)",
-      "outdoor": "Außeneinsatz",
-      "rows": {
-        "oak": { "durability": "2 – dauerhaft", "outdoor": "Ja, das Kernholz ist dauerhaft" },
-        "walnut": { "durability": "3 – mäßig dauerhaft", "outdoor": "Vorwiegend im Innenbereich" },
-        "acacia": { "durability": "1–2 – sehr dauerhaft", "outdoor": "Ja, auch unbehandelt" }
-      }
-    },
     "steps": {
       "title": "So läuft Ihre Anfrage ab",
       "items": [
@@ -125,7 +120,10 @@
         "Nach der Bestellung bereiten wir das Holz vor und stimmen die Lieferung ab."
       ]
     },
-    "notFound": { "title": "Seite nicht gefunden", "text": "Die gesuchte Seite existiert nicht oder wurde verschoben." }
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "text": "Die gesuchte Seite existiert nicht oder wurde verschoben."
+    }
   },
   "builder": {
     "title": "Maßliste zusammenstellen",
@@ -169,8 +167,15 @@
     "width": "Breite",
     "length": "Länge",
     "all": "Alle",
-    "types": { "unedged": "Unbesäumte Bretter, Bohlen", "edged": "Besäumte Bretter, Bohlen", "beam": "Balken" },
-    "dryings": { "air": "Luftgetrocknet", "kiln": "Technisch getrocknet" },
+    "types": {
+      "unedged": "Unbesäumte Bretter, Bohlen",
+      "edged": "Besäumte Bretter, Bohlen",
+      "beam": "Balken"
+    },
+    "dryings": {
+      "air": "Luftgetrocknet",
+      "kiln": "Technisch getrocknet"
+    },
     "results": "{n} Artikel",
     "none": "Kein Artikel entspricht Ihrer Suche. Schreiben Sie uns, was Sie benötigen – wir fertigen auch Sondermaße.",
     "reset": "Filter zurücksetzen",
@@ -347,7 +352,7 @@
       },
       {
         "title": "Cookies",
-        "text": "Die Website verwendet keine Tracking-, Statistik- oder Werbe-Cookies; daher zeigen wir auch kein Cookie-Banner an. Sollte sich dies künftig ändern, aktivieren wir Cookies nur mit Ihrer vorherigen Einwilligung."
+        "text": "Die Website verwendet keine Tracking-, Statistik- oder Werbe-Cookies; daher zeigen wir auch kein Cookie-Banner an. Sollte sich dies künftig ändern, aktivieren wir Cookies nur mit Ihrer vorherigen Einwilligung. Die Positionen Ihrer Maßliste speichert Ihr Browser auf Ihrem eigenen Gerät, damit sie beim Seitenwechsel nicht verloren gehen; sie erreichen uns erst, wenn Sie die Anfrage absenden."
       },
       {
         "title": "Ihre Rechte",

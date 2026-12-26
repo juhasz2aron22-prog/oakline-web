@@ -41,7 +41,9 @@ function img(name, alt, { sizes = '100vw', eager = false, cls = '', r = '' } = {
 }
 
 // ---- közös keret ----
-function layout(t, lang, page, { title, description, body, bodyClass = '', extra = '' }) {
+function layout(t, lang, page, { title, description: fullDescription, body, bodyClass = '', extra = '' }) {
+  // a keresőben kb. 155 karakter látszik: szóhatáron vágunk
+  const description = fullDescription.length <= 158 ? fullDescription : fullDescription.slice(0, 155).replace(/\s+\S*$/, '') + '…';
   const path = pathOf(lang, page);
   const r = '../'.repeat(path.split('/').length - 1);
   const href = (p, hash = '') => `${r}${pathOf(lang, p)}${hash}` || './';
@@ -223,26 +225,6 @@ function uniqueSection(t, { r, href }, { limit = 0 } = {}) {
         ${cards}
       </ul>
       ${limit ? `<p class="pieces-more"><a class="btn btn-dark" href="${href('products', '#egyedi')}">${esc(u.more)}</a></p>` : ''}
-    </div>
-  </section>`;
-}
-
-// Fafajok összehasonlítása – KIKAPCSOLVA (nincs meghívva): a műszaki táblázat kérdéseket kelt a vevőben, nem elad.
-function compareSection(t) {
-  const c = t.extra.compare;
-  const rows = products.filter((p) => p.density && c.rows[p.id]);
-  if (!rows.length) return '';
-  return `
-  <section class="section compare" id="osszehasonlitas">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <h2>${esc(c.title)}</h2>
-        <p>${esc(c.intro)}</p>
-      </header>
-      <table class="cat-table reveal">
-        <thead><tr><th>${esc(t.catalog.species)}</th><th>${esc(c.density)}</th><th>${esc(c.durability)}</th><th>${esc(c.outdoor)}</th></tr></thead>
-        <tbody>${rows.map((p) => `<tr><td data-label="${esc(t.catalog.species)}">${esc(t.products.items[p.id].name)}</td><td data-label="${esc(c.density)}">${esc(t.extra.approx.replace('{n}', p.density))}</td><td data-label="${esc(c.durability)}">${esc(c.rows[p.id].durability)}</td><td data-label="${esc(c.outdoor)}">${esc(c.rows[p.id].outdoor)}</td></tr>`).join('')}</tbody>
-      </table>
     </div>
   </section>`;
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "OAKLINE – Prémium európai keményfa: tölgy, fekete dió, akác",
-    "description": "Magyarországi keményfa-kereskedő és -feldolgozó. Európai tölgy, fekete dió és akác fűrészáru egyedi méretre, viszonteladóknak kamionos tételben is. Ajánlatkérés B2B partnereknek.",
+    "description": "Magyarországi keményfa-kereskedő és -feldolgozó. Tölgy, fekete dió és akác fűrészáru egyedi méretre, viszonteladóknak kamionos tételben is.",
     "ogLocale": "hu_HU"
   },
   "nav": {
@@ -34,7 +34,7 @@
   },
   "products": {
     "title": "Termékek",
-    "intro": "Négy fő termékcsoport, fűrészáruként, pallóként, gerendaként vagy egyedi méretre vágva. Az aktuális készletről és árakról ajánlatkérés után adunk pontos tájékoztatást.",
+    "intro": "Kétféleképpen vásárolhat: a ritka, egyedi darabokat fotóval, darabonként kínáljuk; a fűrészárut sorozatban és méretre, méretlista alapján, akár kamionos tételben is.",
     "specsTitle": "Jellemzők",
     "dimsTitle": "Elérhető méretek",
     "dimsFallback": "Vastagság, szélesség és hossz igény szerint. Az aktuálisan elérhető méreteket ajánlatkéréskor egyeztetjük.",
@@ -88,8 +88,16 @@
     "intro": "Ritka, különleges darabok – mindegyikből egyetlen van. Fotóval és pontos mérettel kínáljuk őket; amit itt lát, azt a darabot kapja.",
     "bulkTitle": "Fűrészáru sorozatban és méretre",
     "bulkIntro": "Nagyobb mennyiséget, ismétlődő méreteket és kamionos tételt nem darabonként, hanem méretlista alapján adunk. Válasszon fafajt, állítsa össze a listát, és ajánlatot adunk rá.",
-    "kinds": { "slab": "Rönkszelet", "plank": "Széles palló", "pair": "Összetartozó pallópár" },
-    "status": { "available": "Elérhető", "reserved": "Foglalt", "sold": "Elkelt" },
+    "kinds": {
+      "slab": "Rönkszelet",
+      "plank": "Széles palló",
+      "pair": "Összetartozó pallópár"
+    },
+    "status": {
+      "available": "Elérhető",
+      "reserved": "Foglalt",
+      "sold": "Elkelt"
+    },
     "add": "Érdekel ez a darab",
     "added": "A listán van",
     "priceOnRequest": "Ár ajánlatkérésre",
@@ -104,19 +112,6 @@
     "langGo": "Váltás magyarra",
     "sizesLink": "Megadott méretek",
     "print": "Lista nyomtatása",
-    "approx": "kb. {n} kg/m³",
-    "compare": {
-      "title": "Fafajok összehasonlítása",
-      "intro": "Tájékoztató értékek a szakirodalom alapján; a tényleges anyag tételenként eltérhet.",
-      "density": "Sűrűség (12% nedvességnél)",
-      "durability": "Tartóssági osztály (EN 350)",
-      "outdoor": "Kültéri használat",
-      "rows": {
-        "oak": { "durability": "2 – tartós", "outdoor": "Igen, a geszt tartós" },
-        "walnut": { "durability": "3 – közepesen tartós", "outdoor": "Elsősorban beltérre" },
-        "acacia": { "durability": "1–2 – nagyon tartós", "outdoor": "Igen, kezelés nélkül is" }
-      }
-    },
     "steps": {
       "title": "Így zajlik az ajánlatkérés",
       "items": [
@@ -125,7 +120,10 @@
         "Megrendelés után előkészítjük az anyagot, és egyeztetjük a szállítást."
       ]
     },
-    "notFound": { "title": "Az oldal nem található", "text": "A keresett oldal nem létezik vagy átkerült." }
+    "notFound": {
+      "title": "Az oldal nem található",
+      "text": "A keresett oldal nem létezik vagy átkerült."
+    }
   },
   "builder": {
     "title": "Méretlista-összeállító",
@@ -169,8 +167,15 @@
     "width": "Szélesség",
     "length": "Hossz",
     "all": "Mind",
-    "types": { "unedged": "Szélezetlen deszka, palló", "edged": "Szélezett deszka, palló", "beam": "Gerenda" },
-    "dryings": { "air": "Légszáraz", "kiln": "Műszárított" },
+    "types": {
+      "unedged": "Szélezetlen deszka, palló",
+      "edged": "Szélezett deszka, palló",
+      "beam": "Gerenda"
+    },
+    "dryings": {
+      "air": "Légszáraz",
+      "kiln": "Műszárított"
+    },
     "results": "{n} tétel",
     "none": "Nincs a keresésnek megfelelő tétel. Írja meg, mire van szüksége – egyedi méretet is vállalunk.",
     "reset": "Szűrők törlése",
@@ -347,7 +352,7 @@
       },
       {
         "title": "Sütik",
-        "text": "A weboldal nem használ követő, statisztikai vagy hirdetési sütiket, ezért sütikezelő felugró ablakot sem jelenítünk meg. Ha ez a jövőben változik, a sütiket csak az Ön előzetes hozzájárulásával kapcsoljuk be."
+        "text": "A weboldal nem használ követő, statisztikai vagy hirdetési sütiket, ezért sütikezelő felugró ablakot sem jelenítünk meg. Ha ez a jövőben változik, a sütiket csak az Ön előzetes hozzájárulásával kapcsoljuk be. A méretlista tételeit az Ön böngészője tárolja a saját eszközén, hogy oldalváltáskor ne vesszenek el; ezek csak az ajánlatkérés elküldésekor jutnak el hozzánk."
       },
       {
         "title": "Az Ön jogai",

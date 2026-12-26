@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "OAKLINE – Lemn european de esență tare, calitate premium: stejar, nuc negru, salcâm",
-    "description": "Comerciant și procesator de lemn de esență tare din Ungaria. Cherestea de stejar european, nuc negru și salcâm, la dimensiuni la comandă, pentru revânzători și în camioane complete. Cereri de ofertă pentru parteneri B2B.",
+    "title": "OAKLINE – Lemn de esență tare: stejar, nuc negru, salcâm",
+    "description": "Comerț și prelucrare de lemn de esență tare din Ungaria. Cherestea de stejar, nuc negru și salcâm la comandă, pentru revânzători și camion complet.",
     "ogLocale": "ro_RO"
   },
   "nav": {
@@ -34,7 +34,7 @@
   },
   "products": {
     "title": "Produse",
-    "intro": "Patru grupe principale de produse, sub formă de cherestea, dulapi, grinzi sau debitate la dimensiuni la comandă. Despre stocul și prețurile actuale vă informăm exact în urma unei cereri de ofertă.",
+    "intro": "Două moduri de a cumpăra: piesele rare, unicat, le oferim bucată cu bucată, cu fotografie; cheresteaua în serie și la comandă o livrăm pe baza listei de dimensiuni, inclusiv camion complet.",
     "specsTitle": "Caracteristici",
     "dimsTitle": "Dimensiuni disponibile",
     "dimsFallback": "Grosime, lățime și lungime la cerere. Dimensiunile disponibile în prezent le stabilim împreună la cererea de ofertă.",
@@ -88,8 +88,16 @@
     "intro": "Piese rare, din care există un singur exemplar. Le prezentăm cu fotografie și dimensiuni exacte – primiți exact piesa pe care o vedeți.",
     "bulkTitle": "Cherestea în serie și la comandă",
     "bulkIntro": "Cantitățile mari, dimensiunile repetitive și camioanele complete nu se vând la bucată, ci pe baza listei de dimensiuni. Alegeți specia, alcătuiți lista și vă întocmim oferta.",
-    "kinds": { "slab": "Felie de buștean", "plank": "Dulap lat", "pair": "Pereche de dulapi asortați" },
-    "status": { "available": "Disponibilă", "reserved": "Rezervată", "sold": "Vândută" },
+    "kinds": {
+      "slab": "Felie de buștean",
+      "plank": "Dulap lat",
+      "pair": "Pereche de dulapi asortați"
+    },
+    "status": {
+      "available": "Disponibilă",
+      "reserved": "Rezervată",
+      "sold": "Vândută"
+    },
     "add": "Mă interesează această piesă",
     "added": "În listă",
     "priceOnRequest": "Preț la cerere",
@@ -104,19 +112,6 @@
     "langGo": "Treceți la română",
     "sizesLink": "Dimensiuni disponibile",
     "print": "Tipăriți lista",
-    "approx": "cca {n} kg/m³",
-    "compare": {
-      "title": "Comparație între specii",
-      "intro": "Valori orientative din literatura de specialitate; materialul livrat poate varia de la un lot la altul.",
-      "density": "Densitate (la 12% umiditate)",
-      "durability": "Clasa de durabilitate (EN 350)",
-      "outdoor": "Utilizare la exterior",
-      "rows": {
-        "oak": { "durability": "2 – durabil", "outdoor": "Da, duramenul este durabil" },
-        "walnut": { "durability": "3 – durabilitate medie", "outdoor": "În principal la interior" },
-        "acacia": { "durability": "1–2 – foarte durabil", "outdoor": "Da, chiar și netratat" }
-      }
-    },
     "steps": {
       "title": "Cum decurge cererea de ofertă",
       "items": [
@@ -125,7 +120,10 @@
         "După comandă pregătim materialul și stabilim livrarea."
       ]
     },
-    "notFound": { "title": "Pagina nu a fost găsită", "text": "Pagina căutată nu există sau a fost mutată." }
+    "notFound": {
+      "title": "Pagina nu a fost găsită",
+      "text": "Pagina căutată nu există sau a fost mutată."
+    }
   },
   "builder": {
     "title": "Alcătuiți lista de dimensiuni",
@@ -169,8 +167,15 @@
     "width": "Lățime",
     "length": "Lungime",
     "all": "Toate",
-    "types": { "unedged": "Cherestea netivită", "edged": "Cherestea tivită", "beam": "Grinzi" },
-    "dryings": { "air": "Uscată natural", "kiln": "Uscată în uscător" },
+    "types": {
+      "unedged": "Cherestea netivită",
+      "edged": "Cherestea tivită",
+      "beam": "Grinzi"
+    },
+    "dryings": {
+      "air": "Uscată natural",
+      "kiln": "Uscată în uscător"
+    },
     "results": "{n} articole",
     "none": "Niciun articol nu corespunde căutării. Scrieți-ne de ce aveți nevoie – executăm și dimensiuni la comandă.",
     "reset": "Resetați filtrele",
@@ -347,7 +352,7 @@
       },
       {
         "title": "Cookie-uri",
-        "text": "Site-ul nu folosește cookie-uri de urmărire, de statistică sau de publicitate, de aceea nu afișăm nici fereastră de gestionare a cookie-urilor. Dacă acest lucru se va schimba, vom activa cookie-urile numai cu acordul dumneavoastră prealabil."
+        "text": "Site-ul nu folosește cookie-uri de urmărire, de statistică sau de publicitate, de aceea nu afișăm nici fereastră de gestionare a cookie-urilor. Dacă acest lucru se va schimba, vom activa cookie-urile numai cu acordul dumneavoastră prealabil. Articolele din lista de dimensiuni sunt stocate de browserul dumneavoastră pe propriul dispozitiv, pentru a nu se pierde la schimbarea paginii; ele ajung la noi doar la trimiterea cererii de ofertă."
       },
       {
         "title": "Drepturile dumneavoastră",

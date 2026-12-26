@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "OAKLINE – Bois feuillus européens de qualité : chêne, noyer noir, robinier",
-    "description": "Négociant et transformateur de bois feuillus basé en Hongrie. Sciages de chêne européen, de noyer noir et de robinier débités sur mesure, livrables en camion complet pour les revendeurs. Demande de devis réservée aux professionnels.",
+    "title": "OAKLINE – Bois feuillus européens : chêne, noyer noir, robinier",
+    "description": "Négoce et transformation de bois feuillus en Hongrie. Sciages de chêne, noyer noir et robinier sur mesure, en camion complet pour les revendeurs.",
     "ogLocale": "fr_FR"
   },
   "nav": {
@@ -34,7 +34,7 @@
   },
   "products": {
     "title": "Produits",
-    "intro": "Quatre grandes familles de produits, en sciages, plateaux, poutres ou débits sur mesure. Nous vous communiquons le stock disponible et les prix en réponse à votre demande de devis.",
+    "intro": "Deux façons d'acheter : les pièces rares sont proposées une à une, avec photo ; les sciages en série et sur mesure se commandent sur liste de débit, jusqu'au camion complet.",
     "specsTitle": "Caractéristiques",
     "dimsTitle": "Dimensions disponibles",
     "dimsFallback": "Épaisseur, largeur et longueur selon vos besoins. Les dimensions disponibles sont précisées lors de la demande de devis.",
@@ -88,8 +88,16 @@
     "intro": "Des pièces rares, dont il n'existe qu'un exemplaire. Chacune est présentée avec sa photo et ses dimensions exactes : la pièce que vous voyez est celle que vous recevez.",
     "bulkTitle": "Sciages en série et sur mesure",
     "bulkIntro": "Les volumes importants, les dimensions répétitives et les camions complets ne se vendent pas à la pièce mais sur liste de débit. Choisissez l'essence, composez votre liste, nous établissons l'offre.",
-    "kinds": { "slab": "Tranche de grume", "plank": "Plateau large", "pair": "Paire de plateaux assortis" },
-    "status": { "available": "Disponible", "reserved": "Réservée", "sold": "Vendue" },
+    "kinds": {
+      "slab": "Tranche de grume",
+      "plank": "Plateau large",
+      "pair": "Paire de plateaux assortis"
+    },
+    "status": {
+      "available": "Disponible",
+      "reserved": "Réservée",
+      "sold": "Vendue"
+    },
     "add": "Cette pièce m'intéresse",
     "added": "Dans la liste",
     "priceOnRequest": "Prix sur demande",
@@ -104,19 +112,6 @@
     "langGo": "Passer au français",
     "sizesLink": "Dimensions proposées",
     "print": "Imprimer la liste",
-    "approx": "env. {n} kg/m³",
-    "compare": {
-      "title": "Comparatif des essences",
-      "intro": "Valeurs indicatives issues de la littérature technique ; le bois livré peut varier d'un lot à l'autre.",
-      "density": "Masse volumique (à 12 % d'humidité)",
-      "durability": "Classe de durabilité (EN 350)",
-      "outdoor": "Usage extérieur",
-      "rows": {
-        "oak": { "durability": "2 – durable", "outdoor": "Oui, le duramen est durable" },
-        "walnut": { "durability": "3 – moyennement durable", "outdoor": "Plutôt en intérieur" },
-        "acacia": { "durability": "1–2 – très durable", "outdoor": "Oui, même sans traitement" }
-      }
-    },
     "steps": {
       "title": "Déroulement d'une demande",
       "items": [
@@ -125,7 +120,10 @@
         "Après commande, nous préparons le bois et convenons de la livraison."
       ]
     },
-    "notFound": { "title": "Page introuvable", "text": "La page demandée n'existe pas ou a été déplacée." }
+    "notFound": {
+      "title": "Page introuvable",
+      "text": "La page demandée n'existe pas ou a été déplacée."
+    }
   },
   "builder": {
     "title": "Composer votre liste de débit",
@@ -169,8 +167,15 @@
     "width": "Largeur",
     "length": "Longueur",
     "all": "Tous",
-    "types": { "unedged": "Plateau non déligné", "edged": "Avivé", "beam": "Poutre" },
-    "dryings": { "air": "Séché à l'air", "kiln": "Séché en séchoir" },
+    "types": {
+      "unedged": "Plateau non déligné",
+      "edged": "Avivé",
+      "beam": "Poutre"
+    },
+    "dryings": {
+      "air": "Séché à l'air",
+      "kiln": "Séché en séchoir"
+    },
     "results": "{n} articles",
     "none": "Aucun article ne correspond à votre recherche. Indiquez-nous votre besoin : nous débitons aussi sur mesure.",
     "reset": "Réinitialiser les filtres",
@@ -347,7 +352,7 @@
       },
       {
         "title": "Cookies",
-        "text": "Le site n'utilise aucun cookie de suivi, de statistiques ou de publicité ; nous n'affichons donc pas de bandeau de gestion des cookies. Si cela venait à changer, les cookies ne seraient activés qu'avec votre consentement préalable."
+        "text": "Le site n'utilise aucun cookie de suivi, de statistiques ou de publicité ; nous n'affichons donc pas de bandeau de gestion des cookies. Si cela venait à changer, les cookies ne seraient activés qu'avec votre consentement préalable. Les articles de votre liste de débit sont enregistrés par votre navigateur sur votre propre appareil, afin de ne pas être perdus d'une page à l'autre ; ils ne nous parviennent qu'à l'envoi de votre demande de devis."
       },
       {
         "title": "Vos droits",

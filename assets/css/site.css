@@ -336,6 +336,14 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
   .print-list .mylist::before{content:"OAKLINE";display:block;font:800 1.3rem var(--head);letter-spacing:.16em;margin-bottom:24px}
 }
 
+/* átvizsgálás utáni javítások: hosszú szavak törése, nagyobb kattintható felület */
+h1,h2,h3{overflow-wrap:break-word}
+.page-plain h1{hyphens:auto}
+.site-footer li a,.cat-pick,.cat-reset,.text-link,.more,.cat-act a,.list-summary a,.prose a{display:inline-block;padding-block:4px}
+.langs a{padding-block:10px}
+.prose h1{font-size:clamp(1.6rem,7.2vw,3.4rem)}
+.site-header .logo,.hero-note a,.consent a{display:inline-block;padding-block:6px}
+
 /* egyedi darabok */
 .products-head{padding-bottom:0}
 .products-head .jump{margin-top:0;padding-bottom:0}

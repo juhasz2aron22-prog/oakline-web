@@ -4,9 +4,14 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
+// A stíluslap és a szkript címe a tartalmukból képzett jelölést kap: módosítás után a böngésző nem a régi, tárolt változatot tölti be.
+const ver = (p) => createHash('sha1').update(readFileSync(join(root, p))).digest('hex').slice(0, 8);
+const cssV = ver('src/assets/css/site.css');
+const jsV = ver('src/assets/js/site.js');
 const site = read('data/site.json');
 // Próba-építés: PREVIEW_URL=https://… npm run build → a próbacímre szól, és a keresők elől rejtve marad.
 const preview = process.env.PREVIEW_URL || '';
@@ -90,7 +95,7 @@ function layout(t, lang, page, { title, description: fullDescription, body, body
   <link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${r}assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${page === 'home' ? `<link rel="preload" as="image" type="image/webp" href="${r}assets/img/hero-1200.webp" imagesrcset="${[640, 1200, 1800].map((w) => `${r}assets/img/hero-${w}.webp ${w}w`).join(', ')}" imagesizes="100vw">` : ''}
-  <link rel="stylesheet" href="${r}assets/css/site.css">
+  <link rel="stylesheet" href="${r}assets/css/site.css?v=${cssV}">
 </head>
 <body class="${page === 'home' ? 'page-home' : 'page-plain'} ${bodyClass}">
 <a class="skip" href="#main">${esc(t.nav.skip)}</a>
@@ -133,7 +138,7 @@ ${body({ r, href, lang })}
   <div class="lang-offer-body"><p></p><a class="text-link"></a></div>
   <button type="button" aria-label="${esc(t.nav.close)}"></button>
 </aside>
-<script src="${r}assets/js/site.js" defer></script>
+<script src="${r}assets/js/site.js?v=${jsV}" defer></script>
 ${page === 'home' ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(pathOf(lang, 'home')) }, { '@type': 'ListItem', position: 2, name: title.split(' – ')[0], item: abs(path) }] })}</script>`}
 ${extra}
 </body>
@@ -696,7 +701,7 @@ out('404.html', `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>404 – ${site.brand}</title>
-  <link rel="stylesheet" href="${basePath}assets/css/site.css">
+  <link rel="stylesheet" href="${basePath}assets/css/site.css?v=${cssV}">
 </head>
 <body class="page-plain">
 <header class="site-header"><div class="wrap header-in"><a class="logo" href="${basePath}">${site.brand}</a></div></header>

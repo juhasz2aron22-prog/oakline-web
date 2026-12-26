@@ -1,0 +1,86 @@
+/* OAKLINE – az egyedi darabok kezelője (/kezelo/). A betűk, színek és az alap űrlapelemek a site.css-ből jönnek. */
+.page-admin{background:var(--paper);min-height:100vh}
+.adm-wrap{width:min(100% - 32px,860px);margin-inline:auto}
+.adm-head{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper)}
+.adm-head .adm-wrap{display:flex;align-items:center;gap:8px 20px;min-height:60px;flex-wrap:wrap}
+.adm-head .logo{color:inherit;font-size:1.1rem}
+.adm-title{font:600 .95rem var(--head);opacity:.75;margin-right:auto}
+.adm-who{font-size:.85rem;opacity:.75;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-out{background:none;border:1px solid rgba(244,242,237,.5);color:inherit;border-radius:2px;font:600 .85rem var(--head);padding:9px 14px;cursor:pointer}
+.adm-out:hover{background:var(--paper);color:var(--ink)}
+@media(max-width:559px){.adm-title{display:none}.adm-who{margin-left:auto}.adm-head .adm-wrap{flex-wrap:nowrap;min-height:54px}}
+.adm-main{padding-block:32px 96px}
+.adm-main h1{font-size:clamp(1.7rem,5vw,2.3rem);font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.adm-main h2{font-size:1.15rem;margin:36px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
+.adm-lead{color:var(--muted);margin:0 0 24px;max-width:60ch}
+.adm-box{max-width:420px}
+.adm-box .field{margin-bottom:18px}
+.adm-box .btn{width:100%}
+.adm-main .form-status{margin:16px 0}
+.adm-btn-line{background:none;border-color:rgba(23,25,24,.35);color:var(--ink)}
+.adm-btn-line:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.adm-btn-line:disabled,.adm-main .btn:disabled{opacity:.5;cursor:default}
+
+/* lista */
+.adm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:20px 0 8px}
+.adm-bar .btn{min-height:48px}
+.adm-bar a{font:600 .92rem var(--head);color:var(--oak-deep)}
+.adm-summary{margin:0 0 4px;color:var(--muted);font-size:.95rem}
+.adm-search{margin:16px 0 0;max-width:420px}
+.adm-rows{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.adm-row{display:grid;grid-template-columns:84px 1fr;gap:12px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.adm-thumb{aspect-ratio:4/3;background:#d9d4c8;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.adm-thumb span{font-size:.7rem;color:var(--muted);text-align:center;padding:4px}
+.adm-row-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.adm-row-text strong{font:600 1.02rem/1.3 var(--head)}
+.adm-row-text span{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.adm-row-act{grid-column:1/-1;display:flex;gap:10px}
+.adm-row-act select{flex:1 1 0;min-width:0;min-height:46px;font:inherit;font-size:.95rem;color:inherit;background:var(--white);border:1px solid rgba(23,25,24,.28);border-radius:2px;padding:0 10px}
+.adm-row-act .btn{min-height:46px;padding:0 18px}
+.adm-row[data-status=hidden] .adm-thumb,.adm-row[data-status=sold] .adm-thumb{opacity:.5}
+.adm-row[data-status=hidden] .adm-row-text strong{color:var(--muted)}
+.adm-note{color:var(--muted);margin:24px 0 0}
+@media(min-width:680px){
+  .adm-row{grid-template-columns:104px 1fr auto}
+  .adm-row-act{grid-column:auto}
+  .adm-row-act select{flex:0 0 190px}
+}
+
+/* űrlap */
+.adm-form{display:grid;gap:18px 16px;grid-template-columns:1fr 1fr;margin-top:20px}
+.adm-form>.field,.adm-form>.adm-wide,.adm-form>h2,.adm-form>details{grid-column:1/-1}
+.adm-form>h2{margin:18px 0 0}
+@media(min-width:560px){.adm-form>.field.adm-half{grid-column:auto}}
+.adm-set{border:0;margin:0;padding:0;min-width:0}
+.adm-set legend{padding:0;margin-bottom:8px;font:600 .88rem var(--head)}
+.adm-size{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.adm-size label{font:500 .8rem var(--head);color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.adm-link{background:none;border:0;padding:6px 0;font:600 .88rem var(--head);color:var(--oak-deep);text-decoration:underline;cursor:pointer;align-self:flex-start;text-align:left}
+.adm-check{display:flex;gap:12px;align-items:flex-start}
+.adm-check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--forest);flex:none}
+.adm-check label{font:400 1rem/1.45 var(--body)}
+.adm-form details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}
+.adm-form summary{font:600 .95rem var(--head);padding:12px 0;cursor:pointer}
+.adm-form details .field{margin:6px 0 16px}
+.adm-form textarea{min-height:96px}
+.adm-photos{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:560px){.adm-photos{grid-template-columns:repeat(3,1fr)}}
+.adm-photos:empty{display:none}
+.adm-photo{position:relative;background:var(--white);border:1px solid var(--line)}
+.adm-photo img{aspect-ratio:4/3;height:auto}
+.adm-photo-main{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--paper);font:600 .72rem var(--head);padding:4px 8px}
+.adm-photo-bar{display:flex}
+.adm-photo-bar button{flex:1 1 0;min-height:44px;background:none;border:0;border-right:1px solid var(--line);font:600 .9rem var(--head);color:var(--ink);cursor:pointer}
+.adm-photo-bar button:last-child{border-right:0;flex:2 1 0;color:#a2321f}
+.adm-photo-bar button:disabled{color:rgba(23,25,24,.25);cursor:default}
+.adm-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.adm-file:focus-visible+label{outline:2px solid var(--oak);outline-offset:2px}
+.adm-file+label.is-off{opacity:.45;pointer-events:none}
+.adm-save{position:sticky;bottom:0;z-index:10;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--paper);border-top:1px solid var(--line);padding:14px 0 calc(14px + env(safe-area-inset-bottom));margin-top:8px}
+.adm-save .btn{min-height:52px}
+.adm-save .btn-dark{flex:1 1 180px}
+.adm-save .form-status{flex:1 1 100%;margin:0}
+.adm-danger{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.adm-danger p{color:var(--muted);font-size:.92rem;margin:0 0 14px;max-width:60ch}
+.adm-danger .btn{background:none;border-color:#a2321f;color:#a2321f;min-height:46px}
+.adm-danger .btn:hover{background:#a2321f;color:var(--white)}

@@ -16,33 +16,64 @@ A mappa neve a darab azonosítója (pl. D-03), benne a fotók és egy kitöltöt
 
 Új darab feltöltése
 -------------------
-1. Másold le a _SABLON mappát, és nevezd át a darab azonosítójára.
+1. Másold le a _SABLON mappát, és a másolatot nevezd át a darab azonosítójára.
    A név csak ékezet nélküli betű, szám és kötőjel lehet (D-03, T-12, KORIS-01).
-2. Tedd bele a fotókat. Telefonos kép is jó, nem kell előre kicsinyíteni.
+   Magát a _SABLON mappát ne töltsd ki: azt a program nem olvassa be.
+2. Tedd a fotókat a darab mappájába (ne közvetlenül a „darabok” mappába).
+   Telefonos kép is jó, nem kell előre kicsinyíteni; JPG vagy PNG legyen.
    A név szerint első kép lesz a fő fotó, ezért érdemes így elnevezni: 1.jpg, 2.jpg, 3.jpg.
    Egy darabhoz legfeljebb 6 fotó kerül fel.
 3. Nyisd meg az adatok.txt-t a Jegyzettömbbel, töltsd ki a sorokat, mentsd el.
 4. Az oldal mappájában kattints duplán a feltoltes.cmd fájlra.
    A program ellenőrzi az adatlapokat, átméretezi a képeket, megmutatja, mi kerül fel,
    és megkérdezi, mehet-e a feltöltés. Ha valami hiányzik vagy el van írva,
-   megmondja, melyik darabnál és mi a gond.
+   megmondja, melyik darabnál és mi a gond – addig semmit nem tölt fel.
+
+
+Az adatlap kitöltése
+--------------------
+- Minden adat a saját sorába kerül, a kettőspont után – például:  Fafaj: tölgy
+- A megjegyzés (és a megnevezés) több sorban is írható: ami a „Megjegyzés:” sor után
+  következik, az mind a megjegyzéshez tartozik, egészen a következő mező soráig.
+  A többi mező (Fafaj, Fajta, Méret, Szárítás, Állapot, Ár, Kiemelt) egyetlen sor.
+- A # jellel kezdődő sorokat a program nem olvassa be. Amit be akarsz állítani,
+  azt a # nélküli sorba írd (a „# Állapot: elkelt” sor nem számít).
+- Ha a program egy sorral nem tud mit kezdeni, megmondja, melyik az, és addig
+  nem tölt fel, amíg ki nem javítod. Így semmi nem marad ki szó nélkül.
 
 
 Meglévő darab módosítása
 ------------------------
 - Elkelt vagy lefoglalták:  írd át az Állapot sort (elkelt / foglalt), majd feltoltes.cmd.
 - Új vagy más fotó:         cseréld a képeket a mappában, majd feltoltes.cmd.
+                            Ha kevesebb fotó marad a mappában, mint amennyi eddig fent volt,
+                            a hiányzók az oldalról is lekerülnek (a program előre szól).
 - Végleg levenni:           töröld vagy tedd máshová a darab mappáját, majd feltoltes.cmd.
-- Egyelőre ne látsszon:     Állapot: rejtett
+- Egyelőre ne látsszon:     Állapot: rejtett, majd feltoltes.cmd.
+                            A rejtett darab félkész is lehet, nem akasztja meg a feltöltést.
+                            A fotóit hagyd a mappájában: a program csak így tudja a képeit
+                            is levenni a tárhelyről (ha nem tudja, szól).
 
 
 Jó tudni
 --------
 - Amíg nincs egyetlen kitöltött darab sem, az oldalon a mintadarabok látszanak.
   Az első valódi darab feltöltésével a minták eltűnnek.
-- Sorrend az oldalon: elöl a kiemeltek, utána az elérhető, a foglalt, végül az elkelt darabok.
+- Sorrend az oldalon: elöl az elérhető, utána a foglalt, végül az elkelt darabok.
+  Az azonos állapotúak között a kiemeltek állnak elöl.
 - A megjegyzést elég magyarul megírni. A francia, német és román oldalon addig
   megjegyzés nélkül jelenik meg a darab, amíg a fordítás nincs beírva az adatlapra.
-- Az eredeti fotók a gépen maradnak: az oldalra kisebb, a készítés helyétől és
-  egyéb adataitól megtisztított változat kerül fel.
 - A program az ffmpeg nevű képátalakítót használja; ezen a gépen fent van.
+
+
+Mi marad a gépen, és mi kerül ki
+--------------------------------
+- Az eredeti fotók soha nem hagyják el a gépet. Az oldalra kisebb, a készítés helyétől
+  és egyéb adataitól megtisztított változat kerül fel.
+- A kitöltött adatlapokról (adatok.txt) a program biztonsági másolatot ment a projekt
+  online tárolójába. Ez a tároló NYILVÁNOS: bárki megnézheti, aki rátalál.
+  A másolatba a rejtett darabok adatlapja és a # jellel kezdődő sorok is belekerülnek,
+  és ami egyszer felment, az a korábbi változatok között később is megtalálható.
+  Ezért az adatlapra ne írj semmi bizalmasat (beszerzési ár, eladó neve, telefonszám,
+  belső megjegyzés) – a # mögé és rejtett darabnál se.
+- A darabok mappából más nem kerül ki: se a fotók, se a saját jegyzeteid, se egyéb fájl.

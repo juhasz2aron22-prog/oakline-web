@@ -1,12 +1,17 @@
 # OAKLINE – egyedi darab adatlapja
 #
-# 1. Másold le ezt a _SABLON mappát, és nevezd át a darab azonosítójára (pl. D-03).
+# 1. Másold le ezt a _SABLON mappát, és a másolatot nevezd át a darab azonosítójára (pl. D-03).
+#    Magát a mintát ne töltsd ki: a _SABLON mappát a program nem olvassa be.
 # 2. Tedd bele a darab fotóit (telefonos kép is jó). Az a kép lesz a fő fotó,
 #    amelyik név szerint az első – a legegyszerűbb így elnevezni: 1.jpg, 2.jpg, 3.jpg.
 # 3. Töltsd ki az alábbi sorokat a kettőspont után, és mentsd el.
 # 4. Indítsd el a feltoltes.cmd-t (dupla kattintás az oldal mappájában).
 #
 # A # jellel kezdődő sorokat a program nem olvassa, nyugodtan bent maradhatnak.
+# Amit be akarsz állítani, azt mindig a # nélküli sorba írd.
+#
+# Bizalmas adatot (beszerzési ár, eladó neve, telefonszám) ne írj ide, a # mögé se –
+# az adatlapról biztonsági másolat készül a projekt nyilvános online tárolójába.
 
 # Fafaj:  tölgy / dió / akác / egyéb
 Fafaj:
@@ -24,13 +29,14 @@ Szárítás:
 #           (a rejtett darab nem látszik az oldalon – így előre el lehet készíteni)
 Állapot: elérhető
 
-# Ár:  szabad szöveg, pl. 185 000 Ft + áfa.  Üresen ez jelenik meg: „Ár ajánlatkérésre”.
+# Ár:  szabad szöveg egy sorban, pl. 185 000 Ft + áfa.  Üresen ez jelenik meg: „Ár ajánlatkérésre”.
 Ár:
 
-# Megjegyzés:  egy-két őszinte mondat a darabról (nem kötelező)
+# Megjegyzés:  egy-két őszinte mondat a darabról (nem kötelező). Több sorban is írhatod:
+#              ami a „Megjegyzés:” sor után áll, az a következő mezőig mind ide tartozik.
 Megjegyzés:
 
-# Kiemelt:  igen – ha a lista elejére és a főoldalra kerüljön (nem kötelező)
+# Kiemelt:  igen – az azonos állapotú darabok között előre kerül, így a főoldalra is (nem kötelező)
 Kiemelt:
 
 

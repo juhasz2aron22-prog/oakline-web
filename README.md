@@ -4,7 +4,8 @@ Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
 
 - Szövegek: `locales/<nyelv>.json`
 - Termékek: `data/products.json` · megadott méretek: `data/catalog.json`
-- Egyedi darabok: `darabok/` – darabonként egy mappa fotókkal és kitöltött `adatok.txt`-vel (lásd lent)
+- Egyedi darabok: kétféleképp vihetők fel (lásd lent) – a bejelentkezős kezelővel az oldalon (`/kezelo/`),
+  vagy mappából (`darabok/`, darabonként egy mappa fotókkal és kitöltött `adatok.txt`-vel)
 - Cégadatok, címek, űrlap-végpont: `data/site.json`
 - Dizájn és működés: `src/assets/`
 
@@ -19,7 +20,21 @@ Próba-építés egy próbacímre (a keresők elől rejtve):
 PREVIEW_URL=https://pelda.github.io/oakline-web npm run build
 ```
 
-## Egyedi darabok feltöltése
+## Egyedi darabok kezelője (bejelentkezős, telefonról is)
+
+Az oldal `/kezelo/` címén belépés után lehet darabot felvenni, fotót feltölteni, állapotot váltani; amit ott
+elmentesz, az a nyilvános oldalon azonnal látszik, újraépítés nélkül. A háttér (belépés, adattábla, képtároló)
+egy Supabase projekt; a jogosultságokat a `supabase/egyedi-darabok.sql` állítja be.
+
+- Bekapcsolás lépésről lépésre: `KEZELO-BEALLITAS.md`
+- Kapcsoló: `data/site.json` → `pieces.supabaseUrl` és `pieces.supabaseKey` (csak a nyilvános, „publishable” kulcs!).
+  Amíg üres, a kezelő oldala csak annyit ír ki, hogy nincs bekapcsolva, és az oldal a mappás megoldást használja.
+- Kipróbálás fiók nélkül, a saját gépen: `node tools/kezelo-proba.mjs` → `http://localhost:8129/kezelo/`
+  (a háttér utánzata; az adat a memóriában él, a próba-belépés a `.proba/belepes.txt` fájlban van)
+- Kód: `src/assets/js/kezelo.js`, `src/assets/css/kezelo.css`, a felület a `build.mjs` végén készül;
+  a nyilvános oldal betöltője a `src/assets/js/site.js` „Egyedi darabok élőben” része.
+
+## Egyedi darabok feltöltése mappából
 
 Darabonként egy mappa a `darabok/` alatt: a mappa neve a darab azonosítója (pl. `D-03`),
 benne a fotók és a kitöltött `adatok.txt` (minta: `darabok/_SABLON/`). A részletes,
@@ -32,9 +47,33 @@ npm run darabok        # csak ellenőrzés és helyi építés, feltöltés nél
 ```
 
 - A beolvasó: `tools/darabok.mjs`; a feltöltő: `feltolt.mjs`.
+- Az adatlap `Mező: érték` sorokból áll, a `#` kezdetű sort a program nem olvassa. Több sorban csak a
+  Megjegyzés és a Megnevezés folytatódhat. Amit a beolvasó nem tud hová tenni (ismeretlen sor, hiányzó
+  kettőspont, elírt mezőnév, kétszer megadott mező eltérő értékkel), az hiba, és megállítja a feltöltést –
+  semmi nem marad ki szó nélkül. A rejtett (`Állapot: rejtett`) darab lehet félkész, az csak figyelmeztetés.
 - A fotókat az `ffmpeg` méretezi át (640 és 1200 képpont széles WebP, adatok nélkül) az
-  `src/assets/img/unique/` mappába. Az eredeti képek nem kerülnek a tárolóba (`.gitignore`).
+  `src/assets/img/unique/` mappába, `<azonosító>-<sorszám>-<szélesség>.webp` néven.
+- A `darabok/.allapot.json` jegyzi, melyik darabnak készített képet a feltöltő. Levett vagy rejtett darabnál
+  csak az ott szereplő darabok képeit törli: ami kézzel került az `unique/` mappába, ahhoz nem nyúl.
+  Rejtett darab képei csak akkor törlődnek, ha az eredeti fotók a mappájában vannak (különben nem lehetne
+  őket újra elkészíteni) – ha nincsenek, a képek a közvetlen címükön elérhetők maradnak, és a feltöltő szól.
 - A sima `npm run build` nem igényel `ffmpeg`-et: az adatlapokból és a már átméretezett képekből dolgozik.
 - Amíg a `darabok/` mappában nincs kitöltött darab, a `data/unique.json` mintadarabjai látszanak.
-- A feltöltés célja a `data/site.json` → `publish` részében van (most a próbaoldal). A végleges
-  tárhelyhez a `feltolt.mjs` „közzététel” részét kell hozzáigazítani.
+- Sorrend: elérhető → foglalt → elkelt; azonos állapoton belül a kiemeltek elöl, utána azonosító szerint.
+- A feltöltés célja a `data/site.json` → `publish` részében van (most a próbaoldal). A közzététel a `.pages/`
+  munkamappán át megy (a tároló `gh-pages` ága). Ha a projekt mappáját átnevezték, áthelyezték vagy
+  lemásolták, a feltöltő a `.pages/` mappát magától újra létrehozza. A végleges tárhelyhez a `feltolt.mjs`
+  „közzététel” részét kell hozzáigazítani.
+- Biztonsági mentés: feltöltés után a `darabok/` adatlapjai és az átméretezett képek külön mentésbe (commit)
+  kerülnek, és felmennek a tárolóba. Ha a felküldés elmarad (például nincs internet), a következő feltöltés
+  pótolja. Figyelem: a mentés felküldésekor az aktuális ág minden, még fel nem küldött commitja felmegy vele
+  (ha nincs felküldésre váró mentés, a feltöltő az ágról semmit nem küld fel). Ha a tárolóban újabb változat
+  van, mint a gépen, a feltöltő szól, és semmit nem ír felül.
+- **Mi kerül a tárolóba, és mi nem.** A tároló nyilvános. A `darabok/` mappából kizárólag a
+  `darabok/OLVASS-EL.txt` és a `darabok/<mappa>/adatok.txt` fájlok kerülnek bele (`.gitignore`) – az adatlapok
+  a teljes szövegükkel: a rejtett darabokéi és a `#` kezdetű sorok is. Bizalmas adat (beszerzési ár, eladó
+  neve) ezért ne kerüljön adatlapra. Az eredeti fotók és a mappában lévő minden más fájl a gépen marad.
+- Próba másik mappából: `OAKLINE_DARABOK=<mappa> node feltolt.mjs --helyben`. Ilyenkor a feltöltő `--helyben`
+  nélkül sem tesz közzé, és mentést sem készít. Az átméretezett képek ekkor is az `src/assets/img/unique/`
+  mappába kerülnek: próba után ürítsd ki a próbamappát, és futtasd le még egyszer – a feltöltő a próbamappa
+  állapotfájlja alapján letörli a próbadarabok képeit (másét nem).

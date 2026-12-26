@@ -131,7 +131,11 @@
     "more": "Minden egyedi darab",
     "listLabel": "Egyedi darab",
     "sample": "Mintadarabok: a képek és a méretek a működést mutatják, a valódi darabok feltöltésre várnak.",
-    "photo": "fotó"
+    "photo": "fotó",
+    "loading": "A darabok betöltése…",
+    "none": "Jelenleg nincs feltöltött egyedi darab. Ha különleges darabot keres, írja meg, mire van szüksége – megnézzük, mit tudunk kínálni.",
+    "unavailable": "Az egyedi darabok listája most nem érhető el. Kérjük, próbálja meg később, vagy érdeklődjön a Kapcsolat oldalon.",
+    "remove": "Levétel"
   },
   "extra": {
     "list": "Méretlista",

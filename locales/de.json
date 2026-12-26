@@ -131,7 +131,11 @@
     "more": "Alle Einzelstücke",
     "listLabel": "Einzelstück",
     "sample": "Beispielstücke: Fotos und Maße zeigen die Funktionsweise, die tatsächlichen Stücke werden noch eingepflegt.",
-    "photo": "Foto"
+    "photo": "Foto",
+    "loading": "Einzelstücke werden geladen …",
+    "none": "Derzeit ist kein Einzelstück eingestellt. Wenn Sie ein besonderes Stück suchen, schreiben Sie uns, was Sie brauchen – wir sehen nach, was wir anbieten können.",
+    "unavailable": "Die Liste der Einzelstücke ist im Moment nicht erreichbar. Bitte versuchen Sie es später erneut oder schreiben Sie uns über die Kontaktseite.",
+    "remove": "Entfernen"
   },
   "extra": {
     "list": "Maßliste",

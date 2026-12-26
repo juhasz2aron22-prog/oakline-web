@@ -2,10 +2,17 @@ node_modules/
 dist/
 .claude/
 commit-msg.txt
-# egyedi darabok: a tárolóba csak az adatlap (adatok.txt) kerül, az eredeti fotók nem
-# (nagyok, és benne lehet a készítés helye) – az oldal az átméretezett változatot használja
+# egyedi darabok: a darabok mappából a tárolóba CSAK a leírás (OLVASS-EL.txt) és a darabok adatlapja
+# (darabok/<mappa>/adatok.txt) kerül. Minden más kimarad: az eredeti fotók (nagyok, és benne lehet a
+# készítés helye), a közvetlenül a darabok mappába tett képek, tömörített fájlok, saját jegyzetek.
+# Az oldal az átméretezett képeket használja (src/assets/img/unique).
+darabok/*
+!darabok/*/
+!darabok/OLVASS-EL.txt
 darabok/*/*
-!darabok/*/*.txt
+!darabok/*/adatok.txt
 darabok/.allapot.json
 # a feltöltéshez használt munkamappa
 .pages/
+# helyi próbamappa (próba-belépés adatai, próba-építés)
+.proba/

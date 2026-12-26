@@ -131,7 +131,11 @@
     "more": "Toate piesele unicat",
     "listLabel": "Piesă unicat",
     "sample": "Piese exemplificative: fotografiile și dimensiunile arată cum funcționează pagina, piesele reale urmează să fie încărcate.",
-    "photo": "fotografie"
+    "photo": "fotografie",
+    "loading": "Se încarcă piesele…",
+    "none": "Momentan nu este publicată nicio piesă unicat. Dacă sunteți în căutarea unei piese deosebite, scrieți-ne ce vă trebuie – vedem ce vă putem oferi.",
+    "unavailable": "Lista pieselor unicat nu este disponibilă în acest moment. Vă rugăm să reveniți mai târziu sau să ne scrieți din pagina Contact.",
+    "remove": "Eliminați"
   },
   "extra": {
     "list": "Listă",

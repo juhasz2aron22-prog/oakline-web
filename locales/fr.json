@@ -131,7 +131,11 @@
     "more": "Toutes les pièces uniques",
     "listLabel": "Pièce unique",
     "sample": "Pièces d'exemple : photos et dimensions illustrent le fonctionnement, les pièces réelles restent à saisir.",
-    "photo": "photo"
+    "photo": "photo",
+    "loading": "Chargement des pièces…",
+    "none": "Aucune pièce unique n’est en ligne pour le moment. Si vous cherchez une pièce particulière, décrivez-nous votre besoin : nous verrons ce que nous pouvons vous proposer.",
+    "unavailable": "La liste des pièces uniques est momentanément indisponible. Merci de réessayer plus tard ou de nous écrire via la page Contact.",
+    "remove": "Retirer"
   },
   "extra": {
     "list": "Liste de débit",

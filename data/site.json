@@ -11,6 +11,12 @@
     "branch": "gh-pages"
   },
   "_publishHelp": "publish: ide tölt fel a feltoltes.cmd (egyedi darabok feltöltése). previewUrl: a próbaoldal címe · branch: a tároló ága, ahonnan a próbaoldal kiszolgálódik. Ha meglesz a végleges tárhely, a feltöltés utolsó lépését ahhoz kell igazítani.",
+  "pieces": {
+    "supabaseUrl": "",
+    "supabaseKey": "",
+    "bucket": "pieces"
+  },
+  "_piecesHelp": "pieces: az egyedi darabok bejelentkezős kezelője (a weboldalon: /kezelo/). supabaseUrl: a Supabase projekt címe (https://….supabase.co) · supabaseKey: a projekt NYILVÁNOS kulcsa (publishable, régi nevén anon) – a titkos (secret / service_role) kulcs SOHA ne kerüljön ide · bucket: a képtároló neve. Amíg a két érték üres, az oldal a darabok/ mappából vagy a mintákból dolgozik. Beállítás lépései: KEZELO-BEALLITAS.md",
   "defaultLang": "hu",
   "languages": [
     "hu",

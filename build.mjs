@@ -21,9 +21,39 @@ const basePath = `${new URL(site.baseUrl).pathname.replace(/\/$/, '')}/`;
 const products = read('data/products.json');
 const catalog = read('data/catalog.json');
 const unique = read('data/unique.json');
-// Valódi egyedi darabok: darabok/<azonosító>/adatok.txt + fotók (a menet: darabok/OLVASS-EL.txt).
+// Egyedi darabok élőben: ha a site.json "pieces" része ki van töltve, a darabokat a bejelentkezős kezelő (/kezelo/)
+// tárolja, és a látogató böngészője mentés után azonnal a friss listát tölti be. Próbához felülírható környezeti változóval.
+const live = {
+  api: (process.env.OAKLINE_PIECES_URL || site.pieces?.supabaseUrl || '').replace(/\/+$/, ''),
+  key: process.env.OAKLINE_PIECES_KEY || site.pieces?.supabaseKey || '',
+  bucket: site.pieces?.bucket || 'pieces',
+};
+const isLive = Boolean(live.api && live.key);
+// A kulcs minden látogatóhoz kikerül, ezért csak a kifejezetten nyilvános fajtát fogadjuk el:
+// az új típusút (sb_publishable_…) vagy a régi „anon” kulcsot. Minden másnál megáll az építés.
+if (live.key) {
+  let role = '';
+  try { role = JSON.parse(Buffer.from(live.key.split('.')[1] || '', 'base64url').toString('utf8')).role || ''; } catch { /* nem ilyen formájú kulcs */ }
+  if (!/^sb_publishable_/.test(live.key) && role !== 'anon') {
+    console.error('\nA site.json "pieces.supabaseKey" mezőjében nem a nyilvános kulcs áll. Ide csak a „Publishable key” (sb_publishable_… kezdetű) kerülhet.\nHa titkos kulcsot (secret / service_role), jelszót vagy más azonosítót írtál be, azt cseréld le a Supabase felületén, mert illetéktelen kézbe kerülhetett.\n');
+    process.exit(1);
+  }
+}
+if (live.api) {
+  let u = null;
+  try { u = new URL(live.api); } catch { /* nem cím */ }
+  const local = u && ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
+  if (!u || !(u.protocol === 'https:' || (u.protocol === 'http:' && local))) {
+    console.error('\nA site.json "pieces.supabaseUrl" mezőjébe a projekt teljes címe kell, https://-sel az elején (pl. https://abcdefgh.supabase.co).\n');
+    process.exit(1);
+  }
+}
+if (!isLive && (live.api || live.key)) console.warn('FIGYELEM – a site.json "pieces" részében csak az egyik mező van kitöltve; a kezelő addig nincs bekapcsolva, amíg a cím és a kulcs is meg nem van.');
+// Valódi egyedi darabok mappából: darabok/<azonosító>/adatok.txt + fotók (a menet: darabok/OLVASS-EL.txt).
 // Amint van legalább egy kitöltött darab, a data/unique.json mintadarabjai helyére lépnek.
-const pieces = readPieces(root);
+// Élő módban a mappa tartalma nem kerül az oldalra (és a hibái sem állítják meg az építést).
+const pieces = isLive ? { items: [], hidden: [], errors: [], warnings: [] } : readPieces(root);
+if (isLive && readPieces(root).items.length) console.warn('FIGYELEM – az egyedi darabokat most a bejelentkezős kezelő tárolja; a darabok/ mappában lévő darabok nem kerülnek az oldalra.');
 for (const w of pieces.warnings) console.warn(`FIGYELEM – ${w}`);
 const pieceItems = pieces.items.map((p) => {
   const photos = readyPhotos(root, p.id);
@@ -38,7 +68,8 @@ if (pieces.items.length + pieces.hidden.length) {
   unique.items = pieceItems;
   unique.isSample = false;
 }
-const dist = join(root, 'dist');
+// A kimenet mappája (alapból dist); a próba-kiszolgáló másik mappába építtet, hogy a feltöltésre szánt változatot ne írja felül.
+const dist = join(root, process.env.OAKLINE_DIST || 'dist');
 
 // szöveg vagy nyelvenkénti { hu, fr, de, ro } – a hiányzó nyelv a magyarra esik vissza
 const pick = (v, lang) => (typeof v === 'string' ? v : v?.[lang] ?? v?.hu ?? '');
@@ -270,9 +301,43 @@ ${uniqueSection(t, ctx)}
 // Egyedi darabok: fotóval, darabonként (darabok/ mappa; amíg üres, a data/unique.json mintái). limit: a főoldali ízelítőhöz.
 function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
   const u = t.unique;
+  // Élő mód: a kártyákat a böngésző tölti be a kezelő adataiból (site.js), itt csak a keret és a feliratok készülnek el.
+  if (isLive) {
+    const data = {
+      api: live.api, key: live.key, bucket: live.bucket,
+      species: Object.fromEntries(products.map((p) => [p.id, t.products.items[p.id].name])),
+      kinds: u.kinds, dryings: t.catalog.dryings, status: u.status,
+      s: { priceOnRequest: u.priceOnRequest, add: u.add, added: u.added, remove: u.remove, photo: u.photo, all: u.all, none: u.none, unavailable: u.unavailable },
+    };
+    return `
+  <section class="section unique" id="egyedi" data-live${limit ? ` data-limit="${limit}"` : ''}>
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>${esc(u.title)}</h2>
+        <p>${esc(u.intro)}</p>
+      </header>
+      ${limit ? '' : '<div class="piece-filter" id="piece-filter" hidden></div>'}
+      <p class="pieces-state" id="pieces-state" role="status" hidden>${esc(u.loading)}</p>
+      <noscript><p class="pieces-state">${esc(u.unavailable)}</p></noscript>
+      <ul class="pieces${limit ? ' pieces-teaser' : ''}" id="pieces-live"></ul>
+      ${limit ? `<p class="pieces-more"><a class="btn btn-dark" href="${href('products', '#egyedi')}">${esc(u.more)}</a></p>` : ''}
+    </div>
+    <script type="application/json" id="pieces-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+  </section>`;
+  }
   const all = unique.items;
   const items = limit ? all.filter((i) => i.status === 'available').slice(0, limit) : all;
-  if (!items.length) return '';
+  // nincs látható darab: a főoldali ízelítő kimarad, a Termékek oldalon a hely megmarad (oda mutatnak a menü hivatkozásai)
+  if (!items.length) return limit ? '' : `
+  <section class="section unique" id="egyedi">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <h2>${esc(u.title)}</h2>
+        <p>${esc(u.intro)}</p>
+      </header>
+      <p class="pieces-state">${esc(u.none)}</p>
+    </div>
+  </section>`;
   const species = [...new Set(all.map((i) => i.species))];
   const cards = items.map((i, k) => {
     const title = only(i.name, lang) || `${t.products.items[i.species].name} – ${u.kinds[i.kind]}`;
@@ -284,7 +349,7 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
           <p class="piece-meta">${esc(i.size)}${i.drying ? ` · ${esc(t.catalog.dryings[i.drying])}` : ''} · ${esc(i.id)}</p>
           ${note ? `<p class="piece-note">${esc(note)}</p>` : ''}
           <p class="piece-meta"><span class="piece-status">${esc(u.status[i.status])}</span>${i.status !== 'sold' ? ` · ${esc(i.price || u.priceOnRequest)}` : ''}</p>
-          ${limit || i.status !== 'available' ? '' : `<button type="button" class="btn btn-dark" data-unique="${esc(i.id)}" data-kind="${i.kind}" data-size="${esc(i.size)}" data-add="${esc(u.add)}" data-added="${esc(u.added)}" hidden>${esc(u.add)}</button>`}
+          ${limit || i.status !== 'available' ? '' : `<button type="button" class="btn btn-dark" data-unique="${esc(i.id)}" data-kind="${i.kind}" data-size="${esc(i.size)}" data-add="${esc(u.add)}" data-added="${esc(u.added)}" data-remove="${esc(u.remove)}" hidden>${esc(u.add)}</button>`}
         </li>`;
   }).join('\n        ');
   return `
@@ -736,6 +801,139 @@ out('404.html', `<!doctype html>
 </body>
 </html>
 `);
+// Az egyedi darabok kezelője (csak magyarul, a keresők elől rejtve, a menüben nem szerepel). A felület itt készül el,
+// a működés az assets/js/kezelo.js; a jogosultságokat a háttérszolgáltatás ellenőrzi (supabase/egyedi-darabok.sql).
+{
+  const hu = locales[site.defaultLang];
+  // Megosztott cím: ha az oldal egy gépnév alkönyvtárában fut (pl. a próbacím), ugyanazon a gépnéven más oldalak is lehetnek,
+  // és azok elérnék a böngészőben tárolt belépést. Ilyenkor a kezelő a belépést csak a nyitott lap idejére tartja meg.
+  const sharedOrigin = basePath !== '/' || /\.github\.io$/i.test(new URL(site.baseUrl).hostname);
+  const opts = (map) => Object.entries(map).map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
+  const statusNames = { ...hu.unique.status, hidden: 'Rejtett (az oldalon nem látszik)' };
+  const data = {
+    api: live.api, key: live.key, bucket: live.bucket,
+    species: Object.fromEntries(products.map((p) => [p.id, hu.products.items[p.id].name])),
+    kinds: hu.unique.kinds,
+    status: statusNames,
+    statusShort: { available: 'elérhető', reserved: 'foglalt', sold: 'elkelt', hidden: 'rejtett' },
+    shared: sharedOrigin,
+  };
+  const origin = isLive ? new URL(live.api).origin : '';
+  const csp = `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: ${origin}; connect-src ${origin || "'none'"}; base-uri 'none'; form-action 'none'`;
+  const otherLangs = [['fr', 'franciául'], ['de', 'németül'], ['ro', 'románul']];
+  out('kezelo/index.html', `<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="${esc(csp)}">
+  <title>Egyedi darabok kezelése – ${esc(site.brand)}</title>
+  <link rel="stylesheet" href="../assets/css/site.css?v=${cssV}">
+  <link rel="stylesheet" href="../assets/css/kezelo.css?v=${ver('src/assets/css/kezelo.css')}">
+</head>
+<body class="page-admin">
+<header class="adm-head"><div class="adm-wrap">
+  <a class="logo" href="../">${esc(site.brand)}</a>
+  <span class="adm-title">Egyedi darabok kezelése</span>
+  <span class="adm-who" id="adm-who" hidden></span>
+  <button type="button" class="adm-out" id="adm-out" hidden>Kilépés</button>
+</div></header>
+<main id="main" class="adm-wrap adm-main">
+  <noscript><p>A kezelő használatához engedélyezni kell a JavaScriptet a böngészőben.</p></noscript>
+
+  <section id="v-wait"><p class="adm-lead">Betöltés…</p></section>
+
+  <section id="v-off" hidden>
+    <h1>A kezelő még nincs bekapcsolva</h1>
+    <p class="adm-lead" id="off-text">Itt lehet majd bejelentkezés után egyedi darabokat és fotókat feltölteni. Előbb a hozzá tartozó háttérszolgáltatást kell beállítani – a lépések a projekt KEZELO-BEALLITAS.md fájljában vannak.</p>
+  </section>
+
+  <section id="v-login" hidden>
+    <h1>Belépés</h1>
+    <p class="adm-lead">Az egyedi darabok feltöltése és szerkesztése. Ez az oldal a cég munkatársainak szól.</p>
+    <form class="adm-box" id="login" method="post" novalidate>
+      <div class="field"><label for="l-email">E-mail cím</label><input id="l-email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required></div>
+      <div class="field"><label for="l-pass">Jelszó</label><input id="l-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <button type="submit" class="btn btn-dark">Belépés</button>
+      <p class="form-status" id="login-status" role="status"></p>
+    </form>${sharedOrigin ? `
+    <p class="adm-note">Ezen a próbacímen a belépés csak addig él, amíg ez a lap nyitva van: újratöltés után újra be kell lépni. A végleges, saját címen megmarad.</p>` : ''}
+  </section>
+
+  <section id="v-list" hidden>
+    <h1>Egyedi darabok</h1>
+    <p class="adm-summary" id="adm-summary"></p>
+    <div class="adm-bar">
+      <button type="button" class="btn btn-dark" id="adm-new">Új darab</button>
+      <a href="../${site.slugs[site.defaultLang].products}/#egyedi">Megnézem az oldalon</a>
+    </div>
+    <p class="form-status" id="list-status" role="status"></p>
+    <div class="field adm-search" id="adm-search" hidden><label for="adm-q">Keresés</label><input id="adm-q" type="search" placeholder="azonosító, fafaj, méret, állapot" autocomplete="off"></div>
+    <ul class="adm-rows" id="adm-rows"></ul>
+    <p class="adm-note" id="adm-empty" hidden>Még nincs feltöltött darab. Az „Új darab” gombbal veheted fel az elsőt.</p>
+    <p class="adm-note" id="adm-nohit" hidden>Erre a keresésre nincs találat.</p>
+  </section>
+
+  <section id="v-form" hidden>
+    <h1 id="form-title">Új darab</h1>
+    <form class="adm-form" id="piece" novalidate>
+      <h2>Fotók</h2>
+      <div class="adm-wide">
+        <ul class="adm-photos" id="p-photos"></ul>
+        <input class="adm-file" id="p-file" type="file" accept="image/*" multiple>
+        <label class="btn adm-btn-line" for="p-file" id="p-file-label" tabindex="-1">Fotók hozzáadása</label>
+        <p class="adm-note" id="p-photo-hint"></p>
+      </div>
+
+      <h2>Adatok</h2>
+      <div class="field adm-half"><label for="p-species">Fafaj</label><select id="p-species" name="species">${opts(data.species)}</select></div>
+      <div class="field adm-half"><label for="p-kind">Fajta</label><select id="p-kind" name="kind">${opts(data.kinds)}</select></div>
+      <fieldset class="field adm-set">
+        <legend>Méret (mm)</legend>
+        <div class="adm-size" id="size-parts">
+          <label>Vastagság<input name="size_t" type="text" inputmode="decimal" autocomplete="off" placeholder="60"></label>
+          <label>Szélesség<input name="size_w" type="text" inputmode="decimal" autocomplete="off" placeholder="900"></label>
+          <label>Hossz<input name="size_l" type="text" inputmode="decimal" autocomplete="off" placeholder="2400"></label>
+        </div>
+        <div id="size-free" hidden><input name="size_text" type="text" maxlength="80" autocomplete="off" aria-label="Méret szabadon beírva" placeholder="pl. 60 × 800–950 × 2400 mm"></div>
+        <button type="button" class="adm-link" id="size-switch"></button>
+      </fieldset>
+      <div class="field adm-half"><label for="p-code">Azonosító</label><input id="p-code" name="code" type="text" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="pl. T-014"><small>Ez látszik az oldalon, és ezzel hivatkozik rá a vevő.</small></div>
+      <div class="field adm-half"><label for="p-drying">Szárítás</label><select id="p-drying" name="drying"><option value="">nincs megadva</option>${opts(hu.catalog.dryings)}</select></div>
+      <div class="field adm-half"><label for="p-status">Állapot</label><select id="p-status" name="status">${opts(statusNames)}</select></div>
+      <div class="field adm-half"><label for="p-price">Ár</label><input id="p-price" name="price" type="text" maxlength="80" autocomplete="off" placeholder="pl. 185 000 Ft + áfa"><small>Ha üres, az oldalon ez áll: „${esc(hu.unique.priceOnRequest)}”.</small></div>
+      <div class="adm-wide adm-check"><input id="p-featured" name="featured" type="checkbox"><label for="p-featured">Kiemelt darab – az azonos állapotúak között előre kerül, így a főoldalra is</label></div>
+
+      <h2>Szöveg</h2>
+      <div class="field"><label for="p-note-hu">Megjegyzés</label><textarea id="p-note-hu" name="note_hu" maxlength="600" placeholder="pl. Élénk rajzolat, az egyik végén rövid repedés."></textarea><small>Nem kötelező. Egy-két mondat arról, amit a fotó nem mutat meg.</small></div>
+      <div class="field"><label for="p-name-hu">Saját megnevezés</label><input id="p-name-hu" name="name_hu" type="text" maxlength="80" autocomplete="off"><small>Nem kötelező. Ha üres, a fafaj és a fajta adja a címet (pl. „${esc(data.species.oak)} – ${esc(data.kinds.slab)}”).</small></div>
+      <details id="p-more">
+        <summary>Szöveg más nyelven (nem kötelező)</summary>
+        <p class="adm-note">Ami nincs kitöltve, az azon a nyelven nem jelenik meg – a darab a méretével és az állapotával ott is látszik.</p>
+        ${otherLangs.map(([l, how]) => `<div class="field"><label for="p-note-${l}">Megjegyzés ${how}</label><textarea id="p-note-${l}" name="note_${l}" lang="${l}" maxlength="600"></textarea></div>
+        <div class="field"><label for="p-name-${l}">Saját megnevezés ${how}</label><input id="p-name-${l}" name="name_${l}" lang="${l}" type="text" maxlength="80" autocomplete="off"></div>`).join('\n        ')}
+      </details>
+
+      <div class="adm-save">
+        <p class="form-status" id="form-status" role="status"></p>
+        <button type="submit" class="btn btn-dark" id="p-save">Mentés</button>
+        <button type="button" class="btn adm-btn-line" id="p-cancel">Mégse</button>
+      </div>
+    </form>
+    <div class="adm-danger" id="p-delete-box" hidden>
+      <p>Ha a darab elkelt, elég az állapotát „Elkelt”-re vagy „Rejtett”-re állítani. A törlés a fotókkal együtt végleg eltávolítja.</p>
+      <button type="button" class="btn" id="p-delete">Darab törlése</button>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="adm-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script src="../assets/js/kezelo.js?v=${ver('src/assets/js/kezelo.js')}" defer></script>
+</body>
+</html>
+`);
+}
 out('robots.txt', preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
 out('.nojekyll', '');
 console.log(`Kész: ${urls.length} oldal, nyelvek: ${site.languages.join(', ')}`);

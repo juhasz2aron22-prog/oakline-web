@@ -36,7 +36,8 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 
 /* gombok */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;font:600 .95rem/1 var(--head);letter-spacing:.01em;text-decoration:none;border:1px solid transparent;border-radius:2px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
-.btn-oak{background:var(--oak);color:var(--white)}
+/* a gomb a tölgy árnyalatnál egy fokkal mélyebb: így a fehér felirat kontrasztja 5:1 fölött van */
+.btn-oak{background:#8a673f;color:var(--white)}
 .btn-oak:hover{background:var(--oak-deep)}
 .btn-dark{background:var(--ink);color:var(--paper)}
 .btn-dark:hover{background:var(--forest)}
@@ -103,10 +104,10 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 }
 .js .hero-frame{animation:in-left .9s cubic-bezier(.2,.7,.2,1) both}
 .js .hero-in>*{animation:in-up .8s cubic-bezier(.2,.7,.2,1) both}
-.js .hero-in>:nth-child(1){animation-delay:.15s}
-.js .hero-in>:nth-child(2){animation-delay:.3s}
-.js .hero-in>:nth-child(3){animation-delay:.45s}
-.js .hero-in>:nth-child(4){animation-delay:.6s}
+.js .hero-in>:nth-child(1){animation-delay:.1s}
+.js .hero-in>:nth-child(2){animation-delay:.2s}
+.js .hero-in>:nth-child(3){animation-delay:.3s}
+.js .hero-in>:nth-child(4){animation-delay:.4s}
 @keyframes in-left{from{opacity:0;transform:translateX(-44px)}}
 @keyframes in-up{from{opacity:0;transform:translateY(22px)}}
 @media(prefers-reduced-motion:reduce){.js .hero-frame,.js .hero-in>*{animation:none}}
@@ -165,7 +166,8 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .processing-in{display:grid;gap:48px}
 .processing-side h2{margin-bottom:24px}
 .processing-side .lead{max-width:40ch;color:var(--muted)}
-.processing-side figure{aspect-ratio:4/3;margin-top:36px}
+.processing-side figure{aspect-ratio:4/3}
+.processing-side .offset{margin-top:36px}
 .capabilities div{padding:28px 0;border-top:1px solid var(--line)}
 .capabilities div:last-child{border-bottom:1px solid var(--line)}
 .capabilities dt{font:700 clamp(1.25rem,2vw,1.6rem)/1.2 var(--head);letter-spacing:-.015em;margin-bottom:8px}
@@ -444,7 +446,9 @@ h1,h2,h3{overflow-wrap:break-word}
 .piece[data-status=reserved] .piece-status{color:var(--oak-deep)}
 .piece[data-status=sold] .piece-status{color:var(--muted)}
 .piece[data-status=sold] figure{opacity:.55}
-.piece .btn{margin-top:18px;min-height:46px;padding:0 22px}
+/* a kártyák gombja egy vonalban áll, akármilyen hosszú a leírás */
+.piece{display:flex;flex-direction:column}
+.piece .btn{align-self:flex-start;margin-top:auto;min-height:46px;padding:0 22px}.piece-meta:has(+ .btn){margin-bottom:18px}
 .piece .btn[hidden]{display:none}
 .piece .btn:disabled{background:none;color:var(--forest);border-color:var(--line);cursor:default}
 .pieces-more{margin:clamp(32px,4vw,56px) 0 0}
@@ -506,7 +510,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .offset::before{content:"";position:absolute;left:-20px;bottom:-20px;width:58%;height:54%;background:#d3c4aa;z-index:0}
 .offset figure{position:relative;z-index:1}
 .js .offset::before{transform:translate(20px,-20px);transition:transform 1s cubic-bezier(.2,.7,.2,1) .35s}
-.js .offset.is-in::before{transform:none}
+.js .offset.is-in::before,.js .is-in .offset::before{transform:none}
 @media(min-width:900px){
   .offset{margin:0 0 34px 34px}
   .offset::before{left:-34px;bottom:-34px}
@@ -523,7 +527,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .audience p{max-width:34ch;margin:0 0 26px;color:rgba(244,242,237,.9);font-size:1rem;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .audience .btn{min-height:46px;padding:0 24px}
 .audience a:hover img,.audience a:focus-visible img{transform:scale(1.07)}
-.audience a:hover::after,.audience a:focus-visible::after{background:rgba(23,25,24,.5)}
+.audience a:hover::after,.audience a:focus-visible::after{background:rgba(23,25,24,.6)}
 .audience a:hover h2,.audience a:hover p{transform:translateY(-5px)}
 .audience a:hover .btn-line,.audience a:focus-visible .btn-line{background:var(--paper);color:var(--ink)}
 @media(min-width:900px){.audience-grid{grid-template-columns:repeat(3,1fr)}}
@@ -541,3 +545,88 @@ h1,h2,h3{overflow-wrap:break-word}
   .js .offset::before{transform:none;transition:none}
   .audience img,.audience h2,.audience p{transition:none}
 }
+
+/* ---------- finomhangolás a dizájn-átnézés után ---------- */
+[hidden]{display:none!important}
+
+/* nyitó: széles képernyőn is az oldal rácsához igazodik – a kép a logó vonalában indul */
+@media(min-width:900px){
+  .hero{--hw:min(100% - 2*var(--gut),var(--wrap));grid-template-columns:1fr calc(.46*var(--hw)) calc(.54*var(--hw)) 1fr}
+  .hero::before{content:"";grid-column:1/3;grid-row:1;background:#ddd6c7}
+  .hero-media{display:contents}
+  .hero-frame{grid-column:2;grid-row:1;align-self:center}
+  .hero-panel{grid-column:3/5;grid-row:1}
+}
+@media(max-width:479px),(min-width:900px) and (max-width:1080px){.hero-cta .btn{flex:1 1 auto}}
+
+/* vevőtípus-csempék: a szöveg és a gomb mindhárom csempén egy vonalban áll */
+@media(min-width:900px){
+  .audience a{justify-content:flex-end;padding-bottom:64px}
+  .audience p{min-height:calc(3*1.65em)}
+}
+
+/* tablet: kéthasábos blokkok már 700 képponttól, ne a telefonos elrendezés nyúljon szét */
+@media(min-width:700px) and (max-width:899px){
+  .about-in{grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .split-in{grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center}
+  .b2b-in{grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+  .about-text h1{font-size:clamp(2rem,4.6vw,2.6rem)}
+}
+@media(min-width:700px) and (max-width:799px){.footer-in{grid-template-columns:1.4fr 1fr 1fr}}
+@media(min-width:600px) and (max-width:799px){.cats{grid-template-columns:1fr 1fr;gap:40px 24px}}
+@media(min-width:640px) and (max-width:999px){.pieces-teaser li:nth-child(3){display:none}}
+/* telefon: szöveg–kép–szöveg–kép sorrend, alacsonyabb képpel */
+@media(max-width:699px){
+  .split .offset{order:2}
+  .about-media{aspect-ratio:3/2}
+}
+
+/* egyedi darabok: a kis képek a fotó alsó szélén ülnek, így a címek egy sorban kezdődnek */
+.piece{position:relative}
+.piece-thumbs{position:absolute;inset:0 0 auto 0;aspect-ratio:4/3;align-items:flex-end;gap:6px;padding:8px;margin:0;pointer-events:none}
+.piece-thumbs button{pointer-events:auto;width:54px;opacity:1;outline:0;box-shadow:0 0 0 2px rgba(255,255,255,.92)}
+.piece-thumbs button[aria-pressed=true]{outline:0;box-shadow:0 0 0 2px var(--oak)}
+.piece-thumbs button:focus-visible{outline:2px solid var(--oak);outline-offset:3px}
+
+/* fafaj-kártyák: cím, leírás és a „Részletek” sor kártyánként egy vonalban */
+@supports(grid-template-rows:subgrid){
+  .species-grid{align-items:stretch}
+  .species{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
+  .species details{align-self:start}
+}
+@media(min-width:1040px){.pillars h3{min-height:2.5em}}
+
+/* űrlapmezők egységes magassággal; a szűrősor mezői egy vonalban */
+.field input:not([type=checkbox]):not([type=radio]),.field select{height:52px;min-height:0}
+.cat-filters{align-items:end}
+
+/* fűrészáru-táblázat telefonon: tömör sorok, a „Listára” jobb oldalt */
+@media(max-width:760px){
+  #cat-table tr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0}
+  #cat-table td{display:block;padding:0}
+  #cat-table td::before{content:none}
+  #cat-table td.cat-act{grid-column:2;grid-row:1/span 4;align-self:center;padding:0}
+}
+
+/* térközök és ritmus */
+.products-head + .unique{padding-top:clamp(48px,6vw,80px)}
+.builder-section{padding-top:clamp(56px,7vw,96px)}
+.truck-body{padding-block:clamp(56px,6.5vw,96px)}
+.truck-body h2{font-size:clamp(1.9rem,3.4vw,2.9rem);max-width:20ch}
+@media(min-width:1000px){.contact-side{position:sticky;top:calc(var(--hh) + 32px)}}
+
+/* záró ajánlatkérő sáv világos alapon: nem olvad egybe a sötét lábléccel */
+.cta-band{background:var(--paper);color:var(--ink)}
+.cta-in .lead{color:var(--muted)}
+.cta-in .btn{justify-self:start}
+
+/* fejléc és lábléc: azonos vastagságú és magasságú aláhúzás, egy vonalban álló alsó sor */
+.langs a[aria-current]{position:relative;box-shadow:none}
+.langs a[aria-current]::after{content:"";position:absolute;left:7px;right:7px;bottom:3px;height:1.5px;background:var(--oak)}
+@media(max-width:1020px){.langs a[aria-current]::after{left:12px;right:12px}}
+.footer-base{align-items:center}
+
+/* visszajelzés egérmutatóra; az aloldalak címe gyorsabban jelenik meg */
+.text-link,.cat-act a,.species summary{transition:color .2s}
+.text-link:hover,.cat-act a:hover,.species summary:hover{color:var(--ink)}
+.js .page-plain main>section:first-child .reveal{transition-duration:.5s}

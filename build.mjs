@@ -94,7 +94,7 @@ function layout(t, lang, page, { title, description: fullDescription, body, body
   <meta name="theme-color" content="#171918">
   <link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${r}assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  ${page === 'home' ? `<link rel="preload" as="image" type="image/webp" href="${r}assets/img/hero-1200.webp" imagesrcset="${[640, 1200, 1800].map((w) => `${r}assets/img/hero-${w}.webp ${w}w`).join(', ')}" imagesizes="100vw">` : ''}
+  ${page === 'home' ? `<link rel="preload" as="image" type="image/webp" href="${r}assets/img/hero-1200.webp" imagesrcset="${[640, 1200, 1800].map((w) => `${r}assets/img/hero-${w}.webp ${w}w`).join(', ')}" imagesizes="(min-width: 900px) 60vw, 100vw">` : ''}
   <link rel="stylesheet" href="${r}assets/css/site.css?v=${cssV}">
 </head>
 <body class="${page === 'home' ? 'page-home' : 'page-plain'} ${bodyClass}">
@@ -155,7 +155,7 @@ const aboutSection = (t, { r, href }, { H = 'h2', full = true } = {}) => `
         <p class="lead">${esc(t.about.p1)}</p>
         ${full ? `<p>${esc(t.about.p2)}</p>\n        <p>${esc(t.about.p3)}</p>` : `<a class="btn btn-dark" href="${href('about')}">${esc(t.nav.about)}</a>`}
       </div>
-      <div class="offset reveal reveal-right"><figure class="about-media">${img(site.images.about, t.about.imgAlt, { sizes: '(min-width: 900px) 45vw, 100vw', r, eager: H === 'h1' })}</figure></div>
+      <div class="offset reveal reveal-right"><figure class="about-media">${img(site.images.about, t.about.imgAlt, { sizes: '(min-width: 700px) 70vw, 100vw', r, eager: H === 'h1' })}</figure></div>
     </div>
   </section>`;
 
@@ -163,7 +163,7 @@ const aboutSection = (t, { r, href }, { H = 'h2', full = true } = {}) => `
 const listTeaserSection = (t, { r, href }) => `
   <section class="section split">
     <div class="wrap split-in">
-      <div class="offset reveal reveal-left"><figure class="split-media">${img(products[0].image, t.home.list.imgAlt, { sizes: '(min-width: 900px) 45vw, 100vw', r })}</figure></div>
+      <div class="offset reveal reveal-left"><figure class="split-media">${img(site.images.materials.applications, t.home.list.imgAlt, { sizes: '(min-width: 900px) 45vw, 100vw', r })}</figure></div>
       <div class="split-text reveal reveal-right">
         <h2>${esc(t.home.list.title)}</h2>
         <p class="lead">${esc(t.home.list.text)}</p>
@@ -182,7 +182,7 @@ const audienceSection = (t, { r, href }) => {
   <section class="audience" aria-label="${esc(t.home.audienceLabel)}">
     <ul class="audience-grid">
       ${tiles.map((x, i) => `<li class="reveal" style="--d:${i * 0.15}s"><a href="${x.link}">
-        ${img(x.image, '', { sizes: '(min-width: 900px) 34vw, 100vw', r })}
+        ${img(x.image, '', { sizes: '(min-width: 900px) 55vw, 135vw', r })}
         <h2>${esc(x.title)}</h2>
         <p>${esc(x.text)}</p>
         <span class="btn btn-line">${esc(x.cta)}</span>
@@ -275,7 +275,7 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
       </header>
       ${unique.isSample ? `<p class="draft">${esc(u.sample)}</p>` : ''}
       ${limit || species.length < 2 ? '' : `<div class="piece-filter" id="piece-filter" hidden><button type="button" data-f="" aria-pressed="true">${esc(u.all)}</button>${species.map((s) => `<button type="button" data-f="${s}" aria-pressed="false">${esc(t.products.items[s].name)}</button>`).join('')}</div>`}
-      <ul class="pieces">
+      <ul class="pieces${limit ? ' pieces-teaser' : ''}">
         ${cards}
       </ul>
       ${limit ? `<p class="pieces-more"><a class="btn btn-dark" href="${href('products', '#egyedi')}">${esc(u.more)}</a></p>` : ''}
@@ -434,7 +434,7 @@ const processingSection = (t, { r }) => `
       <div class="processing-side reveal">
         <h1>${esc(t.processing.title)}</h1>
         <p class="lead">${esc(t.processing.intro)}</p>
-        <figure>${img(site.images.processing, t.processing.imgAlt, { sizes: '(min-width: 900px) 40vw, 100vw', r, eager: true })}</figure>
+        <div class="offset"><figure>${img(site.images.processing, t.processing.imgAlt, { sizes: '(min-width: 900px) 40vw, 100vw', r, eager: true })}</figure></div>
       </div>
       <dl class="capabilities reveal">${Object.values(t.processing.items).map((m) => `<div><dt>${esc(m.title)}</dt><dd>${esc(m.text)}</dd></div>`).join('')}</dl>
     </div>
@@ -465,7 +465,7 @@ const b2bSection = (t, { href }) => `
 
 const truckSection = (t, { r, href }) => `
   <section class="truck" id="kamion">
-    <figure class="truck-media">${img(site.images.truck, t.truck.imgAlt, { sizes: '(min-width: 900px) 50vw, 100vw', r })}</figure>
+    <figure class="truck-media">${img(site.images.truck, t.truck.imgAlt, { sizes: '(min-width: 900px) 90vw, 130vw', r })}</figure>
     <div class="truck-body reveal reveal-right">
       <h2>${esc(t.truck.title)}</h2>
       <p class="lead">${esc(t.truck.text)}</p>
@@ -555,7 +555,7 @@ const pages = {
       extra: `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`,
       body: (c) => `
   <section class="hero">
-    <div class="hero-media"><figure class="hero-frame">${img(site.images.hero, t.hero.imgAlt, { eager: true, sizes: '(min-width: 900px) 50vw, 100vw', r: c.r })}</figure></div>
+    <div class="hero-media"><figure class="hero-frame">${img(site.images.hero, t.hero.imgAlt, { eager: true, sizes: '(min-width: 900px) 60vw, 100vw', r: c.r })}</figure></div>
     <div class="hero-panel">
       <div class="hero-in">
         <h1>${esc(t.hero.title)}</h1>

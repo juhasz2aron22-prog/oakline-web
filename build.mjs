@@ -153,20 +153,20 @@ function productBlock(t, p, { r, href }) {
   const dims = p.dimensions?.length
     ? `<table class="dims"><thead><tr><th>${esc(t.products.dimThickness)}</th><th>${esc(t.products.dimWidth)}</th><th>${esc(t.products.dimLength)}</th></tr></thead><tbody>${p.dimensions.map((d) => `<tr><td>${esc(d.thickness)}</td><td>${esc(d.width)}</td><td>${esc(d.length)}</td></tr>`).join('')}</tbody></table>`
     : `<p>${esc(t.products.dimsFallback)}</p>`;
-  return `<article class="product reveal" id="${p.id}">
-      <figure class="product-media">${img(p.image, x.imgAlt, { sizes: '(min-width: 900px) 58vw, 100vw', r })}</figure>
-      <div class="product-body">
-        <h2>${esc(x.name)}</h2>
-        <p class="lead">${esc(x.desc)}</p>
-        <h3>${esc(t.products.specsTitle)}</h3>
+  return `<article class="species reveal" id="${p.id}">
+      <figure>${img(p.image, x.imgAlt, { sizes: '(min-width: 1100px) 25vw, (min-width: 640px) 50vw, 100vw', r })}</figure>
+      <h3>${esc(x.name)}</h3>
+      <p>${esc(x.desc)}</p>
+      <details>
+        <summary>${esc(t.nav.details)}</summary>
         <dl class="specs">${rows}</dl>
-        <h3>${esc(t.products.dimsTitle)}</h3>
+        <h4>${esc(t.products.dimsTitle)}</h4>
         ${dims}
-        <div class="product-actions">
-          <a class="btn btn-dark" href="${href('contact', `?p=${p.id}`)}">${esc(t.products.cta)}</a>
-          ${catalog.items.some((i) => i.species === p.id) ? `<a class="text-link" href="#kereso" data-species="${p.id}">${esc(t.extra.sizesLink)}</a>` : ''}
-        </div>
-      </div>
+      </details>
+      <p class="species-actions">
+        ${catalog.items.some((i) => i.species === p.id) ? `<a class="text-link" href="#kereso" data-species="${p.id}">${esc(t.extra.sizesLink)}</a>` : ''}
+        <a class="text-link" href="${href('contact', `?p=${p.id}`)}">${esc(t.products.cta)}</a>
+      </p>
     </article>`;
 }
 
@@ -190,8 +190,9 @@ ${uniqueSection(t, ctx)}
           <a class="btn btn-dark head-btn" href="#kereso">${esc(t.builder.title)}</a>
         </div>
       </header>
-      <nav class="jump" aria-label="${esc(t.unique.bulkTitle)}">${products.map((p) => `<a href="#${p.id}">${esc(t.products.items[p.id].name)}</a>`).join('')}</nav>
+      <div class="species-grid">
       ${products.map((p) => productBlock(t, p, ctx)).join('\n      ')}
+      </div>
     </div>
   </section>`;
 
@@ -334,6 +335,7 @@ function catalogSection(t, { href }) {
           ${rows}
         </tbody>
       </table>
+      <p class="cat-more"><button type="button" class="btn btn-dark" id="cat-more" hidden>${esc(c.showAll)}</button></p>
       <p class="cat-none" id="cat-none" hidden>${esc(c.none)} <a href="${href('contact')}">${esc(t.nav.quote)}</a></p>
     </div>
   </section>`;

@@ -180,7 +180,8 @@
     "none": "Nincs a keresésnek megfelelő tétel. Írja meg, mire van szüksége – egyedi méretet is vállalunk.",
     "reset": "Szűrők törlése",
     "quote": "Ajánlat",
-    "sample": "Mintaadatok: a lista a kereső működését mutatja, a tényleges kínálat feltöltésre vár."
+    "sample": "Mintaadatok: a lista a kereső működését mutatja, a tényleges kínálat feltöltésre vár.",
+    "showAll": "Összes méret mutatása"
   },
   "materials": {
     "title": "Az anyag, közelről",

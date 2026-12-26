@@ -44,24 +44,39 @@
     const none = document.getElementById('cat-none');
     const reset = document.getElementById('cat-reset');
     const table = document.getElementById('cat-table');
+    const more = document.getElementById('cat-more');
+    const SHORT = 10; // szűrés nélkül ennyi sor látszik
+    let showAll = false;
     const apply = () => {
       const words = norm(q.value).split(/\s+/).filter(Boolean);
+      const filtering = !!q.value || selects.some((s) => s.value);
+      const cut = !showAll && !filtering;
       let n = 0;
       rows.forEach((tr) => {
         const ok = selects.every((s) => !s.value || tr.dataset[s.dataset.filter] === s.value) && words.every((w) => tr._text.includes(w));
-        tr.hidden = !ok;
         if (ok) n++;
+        tr.hidden = !ok || (cut && n > SHORT);
       });
       count.textContent = count.dataset.tpl.replace('{n}', n);
       none.hidden = n > 0;
       table.hidden = n === 0;
-      reset.hidden = !q.value && selects.every((s) => !s.value);
+      reset.hidden = !filtering;
+      more.hidden = !cut || n <= SHORT;
     };
+    more.addEventListener('click', () => { showAll = true; apply(); });
+    apply();
     cat.hidden = false;
     cat.addEventListener('input', apply);
     cat.addEventListener('submit', (e) => e.preventDefault());
     reset.addEventListener('click', () => { cat.reset(); apply(); q.focus(); });
   }
+
+  const openTarget = () => {
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (target && target.classList.contains('species')) target.querySelector('details').open = true;
+  };
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
 
   // fejléc: méretlista-számláló, ha van már tétel a listán
   const navList = document.getElementById('nav-list');

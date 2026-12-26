@@ -180,7 +180,8 @@
     "none": "Niciun articol nu corespunde căutării. Scrieți-ne de ce aveți nevoie – executăm și dimensiuni la comandă.",
     "reset": "Resetați filtrele",
     "quote": "Ofertă",
-    "sample": "Date exemplificative: lista arată cum funcționează căutarea, oferta reală urmează să fie încărcată."
+    "sample": "Date exemplificative: lista arată cum funcționează căutarea, oferta reală urmează să fie încărcată.",
+    "showAll": "Afișează toate dimensiunile"
   },
   "materials": {
     "title": "Materialul, de aproape",

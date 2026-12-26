@@ -180,7 +180,8 @@
     "none": "Kein Artikel entspricht Ihrer Suche. Schreiben Sie uns, was Sie benötigen – wir fertigen auch Sondermaße.",
     "reset": "Filter zurücksetzen",
     "quote": "Anfragen",
-    "sample": "Beispieldaten: Die Liste zeigt die Funktionsweise der Suche, das tatsächliche Sortiment wird noch eingepflegt."
+    "sample": "Beispieldaten: Die Liste zeigt die Funktionsweise der Suche, das tatsächliche Sortiment wird noch eingepflegt.",
+    "showAll": "Alle Maße anzeigen"
   },
   "materials": {
     "title": "Das Material aus der Nähe",

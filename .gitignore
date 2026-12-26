@@ -2,3 +2,10 @@ node_modules/
 dist/
 .claude/
 commit-msg.txt
+# egyedi darabok: a tárolóba csak az adatlap (adatok.txt) kerül, az eredeti fotók nem
+# (nagyok, és benne lehet a készítés helye) – az oldal az átméretezett változatot használja
+darabok/*/*
+!darabok/*/*.txt
+darabok/.allapot.json
+# a feltöltéshez használt munkamappa
+.pages/

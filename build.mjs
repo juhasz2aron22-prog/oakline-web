@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync, rea
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { readPieces, readyPhotos } from './tools/darabok.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -20,10 +21,29 @@ const basePath = `${new URL(site.baseUrl).pathname.replace(/\/$/, '')}/`;
 const products = read('data/products.json');
 const catalog = read('data/catalog.json');
 const unique = read('data/unique.json');
+// Valódi egyedi darabok: darabok/<azonosító>/adatok.txt + fotók (a menet: darabok/OLVASS-EL.txt).
+// Amint van legalább egy kitöltött darab, a data/unique.json mintadarabjai helyére lépnek.
+const pieces = readPieces(root);
+for (const w of pieces.warnings) console.warn(`FIGYELEM – ${w}`);
+const pieceItems = pieces.items.map((p) => {
+  const photos = readyPhotos(root, p.id);
+  if (!photos.length) pieces.errors.push(`${p.id}: nincs feltöltésre előkészített fotó – indítsd el a feltoltes.cmd-t, az méretezi át a képeket.`);
+  return { ...p, image: photos[0], images: photos.slice(1) };
+});
+if (pieces.errors.length) {
+  console.error(`\nAz egyedi darabok adataiban hiba van:\n- ${pieces.errors.join('\n- ')}\n`);
+  process.exit(1);
+}
+if (pieces.items.length + pieces.hidden.length) {
+  unique.items = pieceItems;
+  unique.isSample = false;
+}
 const dist = join(root, 'dist');
 
 // szöveg vagy nyelvenkénti { hu, fr, de, ro } – a hiányzó nyelv a magyarra esik vissza
 const pick = (v, lang) => (typeof v === 'string' ? v : v?.[lang] ?? v?.hu ?? '');
+// ugyanez visszaesés nélkül: ami nincs lefordítva, az azon a nyelven nem jelenik meg (egyedi darabok megjegyzése, saját címe)
+const only = (v, lang) => (typeof v === 'string' ? v : v?.[lang] ?? '');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const langDir = (l) => (l === site.defaultLang ? '' : `${l}/`);
 const abs = (path) => `${site.baseUrl}/${path}`;
@@ -247,7 +267,7 @@ ${uniqueSection(t, ctx)}
     </div>
   </section>`;
 
-// Egyedi darabok: fotóval, darabonként (data/unique.json). limit: a főoldali ízelítőhöz.
+// Egyedi darabok: fotóval, darabonként (darabok/ mappa; amíg üres, a data/unique.json mintái). limit: a főoldali ízelítőhöz.
 function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
   const u = t.unique;
   const all = unique.items;
@@ -255,13 +275,14 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
   if (!items.length) return '';
   const species = [...new Set(all.map((i) => i.species))];
   const cards = items.map((i, k) => {
-    const title = `${t.products.items[i.species].name} – ${u.kinds[i.kind]}`;
+    const title = only(i.name, lang) || `${t.products.items[i.species].name} – ${u.kinds[i.kind]}`;
+    const note = only(i.note, lang);
     return `<li class="piece reveal" style="--d:${(k % 3) * 0.1}s" data-sp="${i.species}" data-status="${i.status}">
           <figure>${img(i.image, title, { sizes: '(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw', r })}</figure>
           ${!limit && i.images?.length ? `<div class="piece-thumbs">${[i.image, ...i.images].map((n, k) => `<button type="button" aria-label="${esc(title)} – ${k + 1}. ${esc(u.photo)}" aria-pressed="${k === 0}">${img(n, '', { sizes: '80px', r })}</button>`).join('')}</div>` : ''}
           <h3>${esc(title)}</h3>
           <p class="piece-meta">${esc(i.size)}${i.drying ? ` · ${esc(t.catalog.dryings[i.drying])}` : ''} · ${esc(i.id)}</p>
-          ${i.note && pick(i.note, lang) ? `<p class="piece-note">${esc(pick(i.note, lang))}</p>` : ''}
+          ${note ? `<p class="piece-note">${esc(note)}</p>` : ''}
           <p class="piece-meta"><span class="piece-status">${esc(u.status[i.status])}</span>${i.status !== 'sold' ? ` · ${esc(i.price || u.priceOnRequest)}` : ''}</p>
           ${limit || i.status !== 'available' ? '' : `<button type="button" class="btn btn-dark" data-unique="${esc(i.id)}" data-kind="${i.kind}" data-size="${esc(i.size)}" data-add="${esc(u.add)}" data-added="${esc(u.added)}" hidden>${esc(u.add)}</button>`}
         </li>`;

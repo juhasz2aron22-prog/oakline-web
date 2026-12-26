@@ -1,0 +1,49 @@
+# OAKLINE – egyedi darab adatlapja
+#
+# 1. Másold le ezt a _SABLON mappát, és nevezd át a darab azonosítójára (pl. D-03).
+# 2. Tedd bele a darab fotóit (telefonos kép is jó). Az a kép lesz a fő fotó,
+#    amelyik név szerint az első – a legegyszerűbb így elnevezni: 1.jpg, 2.jpg, 3.jpg.
+# 3. Töltsd ki az alábbi sorokat a kettőspont után, és mentsd el.
+# 4. Indítsd el a feltoltes.cmd-t (dupla kattintás az oldal mappájában).
+#
+# A # jellel kezdődő sorokat a program nem olvassa, nyugodtan bent maradhatnak.
+
+# Fafaj:  tölgy / dió / akác / egyéb
+Fafaj:
+
+# Fajta:  rönkszelet / széles palló / pallópár
+Fajta:
+
+# Méret:  vastagság x szélesség x hossz milliméterben (pl. 60 x 900 x 2400)
+Méret:
+
+# Szárítás:  légszáraz / műszárított   (üresen is maradhat)
+Szárítás:
+
+# Állapot:  elérhető / foglalt / elkelt / rejtett
+#           (a rejtett darab nem látszik az oldalon – így előre el lehet készíteni)
+Állapot: elérhető
+
+# Ár:  szabad szöveg, pl. 185 000 Ft + áfa.  Üresen ez jelenik meg: „Ár ajánlatkérésre”.
+Ár:
+
+# Megjegyzés:  egy-két őszinte mondat a darabról (nem kötelező)
+Megjegyzés:
+
+# Kiemelt:  igen – ha a lista elejére és a főoldalra kerüljön (nem kötelező)
+Kiemelt:
+
+
+# ---------- Ritkán kell ----------
+# Megnevezés:  saját cím a kártyára, ha a fafaj „egyéb” (pl. Kőris – széles palló).
+#              Üresen a cím magától áll össze: fafaj – fajta.
+Megnevezés:
+
+# A megjegyzés és a megnevezés a másik három nyelven. Ami üres, az azon a nyelven
+# nem jelenik meg (a megnevezés helyén az automatikus cím áll).
+Megjegyzés FR:
+Megjegyzés DE:
+Megjegyzés RO:
+Megnevezés FR:
+Megnevezés DE:
+Megnevezés RO:

@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "feltolt": "node feltolt.mjs",
+    "darabok": "node feltolt.mjs --helyben"
   },
   "keywords": [],
   "author": "",

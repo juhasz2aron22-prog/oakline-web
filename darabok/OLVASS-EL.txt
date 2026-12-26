@@ -1,0 +1,48 @@
+OAKLINE – egyedi darabok feltöltése
+====================================
+
+Minden egyedi darab egy mappa ebben a „darabok” mappában.
+A mappa neve a darab azonosítója (pl. D-03), benne a fotók és egy kitöltött adatlap.
+
+    darabok
+      _SABLON          <- ezt kell lemásolni
+        adatok.txt
+      D-03             <- egy darab
+        adatok.txt
+        1.jpg
+        2.jpg
+        3.jpg
+
+
+Új darab feltöltése
+-------------------
+1. Másold le a _SABLON mappát, és nevezd át a darab azonosítójára.
+   A név csak ékezet nélküli betű, szám és kötőjel lehet (D-03, T-12, KORIS-01).
+2. Tedd bele a fotókat. Telefonos kép is jó, nem kell előre kicsinyíteni.
+   A név szerint első kép lesz a fő fotó, ezért érdemes így elnevezni: 1.jpg, 2.jpg, 3.jpg.
+   Egy darabhoz legfeljebb 6 fotó kerül fel.
+3. Nyisd meg az adatok.txt-t a Jegyzettömbbel, töltsd ki a sorokat, mentsd el.
+4. Az oldal mappájában kattints duplán a feltoltes.cmd fájlra.
+   A program ellenőrzi az adatlapokat, átméretezi a képeket, megmutatja, mi kerül fel,
+   és megkérdezi, mehet-e a feltöltés. Ha valami hiányzik vagy el van írva,
+   megmondja, melyik darabnál és mi a gond.
+
+
+Meglévő darab módosítása
+------------------------
+- Elkelt vagy lefoglalták:  írd át az Állapot sort (elkelt / foglalt), majd feltoltes.cmd.
+- Új vagy más fotó:         cseréld a képeket a mappában, majd feltoltes.cmd.
+- Végleg levenni:           töröld vagy tedd máshová a darab mappáját, majd feltoltes.cmd.
+- Egyelőre ne látsszon:     Állapot: rejtett
+
+
+Jó tudni
+--------
+- Amíg nincs egyetlen kitöltött darab sem, az oldalon a mintadarabok látszanak.
+  Az első valódi darab feltöltésével a minták eltűnnek.
+- Sorrend az oldalon: elöl a kiemeltek, utána az elérhető, a foglalt, végül az elkelt darabok.
+- A megjegyzést elég magyarul megírni. A francia, német és román oldalon addig
+  megjegyzés nélkül jelenik meg a darab, amíg a fordítás nincs beírva az adatlapra.
+- Az eredeti fotók a gépen maradnak: az oldalra kisebb, a készítés helyétől és
+  egyéb adataitól megtisztított változat kerül fel.
+- A program az ffmpeg nevű képátalakítót használja; ezen a gépen fent van.

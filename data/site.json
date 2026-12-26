@@ -6,6 +6,11 @@
   "address": "",
   "formEndpoint": "",
   "truckVolumeM3": 0,
+  "publish": {
+    "previewUrl": "https://juhasz2aron22-prog.github.io/oakline-web",
+    "branch": "gh-pages"
+  },
+  "_publishHelp": "publish: ide tölt fel a feltoltes.cmd (egyedi darabok feltöltése). previewUrl: a próbaoldal címe · branch: a tároló ága, ahonnan a próbaoldal kiszolgálódik. Ha meglesz a végleges tárhely, a feltöltés utolsó lépését ahhoz kell igazítani.",
   "defaultLang": "hu",
   "languages": [
     "hu",

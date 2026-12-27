@@ -273,13 +273,6 @@
   // az egyedi darabok „Érdekel” gombjait a méretlista kezelője élesíti (lent); a darabok később is érkezhetnek
   let syncUnique = () => {};
 
-  const openTarget = () => {
-    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-    if (target && target.classList.contains('species')) target.querySelector('details').open = true;
-  };
-  openTarget();
-  window.addEventListener('hashchange', openTarget);
-
   // fejléc: méretlista-számláló, ha van már tétel a listán
   const navList = document.getElementById('nav-list');
   const updateNavList = () => {
@@ -289,6 +282,7 @@
     navList.querySelector('span').textContent = n;
   };
   updateNavList();
+  window.addEventListener('pageshow', (e) => { if (e.persisted) updateNavList(); });
 
   // nyelvajánló: ha a böngésző nyelve másik elérhető nyelv, egyszer felkínáljuk
   const offer = document.getElementById('lang-offer');
@@ -352,14 +346,63 @@
     };
     list = {
       lines: () => load().map((i) => `${describe(i)} – ${qty(i)}${i.mode === 'custom' ? ` (${D.s.customBadge})` : ''}${memoOf(i.memo) ? ` – ${D.s.memoLabel}: ${memoOf(i.memo)}` : ''}`),
-      clear: () => save([]),
+      clear: () => { save([]); render(); },
     };
 
+    // A kosár doboza: a Termékek oldalon az összeállító alatt áll, a Kosár oldalon önállóan – ott mellette a rendelés űrlapja.
+    const box = document.getElementById('mylist');
     const b = document.getElementById('builder');
+    const orderForm = document.getElementById('order');
+    const status = b && b.querySelector('.form-status');
+    const render = () => {
+      if (!box) return;
+      const items = load();
+      if (status && status.classList.contains('is-ok')) status.textContent = ''; // a kosár változott: a korábbi „kosárba került” már nem érvényes
+      box.querySelector('tbody').replaceChildren(...items.map((i, idx) => {
+        const tr = document.createElement('tr');
+        const name = document.createElement('td');
+        name.textContent = describe(i);
+        if (i.mode === 'custom') {
+          const badge = document.createElement('span');
+          badge.className = 'custom-badge';
+          badge.textContent = D.s.customBadge;
+          name.append(badge);
+        }
+        if (memoOf(i.memo)) {
+          const memo = document.createElement('span');
+          memo.className = 'item-memo';
+          memo.textContent = memoOf(i.memo);
+          name.append(memo);
+        }
+        const q = document.createElement('td');
+        q.textContent = qty(i);
+        const act = document.createElement('td');
+        act.className = 'cat-act';
+        const rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'cat-pick'; rm.textContent = D.s.remove;
+        rm.addEventListener('click', () => { const l = load(); l.splice(idx, 1); save(l); render(); });
+        act.append(rm);
+        tr.append(name, q, act);
+        return tr;
+      }));
+      const m3 = items.reduce((s, i) => s + (volume(i) ?? 0), 0);
+      const rest = (u) => items.reduce((s, i) => s + (volume(i) === null && i.unit === u ? i.qty : 0), 0);
+      const parts = [m3 ? `${num(m3)} m³` : '', ...['m2', 'pcs'].map((u) => (rest(u) ? `${num(rest(u))} ${units[u]}` : ''))].filter(Boolean).join(' + ');
+      const truck = D.truck && m3 ? ` – ${D.s.truckHint.replace('{n}', num(m3 / D.truck, 1))}` : '';
+      box.querySelector('.mylist-total').textContent = items.length ? `${D.s.total}: ${parts}${truck}` : '';
+      box.querySelectorAll('.mylist-empty').forEach((n) => { n.hidden = items.length > 0; });
+      box.querySelector('.mylist-table').hidden = !items.length;
+      box.querySelector('.mylist-foot').hidden = !items.length;
+      if (orderForm) orderForm.hidden = !items.length; // üres kosárral nincs mit megrendelni
+      syncUnique();
+    };
+    if (box) {
+      document.getElementById('mylist-clear').addEventListener('click', () => { save([]); render(); });
+      document.getElementById('mylist-print').addEventListener('click', () => { doc.classList.add('print-list'); window.print(); });
+      window.addEventListener('afterprint', () => doc.classList.remove('print-list'));
+    }
+
     if (b) {
-      const box = document.getElementById('mylist');
-      const tbody = box.querySelector('tbody');
-      const status = b.querySelector('.form-status');
       const stdBox = b.querySelector('.b-std');
       const customBox = b.querySelector('.b-custom');
       const stdRadio = b.querySelector('[name=mode][value=std]');
@@ -387,46 +430,6 @@
         b.w.disabled = b.wvar.checked;
         if (b.wvar.checked) b.w.value = '';
         wvarHint.hidden = !b.wvar.checked;
-      };
-      const render = () => {
-        const items = load();
-        if (status.classList.contains('is-ok')) status.textContent = ''; // a lista változott: a korábbi „listára került” már nem érvényes
-        tbody.replaceChildren(...items.map((i, idx) => {
-          const tr = document.createElement('tr');
-          const name = document.createElement('td');
-          name.textContent = describe(i);
-          if (i.mode === 'custom') {
-            const badge = document.createElement('span');
-            badge.className = 'custom-badge';
-            badge.textContent = D.s.customBadge;
-            name.append(badge);
-          }
-          if (memoOf(i.memo)) {
-            const memo = document.createElement('span');
-            memo.className = 'item-memo';
-            memo.textContent = memoOf(i.memo);
-            name.append(memo);
-          }
-          const q = document.createElement('td');
-          q.textContent = qty(i);
-          const act = document.createElement('td');
-          act.className = 'cat-act';
-          const rm = document.createElement('button');
-          rm.type = 'button'; rm.className = 'cat-pick'; rm.textContent = D.s.remove;
-          rm.addEventListener('click', () => { const l = load(); l.splice(idx, 1); save(l); render(); });
-          act.append(rm);
-          tr.append(name, q, act);
-          return tr;
-        }));
-        const m3 = items.reduce((s, i) => s + (volume(i) ?? 0), 0);
-        const rest = (u) => items.reduce((s, i) => s + (volume(i) === null && i.unit === u ? i.qty : 0), 0);
-        const parts = [m3 ? `${num(m3)} m³` : '', ...['m2', 'pcs'].map((u) => (rest(u) ? `${num(rest(u))} ${units[u]}` : ''))].filter(Boolean).join(' + ');
-        const truck = D.truck && m3 ? ` – ${D.s.truckHint.replace('{n}', num(m3 / D.truck, 1))}` : '';
-        box.querySelector('.mylist-total').textContent = items.length ? `${D.s.total}: ${parts}${truck}` : '';
-        box.querySelector('.mylist-empty').hidden = items.length > 0;
-        box.querySelector('.mylist-table').hidden = !items.length;
-        box.querySelector('.mylist-foot').hidden = !items.length;
-        syncUnique();
       };
 
       b.species.addEventListener('change', fillSizes);
@@ -462,9 +465,6 @@
         render();
         status.textContent = D.s.added; status.className = 'form-status is-ok';
       });
-      document.getElementById('mylist-clear').addEventListener('click', () => { save([]); render(); });
-      document.getElementById('mylist-print').addEventListener('click', () => { doc.classList.add('print-list'); window.print(); });
-      window.addEventListener('afterprint', () => doc.classList.remove('print-list'));
       // „Megadott méretek” link a terméknél: a fafaj előre kiválasztva
       document.querySelectorAll('a[data-species]').forEach((a) => a.addEventListener('click', () => {
         b.species.value = a.dataset.species; b.mode.value = 'std'; fillSizes();
@@ -514,8 +514,15 @@
         if (r.top < 0 || r.bottom > innerHeight) b.scrollIntoView({ block: 'nearest' });
         b.qty.focus({ preventScroll: true });
       }));
-      b.hidden = false; box.hidden = false;
-      fillSizes(); render();
+      b.hidden = false;
+      fillSizes();
+    }
+    if (box) {
+      box.hidden = false; render();
+      // a kosár máshol is változhat (másik lap, vagy visszalépés egy korábban megnyitott oldalra): a lista mindig a tárolt állapotot mutassa,
+      // különben a „Törlés” más tételt venne le, mint amelyik mellett áll, és más menne el rendelésként, mint ami látszik
+      window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
+      window.addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) { updateNavList(); render(); } });
     }
   }
 
@@ -673,13 +680,15 @@
       .catch(() => { clearTimeout(timer); finish(P.s.unavailable); });
   }
 
-  // űrlap
-  const form = document.getElementById('inquiry');
+  // űrlap: ajánlatkérés (Kapcsolat oldal) vagy rendelés (Kosár oldal). A küldés ugyanaz; a rendelés a kosár tartalmával megy,
+  // fizetés nincs – a cég árral és szállítási határidővel igazolja vissza.
+  const form = document.getElementById('inquiry') || document.getElementById('order');
   if (!form) return;
+  const isOrder = form.id === 'order';
   const summary = document.getElementById('list-summary');
-  const listLines = list ? list.lines() : [];
-  if (summary && listLines.length) {
-    summary.querySelector('ul').replaceChildren(...listLines.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+  const lines = () => (list ? list.lines() : []); // a Kosár oldalon a lista küldés előtt még változhat
+  if (summary && lines().length) {
+    summary.querySelector('ul').replaceChildren(...lines().map((t) => Object.assign(document.createElement('li'), { textContent: t })));
     summary.hidden = false;
   }
   const status = form.querySelector('.form-status');
@@ -687,15 +696,19 @@
 
   // az „Ajánlatot kérek” gombok a címben viszik a terméket (?p=oak) és a tételnagyságot (?v=truck)
   const params = new URLSearchParams(location.search);
-  for (const [param, field] of [['p', form.product], ['v', form.volume]]) {
-    const opt = [...field.options].find((o) => o.dataset.key && o.dataset.key === params.get(param));
-    if (opt) field.value = opt.value;
+  if (!isOrder) {
+    for (const [param, field] of [['p', form.product], ['v', form.volume]]) {
+      const opt = [...field.options].find((o) => o.dataset.key && o.dataset.key === params.get(param));
+      if (opt) field.value = opt.value;
+    }
+    if (params.get('m')) form.message.value = params.get('m').slice(0, 300); // a keresőből választott tétel
   }
-  if (params.get('m')) form.message.value = params.get('m').slice(0, 300); // a keresőből választott tétel
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.website.value) return; // robotcsapda
+    const listLines = lines();
+    if (isOrder && !listLines.length) { say(form.dataset.need, 'is-error'); return; }
     let firstBad = null;
     form.querySelectorAll('[required]').forEach((el) => {
       const bad = !el.checkValidity();
@@ -710,7 +723,7 @@
     const label = (name) => form.querySelector(`label[for="f-${name}"]`).textContent.replace('*', '').trim();
     let body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${label(k)}: ${v}`).join('\n');
     if (listLines.length) {
-      body += `\n\n${summary.querySelector('h2').textContent}:\n${listLines.map((l) => `- ${l}`).join('\n')}`;
+      body += `\n\n${isOrder ? form.dataset.listhead : summary.querySelector('h2').textContent}:\n${listLines.map((l) => `- ${l}`).join('\n')}`;
       data.list = listLines;
     }
     const subject = `${form.dataset.subject} – ${data.company}`;
@@ -722,8 +735,17 @@
       try {
         const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, subject, lang: doc.lang }) });
         if (!res.ok) throw new Error(res.status);
-        form.reset(); say(form.dataset.success, 'is-ok');
-        if (list) { list.clear(); summary.hidden = true; }
+        form.reset();
+        if (isOrder) {
+          // a kosár kiürül (vele az űrlap is eltűnik), a visszajelzés a lista fölött marad
+          say('');
+          list.clear();
+          const done = document.getElementById('cart-done');
+          done.hidden = false; done.focus();
+        } else {
+          say(form.dataset.success, 'is-ok');
+          if (list) { list.clear(); summary.hidden = true; }
+        }
       } catch { say(form.dataset.error, 'is-error'); }
       btn.disabled = false; btn.textContent = txt;
     } else {

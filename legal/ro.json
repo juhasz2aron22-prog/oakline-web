@@ -117,18 +117,18 @@
         "id": "processing",
         "title": "Ce date prelucrăm, în ce scop și pentru cât timp",
         "body": [
-          { "h": "Cererea de ofertă și comunicarea" },
+          { "h": "Cererea de ofertă, comanda și comunicarea" },
           {
             "rows": [
-              ["Date prelucrate", "denumirea firmei, numele persoanei de contact, adresa de e-mail, țara, numărul de telefon (dacă îl indicați), precum și conținutul cererii de ofertă: produsul căutat, dimensiunile, cantitatea, articolele din lista de dimensiuni și textul mesajului"],
-              ["Scop", "întocmirea și transmiterea ofertei, răspunsul la solicitare, contactarea telefonică la cererea dumneavoastră"],
+              ["Date prelucrate", "numele sau denumirea firmei, numele persoanei de contact, adresa de e-mail, țara, numărul de telefon și adresa de livrare (dacă le indicați), precum și conținutul cererii de ofertă sau al comenzii: produsul căutat, dimensiunile, cantitatea, articolele din coș și textul mesajului"],
+              ["Scop", "întocmirea și transmiterea ofertei, confirmarea comenzii, răspunsul la solicitare, contactarea telefonică la cererea dumneavoastră"],
               ["Temei juridic", "Dacă solicitați oferta în nume propriu (ca persoană fizică sau ca persoană fizică autorizată): demersuri făcute la cererea dumneavoastră înainte de încheierea unui contract – art. 6 alin. (1) lit. b) din RGPD. Dacă ne scrieți în calitate de persoană de contact a unei firme: interesul nostru legitim de a răspunde solicitării comerciale și de a menține legătura cu firma dumneavoastră – art. 6 alin. (1) lit. f) din RGPD."],
               ["Perioadă de stocare", "Dacă solicitarea nu se finalizează cu o comandă, ștergem datele după {months} luni de la ultimul schimb de mesaje.{confirm} Dacă din solicitare rezultă o comandă, procedăm conform punctului următor."]
             ]
           },
           "Fără datele marcate cu asterisc nu putem întocmi oferta; furnizarea celorlalte date este facultativă. Dacă indicați datele unei alte persoane – de exemplu numele și datele de contact ale unui coleg –, vă rugăm să o informați în acest sens.",
-          { "when": "mailto", "p": "Formularul de cerere de ofertă deschide propriul dumneavoastră program de e-mail, cu textul cererii de ofertă completate. Datele ajung la noi în momentul în care trimiteți mesajul; până atunci, site-ul nu transmite nimic." },
-          { "when": "form", "p": "Datele din formularul de cerere de ofertă ajung în căsuța noastră de e-mail prin intermediul unui furnizor de servicii de transmitere a formularelor; datele acestui furnizor le găsiți în secțiunea despre destinatari." },
+          { "when": "mailto", "p": "Formularul de cerere de ofertă și formularul de comandă deschid propriul dumneavoastră program de e-mail, cu textul cererii de ofertă sau al comenzii completate. Datele ajung la noi în momentul în care trimiteți mesajul; până atunci, site-ul nu transmite nimic." },
+          { "when": "form", "p": "Datele din formularul de cerere de ofertă și din formularul de comandă ajung în căsuța noastră de e-mail prin intermediul unui furnizor de servicii de transmitere a formularelor; datele acestui furnizor le găsiți în secțiunea despre destinatari." },
           { "h": "Comanda, executarea și facturarea" },
           {
             "rows": [
@@ -159,7 +159,7 @@
           [
             "furnizor de servicii de găzduire – găzduirea site-ului: {hostFull};",
             "furnizor de servicii de e-mail – administrarea căsuței noastre de e-mail: {mail};",
-            { "when": "form", "t": "furnizor de servicii de transmitere a formularelor – transmiterea datelor din formularul de cerere de ofertă în căsuța noastră de e-mail: {formProc}." }
+            { "when": "form", "t": "furnizor de servicii de transmitere a formularelor – transmiterea datelor din formularul de cerere de ofertă și din formularul de comandă în căsuța noastră de e-mail: {formProc}." }
           ],
           "În cazul unei comenzi, datele necesare executării – numele și numărul de telefon ale persoanei care recepționează marfa și adresa de livrare – le transmitem transportatorului care efectuează livrarea, iar datele din facturi, furnizorului care ne ține contabilitatea.{confirm} Autorităților sau instanțelor le transmitem date numai în temeiul unei obligații legale.",
           "Nu transferăm datele în afara Spațiului Economic European.{confirm} Dacă acest lucru s-ar schimba din cauza unuia dintre furnizorii noștri, transferul ar putea avea loc numai pe baza garanțiilor prevăzute în capitolul V din RGPD – o decizie privind caracterul adecvat al nivelului de protecție sau clauzele standard de protecție a datelor adoptate de Comisia Europeană –, iar nota de informare o vom modifica în mod corespunzător."
@@ -172,8 +172,8 @@
           "Site-ul nu folosește cookie-uri – nici de urmărire, nici de statistică, nici de publicitate –, de aceea nici nu afișăm o fereastră de gestionare a cookie-urilor.{confirm}",
           "Două informații sunt stocate de browser pe propriul dumneavoastră dispozitiv, deoarece fără ele funcția pe care o utilizați nu ar putea fi asigurată:",
           [
-            { "when": "mailto", "t": "articolele din lista de dimensiuni (în spațiul de stocare local al browserului, sub denumirea „oakline-list”), pentru ca acestea să se păstreze la trecerea de la o pagină la alta și la următoarea vizită. Lista rămâne pe dispozitivul dumneavoastră până când o goliți; la noi ajunge numai atunci când o trimiteți împreună cu cererea de ofertă;" },
-            { "when": "form", "t": "articolele din lista de dimensiuni (în spațiul de stocare local al browserului, sub denumirea „oakline-list”), pentru ca acestea să se păstreze la trecerea de la o pagină la alta și la următoarea vizită. Lista rămâne pe dispozitivul dumneavoastră până când o goliți sau până când trimiteți cu succes cererea de ofertă; la noi ajunge numai împreună cu cererea de ofertă;" },
+            { "when": "mailto", "t": "articolele din coș (în spațiul de stocare local al browserului, sub denumirea „oakline-list”), pentru ca acestea să se păstreze la trecerea de la o pagină la alta și la următoarea vizită. Coșul rămâne pe dispozitivul dumneavoastră până când îl goliți; la noi ajunge numai atunci când îl trimiteți împreună cu cererea de ofertă sau cu comanda;" },
+            { "when": "form", "t": "articolele din coș (în spațiul de stocare local al browserului, sub denumirea „oakline-list”), pentru ca acestea să se păstreze la trecerea de la o pagină la alta și la următoarea vizită. Coșul rămâne pe dispozitivul dumneavoastră până când îl goliți sau până când trimiteți cu succes cererea de ofertă ori comanda; la noi ajunge numai împreună cu cererea de ofertă sau cu comanda;" },
             "informația că ați închis notificarea de recomandare a limbii sau că ați schimbat limba (în spațiul de stocare al sesiunii din browser, sub denumirea „oakline-lang”), pentru ca notificarea să nu mai apară. Această informație se șterge la închiderea filei de browser."
           ],
           "Noi nu avem acces la aceste date, iar ele nu pot fi folosite pentru a vă urmări. Întrucât sunt strict necesare pentru funcția pe care ați solicitat-o, pentru stocarea lor nu este nevoie de un consimțământ separat, potrivit art. 5 alin. (3) din Directiva asupra confidențialității și comunicațiilor electronice (Directiva 2002/58/CE)."

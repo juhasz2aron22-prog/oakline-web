@@ -319,24 +319,32 @@
     const KEY = 'oakline-list';
     const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
     const save = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch { /* privát mód */ } updateNavList(); };
-    const num = (n, d = 2) => new Intl.NumberFormat(doc.lang, { maximumFractionDigits: d }).format(n);
-    const describe = (i) => (i.mode === 'unique'
-      ? `${D.s.uniqueLabel} ${i.id}: ${[D.species[i.species], D.kinds[i.kind], i.size].filter(Boolean).join(', ')}`
-      : describeTimber(i));
-    // változó szélességnél a szélesség helyén a jelölés áll: „52 mm × változó szélesség × 3000 mm”
-    const dims = (i) => (i.wvar
-      ? [i.t ? `${i.t} mm` : '', D.s.varWidthTag, i.l ? `${i.l} mm` : ''].filter(Boolean).join(' × ')
-      : `${[i.t, i.w, i.l].filter(Boolean).join(' × ')} mm`);
-    const describeTimber = (i) => [
-      D.species[i.species], D.types[i.type],
-      i.mode === 'custom' ? dims(i) : `${i.size} mm`,
-      i.mode === 'custom' ? null : D.dryings[i.drying],
-      i.planed ? D.s.planedTag : null,
-    ].filter(Boolean).join(', ');
-    // a vevő saját megjegyzése a tételhez: egy sor, vezérlőjelek nélkül (az ajánlatkérő levélbe is bekerül)
+    // a vevő saját megjegyzése a tételhez: egy sor, vezérlőjelek nélkül (a rendelés szövegébe is bekerül)
     const memoOf = (v) => (typeof v === 'string' ? [...v.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').trim()].slice(0, 80).join('').trim() : '');
-    const units = { m3: D.s.unitM3, m2: 'm²', pcs: D.s.unitPcs };
-    const qty = (i) => `${num(i.qty)} ${units[i.unit]}`;
+    // A tételek szöveges leírása egy nyelv szótárával. A képernyőn az oldal nyelvén áll (D); a cégnek menő levélben
+    // az oldal alapnyelvén (D.owner – csak idegen nyelvű űrlapos oldalon van).
+    const wording = (W, lang) => {
+      const num = (n, d = 2) => new Intl.NumberFormat(lang, { maximumFractionDigits: d }).format(n);
+      // változó szélességnél a szélesség helyén a jelölés áll: „52 mm × változó szélesség × 3000 mm”
+      const dims = (i) => (i.wvar
+        ? [i.t ? `${i.t} mm` : '', W.s.varWidthTag, i.l ? `${i.l} mm` : ''].filter(Boolean).join(' × ')
+        : `${[i.t, i.w, i.l].filter(Boolean).join(' × ')} mm`);
+      const describeTimber = (i) => [
+        W.species[i.species], W.types[i.type],
+        i.mode === 'custom' ? dims(i) : `${i.size} mm`,
+        i.mode === 'custom' ? null : W.dryings[i.drying],
+        i.planed ? W.s.planedTag : null,
+      ].filter(Boolean).join(', ');
+      const describe = (i) => (i.mode === 'unique'
+        ? `${W.s.uniqueLabel} ${i.id}: ${[W.species[i.species], W.kinds[i.kind], i.size].filter(Boolean).join(', ')}`
+        : describeTimber(i));
+      const units = { m3: W.s.unitM3, m2: 'm²', pcs: W.s.unitPcs };
+      const qty = (i) => `${num(i.qty)} ${units[i.unit]}`;
+      const line = (i) => `${describe(i)} – ${qty(i)}${i.mode === 'custom' ? ` (${W.s.customBadge})` : ''}${memoOf(i.memo) ? ` – ${W.s.memoLabel}: ${memoOf(i.memo)}` : ''}`;
+      return { num, describe, units, qty, line };
+    };
+    const { num, describe, units, qty, line } = wording(D, doc.lang);
+    const ownerLine = D.owner ? wording(D.owner, D.owner.lang).line : line;
     // köbméter: m³ közvetlenül; m² × vastagság; darab × egyedi méret. Ami nem számolható, null.
     const volume = (i) => {
       if (i.unit === 'm3') return i.qty;
@@ -345,7 +353,8 @@
       return i.mode === 'custom' && i.t && i.w && i.l ? (i.t * i.w * i.l / 1e9) * i.qty : null;
     };
     list = {
-      lines: () => load().map((i) => `${describe(i)} – ${qty(i)}${i.mode === 'custom' ? ` (${D.s.customBadge})` : ''}${memoOf(i.memo) ? ` – ${D.s.memoLabel}: ${memoOf(i.memo)}` : ''}`),
+      lines: () => load().map(line),
+      ownerLines: () => load().map(ownerLine), // ugyanaz az oldal alapnyelvén: a cégnek menő levélbe
       clear: () => { save([]); render(); },
     };
 
@@ -711,6 +720,7 @@
     if (isOrder && !listLines.length) { say(form.dataset.need, 'is-error'); return; }
     let firstBad = null;
     form.querySelectorAll('[required]').forEach((el) => {
+      if (el.type !== 'checkbox') el.value = el.value.trim(); // a csak szóközből álló kitöltés nem kitöltés
       const bad = !el.checkValidity();
       el.classList.toggle('is-invalid', bad);
       el.setAttribute('aria-invalid', String(bad));
@@ -724,7 +734,6 @@
     let body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${label(k)}: ${v}`).join('\n');
     if (listLines.length) {
       body += `\n\n${isOrder ? form.dataset.listhead : summary.querySelector('h2').textContent}:\n${listLines.map((l) => `- ${l}`).join('\n')}`;
-      data.list = listLines;
     }
     const subject = `${form.dataset.subject} – ${data.company}`;
 
@@ -733,7 +742,19 @@
       const txt = btn.textContent;
       btn.disabled = true; btn.textContent = form.dataset.sending;
       try {
-        const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, subject, lang: doc.lang }) });
+        // A cégnek menő levél az oldal alapnyelvén készül, bármilyen nyelvű oldalról küldik: a mezők neve, a választható
+        // értékek és a tételek leírása is. A vevő nyelvét külön sor jelzi; a válasz a vevő címére megy (az „email” mezőből).
+        const own = JSON.parse(form.dataset.own || '{}');
+        const mail = { subject: `${own.subject || form.dataset.subject} – ${data.company}`, email: data.email };
+        for (const [k, v] of Object.entries(data)) {
+          if (!v || k === 'email') continue;
+          const el = form.elements[k];
+          const key = el.tagName === 'SELECT' && el.selectedOptions[0] ? el.selectedOptions[0].dataset.key : '';
+          mail[(own.fields && own.fields[k]) || label(k)] = el.type === 'checkbox' ? (own.yes || v) : ((own.values && own.values[key]) || v);
+        }
+        if (listLines.length) mail[own.list || 'list'] = list.ownerLines().map((l) => `- ${l}`).join('\n');
+        mail[own.lang || 'lang'] = doc.lang;
+        const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(mail) });
         if (!res.ok) throw new Error(res.status);
         form.reset();
         if (isOrder) {

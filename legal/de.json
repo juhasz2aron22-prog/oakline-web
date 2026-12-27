@@ -117,18 +117,18 @@
         "id": "processing",
         "title": "Welche Daten wir verarbeiten, wozu und wie lange",
         "body": [
-          { "h": "Angebotsanfrage und Kommunikation" },
+          { "h": "Angebotsanfrage, Bestellung und Kommunikation" },
           {
             "rows": [
-              ["Verarbeitete Daten", "Firma, Name des Ansprechpartners, E-Mail-Adresse, Land, Telefonnummer (falls Sie sie angeben) sowie der Inhalt der Angebotsanfrage: das gesuchte Produkt, die Abmessungen, die Menge, die Positionen der Maßliste und der Text der Nachricht"],
-              ["Zweck", "Erstellung und Übermittlung des Angebots, Beantwortung der Anfrage, Rückruf auf Wunsch"],
+              ["Verarbeitete Daten", "Name oder Firma, Name des Ansprechpartners, E-Mail-Adresse, Land, Telefonnummer und Lieferadresse (falls Sie sie angeben) sowie der Inhalt der Angebotsanfrage oder der Bestellung: das gesuchte Produkt, die Abmessungen, die Menge, die Positionen im Warenkorb und der Text der Nachricht"],
+              ["Zweck", "Erstellung und Übermittlung des Angebots, Bestätigung der Bestellung, Beantwortung der Anfrage, Rückruf auf Wunsch"],
               ["Rechtsgrundlage", "Wenn Sie im eigenen Namen ein Angebot anfragen (als Privatperson oder als Einzelunternehmer): Durchführung vorvertraglicher Maßnahmen, die auf Ihre Anfrage hin erfolgen – Art. 6 Abs. 1 lit. b DSGVO. Wenn Sie uns als Ansprechpartner eines Unternehmens schreiben: unser berechtigtes Interesse daran, die geschäftliche Anfrage zu beantworten und mit Ihrem Unternehmen in Kontakt zu bleiben – Art. 6 Abs. 1 lit. f DSGVO."],
               ["Speicherdauer", "Wird aus der Anfrage keine Bestellung, löschen wir die Daten {months} Monate nach dem letzten Nachrichtenaustausch.{confirm} Kommt es zu einer Bestellung, verfahren wir wie im folgenden Abschnitt beschrieben."]
             ]
           },
           "Ohne die mit einem Stern gekennzeichneten Angaben können wir kein Angebot erstellen; alle übrigen Angaben sind freiwillig. Wenn Sie Daten einer anderen Person angeben – etwa den Namen und die Kontaktdaten einer Kollegin oder eines Kollegen –, informieren Sie diese Person bitte darüber.",
-          { "when": "mailto", "p": "Das Anfrageformular öffnet Ihr eigenes E-Mail-Programm mit dem Text der ausgefüllten Angebotsanfrage. Die Daten gelangen erst zu uns, wenn Sie die E-Mail absenden; bis dahin überträgt die Website nichts." },
-          { "when": "form", "p": "Die Daten des Anfrageformulars leitet ein Formulardienst an unser E-Mail-Postfach weiter; die Angaben zu diesem Dienstleister finden Sie im Abschnitt über die Empfänger der Daten." },
+          { "when": "mailto", "p": "Das Anfrage- und das Bestellformular öffnen Ihr eigenes E-Mail-Programm mit dem Text der ausgefüllten Angebotsanfrage oder Bestellung. Die Daten gelangen erst zu uns, wenn Sie die E-Mail absenden; bis dahin überträgt die Website nichts." },
+          { "when": "form", "p": "Die Daten des Anfrage- und des Bestellformulars leitet ein Formulardienst an unser E-Mail-Postfach weiter; die Angaben zu diesem Dienstleister finden Sie im Abschnitt über die Empfänger der Daten." },
           { "h": "Bestellung, Vertragserfüllung und Rechnungsstellung" },
           {
             "rows": [
@@ -159,7 +159,7 @@
           [
             "Hosting-Anbieter – Bereitstellung der Website: {hostFull};",
             "E-Mail-Anbieter – Betrieb unseres E-Mail-Postfachs: {mail};",
-            { "when": "form", "t": "Formulardienst – Weiterleitung der Daten des Anfrageformulars an unser Postfach: {formProc}." }
+            { "when": "form", "t": "Formulardienst – Weiterleitung der Daten des Anfrage- und des Bestellformulars an unser Postfach: {formProc}." }
           ],
           "Im Fall einer Bestellung geben wir die für die Vertragserfüllung erforderlichen Daten – den Namen und die Telefonnummer der Person, die die Lieferung entgegennimmt, sowie die Lieferanschrift – an das mit der Lieferung beauftragte Transportunternehmen weiter und die Rechnungsdaten an den Dienstleister, der unsere Buchhaltung führt.{confirm} An Behörden oder Gerichte geben wir Daten nur weiter, wenn wir gesetzlich dazu verpflichtet sind.",
           "Wir übermitteln die Daten nicht in Länder außerhalb des Europäischen Wirtschaftsraums.{confirm} Sollte sich dies wegen eines unserer Dienstleister ändern, erfolgt die Übermittlung nur unter den Garantien nach Kapitel V der DSGVO – Angemessenheitsbeschluss oder von der Europäischen Kommission erlassene Standarddatenschutzklauseln –, und wir passen diese Datenschutzerklärung entsprechend an."
@@ -172,8 +172,8 @@
           "Die Website verwendet keine Cookies – weder für Tracking noch für Statistik oder Werbung – und zeigt deshalb auch kein Cookie-Banner an.{confirm}",
           "Zwei Informationen speichert Ihr Browser auf Ihrem eigenen Gerät, weil die von Ihnen genutzte Funktion ohne sie nicht möglich wäre:",
           [
-            { "when": "mailto", "t": "die Positionen Ihrer Maßliste (im lokalen Speicher des Browsers unter dem Namen „oakline-list“), damit sie beim Seitenwechsel und bei Ihrem nächsten Besuch erhalten bleiben. Die Liste bleibt auf Ihrem Gerät, bis Sie sie leeren; zu uns gelangt sie erst, wenn Sie sie zusammen mit der Angebotsanfrage absenden;" },
-            { "when": "form", "t": "die Positionen Ihrer Maßliste (im lokalen Speicher des Browsers unter dem Namen „oakline-list“), damit sie beim Seitenwechsel und bei Ihrem nächsten Besuch erhalten bleiben. Die Liste bleibt auf Ihrem Gerät, bis Sie sie leeren oder die Angebotsanfrage erfolgreich abgesendet haben; zu uns gelangt sie nur zusammen mit der Angebotsanfrage;" },
+            { "when": "mailto", "t": "die Positionen in Ihrem Warenkorb (im lokalen Speicher des Browsers unter dem Namen „oakline-list“), damit sie beim Seitenwechsel und bei Ihrem nächsten Besuch erhalten bleiben. Der Warenkorb bleibt auf Ihrem Gerät, bis Sie ihn leeren; zu uns gelangt er erst, wenn Sie ihn zusammen mit der Angebotsanfrage oder der Bestellung absenden;" },
+            { "when": "form", "t": "die Positionen in Ihrem Warenkorb (im lokalen Speicher des Browsers unter dem Namen „oakline-list“), damit sie beim Seitenwechsel und bei Ihrem nächsten Besuch erhalten bleiben. Der Warenkorb bleibt auf Ihrem Gerät, bis Sie ihn leeren oder die Angebotsanfrage bzw. die Bestellung erfolgreich abgesendet haben; zu uns gelangt er nur zusammen mit der Angebotsanfrage oder der Bestellung;" },
             "die Information, dass Sie den Hinweis auf eine andere Sprachversion geschlossen oder die Sprache gewechselt haben (im Sitzungsspeicher des Browsers unter dem Namen „oakline-lang“), damit der Hinweis nicht erneut erscheint. Diese Information wird gelöscht, sobald Sie den Browser-Tab schließen."
           ],
           "Auf diese Daten haben wir keinen Zugriff, und zum Tracking sind sie nicht geeignet. Da sie für die von Ihnen gewünschte Funktion unbedingt erforderlich sind, ist für ihre Speicherung nach Art. 5 Abs. 3 der Datenschutzrichtlinie für elektronische Kommunikation (Richtlinie 2002/58/EG) keine gesonderte Einwilligung nötig."

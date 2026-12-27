@@ -395,15 +395,32 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
 }
 
 // A méretlista feliratai és a megadott méretek – a böngészőoldali listakezelő ebből dolgozik.
-const listData = (t) => {
+// szótár a tételek szöveges leírásához egy nyelven
+const listWords = (t) => {
   const b = t.builder;
-  const data = {
+  return {
     species: Object.fromEntries(products.map((p) => [p.id, t.products.items[p.id].name])),
-    types: t.catalog.types, dryings: t.catalog.dryings, items: catalog.items, truck: site.truckVolumeM3 || 0,
-    kinds: t.unique.kinds,
+    types: t.catalog.types, dryings: t.catalog.dryings, kinds: t.unique.kinds,
     s: { uniqueLabel: t.unique.listLabel, unitM3: b.unitM3, unitPcs: b.unitPcs, customBadge: b.customBadge, remove: b.remove, total: b.total, truckHint: b.truckHint, invalid: b.invalid, varWidthTag: b.varWidthTag, planedTag: b.planedTag, memoLabel: b.memoLabel, added: b.added },
   };
+};
+// ownerFrom: az űrlapos oldalak (Kapcsolat, Kosár) nyelve – idegen nyelvű oldalon az alapnyelv szótára is megy az oldallal,
+// mert a cégnek menő levélben a tételek az alapnyelven állnak.
+const listData = (t, { ownerFrom = '' } = {}) => {
+  const data = { ...listWords(t), items: catalog.items, truck: site.truckVolumeM3 || 0 };
+  if (ownerFrom && ownerFrom !== site.defaultLang) data.owner = { lang: site.defaultLang, ...listWords(locales[site.defaultLang]) };
   return `<script type="application/json" id="ml-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+};
+// A cégnek menő levél mezőnevei és választható értékei az alapnyelven (az űrlap data-own jellemzőjében utaznak).
+const ownWords = (kind) => {
+  const O = locales[site.defaultLang];
+  const f = O.contact.form;
+  const common = { lang: O.nav.language, yes: f.yes };
+  return JSON.stringify(kind === 'order'
+    ? { ...common, subject: O.cart.subject, list: O.cart.listHead, fields: { company: O.cart.name, phone: f.phone, delivery: O.cart.delivery, message: O.cart.note }, values: {} }
+    : { ...common, subject: f.subject, list: O.builder.onContact,
+      fields: { company: f.company, person: f.person, country: f.country, phone: f.phone, callback: f.callback, product: f.product, volume: f.volume, dimensions: f.dimensions, quantity: f.quantity, message: f.message },
+      values: { ...Object.fromEntries(products.map((p) => [p.id, O.products.items[p.id].name])), ...f.volumeOptions } });
 };
 
 // A kosár doboza: a tételek táblázata, az összesítés és a műveletek. A Termékek oldalon az összeállító alatt áll
@@ -445,7 +462,7 @@ function cartSection(t, { href, lang }) {
         </div>
         <form class="form cart-form" id="order" novalidate hidden data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"
           data-subject="${esc(c.subject)}" data-success="${esc(c.success)}" data-mailto="${esc(c.mailto)}" data-error="${esc(c.error)}" data-invalid="${esc(f.invalid)}" data-sending="${esc(f.sending)}"
-          data-need="${esc(c.needItems)}" data-listhead="${esc(c.listHead)}">
+          data-need="${esc(c.needItems)}" data-listhead="${esc(c.listHead)}" data-own="${esc(ownWords('order'))}">
           <h2 class="field-wide">${esc(c.orderTitle)}</h2>
           <div class="field field-wide"><label for="f-company">${esc(c.name)} <span aria-hidden="true">*</span></label><input id="f-company" name="company" autocomplete="organization" required></div>
           <div class="field"><label for="f-email">${esc(f.email)} <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -462,7 +479,7 @@ function cartSection(t, { href, lang }) {
           <p class="field-wide form-privacy">${esc(c.privacyNote)} <a href="${href('privacy')}">${esc(legalTexts[lang].privacy.title)}</a></p>
         </form>
       </div>
-      ${listData(t)}
+      ${listData(t, { ownerFrom: lang })}
     </div>
   </section>`;
 }
@@ -677,7 +694,7 @@ function contactSection(t, { href, r, lang }) {
         </li>`).join('')}</ul>` : ''}
       </div>
       <form class="form" id="inquiry" novalidate data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"
-        data-subject="${esc(f.subject)}" data-success="${esc(f.success)}" data-mailto="${esc(f.mailto)}" data-error="${esc(f.error)}" data-invalid="${esc(f.invalid)}" data-sending="${esc(f.sending)}">
+        data-subject="${esc(f.subject)}" data-success="${esc(f.success)}" data-mailto="${esc(f.mailto)}" data-error="${esc(f.error)}" data-invalid="${esc(f.invalid)}" data-sending="${esc(f.sending)}" data-own="${esc(ownWords('inquiry'))}">
         <div class="field-wide list-summary" id="list-summary" hidden>
           <h2>${esc(t.builder.onContact)}</h2>
           <ul></ul>
@@ -702,7 +719,7 @@ function contactSection(t, { href, r, lang }) {
         </div>
         <p class="form-status field-wide" role="status" aria-live="polite"></p>
       </form>
-      ${listData(t)}
+      ${listData(t, { ownerFrom: lang })}
     </div>
   </section>`;
 }

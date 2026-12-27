@@ -117,18 +117,18 @@
         "id": "processing",
         "title": "Milyen adatokat kezelünk, mire és meddig",
         "body": [
-          { "h": "Ajánlatkérés és kapcsolattartás" },
+          { "h": "Ajánlatkérés, rendelés és kapcsolattartás" },
           {
             "rows": [
-              ["Kezelt adatok", "cégnév, a kapcsolattartó neve, e-mail-cím, ország, telefonszám (ha megadja), továbbá az ajánlatkérés tartalma: a keresett termék, a méretek, a mennyiség, a méretlista tételei és az üzenet szövege"],
-              ["Cél", "az ajánlat elkészítése és megküldése, a megkeresés megválaszolása, kérésre visszahívás"],
+              ["Kezelt adatok", "név vagy cégnév, a kapcsolattartó neve, e-mail-cím, ország, telefonszám és szállítási cím (ha megadja), továbbá az ajánlatkérés vagy a rendelés tartalma: a keresett termék, a méretek, a mennyiség, a kosár tételei és az üzenet szövege"],
+              ["Cél", "az ajánlat elkészítése és megküldése, a rendelés visszaigazolása, a megkeresés megválaszolása, kérésre visszahívás"],
               ["Jogalap", "Ha Ön a saját nevében kér ajánlatot (magánszemélyként vagy egyéni vállalkozóként): a szerződés megkötését megelőzően az Ön kérésére megtett lépések – GDPR 6. cikk (1) bekezdés b) pont. Ha egy cég kapcsolattartójaként ír nekünk: jogos érdekünk, hogy az üzleti megkeresésre válaszoljunk és a cégével kapcsolatot tartsunk – GDPR 6. cikk (1) bekezdés f) pont."],
               ["Megőrzés", "Ha a megkeresésből nem lesz megrendelés, az adatokat az utolsó üzenetváltástól számított {months} hónap elteltével töröljük.{confirm} Ha megrendelés lesz belőle, a következő pont szerint járunk el."]
             ]
           },
           "A csillaggal jelölt adatok nélkül nem tudunk ajánlatot adni; a többi adat megadása önkéntes. Ha más személy adatait adja meg – például egy kollégája nevét és elérhetőségét –, kérjük, tájékoztassa őt erről.",
-          { "when": "mailto", "p": "Az ajánlatkérő űrlap az Ön saját levelezőprogramját nyitja meg a kitöltött ajánlatkérés szövegével. Az adatok akkor jutnak el hozzánk, amikor Ön a levelet elküldi; addig a weboldal semmit nem továbbít." },
-          { "when": "form", "p": "Az ajánlatkérő űrlap adatait űrlaptovábbító szolgáltató juttatja el a postafiókunkba; a szolgáltató adatait a címzetteknél találja." },
+          { "when": "mailto", "p": "Az ajánlatkérő és a rendelési űrlap az Ön saját levelezőprogramját nyitja meg a kitöltött ajánlatkérés vagy rendelés szövegével. Az adatok akkor jutnak el hozzánk, amikor Ön a levelet elküldi; addig a weboldal semmit nem továbbít." },
+          { "when": "form", "p": "Az ajánlatkérő és a rendelési űrlap adatait űrlaptovábbító szolgáltató juttatja el a postafiókunkba; a szolgáltató adatait a címzetteknél találja." },
           { "h": "Megrendelés, teljesítés és számlázás" },
           {
             "rows": [
@@ -159,7 +159,7 @@
           [
             "tárhelyszolgáltató – a weboldal kiszolgálása: {hostFull};",
             "levelezési szolgáltató – az e-mail-postafiókunk üzemeltetése: {mail};",
-            { "when": "form", "t": "űrlaptovábbító szolgáltató – az ajánlatkérő űrlap adatainak eljuttatása a postafiókunkba: {formProc}." }
+            { "when": "form", "t": "űrlaptovábbító szolgáltató – az ajánlatkérő és a rendelési űrlap adatainak eljuttatása a postafiókunkba: {formProc}." }
           ],
           "Megrendelés esetén a teljesítéshez szükséges adatokat – az átvevő nevét, telefonszámát és a szállítási címet – átadjuk a szállítást végző fuvarozónak, a számlák adatait pedig a könyvelésünket végző szolgáltatónak.{confirm} Hatóságnak vagy bíróságnak csak jogszabályi kötelezettség alapján adunk át adatot.",
           "Az adatokat nem továbbítjuk az Európai Gazdasági Térségen kívülre.{confirm} Ha ez valamely szolgáltatónk miatt megváltozna, az adattovábbításra csak a GDPR V. fejezete szerinti garanciák – megfelelőségi határozat vagy az Európai Bizottság által elfogadott általános adatvédelmi kikötések – mellett kerülhet sor, és a tájékoztatót ennek megfelelően módosítjuk."
@@ -172,8 +172,8 @@
           "A weboldal nem használ sütiket (cookie-kat) – sem követő, sem statisztikai, sem hirdetési célút –, ezért sütikezelő ablakot sem jelenítünk meg.{confirm}",
           "Két adatot az Ön böngészője tárol a saját eszközén, mert ezek nélkül az Ön által használt funkció nem működne:",
           [
-            { "when": "mailto", "t": "a méretlista tételeit (a böngésző helyi tárolójában, „oakline-list” néven), hogy oldalváltáskor és a következő látogatáskor is megmaradjanak. A lista az Ön eszközén marad, amíg ki nem üríti; hozzánk csak akkor jut el, amikor az ajánlatkéréssel együtt elküldi;" },
-            { "when": "form", "t": "a méretlista tételeit (a böngésző helyi tárolójában, „oakline-list” néven), hogy oldalváltáskor és a következő látogatáskor is megmaradjanak. A lista az Ön eszközén marad, amíg ki nem üríti vagy az ajánlatkérést sikeresen el nem küldi; hozzánk csak az ajánlatkéréssel együtt jut el;" },
+            { "when": "mailto", "t": "a kosár tételeit (a böngésző helyi tárolójában, „oakline-list” néven), hogy oldalváltáskor és a következő látogatáskor is megmaradjanak. A kosár tartalma az Ön eszközén marad, amíg ki nem üríti; hozzánk csak akkor jut el, amikor az ajánlatkéréssel vagy a rendeléssel együtt elküldi;" },
+            { "when": "form", "t": "a kosár tételeit (a böngésző helyi tárolójában, „oakline-list” néven), hogy oldalváltáskor és a következő látogatáskor is megmaradjanak. A kosár tartalma az Ön eszközén marad, amíg ki nem üríti, vagy az ajánlatkérést, illetve a rendelést sikeresen el nem küldi; hozzánk csak az ajánlatkéréssel vagy a rendeléssel együtt jut el;" },
             "azt a jelzést, hogy a nyelvajánló értesítést bezárta vagy nyelvet váltott (a böngésző munkamenet-tárolójában, „oakline-lang” néven), hogy az értesítés ne jelenjen meg újra. Ez a böngészőlap bezárásakor törlődik."
           ],
           "Ezekhez az adatokhoz mi nem férünk hozzá, és nem alkalmasak az Ön követésére. Mivel az Ön által kért funkció működéséhez feltétlenül szükségesek, tárolásukhoz az elektronikus hírközlési adatvédelmi irányelv (2002/58/EK irányelv) 5. cikk (3) bekezdése értelmében nem kell külön hozzájárulás."

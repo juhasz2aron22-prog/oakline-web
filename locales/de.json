@@ -60,6 +60,8 @@
   },
   "products": {
     "title": "Produkte",
+    "pathUnique": "Seltene Stücke mit Foto, einzeln verkauft",
+    "pathBulk": "Nach Maßliste, bis zur kompletten LKW-Ladung",
     "intro": "Zwei Wege zum Holz: Seltene Einzelstücke bieten wir stückweise mit Foto an; Schnittholz in Serie und nach Maß liefern wir nach Maßliste – bis zur kompletten LKW-Ladung.",
     "specsTitle": "Eigenschaften",
     "dimsTitle": "Lieferbare Abmessungen",
@@ -135,7 +137,8 @@
     "loading": "Einzelstücke werden geladen …",
     "none": "Derzeit ist kein Einzelstück eingestellt. Wenn Sie ein besonderes Stück suchen, schreiben Sie uns, was Sie brauchen – wir sehen nach, was wir anbieten können.",
     "unavailable": "Die Liste der Einzelstücke ist im Moment nicht erreichbar. Bitte versuchen Sie es später erneut oder schreiben Sie uns über die Kontaktseite.",
-    "remove": "Entfernen"
+    "remove": "Entfernen",
+    "zoomTap": "Zum Vergrößern auf das Foto tippen."
   },
   "extra": {
     "list": "Maßliste",

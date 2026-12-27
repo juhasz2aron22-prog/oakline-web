@@ -60,6 +60,8 @@
   },
   "products": {
     "title": "Produits",
+    "pathUnique": "Pièces rares avec photo, vendues à l’unité",
+    "pathBulk": "Sur liste de débit, jusqu’au camion complet",
     "intro": "Deux façons d'acheter : les pièces rares sont proposées une à une, avec photo ; les sciages en série et sur mesure se commandent sur liste de débit, jusqu'au camion complet.",
     "specsTitle": "Caractéristiques",
     "dimsTitle": "Dimensions disponibles",
@@ -135,7 +137,8 @@
     "loading": "Chargement des pièces…",
     "none": "Aucune pièce unique n’est en ligne pour le moment. Si vous cherchez une pièce particulière, décrivez-nous votre besoin : nous verrons ce que nous pouvons vous proposer.",
     "unavailable": "La liste des pièces uniques est momentanément indisponible. Merci de réessayer plus tard ou de nous écrire via la page Contact.",
-    "remove": "Retirer"
+    "remove": "Retirer",
+    "zoomTap": "Touchez la photo pour l’agrandir."
   },
   "extra": {
     "list": "Liste de débit",

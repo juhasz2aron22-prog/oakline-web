@@ -272,51 +272,73 @@ function productBlock(t, p, { r, href }) {
     </article>`;
 }
 
-const productsSection = (t, ctx) => `
+// A Termékek oldal eleje: cím, alatta a két vásárlási út egy-egy fotós belépővel (egyedi darabok · fűrészáru sorozatban).
+const productsSection = (t, ctx) => {
+  const paths = [
+    ['#egyedi', t.unique.title, t.products.pathUnique, site.images.materials.colour],
+    ['#sorozat', t.unique.bulkTitle, t.products.pathBulk, site.images.about],
+  ];
+  return `
   <section class="section products-head">
     <div class="wrap">
       <header class="section-head reveal">
         <h1>${esc(t.products.title)}</h1>
         <p>${esc(t.products.intro)}</p>
       </header>
-      <nav class="jump" aria-label="${esc(t.products.title)}"><a href="#egyedi">${esc(t.unique.title)}</a><a href="#sorozat">${esc(t.unique.bulkTitle)}</a><a href="#kereso">${esc(t.builder.title)}</a></nav>
+      <ul class="paths">
+        ${paths.map(([to, title, text, image], k) => `<li class="reveal" style="--d:${k * 0.1}s"><a href="${to}">
+          <figure>${img(image, '', { sizes: '(min-width: 760px) 50vw, 100vw', eager: true, r: ctx.r })}</figure>
+          <span class="paths-label"><strong>${esc(title)}</strong><span>${esc(text)}</span></span>
+        </a></li>`).join('\n        ')}
+      </ul>
     </div>
   </section>
 ${uniqueSection(t, ctx)}
   <section class="section products" id="sorozat">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>${esc(t.unique.bulkTitle)}</h2>
+      <header class="shop-head reveal">
         <div>
+          <h2>${esc(t.unique.bulkTitle)}</h2>
           <p>${esc(t.unique.bulkIntro)}</p>
-          <a class="btn btn-dark head-btn" href="#kereso">${esc(t.builder.title)}</a>
         </div>
+        <a class="btn btn-dark" href="#kereso">${esc(t.builder.title)}</a>
       </header>
       <div class="species-grid">
       ${products.map((p) => productBlock(t, p, ctx)).join('\n      ')}
       </div>
     </div>
   </section>`;
+};
 
 // Egyedi darabok: fotóval, darabonként (darabok/ mappa; amíg üres, a data/unique.json mintái). limit: a főoldali ízelítőhöz.
 function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
   const u = t.unique;
+  // a kártya címe a darab részletes nézetére mutat (#darab-KÓD); a főoldali ízelítőből a Termékek oldalra visz
+  const open = limit ? href('products', '#darab-') : '#darab-';
+  const view = limit ? '' : ` data-close="${esc(t.nav.close)}" data-photo="${esc(u.photo)}" data-zoom-tap="${esc(u.zoomTap)}"`;
+  // fejléc: a főoldali ízelítőé a szokásos kétoszlopos; a Termékek oldalon tömörebb, jobb szélén a fafaj-szűrővel
+  const head = (filter = '') => (limit ? `<header class="section-head reveal">
+        <h2>${esc(u.title)}</h2>
+        <p>${esc(u.intro)}</p>
+      </header>` : `<header class="shop-head reveal">
+        <div>
+          <h2>${esc(u.title)}</h2>
+          <p>${esc(u.intro)}</p>
+        </div>
+        ${filter}
+      </header>`);
   // Élő mód: a kártyákat a böngésző tölti be a kezelő adataiból (site.js), itt csak a keret és a feliratok készülnek el.
   if (isLive) {
     const data = {
-      api: live.api, key: live.key, bucket: live.bucket,
+      api: live.api, key: live.key, bucket: live.bucket, open,
       species: Object.fromEntries(products.map((p) => [p.id, t.products.items[p.id].name])),
       kinds: u.kinds, dryings: t.catalog.dryings, status: u.status,
       s: { priceOnRequest: u.priceOnRequest, add: u.add, added: u.added, remove: u.remove, photo: u.photo, all: u.all, none: u.none, unavailable: u.unavailable },
     };
     return `
-  <section class="section unique" id="egyedi" data-live${limit ? ` data-limit="${limit}"` : ''}>
+  <section class="section unique" id="egyedi" data-live${limit ? ` data-limit="${limit}"` : ''}${view}>
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>${esc(u.title)}</h2>
-        <p>${esc(u.intro)}</p>
-      </header>
-      ${limit ? '' : '<div class="piece-filter" id="piece-filter" hidden></div>'}
+      ${head('<div class="piece-filter" id="piece-filter" hidden></div>')}
       <p class="pieces-state" id="pieces-state" role="status" hidden>${esc(u.loading)}</p>
       <noscript><p class="pieces-state">${esc(u.unavailable)}</p></noscript>
       <ul class="pieces${limit ? ' pieces-teaser' : ''}" id="pieces-live"></ul>
@@ -331,10 +353,7 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
   if (!items.length) return limit ? '' : `
   <section class="section unique" id="egyedi">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>${esc(u.title)}</h2>
-        <p>${esc(u.intro)}</p>
-      </header>
+      ${head()}
       <p class="pieces-state">${esc(u.none)}</p>
     </div>
   </section>`;
@@ -342,25 +361,26 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
   const cards = items.map((i, k) => {
     const title = only(i.name, lang) || `${t.products.items[i.species].name} – ${u.kinds[i.kind]}`;
     const note = only(i.note, lang);
-    return `<li class="piece reveal" style="--d:${(k % 3) * 0.1}s" data-sp="${i.species}" data-status="${i.status}">
-          <figure>${img(i.image, title, { sizes: '(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw', r })}</figure>
-          ${!limit && i.images?.length ? `<div class="piece-thumbs">${[i.image, ...i.images].map((n, k) => `<button type="button" aria-label="${esc(title)} – ${k + 1}. ${esc(u.photo)}" aria-pressed="${k === 0}">${img(n, '', { sizes: '80px', r })}</button>`).join('')}</div>` : ''}
-          <h3>${esc(title)}</h3>
-          <p class="piece-meta">${esc(i.size)}${i.drying ? ` · ${esc(t.catalog.dryings[i.drying])}` : ''} · ${esc(i.id)}</p>
-          ${note ? `<p class="piece-note">${esc(note)}</p>` : ''}
-          <p class="piece-meta"><span class="piece-status">${esc(u.status[i.status])}</span>${i.status !== 'sold' ? ` · ${esc(i.price || u.priceOnRequest)}` : ''}</p>
-          ${limit || i.status !== 'available' ? '' : `<button type="button" class="btn btn-dark" data-unique="${esc(i.id)}" data-kind="${i.kind}" data-size="${esc(i.size)}" data-add="${esc(u.add)}" data-added="${esc(u.added)}" data-remove="${esc(u.remove)}" hidden>${esc(u.add)}</button>`}
+    const link = open + encodeURIComponent(i.id);
+    return `<li class="piece reveal" style="--d:${(k % 3) * 0.1}s" data-sp="${i.species}" data-status="${i.status}" data-code="${esc(i.id)}">
+          <div class="piece-media">
+            <a class="piece-shot" href="${esc(link)}" tabindex="-1" aria-hidden="true"><figure>${img(i.image, title, { sizes: '(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw', r })}</figure></a>
+            ${!limit && i.images?.length ? `<div class="piece-thumbs">${[i.image, ...i.images].map((n, k) => `<button type="button" aria-label="${esc(title)} – ${k + 1}. ${esc(u.photo)}" aria-pressed="${k === 0}">${img(n, '', { sizes: '80px', r })}</button>`).join('')}</div>` : ''}
+          </div>
+          <div class="piece-body">
+            <h3><a class="piece-open" href="${esc(link)}">${esc(title)}</a></h3>
+            <p class="piece-meta">${esc(i.size)}${i.drying ? ` · ${esc(t.catalog.dryings[i.drying])}` : ''} · ${esc(i.id)}</p>
+            ${note ? `<p class="piece-note">${esc(note)}</p>` : ''}
+            <p class="piece-buy"><span class="piece-status">${esc(u.status[i.status])}</span>${i.status !== 'sold' ? `<span class="piece-price${i.price ? '' : ' is-ask'}">${esc(i.price || u.priceOnRequest)}</span>` : ''}</p>
+            ${limit || i.status !== 'available' ? '' : `<button type="button" class="btn btn-dark" data-unique="${esc(i.id)}" data-kind="${i.kind}" data-size="${esc(i.size)}" data-add="${esc(u.add)}" data-added="${esc(u.added)}" data-remove="${esc(u.remove)}" hidden>${esc(u.add)}</button>`}
+          </div>
         </li>`;
   }).join('\n        ');
   return `
-  <section class="section unique" id="egyedi">
+  <section class="section unique" id="egyedi"${view}>
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>${esc(u.title)}</h2>
-        <p>${esc(u.intro)}</p>
-      </header>
+      ${head(species.length < 2 ? '' : `<div class="piece-filter" id="piece-filter" hidden><button type="button" data-f="" aria-pressed="true">${esc(u.all)}</button>${species.map((s) => `<button type="button" data-f="${s}" aria-pressed="false">${esc(t.products.items[s].name)}</button>`).join('')}</div>`)}
       ${unique.isSample ? `<p class="draft">${esc(u.sample)}</p>` : ''}
-      ${limit || species.length < 2 ? '' : `<div class="piece-filter" id="piece-filter" hidden><button type="button" data-f="" aria-pressed="true">${esc(u.all)}</button>${species.map((s) => `<button type="button" data-f="${s}" aria-pressed="false">${esc(t.products.items[s].name)}</button>`).join('')}</div>`}
       <ul class="pieces${limit ? ' pieces-teaser' : ''}">
         ${cards}
       </ul>
@@ -388,11 +408,15 @@ function builderSection(t, { href }) {
   return `
   <section class="section builder-section" id="kereso">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>${esc(b.title)}</h2>
-        <p>${esc(b.intro)}</p>
+      <header class="shop-head reveal">
+        <div>
+          <h2>${esc(b.title)}</h2>
+          <p>${esc(b.intro)}</p>
+        </div>
       </header>
       ${catalog.isSample ? `<p class="draft">${esc(c.sample)}</p>` : ''}
+      <div class="bench">
+      <div class="bench-side">
       <form class="builder" id="builder" novalidate hidden>
         <div class="field"><label for="b-species">${esc(c.species)}</label><select id="b-species" name="species">${products.map((p) => `<option value="${p.id}">${esc(t.products.items[p.id].name)}</option>`).join('')}</select></div>
         <div class="field"><label for="b-type">${esc(c.type)}</label><select id="b-type" name="type">${opt(c.types)}</select></div>
@@ -428,13 +452,17 @@ function builderSection(t, { href }) {
           </div>
         </div>
       </div>
+      </div>
+${catalogBlock(t, { href })}
+      </div>
       ${listData(t)}
     </div>
   </section>`;
 }
 
 // Gyakori méretek: a sorok a data/catalog.json-ból jönnek; JS nélkül teljes listaként látszik.
-function catalogSection(t, { href }) {
+// A méretlista-összeállító mellett áll (bal oszlop): egy sor „Listára” gombja a jobb oldali összeállítót tölti ki.
+function catalogBlock(t, { href }) {
   const c = t.catalog;
   const items = catalog.items;
   const hasW = items.some((i) => i.width), hasL = items.some((i) => i.length);
@@ -453,13 +481,9 @@ function catalogSection(t, { href }) {
     const text = cells.map(([, v]) => v).join(', ');
     return `<tr data-species="${i.species}" data-type="${i.type}" data-size="${esc(i.size)}" data-drying="${i.drying}">${cells.map(([k, v]) => `<td data-label="${esc(k)}">${esc(v)}</td>`).join('')}<td class="cat-act"><button type="button" class="cat-pick" data-pick aria-label="${esc(`${t.builder.choose}: ${text}`)}">${esc(t.builder.choose)}</button></td></tr>`;
   }).join('\n          ');
-  return `
-  <section class="section catalog" id="gyakori">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <h2>${esc(t.builder.commonTitle)}</h2>
-        <p>${esc(c.intro)}</p>
-      </header>
+  return `      <div class="bench-main" id="gyakori">
+      <h3>${esc(t.builder.commonTitle)}</h3>
+      <p class="bench-intro">${esc(c.intro)}</p>
       <form class="cat-filters" id="cat-filters" role="search" hidden>
         <div class="field cat-search"><label for="c-q">${esc(c.search)}</label><input id="c-q" type="search" placeholder="${esc(c.searchPlaceholder)}" autocomplete="off"></div>
         <div class="field"><label for="c-species">${esc(c.species)}</label><select id="c-species" data-filter="species">${opts(uniq('species'), (v) => t.products.items[v].name)}</select></div>
@@ -476,8 +500,7 @@ function catalogSection(t, { href }) {
       </table>
       <p class="cat-more"><button type="button" class="btn btn-dark" id="cat-more" hidden>${esc(c.showAll)}</button></p>
       <p class="cat-none" id="cat-none" hidden>${esc(c.none)} <a href="${href('contact')}">${esc(t.nav.quote)}</a></p>
-    </div>
-  </section>`;
+      </div>`;
 }
 
 const categoriesSection =(t, { r, href }) => `
@@ -665,7 +688,7 @@ ${ctaSection(t, c)}`,
   },
   products: (t, lang) => layout(t, lang, 'products', {
     title: sub(t, t.products.title), description: t.products.intro,
-    body: (c) => `${productsSection(t, c)}\n${builderSection(t, c)}\n${catalogSection(t, c)}\n${materialsSection(t, c)}\n${truckSection(t, c)}`,
+    body: (c) => `${productsSection(t, c)}\n${builderSection(t, c)}\n${materialsSection(t, c)}\n${truckSection(t, c)}`,
   }),
   about: (t, lang) => layout(t, lang, 'about', {
     title: sub(t, t.nav.about), description: t.about.p1,

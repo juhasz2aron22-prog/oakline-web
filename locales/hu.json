@@ -60,6 +60,8 @@
   },
   "products": {
     "title": "Termékek",
+    "pathUnique": "Ritka darabok fotóval, darabonként",
+    "pathBulk": "Méretlista alapján, akár kamionos tételben",
     "intro": "Kétféleképpen vásárolhat: a ritka, egyedi darabokat fotóval, darabonként kínáljuk; a fűrészárut sorozatban és méretre, méretlista alapján, akár kamionos tételben is.",
     "specsTitle": "Jellemzők",
     "dimsTitle": "Elérhető méretek",
@@ -135,7 +137,8 @@
     "loading": "A darabok betöltése…",
     "none": "Jelenleg nincs feltöltött egyedi darab. Ha különleges darabot keres, írja meg, mire van szüksége – megnézzük, mit tudunk kínálni.",
     "unavailable": "Az egyedi darabok listája most nem érhető el. Kérjük, próbálja meg később, vagy érdeklődjön a Kapcsolat oldalon.",
-    "remove": "Levétel"
+    "remove": "Levétel",
+    "zoomTap": "Koppintson a fotóra a nagyításhoz."
   },
   "extra": {
     "list": "Méretlista",

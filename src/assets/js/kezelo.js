@@ -9,7 +9,7 @@
   const LANGS = ['hu', 'fr', 'de', 'ro'];
   const STATUSES = ['available', 'reserved', 'sold', 'hidden'];
   const MAX = 6;            // legfeljebb ennyi fotó tartozhat egy darabhoz
-  const WIDTHS = [640, 1200]; // a kis és a nagy változat szélessége
+  const WIDTHS = [640, 1600]; // a kis és a nagy változat szélessége (a nagy a részletes nézet nagyítójához kell)
   const CODE = /^[A-Za-z0-9][A-Za-z0-9-]{0,29}$/;
   const NUM = /^\d+(?:[.,]\d+)?$/;
 
@@ -507,7 +507,7 @@
     } finally { if (cur !== src) release(cur); }
   };
   const toJpeg = (c) => new Promise((resolve, reject) => c.toBlob((b) => (b ? resolve(b) : reject(new Error('kép'))), 'image/jpeg', 0.82));
-  // Egy fotóból két változat készül: a nagy (legfeljebb 1200 képpont, nagyítani nem nagyítunk), és abból a kicsi (640).
+  // Egy fotóból két változat készül: a nagy (legfeljebb 1600 képpont, nagyítani nem nagyítunk), és abból a kicsi (640).
   const prepare = async (one) => {
     const src = await decode(one);
     let big = null;

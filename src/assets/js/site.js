@@ -84,6 +84,192 @@
     main.src = small.src;
     box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
   });
+
+  // Egyedi darab részletes nézete: a kártyára kattintva nagy fotó nyílik, amelyen az egér alatt felnagyít a kép
+  // (érintőképernyőn koppintásra nagyít, húzással mozgatható). A cím közben a darabra mutat (#darab-KÓD), így a
+  // hivatkozás elküldhető, a böngésző Vissza gombja pedig bezárja a nézetet.
+  const PIECE = '#darab-';
+  const hashPiece = () => {
+    if (!location.hash.startsWith(PIECE)) return '';
+    try { return decodeURIComponent(location.hash.slice(PIECE.length)); } catch { return ''; }
+  };
+  const canView = 'HTMLDialogElement' in window;
+  let pview = null;    // a nézet az első megnyitáskor készül el
+  let leaving = false; // bezárás után éppen visszalépünk az előzményekben
+  const buildView = (sec) => {
+    const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const dlg = mk('dialog', 'pview');
+    dlg.setAttribute('aria-labelledby', 'pview-title');
+    const close = mk('button', 'pview-close', '\u00d7');
+    close.type = 'button';
+    close.setAttribute('aria-label', sec.dataset.close || '');
+    const stage = mk('div', 'pview-stage');
+    const big = mk('img');
+    big.decoding = 'async';
+    // amíg az új fotó töltődik, a nagy kép rejtve marad (különben az előző fotó látszana tovább), a helyén a kártya képe áll
+    const reveal = () => { stage.style.backgroundImage = ''; big.style.visibility = ''; };
+    big.addEventListener('load', reveal);
+    big.addEventListener('error', reveal);
+    stage.append(big);
+    const thumbs = mk('div', 'pview-thumbs');
+    const media = mk('div', 'pview-media');
+    media.append(stage, mk('p', 'pview-hint', sec.dataset.zoomTap || ''), thumbs);
+    const info = mk('div', 'pview-info');
+    const inner = mk('div', 'pview-in');
+    inner.append(close, media, info);
+    dlg.append(inner);
+    document.body.append(dlg);
+
+    // nagyítás: a kép a mutató alatti pont körül nő meg, így a mutató mindig azt a részt mutatja, ami alatta van
+    const Z = 2.2;
+    stage.style.setProperty('--z', Z);
+    let ox = 0.5;
+    let oy = 0.5;
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    const aim = (x, y) => { ox = clamp(x); oy = clamp(y); big.style.transformOrigin = `${ox * 100}% ${oy * 100}%`; };
+    const at = (e) => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    const zoomed = () => stage.classList.contains('is-zoom');
+    const zoom = (on) => stage.classList.toggle('is-zoom', on);
+    // egér: megnyitás után előbb az egész fotó látszik, a nagyítás az első határozott mozdulatra indul
+    let armed = false;
+    let rest = null;
+    const calm = () => { zoom(false); armed = false; rest = null; };
+    stage.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { zoom(false); armed = true; } });
+    // érintés: koppintásra nagyít vagy visszaáll, nagyítva az ujjal húzható
+    let drag = null;
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse') return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, moved: false };
+      if (zoomed()) { try { stage.setPointerCapture(e.pointerId); } catch { /* a mutató már nincs meg */ } }
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse') {
+        if (!armed) {
+          if (!rest) rest = [e.clientX, e.clientY];
+          if (Math.hypot(e.clientX - rest[0], e.clientY - rest[1]) < 12) return;
+          armed = true;
+        }
+        aim(...at(e));
+        zoom(true);
+        return;
+      }
+      if (!drag || drag.id !== e.pointerId) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+      drag.moved = true;
+      if (zoomed()) {
+        const r = stage.getBoundingClientRect();
+        aim(ox - (e.clientX - drag.px) / (r.width * (Z - 1)), oy - (e.clientY - drag.py) / (r.height * (Z - 1)));
+      }
+      drag.px = e.clientX; drag.py = e.clientY;
+    });
+    stage.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'mouse' || !drag || drag.id !== e.pointerId) return;
+      const tap = !drag.moved;
+      drag = null;
+      if (!tap) return;
+      if (zoomed()) zoom(false);
+      else { aim(...at(e)); zoom(true); }
+    });
+    stage.addEventListener('pointercancel', () => { drag = null; });
+
+    let shots = [];
+    let cur = 0;
+    const show = (n) => {
+      cur = (n + shots.length) % shots.length;
+      const s = shots[cur];
+      calm();
+      // a részletes nézetbe mindig a legnagyobb változat töltődik be, hogy nagyítva is éles legyen
+      const set = s.getAttribute('srcset') || '';
+      if (big.getAttribute('src') !== s.src || (big.getAttribute('srcset') || '') !== set) {
+        // amíg a nagy változat töltődik, a kártyán már betöltött kép látszik a helyén (nagyítani a kész kép fog)
+        stage.style.backgroundImage = s.complete && s.naturalWidth && s.currentSrc ? `url(${JSON.stringify(s.currentSrc)})` : '';
+        big.style.visibility = 'hidden';
+        big.removeAttribute('srcset');
+        if (set) { big.sizes = '(min-width: 900px) 1600px, 200vw'; big.srcset = set; }
+        else big.removeAttribute('sizes');
+        big.src = s.src;
+      }
+      thumbs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === cur)));
+    };
+    const fill = (li) => {
+      const title = li.querySelector('h3').textContent;
+      const small = [...li.querySelectorAll('.piece-thumbs img')];
+      shots = small.length ? small : [li.querySelector('figure img')];
+      big.alt = title;
+      thumbs.replaceChildren(...(shots.length < 2 ? [] : shots.map((s, k) => {
+        const b = mk('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `${title} – ${k + 1}. ${sec.dataset.photo || ''}`);
+        const im = mk('img');
+        im.alt = '';
+        if (s.getAttribute('srcset')) { im.sizes = '90px'; im.srcset = s.getAttribute('srcset'); }
+        im.src = s.src;
+        b.append(im);
+        b.addEventListener('click', () => show(k));
+        return b;
+      })));
+      thumbs.hidden = shots.length < 2;
+      // azzal a fotóval nyílik, amelyik a kártyán éppen ki van választva
+      show(Math.max(0, [...li.querySelectorAll('.piece-thumbs button')].findIndex((b) => b.getAttribute('aria-pressed') === 'true')));
+      const h = mk('h2', '', title);
+      h.id = 'pview-title';
+      // a szöveges rész a kártya sorai – és ugyanaz az „Érdekel” gomb, amelyet a méretlista kezelője tart karban
+      info.replaceChildren(h, ...[...li.querySelectorAll('.piece-meta, .piece-note, .piece-buy, [data-unique]')].map((n) => n.cloneNode(true)));
+      info.dataset.sp = li.dataset.sp || '';
+      info.dataset.status = li.dataset.status || '';
+    };
+
+    close.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // kattintás a sötét háttérre
+    dlg.addEventListener('keydown', (e) => {
+      if (shots.length < 2 || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight') show(cur + 1);
+      else if (e.key === 'ArrowLeft') show(cur - 1);
+    });
+    dlg.addEventListener('close', () => {
+      calm();
+      if (!hashPiece()) return;
+      // a cím még a darabra mutat: ha ezen az oldalon nyitották meg, egyet visszalépünk, különben csak levesszük a címről
+      if (history.state && history.state.piece) { leaving = true; history.back(); }
+      else history.replaceState(null, '', location.pathname + location.search);
+    });
+    return { dlg, fill };
+  };
+  const openPiece = (li, clicked) => {
+    if (!pview) pview = buildView(li.closest('section'));
+    pview.fill(li);
+    if (pview.dlg.open) return;
+    // hivatkozással érkezett: a háttérben a darabhoz visszük az oldalt, hogy bezárás után ott legyen
+    if (!clicked) li.scrollIntoView({ block: 'center', behavior: 'instant' });
+    pview.dlg.showModal();
+  };
+  let settled = false; // a darabok listája végleges: a kész oldalon azonnal, élő módban a lekérés után
+  const syncPiece = () => {
+    if (!canView || leaving) return;
+    const code = hashPiece();
+    const list = document.querySelector('.pieces:not(.pieces-teaser)');
+    const li = code && list && [...list.querySelectorAll('.piece')].find((p) => p.dataset.code === code);
+    if (li) openPiece(li, false);
+    else if (pview && pview.dlg.open) pview.dlg.close();
+    else if (code && list && settled) {
+      // a hivatkozott darab már nincs a listán (elkelt vagy levették): a címről levesszük, és a darabok szakaszához visszük az oldalt
+      history.replaceState(null, '', location.pathname + location.search);
+      list.closest('section').scrollIntoView({ behavior: 'instant' });
+    }
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a.piece-open, a.piece-shot');
+    if (!a || !canView || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const li = a.closest('.piece');
+    if (!li || !li.dataset.code || li.closest('.pieces-teaser')) return; // a főoldali ízelítő a Termékek oldalra visz
+    e.preventDefault();
+    const hash = PIECE + encodeURIComponent(li.dataset.code);
+    if (location.hash !== hash) history.pushState({ piece: true }, '', hash);
+    openPiece(li, true);
+  });
+  window.addEventListener('popstate', () => { leaving = false; syncPiece(); });
+  window.addEventListener('hashchange', () => { leaving = false; syncPiece(); });
+
   // az egyedi darabok „Érdekel” gombjait a méretlista kezelője élesíti (lent); a darabok később is érkezhetnek
   let syncUnique = () => {};
 
@@ -265,7 +451,8 @@
         if (!btn) return;
         const id = btn.dataset.unique;
         const items = load();
-        const li = btn.closest('.piece');
+        const li = btn.closest('[data-sp]'); // a kártya, vagy a részletes nézet szöveges része
+        if (!li) return;
         if (items.some((i) => i.mode === 'unique' && i.id === id)) save(items.filter((i) => !(i.mode === 'unique' && i.id === id)));
         else save([...items, { mode: 'unique', id, species: li.dataset.sp, kind: btn.dataset.kind, size: btn.dataset.size, qty: 1, unit: 'pcs' }]);
         render();
@@ -287,13 +474,19 @@
         fillSizes();
         b.size.value = `${d.size}|${d.drying}`;
         status.textContent = '';
-        b.scrollIntoView({ block: 'center' });
+        // széles képernyőn az összeállító a táblázat mellett áll: csak akkor görgetünk, ha nem látszik egészben
+        const r = b.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > innerHeight) b.scrollIntoView({ block: 'nearest' });
         b.qty.focus({ preventScroll: true });
       }));
       b.hidden = false; box.hidden = false;
       fillSizes(); render();
     }
   }
+
+  // a kész oldalba épített darabok már megvannak: ha a cím egy darabra mutat (#darab-KÓD), megnyitjuk
+  settled = !document.getElementById('pieces-live');
+  syncPiece();
 
   // Egyedi darabok élőben: ha a kezelő be van kapcsolva, a darabokat a böngésző kéri le – ami ott mentve van, itt azonnal látszik.
   // Minden érték szövegként kerül az oldalra (textContent), a lekért adatból HTML nem lesz.
@@ -323,6 +516,10 @@
       im.src = url(big);
       return im;
     };
+    // mekkora helyre kerül a kártya fotója: egy darabnál széles kártya, kettőnél két hasáb, különben három.
+    // Telefonon szándékosan kisebbet mondunk, hogy a kártyára a kis változat töltődjön le – a nagy a részletes nézetben jön.
+    const sizesFor = (n) => `${limit || n > 2 ? '(min-width: 1000px) 33vw, ' : n === 2 ? '(min-width: 900px) 50vw, ' : '(min-width: 900px) 58vw, '}(min-width: 640px) 50vw, 45vw`;
+    let shotSizes = sizesFor(3);
     const rank = { available: 0, reserved: 1, sold: 2 };
     const has = (obj, key) => typeof key === 'string' && Object.prototype.hasOwnProperty.call(obj, key);
     const card = (i, k) => {
@@ -330,10 +527,19 @@
       const note = str(i.note && i.note[lang]);
       const li = el('li', 'piece reveal');
       li.style.setProperty('--d', `${(k % 3) * 0.1}s`);
-      li.dataset.sp = i.species; li.dataset.status = i.status;
+      li.dataset.sp = i.species; li.dataset.status = i.status; li.dataset.code = str(i.code);
+      const link = (P.open || PIECE) + encodeURIComponent(str(i.code));
+      // fotó-rész: a kép maga is a részletes nézetet nyitja (billentyűzettel a cím hivatkozása szolgál erre)
+      const media = el('div', 'piece-media');
+      const shot = el('a', 'piece-shot');
+      shot.href = link; shot.tabIndex = -1; shot.setAttribute('aria-hidden', 'true');
       const fig = el('figure');
-      fig.append(picture(i.photos[0], title, '(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw'));
-      li.append(fig);
+      fig.append(picture(i.photos[0], title, shotSizes));
+      shot.append(fig);
+      media.append(shot);
+      li.append(media);
+      const body = el('div', 'piece-body');
+      li.append(body);
       if (!limit && i.photos.length > 1) {
         const thumbs = el('div', 'piece-thumbs');
         i.photos.forEach((ph, n) => {
@@ -344,20 +550,25 @@
           btn.append(picture(ph, '', '80px'));
           thumbs.append(btn);
         });
-        li.append(thumbs);
+        media.append(thumbs);
       }
-      li.append(el('h3', '', title));
-      li.append(el('p', 'piece-meta', [str(i.size), has(P.dryings, i.drying) ? P.dryings[i.drying] : '', str(i.code)].filter(Boolean).join(' · ')));
-      if (note) li.append(el('p', 'piece-note', note));
-      const meta = el('p', 'piece-meta');
-      meta.append(el('span', 'piece-status', P.status[i.status]));
-      if (i.status !== 'sold') meta.append(` · ${str(i.price) || P.s.priceOnRequest}`);
-      li.append(meta);
+      const open = el('a', 'piece-open', title);
+      open.href = link;
+      const h3 = el('h3');
+      h3.append(open);
+      body.append(h3);
+      body.append(el('p', 'piece-meta', [str(i.size), has(P.dryings, i.drying) ? P.dryings[i.drying] : '', str(i.code)].filter(Boolean).join(' · ')));
+      if (note) body.append(el('p', 'piece-note', note));
+      // állapot és ár egy sorban: balra az állapot, jobbra az ár (ha nincs megadva: „Ár ajánlatkérésre”)
+      const buy = el('p', 'piece-buy');
+      buy.append(el('span', 'piece-status', P.status[i.status]));
+      if (i.status !== 'sold') buy.append(el('span', `piece-price${str(i.price) ? '' : ' is-ask'}`, str(i.price) || P.s.priceOnRequest));
+      body.append(buy);
       if (!limit && i.status === 'available') {
         const btn = el('button', 'btn btn-dark', P.s.add);
         btn.type = 'button'; btn.hidden = true;
         Object.assign(btn.dataset, { unique: str(i.code), kind: i.kind, size: str(i.size), add: P.s.add, added: P.s.added, remove: P.s.remove });
-        li.append(btn);
+        body.append(btn);
       }
       return li;
     };
@@ -380,11 +591,15 @@
       void section.offsetHeight; // az elrendezés itt véglegesül, utána a böngésző saját kiegyenlítése újra élhet
       doc.style.overflowAnchor = '';
     };
-    const finish = (text) => settle(() => {
-      if (limit) { section.hidden = true; return; } // a főoldali ízelítő üresen nem marad kint
-      state.textContent = text;
-      state.hidden = false;
-    });
+    const finish = (text) => {
+      settle(() => {
+        if (limit) { section.hidden = true; return; } // a főoldali ízelítő üresen nem marad kint
+        state.textContent = text;
+        state.hidden = false;
+      });
+      settled = true;
+      syncPiece(); // ha a cím egy darabra mutatott, de nincs mit megnyitni, a szakaszhoz visszük az oldalt
+    };
     state.hidden = false;
     const ctrl = 'AbortController' in window ? new AbortController() : null;
     const timer = setTimeout(() => ctrl && ctrl.abort(), 12000);
@@ -400,6 +615,7 @@
         items.sort((a, b) => rank[a.status] - rank[b.status] || Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || String(b.created_at).localeCompare(String(a.created_at)));
         if (limit) items = items.filter((i) => i.status === 'available').slice(0, limit);
         // ha egy darab adata hibás, csak az az egy marad ki, a többi megjelenik
+        shotSizes = sizesFor(items.length);
         const built = items.flatMap((i, k) => { try { return [{ i, li: card(i, k) }]; } catch { return []; } });
         if (!built.length) { finish(P.s.none); return; }
         const cards = built.map((b) => b.li);
@@ -416,6 +632,8 @@
           syncUnique();
         });
         cards.forEach(watch);
+        settled = true;
+        syncPiece();
       })
       .catch(() => { clearTimeout(timer); finish(P.s.unavailable); });
   }

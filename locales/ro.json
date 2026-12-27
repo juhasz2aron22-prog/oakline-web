@@ -60,6 +60,8 @@
   },
   "products": {
     "title": "Produse",
+    "pathUnique": "Piese rare cu fotografie, vândute la bucată",
+    "pathBulk": "Pe baza listei de dimensiuni, până la camion complet",
     "intro": "Două moduri de a cumpăra: piesele rare, unicat, le oferim bucată cu bucată, cu fotografie; cheresteaua în serie și la comandă o livrăm pe baza listei de dimensiuni, inclusiv camion complet.",
     "specsTitle": "Caracteristici",
     "dimsTitle": "Dimensiuni disponibile",
@@ -135,7 +137,8 @@
     "loading": "Se încarcă piesele…",
     "none": "Momentan nu este publicată nicio piesă unicat. Dacă sunteți în căutarea unei piese deosebite, scrieți-ne ce vă trebuie – vedem ce vă putem oferi.",
     "unavailable": "Lista pieselor unicat nu este disponibilă în acest moment. Vă rugăm să reveniți mai târziu sau să ne scrieți din pagina Contact.",
-    "remove": "Eliminați"
+    "remove": "Eliminați",
+    "zoomTap": "Atingeți fotografia pentru a o mări."
   },
   "extra": {
     "list": "Listă",

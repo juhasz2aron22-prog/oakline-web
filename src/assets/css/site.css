@@ -576,7 +576,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .prose mark{background:#eadfc9;padding:0 4px}
 .draft{border-left:3px solid var(--oak);padding:10px 16px;background:var(--white);color:var(--muted);font-size:.95rem}
 
-/* jogi oldalak: impresszum, adatkezelési tájékoztató */
+/* jogi oldalak: impresszum, adatkezelési tájékoztató, ÁSZF */
 .prose h2{scroll-margin-top:calc(var(--hh) + 16px)}
 .prose h3{font-size:1.08rem;margin:30px 0 10px}
 .prose .lead{color:var(--muted);margin-bottom:28px}
@@ -601,6 +601,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .prose-foot{margin:36px 0 0;color:var(--muted);font-size:.95rem}
 .prose-foot + .prose-foot{margin-top:8px}
 .footer-legal{display:flex;flex-wrap:wrap;gap:0 24px}
+.prose-more{display:flex;flex-wrap:wrap;gap:6px 28px}
 .footer-legal li{padding:0}
 .footer-legal a[aria-current]{color:var(--paper)}
 .form-privacy{margin:0;font:400 .9rem/1.5 var(--body);color:var(--muted)}

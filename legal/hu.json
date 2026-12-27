@@ -135,7 +135,7 @@
               ["Kezelt adatok", "a megrendelő és a kapcsolattartó neve és elérhetősége, a szállítási és a számlázási cím, a megrendelés és a teljesítés adatai, a számla adatai"],
               ["Cél", "a szerződés megkötése és teljesítése, a szállítás megszervezése, a számlázás, az esetleges igények kezelése"],
               ["Jogalap", "A szerződés teljesítése – GDPR 6. cikk (1) bekezdés b) pont; céges kapcsolattartó adatainál jogos érdekünk a szerződés teljesítéséhez – f) pont. A számlák és más számviteli bizonylatok megőrzésénél jogi kötelezettség – c) pont, a számvitelről szóló 2000. évi C. törvény 169. §-a alapján."],
-              ["Megőrzés", "A számlákat és a számviteli bizonylatokat a törvény szerint 8 évig őrizzük meg. A szerződéssel kapcsolatos levelezést a teljesítéstől számított 5 évig tároljuk, az általános elévülési idő végéig, hogy egy esetleges jogvitában igazolni tudjuk a megállapodás tartalmát.{confirm}"]
+              ["Megőrzés", "A számlákat és a számviteli bizonylatokat a törvény szerint 8 évig őrizzük meg. A szerződéssel kapcsolatos levelezést a teljesítéstől számított 5 évig tároljuk, az általános elévülési idő végéig, hogy egy esetleges jogvitában igazolni tudjuk a megállapodás tartalmát. A panaszról felvett jegyzőkönyvet és a válaszunk másolatát a fogyasztóvédelmi törvény szerint 3 évig őrizzük meg.{confirm}"]
             ]
           },
           { "h": "A weboldal látogatása" },
@@ -221,6 +221,173 @@
         "title": "A tájékoztató módosítása",
         "body": [
           "A tájékoztatót módosítjuk, ha az adatkezelésünk vagy a jogszabályok változnak. A mindenkor hatályos változat ezen az oldalon érhető el."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "slug": "aszf",
+    "title": "Általános Szerződési Feltételek",
+    "metaDescription": "Az OAKLINE weboldalán leadott rendelésekre vonatkozó feltételek: a rendelés menete, árak és fizetés, szállítás, elállás, szavatosság és panaszkezelés.",
+    "lead": "Ezek a feltételek az {brand} weboldalán leadott rendelésekre és az ezek alapján létrejövő adásvételi szerződésekre vonatkoznak. Ahol a fogyasztókra külön szabály érvényes, azt külön jelezzük.",
+    "summary": {
+      "title": "Röviden",
+      "items": [
+        "A weboldalon nem kell fizetni, és a rendelés elküldésével még nem jön létre szerződés.",
+        "A rendelésre ajánlatot küldünk árral és szállítási határidővel; a szerződés akkor jön létre, amikor Ön ezt elfogadja.",
+        "A fa természetes anyag: színe és rajzolata darabonként eltér – ez nem hiba.",
+        "Fogyasztóként 14 napon belül indokolás nélkül elállhat a szerződéstől; ez nem vonatkozik a kérésére méretre vágott vagy megmunkált árura.",
+        "Hibás teljesítés esetén megilleti a törvény szerinti szavatosság."
+      ]
+    },
+    "toc": true,
+    "sections": [
+      {
+        "id": "seller",
+        "title": "Az eladó",
+        "body": [
+          {
+            "rows": [
+              ["Cégnév", "{company}"],
+              ["Székhely", "{seat}"],
+              ["Cégjegyzékszám", "{regno}"],
+              ["Nyilvántartó cégbíróság", "{court}"],
+              ["Adószám", "{tax}"],
+              ["Közösségi adószám", "{euvat}", "euvat"],
+              ["E-mail", "{contactEmail}"],
+              ["Telefon", "{phone}", "phone"]
+            ]
+          },
+          "A weboldal tárhelyszolgáltatójának adatait az {imprintLink} tartalmazza."
+        ]
+      },
+      {
+        "id": "scope",
+        "title": "Mire vonatkoznak ezek a feltételek",
+        "body": [
+          "Ezek a feltételek a weboldalon leadott rendelésekre és ajánlatkérésekre, az ezekre adott ajánlatainkra és az így létrejövő adásvételi szerződésekre vonatkoznak, akár vállalkozásként, akár fogyasztóként vásárol. Az ajánlatunkban hivatkozunk ezekre a feltételekre; az ajánlat elfogadásával Ön ezeket is elfogadja.{confirm}",
+          "Fogyasztó az a természetes személy, aki a szakmáján, önálló foglalkozásán vagy üzleti tevékenységén kívüli célból vásárol. A fogyasztókra vonatkozó külön szabályokat az érintett pontoknál jelezzük; a jogszabályok kötelező rendelkezéseitől a fogyasztó hátrányára nem térünk el.",
+          "Ha Önnel külön írásbeli szerződést kötünk – például rendszeres vagy kamionos tételű szállításra –, az abban foglaltak megelőzik ezeket a feltételeket.{confirm}",
+          "A szerződés nyelve az a nyelv, amelyen a levelezés folyik: magyar, vagy – ha a rendelést a weboldal más nyelvű változatán adta le – az adott nyelv. E feltételek idegen nyelvű változata fordítás; eltérés esetén a magyar szöveg irányadó.{confirm}"
+        ]
+      },
+      {
+        "id": "order",
+        "title": "A rendelés menete és a szerződés létrejötte",
+        "body": [
+          "A weboldal kínálata – a fafajok leírása, a kínált méretek, az egyedi darabok és az azoknál feltüntetett árak – tájékoztatás, nem kötelező érvényű ajánlat.",
+          "A rendelést a Kosár oldalon adhatja le. A tételek és a mennyiségek ellenőrzése után megadja a nevét vagy a cégnevét és az e-mail-címét, szükség szerint a telefonszámát, a szállítási címet és a megjegyzését, majd a „Rendelés elküldése” gombbal elküldi. A tételeket és a mennyiségeket az elküldésig a Kosár oldalon bármikor módosíthatja vagy törölheti.",
+          { "when": "mailto", "p": "A gomb az Ön levelezőprogramját nyitja meg a rendelés szövegével; a rendelés akkor jut el hozzánk, amikor ott a levelet elküldi." },
+          "A rendelés elküldése fizetési kötelezettséggel nem jár, és azzal még nem jön létre szerződés: a rendelés arra szóló felkérés, hogy ajánlatot adjunk.",
+          "A rendelés beérkezését legkésőbb 48 órán belül e-mailben visszaigazoljuk; ha addigra elkészül, ugyanebben a levélben az ajánlatunkat is elküldjük. A visszaigazolás önmagában még nem ajánlat.{confirm}",
+          "Az ajánlatunkat e-mailben küldjük. Tartalmazza a tételeket, a minőséget, a nedvességi állapotot (például légszáraz vagy műszárított), a mennyiséget, az árat, a szállítás vagy az átvétel módját és a szállítási határidőt, valamint a fizetés módját és határidejét. Az ajánlat a benne megjelölt ideig, ennek hiányában {todo} napig érvényes.{confirm}",
+          "A szerződés akkor jön létre, amikor Ön az ajánlatunkat változtatás nélkül, e-mailben vagy más írásos formában elfogadja. Ha az elfogadásban eltér az ajánlattól, azt új rendelésnek tekintjük, és új ajánlatot adunk rá.",
+          "A szerződés az e-mailben váltott nyilatkozatokkal jön létre. A rendelést, az ajánlatot és az elfogadást tartalmazó levelezést megőrizzük, és kérésre megküldjük Önnek.{confirm}",
+          "Az egyedi darabokból egy-egy van. Előfordulhat, hogy a rendelése beérkezésekor egy darab már foglalt vagy elkelt; erről a válaszunkban tájékoztatjuk. Egyedi darabra szóló ajánlatunk csak addig érvényes, amíg a darabot más meg nem vette; ha ez megtörténik, haladéktalanul értesítjük. A darabot attól kezdve tartjuk fenn Önnek, hogy az ajánlatunkat elfogadta.{confirm}",
+          "Az egyedi méretre vagy megmunkálással (például gyalulva) kért áru ára eltér a weboldalon kínált méretű áruétól; az árat az ajánlatunk tartalmazza."
+        ]
+      },
+      {
+        "id": "prices",
+        "title": "Árak és fizetés",
+        "body": [
+          "A weboldalon nem lehet fizetni; bankkártyás fizetés nincs.",
+          "Az árat az ajánlatunk tartalmazza. Vállalkozásnak szóló ajánlatban az árak nettó árak, amelyekhez a jogszabály szerinti áfa járul. Fogyasztónak szóló ajánlatban a teljes, áfát is tartalmazó árat és a szállítás díját is feltüntetjük.{confirm}",
+          "A fizetés módja – jellemzően banki átutalás – és határideje az ajánlatunkban szerepel. Egyedi méretre vágott vagy megmunkált árunál előleget kérhetünk.{confirm}",
+          "Fizetési késedelem esetén a Polgári Törvénykönyv szerinti késedelmi kamatot számítjuk fel; vállalkozásokkal kötött szerződésnél a törvény szerinti behajtási költségátalány is megillet minket.{confirm}",
+          "Az áru a vételár teljes kifizetéséig a tulajdonunkban marad.{confirm}"
+        ]
+      },
+      {
+        "id": "delivery",
+        "title": "Szállítás és átvétel",
+        "body": [
+          "Az árut a megbeszéltek szerint a telephelyünkön veheti át, vagy a megadott címre szállítjuk. A szállítás díját és a szállítási határidőt az ajánlatunk tartalmazza; a határidő az ajánlat elfogadásától – előleg kikötése esetén az előleg beérkezésétől – számít.{confirm}",
+          "Kamionos tételnél a szállítási címnek kamionnal megközelíthetőnek kell lennie, a lerakodásról pedig – ha másban nem állapodtunk meg – Ön gondoskodik.{confirm}",
+          "Kérjük, átvételkor ellenőrizze a mennyiséget és azt, hogy az áru nem sérült-e; az eltérést vagy a sérülést jegyezze fel a szállítólevélre vagy a fuvarlevélre.",
+          "Az áru sérülésének vagy elvesztésének kockázata (a kárveszély) akkor száll át Önre, amikor Ön vagy az Ön által megjelölt személy az árut átveszi.{confirm}",
+          "Ha a szállítási határidőt nem tudjuk tartani, erről haladéktalanul értesítjük, és új időpontot egyeztetünk. Fogyasztóként póthatáridőt tűzhet, és ha azon belül sem teljesítünk, elállhat a szerződéstől.",
+          "Nem felelünk az olyan késedelemért vagy akadályért, amely az ellenőrzési körünkön kívül eső, a szerződéskötéskor előre nem látható körülményből ered – például rendkívüli időjárásból, útlezárásból vagy hatósági intézkedésből. Ilyen esetben haladéktalanul értesítjük.{confirm}"
+        ]
+      },
+      {
+        "id": "wood",
+        "title": "A fa természetes anyag",
+        "body": [
+          "A fa természetes anyag: színe, rajzolata és szerkezete darabonként, sőt egy darabon belül is eltér. A fafajra jellemző göcsök, színeltérések és más természetes jegyek az ajánlatban megjelölt minőség keretein belül nem minősülnek hibának.",
+          "A fa a levegő páratartalmával együtt mozog: a nedvességtartalmától függően zsugorodik vagy dagad, szakszerűtlen tárolás mellett pedig megvetemedhet vagy megrepedhet. Az áru nedvességi állapotát (például légszáraz vagy műszárított) az ajánlatunk tartalmazza; az átvétel utáni szakszerű tárolás és felhasználás az Ön feladata.{confirm}",
+          "A fűrészáru méretei névleges méretek; a fűrészelésből és a száradásból adódó, a szakmában szokásos eltérések megengedettek. Köbméterben vagy négyzetméterben rendelt, változó szélességű árunál a leszállított mennyiség az áru természetéből adódóan kismértékben eltérhet a rendelttől; a számla a ténylegesen leszállított mennyiségről szól.{confirm}",
+          "A weboldalon a sorozatban kínált fűrészáru képei szemléltető képek. Az egyedi darabok fotói magát az eladásra kínált darabot mutatják; a színek a képernyőtől függően eltérhetnek a valóságtól."
+        ]
+      },
+      {
+        "id": "withdrawal",
+        "title": "Elállás – fogyasztóknak",
+        "body": [
+          "Ez a pont csak fogyasztókra vonatkozik. Vállalkozásként a szerződéstől csak a jogszabályban vagy a szerződésben meghatározott esetekben állhat el.",
+          "Ha fogyasztóként távollévők között – a weboldalon leadott rendelés és e-mailben váltott nyilatkozatok útján – köt velünk szerződést, 14 napon belül indokolás nélkül elállhat tőle. A határidő attól a naptól számít, amikor Ön vagy az Ön által megjelölt személy az árut átveszi; több részletben szállított árunál az utolsó részlet átvételétől.",
+          "Az elállási jogát egyértelmű nyilatkozattal gyakorolhatja, például az {contactEmail} címre küldött e-mailben. Használhatja az e pont végén található mintát is, de ez nem kötelező. A határidőt megtartja, ha a nyilatkozatot a határidő lejárta előtt elküldi.",
+          "Elállás esetén az árut indokolatlan késedelem nélkül, legkésőbb az elállás közlésétől számított 14 napon belül vissza kell juttatnia hozzánk. A visszaküldés közvetlen költsége Önt terheli. A faanyag mérete és tömege miatt postai küldeményként általában nem adható fel, ezért ez a költség jelentős lehet; kérésre előre tájékoztatjuk a várható összegéről.{confirm}",
+          "Az elállásról való tudomásszerzéstől számított 14 napon belül visszatérítjük az Ön által kifizetett teljes összeget, a szállítás díjával együtt – kivéve azt a többletköltséget, amely abból adódott, hogy Ön a felkínált legolcsóbb szokásos szállítási módtól eltérőt választott. A visszatérítést visszatarthatjuk addig, amíg az árut vissza nem kaptuk, vagy Ön nem igazolta, hogy visszaküldte – a kettő közül a korábbi időpont számít. Ugyanazzal a fizetési móddal térítünk vissza, amellyel Ön fizetett, hacsak másban nem egyezünk meg.",
+          "Az árut megnézheti és megvizsgálhatja úgy, ahogy egy üzletben tenné. Ha ennél tovább megy – például megmunkálja vagy méretre vágja –, az ebből eredő értékcsökkenésért Ön felel.",
+          "Nem illeti meg az elállási jog olyan árunál, amelyet az Ön utasítása alapján vagy kifejezett kérésére állítottunk elő – ilyen a kérésére méretre vágott vagy megmunkált (például gyalult) faanyag. A weboldalon kínált méretben rendelt, megmunkálás nélküli árura és az egyedi darabokra az elállási jog vonatkozik.{confirm}",
+          { "h": "Elállási nyilatkozat – minta" },
+          "Csak akkor töltse ki és küldje el, ha el kíván állni a szerződéstől.",
+          [
+            "Címzett: {company}, {seat}, {contactEmail}",
+            "Alulírott kijelentem, hogy elállok az alábbi áru adásvételére irányuló szerződéstől: …",
+            "A szerződéskötés, illetve az átvétel időpontja: …",
+            "A fogyasztó neve: …",
+            "A fogyasztó címe: …",
+            "A fogyasztó aláírása (csak papíron tett nyilatkozatnál): …",
+            "Kelt: …"
+          ]
+        ]
+      },
+      {
+        "id": "warranty",
+        "title": "Hibás teljesítés és szavatosság",
+        "body": [
+          "Ha az áru az átadáskor nem felel meg a szerződésnek vagy a jogszabályi követelményeknek, hibásan teljesítünk, és Önt a Polgári Törvénykönyv szerinti kellékszavatosság illeti meg. Nem hibás a teljesítés, ha Ön a hibát a szerződéskötéskor ismerte, vagy ismernie kellett.",
+          "Kellékszavatosság alapján – választása szerint – kijavítást vagy kicserélést kérhet, kivéve, ha a választott igény teljesítése lehetetlen, vagy nekünk aránytalan többletköltséggel járna. Ha a kijavítás vagy a kicserélés nem lehetséges, azt nem vállaljuk, vagy megfelelő határidőn belül nem teljesítjük, az ár arányos leszállítását kérheti, vagy – jelentéktelen hiba kivételével – elállhat a szerződéstől.",
+          "A hibát a felfedezése után késedelem nélkül jeleznie kell. Fogyasztónál a felfedezéstől számított két hónapon belül közölt hibát késedelem nélkül közöltnek kell tekinteni.",
+          "Fogyasztóként a kellékszavatossági igényét az áru átvételétől számított két éven belül érvényesítheti. Az átvételtől számított egy éven belül felismert hibáról vélelmezni kell, hogy már az átvételkor megvolt – kivéve, ha ez a vélelem az áru természetével vagy a hiba jellegével összeegyeztethetetlen. Ha az árut kijavítjuk, a kellékszavatossági igény érvényesítésére nyitva álló idő egy alkalommal tizenkét hónappal meghosszabbodik.{confirm}",
+          "A Polgári Törvénykönyv 6:157. § (3) bekezdése szerint a fogyasztókra vonatkozó szavatossági szabályokat arra a mikro-, kis- és középvállalkozásra is alkalmazni kell, amely a szakmája, önálló foglalkozása vagy üzleti tevékenysége körén kívül vásárol.{confirm}",
+          "Minden más esetben vállalkozásként az igényét az átvételtől számított egy éven belül érvényesítheti. Kérjük, a mennyiségi eltérést és a szemmel látható hibát az átvételtől számított {todo} napon belül jelezze, és a kifogásolt árut a kivizsgálásig ne dolgozza fel.{confirm}",
+          "Fogyasztóként – a kellékszavatosság helyett, választása szerint – termékszavatossági igényt is érvényesíthet a gyártóval szemben: a hibás áru kijavítását vagy kicserélését kérheti a gyártó általi forgalomba hozataltól számított két éven belül. Ugyanazon hiba miatt a két igény egyszerre, egymással párhuzamosan nem érvényesíthető.",
+          "Szerződéses jótállást (garanciát) nem vállalunk, és a faanyagra jogszabály sem ír elő kötelező jótállást.{confirm}",
+          "Nem felelünk azért a hibáért, amely az átvétel utáni szakszerűtlen tárolásból, megmunkálásból vagy felhasználásból ered."
+        ]
+      },
+      {
+        "id": "complaints",
+        "title": "Panaszkezelés és vitarendezés",
+        "body": [
+          "Panaszát e-mailben ({contactEmail}), telefonon ({phone}) vagy a székhelyünkre küldött levélben jelezheti.",
+          "Az írásbeli panaszt a beérkezésétől számított 30 napon belül írásban megválaszoljuk; ha a panaszt elutasítjuk, megindokoljuk. A szóbeli panaszt azonnal megvizsgáljuk, és ha nem tudjuk rögtön orvosolni, jegyzőkönyvet veszünk fel róla. A jegyzőkönyvet és a válaszunk másolatát három évig megőrizzük.",
+          { "h": "Fogyasztóknak" },
+          "Ha a panaszát elutasítjuk, a lakóhelye vagy a tartózkodási helye szerint illetékes békéltető testülethez fordulhat; az eljárás ingyenes, és abban együttműködünk. Ha Ön nem Magyarországon él, a Budapesti Békéltető Testület jár el.{confirm}",
+          "A békéltető testületek neve, székhelye, levelezési címe, telefonszáma és weboldala: {todo}. Az elérhetőségeket a www.bekeltetes.hu oldalon is megtalálja.",
+          "Fogyasztóvédelmi jogsértés esetén a lakóhelye szerint illetékes vármegyei (fővárosi) kormányhivatal fogyasztóvédelmi hatóságához is fordulhat; az elérhetőségeket a www.kormanyhivatalok.hu oldalon találja.",
+          "Igényét bíróság előtt is érvényesítheti."
+        ]
+      },
+      {
+        "id": "data",
+        "title": "Adatkezelés",
+        "body": [
+          "A rendelés és a szerződés teljesítése során megadott személyes adatokat az {privacyLink} szerint kezeljük."
+        ]
+      },
+      {
+        "id": "final",
+        "title": "Irányadó jog és a feltételek módosítása",
+        "body": [
+          "A szerződésre a magyar jog irányadó, különösen a Polgári Törvénykönyvről szóló 2013. évi V. törvény és az elektronikus kereskedelmi szolgáltatásokról szóló 2001. évi CVIII. törvény; fogyasztók esetében emellett a fogyasztó és a vállalkozás közötti szerződések részletes szabályairól szóló 45/2014. (II. 26.) Korm. rendelet és a fogyasztó és vállalkozás közötti, az áruk adásvételére, valamint a digitális tartalom szolgáltatására és digitális szolgáltatások nyújtására irányuló szerződések részletes szabályairól szóló 373/2021. (VI. 30.) Korm. rendelet.",
+          "Ha Ön az Európai Unió más tagállamában élő fogyasztó, a szokásos tartózkodási helye szerinti ország kötelező fogyasztóvédelmi szabályai Önt ezeken felül is védik.",
+          "Vállalkozásokkal kötött szerződésnél az áruk nemzetközi adásvételéről szóló ENSZ-egyezmény (Bécsi Vételi Egyezmény) alkalmazását kizárjuk, a szerződésből eredő jogvitára pedig a székhelyünk szerinti bíróság illetékes.{confirm}",
+          "Magatartási kódexnek nem vetettük alá magunkat.{confirm}",
+          "Ezeket a feltételeket módosíthatjuk; a szerződésre az a változat vonatkozik, amely az ajánlatunk elfogadásakor hatályos. A hatályos változat ezen az oldalon érhető el, innen kinyomtatható vagy elmenthető."
         ]
       }
     ]

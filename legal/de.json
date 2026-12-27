@@ -135,7 +135,7 @@
               ["Verarbeitete Daten", "Name und Kontaktdaten des Bestellers und des Ansprechpartners, Liefer- und Rechnungsanschrift, Daten zur Bestellung und zur Vertragserfüllung, Rechnungsdaten"],
               ["Zweck", "Abschluss und Erfüllung des Vertrags, Organisation der Lieferung, Rechnungsstellung, Bearbeitung etwaiger Ansprüche"],
               ["Rechtsgrundlage", "Erfüllung des Vertrags – Art. 6 Abs. 1 lit. b DSGVO; bei den Daten von Ansprechpartnern eines Unternehmens unser berechtigtes Interesse an der Vertragserfüllung – Art. 6 Abs. 1 lit. f DSGVO. Für die Aufbewahrung von Rechnungen und anderen Buchungsbelegen: rechtliche Verpflichtung – Art. 6 Abs. 1 lit. c DSGVO, auf Grundlage von § 169 des ungarischen Gesetzes Nr. C von 2000 über die Rechnungslegung."],
-              ["Speicherdauer", "Rechnungen und Buchungsbelege bewahren wir, wie gesetzlich vorgeschrieben, 8 Jahre lang auf. Die Korrespondenz zum Vertrag speichern wir 5 Jahre ab der Vertragserfüllung, bis zum Ablauf der allgemeinen Verjährungsfrist, damit wir in einem etwaigen Rechtsstreit den Inhalt der Vereinbarung nachweisen können.{confirm}"]
+              ["Speicherdauer", "Rechnungen und Buchungsbelege bewahren wir, wie gesetzlich vorgeschrieben, 8 Jahre lang auf. Die Korrespondenz zum Vertrag speichern wir 5 Jahre ab der Vertragserfüllung, bis zum Ablauf der allgemeinen Verjährungsfrist, damit wir in einem etwaigen Rechtsstreit den Inhalt der Vereinbarung nachweisen können. Das über eine Beschwerde aufgenommene Protokoll und die Kopie unserer Antwort bewahren wir nach dem ungarischen Verbraucherschutzgesetz 3 Jahre lang auf.{confirm}"]
             ]
           },
           { "h": "Besuch der Website" },
@@ -221,6 +221,173 @@
         "title": "Änderungen dieser Datenschutzerklärung",
         "body": [
           "Wir passen diese Datenschutzerklärung an, wenn sich unsere Datenverarbeitung oder die Rechtsvorschriften ändern. Die jeweils gültige Fassung finden Sie auf dieser Seite."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "slug": "agb",
+    "title": "Allgemeine Geschäftsbedingungen",
+    "metaDescription": "Bedingungen für Bestellungen über die OAKLINE-Website: Ablauf der Bestellung, Preise und Zahlung, Lieferung, Widerruf, Gewährleistung und Beschwerden.",
+    "lead": "Diese Bedingungen gelten für Bestellungen, die über die Website von {brand} aufgegeben werden, und für die auf dieser Grundlage zustande kommenden Kaufverträge. Wo für Verbraucher eine besondere Regel gilt, weisen wir gesondert darauf hin.",
+    "summary": {
+      "title": "Kurz gefasst",
+      "items": [
+        "Auf der Website wird nichts bezahlt, und mit dem Absenden der Bestellung kommt noch kein Vertrag zustande.",
+        "Auf Ihre Bestellung senden wir Ihnen ein Angebot mit Preis und Lieferfrist; der Vertrag kommt zustande, wenn Sie dieses Angebot annehmen.",
+        "Holz ist ein Naturprodukt: Farbe und Maserung sind bei jedem Stück anders – das ist kein Mangel.",
+        "Als Verbraucher können Sie den Vertrag innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen; das gilt nicht für Ware, die auf Ihren Wunsch auf Maß geschnitten oder bearbeitet wurde.",
+        "Bei mangelhafter Leistung steht Ihnen die gesetzliche Gewährleistung zu."
+      ]
+    },
+    "toc": true,
+    "sections": [
+      {
+        "id": "seller",
+        "title": "Verkäufer",
+        "body": [
+          {
+            "rows": [
+              ["Firma", "{company}"],
+              ["Sitz", "{seat}"],
+              ["Handelsregisternummer", "{regno}"],
+              ["Registergericht", "{court}"],
+              ["Steuernummer", "{tax}"],
+              ["USt-IdNr.", "{euvat}", "euvat"],
+              ["E-Mail", "{contactEmail}"],
+              ["Telefon", "{phone}", "phone"]
+            ]
+          },
+          "Die Angaben zum Hosting-Anbieter der Website enthält das {imprintLink}."
+        ]
+      },
+      {
+        "id": "scope",
+        "title": "Wofür diese Bedingungen gelten",
+        "body": [
+          "Diese Bedingungen gelten für die über die Website aufgegebenen Bestellungen und Angebotsanfragen, für unsere darauf abgegebenen Angebote und für die so zustande kommenden Kaufverträge – unabhängig davon, ob Sie als Unternehmer oder als Verbraucher kaufen. In unserem Angebot verweisen wir auf diese Bedingungen; mit der Annahme des Angebots nehmen Sie auch diese Bedingungen an.{confirm}",
+          "Verbraucher ist eine natürliche Person, die zu einem Zweck kauft, der außerhalb ihres Berufs, ihrer selbständigen Tätigkeit oder ihrer Geschäftstätigkeit liegt. Auf die besonderen Regeln für Verbraucher weisen wir an den betreffenden Stellen hin; von den zwingenden gesetzlichen Bestimmungen weichen wir nicht zum Nachteil des Verbrauchers ab.",
+          "Schließen wir mit Ihnen einen gesonderten schriftlichen Vertrag – zum Beispiel über regelmäßige Lieferungen oder über die Lieferung kompletter LKW-Ladungen –, gehen dessen Bestimmungen diesen Bedingungen vor.{confirm}",
+          "Vertragssprache ist die Sprache, in der der Schriftverkehr geführt wird: Ungarisch oder – wenn Sie über eine anderssprachige Fassung der Website bestellt haben – die jeweilige Sprache. Die fremdsprachigen Fassungen dieser Bedingungen sind Übersetzungen; bei Abweichungen ist der ungarische Text maßgeblich.{confirm}"
+        ]
+      },
+      {
+        "id": "order",
+        "title": "Ablauf der Bestellung und Zustandekommen des Vertrags",
+        "body": [
+          "Das Sortiment auf der Website – die Beschreibung der Holzarten, die angebotenen Maße, die Einzelstücke und die dort genannten Preise – dient der Information und stellt kein verbindliches Angebot dar.",
+          "Ihre Bestellung geben Sie auf der Seite „Warenkorb“ auf. Nachdem Sie Positionen und Mengen geprüft haben, geben Sie Ihren Namen oder Ihre Firma und Ihre E-Mail-Adresse sowie bei Bedarf Ihre Telefonnummer, die Lieferadresse und Ihre Anmerkung an und senden die Bestellung über die Schaltfläche „Bestellung absenden“ ab. Bis zum Absenden können Sie Positionen und Mengen auf der Seite „Warenkorb“ jederzeit ändern oder löschen.",
+          { "when": "mailto", "p": "Die Schaltfläche öffnet Ihr E-Mail-Programm mit dem Text der Bestellung; die Bestellung gelangt erst zu uns, wenn Sie die E-Mail dort absenden." },
+          "Das Absenden der Bestellung ist mit keiner Zahlungspflicht verbunden, und damit kommt noch kein Vertrag zustande: Die Bestellung ist eine Aufforderung an uns, ein Angebot abzugeben.",
+          "Den Eingang der Bestellung bestätigen wir per E-Mail, spätestens innerhalb von 48 Stunden; liegt unser Angebot bis dahin vor, senden wir es in derselben E-Mail mit. Die Bestätigung allein ist noch kein Angebot.{confirm}",
+          "Unser Angebot senden wir Ihnen per E-Mail. Es enthält die Positionen, die Qualität, den Feuchtezustand (zum Beispiel luftgetrocknet oder technisch getrocknet), die Menge, den Preis, die Art der Lieferung oder der Abholung und die Lieferfrist sowie die Zahlungsart und die Zahlungsfrist. Das Angebot ist für die darin angegebene Dauer gültig, mangels einer solchen Angabe {todo} Tage.{confirm}",
+          "Der Vertrag kommt zustande, wenn Sie unser Angebot ohne Änderungen per E-Mail oder in anderer schriftlicher Form annehmen. Weichen Sie in Ihrer Annahme vom Angebot ab, betrachten wir dies als neue Bestellung und geben darauf ein neues Angebot ab.",
+          "Der Vertrag kommt durch die per E-Mail ausgetauschten Erklärungen zustande. Den Schriftverkehr mit der Bestellung, dem Angebot und der Annahme bewahren wir auf und senden ihn Ihnen auf Wunsch zu.{confirm}",
+          "Jedes Einzelstück gibt es nur einmal. Es kann vorkommen, dass ein Stück beim Eingang Ihrer Bestellung bereits reserviert oder verkauft ist; darüber informieren wir Sie in unserer Antwort. Unser Angebot für ein Einzelstück gilt nur, solange das Stück nicht von einem anderen Kunden gekauft wurde; in diesem Fall benachrichtigen wir Sie unverzüglich. Wir reservieren das Stück für Sie, sobald Sie unser Angebot angenommen haben.{confirm}",
+          "Bei Ware, die in Sondermaß oder mit Bearbeitung (zum Beispiel gehobelt) gewünscht wird, weicht der Preis von dem der Ware in den auf der Website angebotenen Maßen ab; den Preis enthält unser Angebot."
+        ]
+      },
+      {
+        "id": "prices",
+        "title": "Preise und Zahlung",
+        "body": [
+          "Auf der Website kann nicht bezahlt werden; eine Kartenzahlung gibt es nicht.",
+          "Den Preis enthält unser Angebot. In Angeboten an Unternehmer sind die Preise Nettopreise, zu denen die gesetzliche Umsatzsteuer hinzukommt. In Angeboten an Verbraucher weisen wir den Gesamtpreis einschließlich Umsatzsteuer und auch die Lieferkosten aus.{confirm}",
+          "Die Zahlungsart – in der Regel Banküberweisung – und die Zahlungsfrist sind in unserem Angebot angegeben. Bei Ware, die auf Sondermaß zugeschnitten oder bearbeitet wird, können wir eine Anzahlung verlangen.{confirm}",
+          "Bei Zahlungsverzug berechnen wir Verzugszinsen nach dem ungarischen Bürgerlichen Gesetzbuch; bei Verträgen mit Unternehmern steht uns außerdem die gesetzliche Pauschale für Beitreibungskosten zu.{confirm}",
+          "Die Ware bleibt bis zur vollständigen Zahlung des Kaufpreises unser Eigentum.{confirm}"
+        ]
+      },
+      {
+        "id": "delivery",
+        "title": "Lieferung und Abholung",
+        "body": [
+          "Die Ware können Sie nach Absprache in unserem Werk abholen, oder wir liefern sie an die angegebene Adresse. Die Lieferkosten und die Lieferfrist enthält unser Angebot; die Frist beginnt mit der Annahme des Angebots – ist eine Anzahlung vereinbart, mit deren Eingang.{confirm}",
+          "Bei LKW-Ladungen muss die Lieferadresse mit dem LKW erreichbar sein; für das Abladen sorgen Sie, sofern nichts anderes vereinbart ist.{confirm}",
+          "Bitte prüfen Sie bei der Übernahme die Menge und ob die Ware unbeschädigt ist; vermerken Sie Abweichungen oder Schäden auf dem Lieferschein oder dem Frachtbrief.",
+          "Die Gefahr der Beschädigung oder des Verlusts der Ware geht auf Sie über, wenn Sie oder die von Ihnen benannte Person die Ware übernehmen.{confirm}",
+          "Können wir die Lieferfrist nicht einhalten, benachrichtigen wir Sie unverzüglich und stimmen einen neuen Termin ab. Als Verbraucher können Sie eine Nachfrist setzen und, wenn wir auch innerhalb dieser Frist nicht leisten, vom Vertrag zurücktreten.",
+          "Wir haften nicht für Verzögerungen oder Hindernisse, die auf einem Umstand beruhen, der außerhalb unseres Einflussbereichs liegt und bei Vertragsschluss nicht vorhersehbar war – zum Beispiel außergewöhnliche Witterung, Straßensperrungen oder behördliche Maßnahmen. In einem solchen Fall benachrichtigen wir Sie unverzüglich.{confirm}"
+        ]
+      },
+      {
+        "id": "wood",
+        "title": "Holz ist ein Naturprodukt",
+        "body": [
+          "Holz ist ein Naturprodukt: Farbe, Maserung und Struktur sind bei jedem Stück – und sogar innerhalb eines Stücks – unterschiedlich. Für die Holzart typische Äste, Farbabweichungen und andere natürliche Merkmale gelten im Rahmen der im Angebot angegebenen Qualität nicht als Mangel.",
+          "Holz arbeitet mit der Luftfeuchtigkeit: Je nach Feuchtegehalt schwindet oder quillt es, und bei unsachgemäßer Lagerung kann es sich verziehen oder reißen. Den Feuchtezustand der Ware (zum Beispiel luftgetrocknet oder technisch getrocknet) enthält unser Angebot; die fachgerechte Lagerung und Verwendung nach der Übernahme ist Ihre Sache.{confirm}",
+          "Die Maße des Schnittholzes sind Nennmaße; branchenübliche Abweichungen, die sich aus dem Einschnitt und der Trocknung ergeben, sind zulässig. Bei Ware in fallenden Breiten, die in Kubikmetern oder Quadratmetern bestellt wird, kann die gelieferte Menge aufgrund der Natur der Ware geringfügig von der bestellten abweichen; die Rechnung lautet über die tatsächlich gelieferte Menge.{confirm}",
+          "Die Bilder des in Serie angebotenen Schnittholzes auf der Website sind Beispielbilder. Die Fotos der Einzelstücke zeigen genau das zum Verkauf angebotene Stück; die Farben können je nach Bildschirm vom Original abweichen."
+        ]
+      },
+      {
+        "id": "withdrawal",
+        "title": "Widerruf – für Verbraucher",
+        "body": [
+          "Dieser Abschnitt gilt nur für Verbraucher. Als Unternehmer können Sie nur in den gesetzlich oder vertraglich bestimmten Fällen vom Vertrag zurücktreten.",
+          "Wenn Sie als Verbraucher im Fernabsatz – durch eine über die Website aufgegebene Bestellung und per E-Mail ausgetauschte Erklärungen – einen Vertrag mit uns schließen, können Sie ihn innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Die Frist rechnet ab dem Tag, an dem Sie oder eine von Ihnen benannte Person die Ware übernehmen; bei Ware, die in mehreren Teilsendungen geliefert wird, ab der Übernahme der letzten Teilsendung.",
+          "Ihr Widerrufsrecht üben Sie durch eine eindeutige Erklärung aus, zum Beispiel per E-Mail an {contactEmail}. Sie können dafür auch das Muster am Ende dieses Abschnitts verwenden; das ist jedoch nicht vorgeschrieben. Die Frist ist gewahrt, wenn Sie die Erklärung vor Ablauf der Frist absenden.",
+          "Im Fall des Widerrufs müssen Sie die Ware unverzüglich, spätestens innerhalb von 14 Tagen nach Mitteilung des Widerrufs, an uns zurücksenden. Die unmittelbaren Kosten der Rücksendung tragen Sie. Holz kann wegen seiner Abmessungen und seines Gewichts in der Regel nicht als Postsendung aufgegeben werden, sodass diese Kosten erheblich sein können; auf Wunsch teilen wir Ihnen die voraussichtliche Höhe vorab mit.{confirm}",
+          "Innerhalb von 14 Tagen, nachdem wir von Ihrem Widerruf Kenntnis erlangt haben, erstatten wir Ihnen den gesamten von Ihnen gezahlten Betrag einschließlich der Lieferkosten – mit Ausnahme der Mehrkosten, die dadurch entstanden sind, dass Sie eine andere als die von uns angebotene günstigste übliche Lieferart gewählt haben. Wir können die Erstattung zurückhalten, bis wir die Ware zurückerhalten haben oder Sie nachgewiesen haben, dass Sie sie zurückgesandt haben – maßgeblich ist der frühere Zeitpunkt. Für die Erstattung verwenden wir dasselbe Zahlungsmittel, mit dem Sie bezahlt haben, sofern wir nichts anderes vereinbaren.",
+          "Sie dürfen die Ware so ansehen und prüfen, wie Sie es in einem Geschäft tun würden. Gehen Sie darüber hinaus – zum Beispiel indem Sie die Ware bearbeiten oder zuschneiden –, haften Sie für den daraus entstehenden Wertverlust.",
+          "Kein Widerrufsrecht besteht bei Ware, die wir nach Ihren Vorgaben oder auf Ihren ausdrücklichen Wunsch hergestellt haben – dazu gehört Holz, das auf Ihren Wunsch auf Sondermaß zugeschnitten oder bearbeitet (zum Beispiel gehobelt) wurde. Für Ware, die in den auf der Website angebotenen Maßen und ohne Bearbeitung bestellt wird, und für die Einzelstücke gilt das Widerrufsrecht.{confirm}",
+          { "h": "Widerrufserklärung – Muster" },
+          "Füllen Sie das Muster nur aus und senden Sie es nur ab, wenn Sie den Vertrag widerrufen möchten.",
+          [
+            "An: {company}, {seat}, {contactEmail}",
+            "Hiermit erkläre ich, dass ich den Vertrag über den Kauf der folgenden Ware widerrufe: …",
+            "Datum des Vertragsschlusses beziehungsweise der Übernahme: …",
+            "Name des Verbrauchers: …",
+            "Anschrift des Verbrauchers: …",
+            "Unterschrift des Verbrauchers (nur bei Erklärung auf Papier): …",
+            "Datum: …"
+          ]
+        ]
+      },
+      {
+        "id": "warranty",
+        "title": "Mangelhafte Leistung und Gewährleistung",
+        "body": [
+          "Entspricht die Ware bei der Übergabe nicht dem Vertrag oder den gesetzlichen Anforderungen, leisten wir mangelhaft, und Ihnen steht die Gewährleistung (kellékszavatosság) nach dem ungarischen Bürgerlichen Gesetzbuch zu. Die Leistung ist nicht mangelhaft, wenn Sie den Mangel bei Vertragsschluss kannten oder kennen mussten.",
+          "Im Rahmen der Gewährleistung können Sie – nach Ihrer Wahl – Nachbesserung oder Ersatzlieferung verlangen, es sei denn, die Erfüllung des gewählten Anspruchs ist unmöglich oder wäre für uns mit unverhältnismäßigen Mehrkosten verbunden. Ist die Nachbesserung oder die Ersatzlieferung nicht möglich, übernehmen wir sie nicht oder erbringen wir sie nicht innerhalb einer angemessenen Frist, können Sie eine anteilige Minderung des Preises verlangen oder – außer bei einem unerheblichen Mangel – vom Vertrag zurücktreten.",
+          "Den Mangel müssen Sie nach seiner Entdeckung unverzüglich anzeigen. Bei Verbrauchern gilt ein Mangel, der innerhalb von zwei Monaten nach seiner Entdeckung angezeigt wird, als unverzüglich angezeigt.",
+          "Als Verbraucher können Sie Ihren Gewährleistungsanspruch innerhalb von zwei Jahren ab der Übernahme der Ware geltend machen. Bei einem Mangel, der innerhalb eines Jahres ab der Übernahme erkannt wird, wird vermutet, dass er bereits bei der Übernahme vorhanden war – es sei denn, diese Vermutung ist mit der Art der Ware oder der Art des Mangels unvereinbar. Bessern wir die Ware nach, verlängert sich die Frist für die Geltendmachung des Gewährleistungsanspruchs einmalig um zwölf Monate.{confirm}",
+          "Nach § 6:157 Abs. 3 des ungarischen Bürgerlichen Gesetzbuchs gelten die für Verbraucher geltenden Gewährleistungsregeln auch für Kleinst-, kleine und mittlere Unternehmen, die außerhalb ihres Berufs, ihrer selbständigen Tätigkeit oder ihrer Geschäftstätigkeit kaufen.{confirm}",
+          "In allen anderen Fällen können Sie als Unternehmer Ihren Anspruch innerhalb eines Jahres ab der Übernahme geltend machen. Bitte zeigen Sie Mengenabweichungen und sichtbare Mängel innerhalb von {todo} Tagen ab der Übernahme an und verarbeiten Sie die beanstandete Ware bis zur Prüfung nicht.{confirm}",
+          "Als Verbraucher können Sie – anstelle der Gewährleistung, nach Ihrer Wahl – auch einen Anspruch aus Produktgewährleistung (termékszavatosság) gegenüber dem Hersteller geltend machen: Sie können die Nachbesserung oder den Ersatz der mangelhaften Ware innerhalb von zwei Jahren ab dem Inverkehrbringen durch den Hersteller verlangen. Wegen desselben Mangels können die beiden Ansprüche nicht gleichzeitig nebeneinander geltend gemacht werden.",
+          "Eine vertragliche Garantie (jótállás) übernehmen wir nicht, und für Holz schreibt auch keine Rechtsvorschrift eine verpflichtende Garantie vor.{confirm}",
+          "Wir haften nicht für Mängel, die auf unsachgemäße Lagerung, Bearbeitung oder Verwendung nach der Übernahme zurückgehen."
+        ]
+      },
+      {
+        "id": "complaints",
+        "title": "Beschwerden und Streitbeilegung",
+        "body": [
+          "Ihre Beschwerde können Sie per E-Mail ({contactEmail}), telefonisch ({phone}) oder per Brief an unseren Sitz einreichen.",
+          "Schriftliche Beschwerden beantworten wir innerhalb von 30 Tagen nach ihrem Eingang schriftlich; lehnen wir die Beschwerde ab, begründen wir dies. Mündliche Beschwerden prüfen wir sofort; können wir ihnen nicht umgehend abhelfen, nehmen wir darüber ein Protokoll auf. Das Protokoll und eine Kopie unserer Antwort bewahren wir drei Jahre lang auf.",
+          { "h": "Für Verbraucher" },
+          "Lehnen wir Ihre Beschwerde ab, können Sie sich an die für Ihren Wohnsitz oder Ihren Aufenthaltsort zuständige Schlichtungsstelle (békéltető testület) wenden; das Verfahren ist kostenlos, und wir wirken daran mit. Wenn Sie nicht in Ungarn leben, ist die Budapester Schlichtungsstelle (Budapesti Békéltető Testület) zuständig.{confirm}",
+          "Name, Sitz, Postanschrift, Telefonnummer und Website der Schlichtungsstellen: {todo}. Die Kontaktdaten finden Sie auch unter www.bekeltetes.hu.",
+          "Bei einem Verstoß gegen Verbraucherschutzvorschriften können Sie sich auch an die Verbraucherschutzbehörde des für Ihren Wohnsitz zuständigen Regierungsamts des Komitats oder der Hauptstadt (vármegyei bzw. fővárosi kormányhivatal) wenden; die Kontaktdaten finden Sie unter www.kormanyhivatalok.hu.",
+          "Ihren Anspruch können Sie auch vor Gericht geltend machen."
+        ]
+      },
+      {
+        "id": "data",
+        "title": "Datenverarbeitung",
+        "body": [
+          "Die personenbezogenen Daten, die Sie bei der Bestellung und bei der Erfüllung des Vertrags angeben, verarbeiten wir gemäß der {privacyLink}."
+        ]
+      },
+      {
+        "id": "final",
+        "title": "Anwendbares Recht und Änderung der Bedingungen",
+        "body": [
+          "Für den Vertrag gilt ungarisches Recht, insbesondere das ungarische Gesetz Nr. V von 2013 über das Bürgerliche Gesetzbuch und das ungarische Gesetz Nr. CVIII von 2001 über Dienste des elektronischen Geschäftsverkehrs; bei Verbrauchern außerdem die ungarische Regierungsverordnung Nr. 45/2014. (II. 26.) über die detaillierten Regeln der Verträge zwischen Verbrauchern und Unternehmern und die ungarische Regierungsverordnung Nr. 373/2021. (VI. 30.) über die detaillierten Regeln der Verträge zwischen Verbrauchern und Unternehmern über den Kauf von Waren sowie über die Bereitstellung digitaler Inhalte und digitaler Dienstleistungen.",
+          "Wenn Sie als Verbraucher in einem anderen Mitgliedstaat der Europäischen Union leben, können Sie sich darüber hinaus auf die zwingenden Verbraucherschutzvorschriften des Landes berufen, in dem Sie Ihren gewöhnlichen Aufenthaltsort haben.",
+          "Bei Verträgen mit Unternehmern schließen wir die Anwendung des Übereinkommens der Vereinten Nationen über Verträge über den internationalen Warenkauf (UN-Kaufrecht) aus; für Rechtsstreitigkeiten aus dem Vertrag ist das Gericht an unserem Sitz zuständig.{confirm}",
+          "Einem Verhaltenskodex haben wir uns nicht unterworfen.{confirm}",
+          "Wir können diese Bedingungen ändern; für den Vertrag gilt die Fassung, die bei der Annahme unseres Angebots in Kraft ist. Die gültige Fassung ist auf dieser Seite abrufbar und kann von hier ausgedruckt oder gespeichert werden."
         ]
       }
     ]

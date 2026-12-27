@@ -78,13 +78,13 @@ const only = (v, lang) => (typeof v === 'string' ? v : v?.[lang] ?? '');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const langDir = (l) => (l === site.defaultLang ? '' : `${l}/`);
 const abs = (path) => `${site.baseUrl}/${path}`;
-const PAGES = ['home', 'products', 'about', 'processing', 'contact', 'cart', 'imprint', 'privacy'];
+const PAGES = ['home', 'products', 'about', 'processing', 'contact', 'cart', 'imprint', 'privacy', 'terms'];
 // amit a kereső ne vegyen fel: a kosár a látogató saját listája, nincs benne kereshető tartalom
 const NOINDEX_PAGES = ['cart'];
-const LEGAL_PAGES = ['imprint', 'privacy'];
+const LEGAL_PAGES = ['imprint', 'privacy', 'terms'];
 
 let locales = {};
-// Jogi szövegek (impresszum, adatkezelési tájékoztató): legal/<nyelv>.json – a cégadatok a site.json "legal" részéből jönnek.
+// Jogi szövegek (impresszum, adatkezelési tájékoztató, ÁSZF): legal/<nyelv>.json – a cégadatok a site.json "legal" részéből jönnek.
 let legalTexts = {};
 // Egy oldal útvonala a gyökértől (pl. "fr/produits/").
 const pathOf = (lang, page) => {
@@ -499,6 +499,7 @@ function cartSection(t, { href, r, lang }) {
             <p class="form-status field-wide" role="status" aria-live="polite"></p>
             <p class="field-wide cart-pay">${esc(c.payNote)}</p>
             <p class="field-wide form-privacy">${esc(c.privacyNote)} <a href="${href('privacy')}">${esc(legalTexts[lang].privacy.title)}</a></p>
+            <p class="field-wide form-privacy">${esc(c.termsNote)} <a href="${href('terms')}">${esc(legalTexts[lang].terms.title)}</a></p>
           </form>
         </div>
         <div class="cart-next" id="cart-next" hidden>
@@ -811,13 +812,15 @@ ${ctaSection(t, c)}`,
   }),
   imprint: (t, lang) => legalPage(t, lang, 'imprint'),
   privacy: (t, lang) => legalPage(t, lang, 'privacy'),
+  terms: (t, lang) => legalPage(t, lang, 'terms'),
 };
 
 // ---- jogi oldalak ----
 // A szöveg blokkokból áll: "szöveg" = bekezdés · [..] = felsorolás · { h } = alcím · { rows: [[címke, érték, nemKötelezőKulcs?]] } = adatsor.
 // A { when: "form" | "mailto" } blokk csak akkor jelenik meg, ha az űrlap szolgáltatón át megy / a levelezőprogramot nyitja.
 // A {kulcs} helyére a site.json "legal" adatai kerülnek; ami hiányzik, sárga jelölést kap. A {confirm} a cég által
-// megerősítendő állítást jelöli – a "final": true beállítás után eltűnik.
+// megerősítendő állítást jelöli – a "final": true beállítás után eltűnik. A {todo} olyan adat helye, amelyet a cégnek
+// kell megadnia (határidő napokban, illetékes testület): sárga jelölést kap, amíg a szövegbe be nem írják.
 const LG = site.legal || {};
 const legalValues = (lang) => {
   const both = (o) => [o?.name, o?.address].filter(Boolean).join(', ');
@@ -849,6 +852,8 @@ function legalPage(t, lang, page) {
         contactEmail: site.email ? `<a href="mailto:${site.email}">${site.email}</a>` : missing,
         privacyLink: `<a href="${href('privacy')}">${esc(lt.privacy.title)}</a>`,
         imprintLink: `<a href="${href('imprint')}">${esc(lt.imprint.title)}</a>`,
+        termsLink: `<a href="${href('terms')}">${esc(lt.terms.title)}</a>`,
+        todo: missing,
         confirm: LG.final ? '' : ` <mark>${esc(c.confirm)}</mark>`,
       };
       const fill = (s) => esc(s)
@@ -864,7 +869,6 @@ function legalPage(t, lang, page) {
         if (b.list) return block(b.list);
         return '';
       };
-      const other = page === 'imprint' ? 'privacy' : 'imprint';
       return `
   <section class="section">
     <div class="wrap prose">
@@ -875,7 +879,7 @@ function legalPage(t, lang, page) {
       ${doc.toc ? `<nav class="prose-toc" aria-label="${esc(c.toc)}"><h2>${esc(c.toc)}</h2><ul>${doc.sections.map((s) => `<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}</ul></nav>` : ''}
       ${doc.sections.map((s) => `<h2 id="${s.id}">${esc(s.title)}</h2>\n      ${s.body.map(block).filter(Boolean).join('\n      ')}`).join('\n      ')}
       <p class="prose-foot">${esc(c.effective)} ${has('effective') ? esc(values.effective) : missing}${lang === site.defaultLang ? '' : ` · ${esc(c.prevails)}`}</p>
-      <p class="prose-foot"><a class="text-link" href="${href(other)}">${esc(lt[other].title)}</a></p>
+      <p class="prose-foot prose-more">${LEGAL_PAGES.filter((p) => p !== page).map((p) => `<a class="text-link" href="${href(p)}">${esc(lt[p].title)}</a>`).join('')}</p>
     </div>
   </section>`;
     },
@@ -1072,3 +1076,5 @@ const legalNeeds = { companyName: LG.companyName, seat: LG.seat, registryNumber:
 const legalMissing = Object.keys(legalNeeds).filter((k) => !legalNeeds[k]);
 if (legalMissing.length) console.log(`Jogi oldalak – hiányzó adat: ${legalMissing.join(', ')}`);
 if (!LG.final) console.log('Jogi oldalak – tervezet ("legal.final": false): a „megerősítendő” jelzések látszanak.');
+const legalTodo = (JSON.stringify(Object.values(legalTexts)[0] || {}).match(/\{todo\}/g) || []).length;
+if (legalTodo) console.log(`Jogi oldalak – a szövegben kitöltendő hely ({todo}): nyelvenként ${legalTodo}, a legal/<nyelv>.json fájlokban pótolandó.`);

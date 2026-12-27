@@ -135,7 +135,7 @@
               ["Données traitées", "nom et coordonnées du client et de l’interlocuteur, adresses de livraison et de facturation, données relatives à la commande et à son exécution, données figurant sur la facture"],
               ["Finalité", "conclusion et exécution du contrat, organisation de la livraison, facturation, traitement des réclamations éventuelles"],
               ["Base juridique", "Exécution du contrat – article 6, paragraphe 1, point b), du RGPD ; pour les données de l’interlocuteur agissant pour le compte d’une société, notre intérêt légitime à l’exécution du contrat – point f). Pour la conservation des factures et des autres pièces comptables : obligation légale – point c), en vertu de l’article 169 de la loi hongroise n° C de 2000 sur la comptabilité."],
-              ["Durée de conservation", "Nous conservons les factures et les pièces comptables pendant 8 ans, conformément à la loi. Nous conservons la correspondance relative au contrat pendant 5 ans à compter de son exécution, soit jusqu’à l’expiration du délai général de prescription, afin de pouvoir prouver le contenu de l’accord en cas de litige.{confirm}"]
+              ["Durée de conservation", "Nous conservons les factures et les pièces comptables pendant 8 ans, conformément à la loi. Nous conservons la correspondance relative au contrat pendant 5 ans à compter de son exécution, soit jusqu’à l’expiration du délai général de prescription, afin de pouvoir prouver le contenu de l’accord en cas de litige. Nous conservons pendant 3 ans, conformément à la loi hongroise sur la protection des consommateurs, le procès-verbal établi à la suite d’une réclamation ainsi que la copie de notre réponse.{confirm}"]
             ]
           },
           { "h": "Visite du site" },
@@ -221,6 +221,173 @@
         "title": "Modification de la présente politique",
         "body": [
           "Nous modifions la présente politique lorsque nos traitements de données ou la législation évoluent. La version en vigueur est toujours disponible sur cette page."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "slug": "conditions-generales",
+    "title": "Conditions générales de vente",
+    "metaDescription": "Conditions applicables aux commandes passées sur le site OAKLINE : commande, prix et paiement, livraison, rétractation, garantie légale et réclamations.",
+    "lead": "Les présentes conditions s’appliquent aux commandes passées sur le site web {brand} et aux contrats de vente conclus sur la base de celles-ci. Lorsqu’une règle particulière s’applique aux consommateurs, nous le signalons expressément.",
+    "summary": {
+      "title": "En bref",
+      "items": [
+        "Vous n’avez rien à payer sur le site, et l’envoi de la commande ne conclut pas encore de contrat.",
+        "En réponse à votre commande, nous vous envoyons une offre indiquant le prix et le délai de livraison ; le contrat est conclu lorsque vous acceptez cette offre.",
+        "Le bois est un matériau naturel : sa couleur et son veinage varient d’une pièce à l’autre – ce n’est pas un défaut.",
+        "En tant que consommateur, vous pouvez vous rétracter du contrat dans un délai de 14 jours, sans indiquer de motif ; ce droit ne s’applique pas à la marchandise coupée sur mesure ou usinée à votre demande.",
+        "En cas d’exécution défectueuse, vous bénéficiez de la garantie prévue par la loi."
+      ]
+    },
+    "toc": true,
+    "sections": [
+      {
+        "id": "seller",
+        "title": "Le vendeur",
+        "body": [
+          {
+            "rows": [
+              ["Dénomination sociale", "{company}"],
+              ["Siège social", "{seat}"],
+              ["Numéro d’immatriculation au registre du commerce", "{regno}"],
+              ["Tribunal d’immatriculation", "{court}"],
+              ["Numéro fiscal", "{tax}"],
+              ["Numéro de TVA intracommunautaire", "{euvat}", "euvat"],
+              ["E-mail", "{contactEmail}"],
+              ["Téléphone", "{phone}", "phone"]
+            ]
+          },
+          "Les coordonnées de l’hébergeur du site web figurent dans nos {imprintLink}."
+        ]
+      },
+      {
+        "id": "scope",
+        "title": "À quoi s’appliquent les présentes conditions",
+        "body": [
+          "Les présentes conditions s’appliquent aux commandes et aux demandes de devis envoyées depuis le site web, aux offres que nous établissons en réponse à celles-ci et aux contrats de vente ainsi conclus, que vous achetiez en tant que professionnel ou en tant que consommateur. Notre offre renvoie aux présentes conditions ; en acceptant l’offre, vous les acceptez également.{confirm}",
+          "Est consommateur toute personne physique qui achète à des fins n’entrant pas dans le cadre de sa profession, de son activité indépendante ou de son activité commerciale. Les règles particulières applicables aux consommateurs sont signalées aux points concernés ; nous ne dérogeons pas aux dispositions impératives de la législation au détriment du consommateur.",
+          "Si nous concluons avec vous un contrat écrit distinct – par exemple pour des livraisons régulières ou en camion complet –, les stipulations de ce contrat prévalent sur les présentes conditions.{confirm}",
+          "La langue du contrat est celle de la correspondance : le hongrois ou, si vous avez passé commande sur une autre version linguistique du site, la langue de cette version. Les versions des présentes conditions rédigées dans une autre langue sont des traductions ; en cas de divergence, le texte hongrois fait foi.{confirm}"
+        ]
+      },
+      {
+        "id": "order",
+        "title": "Déroulement de la commande et conclusion du contrat",
+        "body": [
+          "La gamme présentée sur le site – description des essences, dimensions proposées, pièces uniques et prix indiqués pour celles-ci – est fournie à titre indicatif et ne constitue pas une offre ferme.",
+          "Vous pouvez passer votre commande sur la page « Panier ». Après avoir vérifié les articles et les quantités, vous indiquez votre nom ou votre société et votre adresse e-mail ainsi que, si nécessaire, votre numéro de téléphone, l’adresse de livraison et votre remarque, puis vous envoyez la commande à l’aide du bouton « Envoyer la commande ». Jusqu’à l’envoi, vous pouvez à tout moment modifier ou supprimer les articles et les quantités sur la page « Panier ».",
+          { "when": "mailto", "p": "Ce bouton ouvre votre logiciel de messagerie avec le texte de la commande ; la commande ne nous parvient qu’au moment où vous y envoyez le message." },
+          "L’envoi de la commande n’entraîne aucune obligation de paiement et ne conclut pas encore de contrat : la commande est une demande par laquelle vous nous invitez à vous faire une offre.",
+          "Nous accusons réception de votre commande par e-mail, au plus tard dans un délai de 48 heures ; si notre offre est prête d’ici là, nous l’envoyons dans ce même message. L’accusé de réception ne constitue pas à lui seul une offre.{confirm}",
+          "Nous vous envoyons notre offre par e-mail. Elle précise les articles, la qualité, l’état d’humidité (par exemple séché à l’air ou séché en séchoir), la quantité, le prix, le mode de livraison ou d’enlèvement et le délai de livraison, ainsi que le mode et le délai de paiement. L’offre est valable pendant la durée qui y est indiquée ou, à défaut, pendant {todo} jours.{confirm}",
+          "Le contrat est conclu lorsque vous acceptez notre offre sans modification, par e-mail ou sous une autre forme écrite. Si votre acceptation s’écarte de l’offre, nous la considérons comme une nouvelle commande et nous y répondons par une nouvelle offre.",
+          "Le contrat est conclu par les déclarations échangées par e-mail. Nous conservons la correspondance contenant la commande, l’offre et l’acceptation, et nous vous la transmettons sur demande.{confirm}",
+          "Chaque pièce unique n’existe qu’en un seul exemplaire. Il peut arriver qu’une pièce soit déjà réservée ou vendue au moment où votre commande nous parvient ; nous vous en informons dans notre réponse. Notre offre portant sur une pièce unique n’est valable que tant que la pièce n’a pas été achetée par un autre client ; si cela se produit, nous vous en informons sans délai. Nous vous réservons la pièce à partir du moment où vous avez accepté notre offre.{confirm}",
+          "Le prix de la marchandise demandée sur mesure ou avec usinage (par exemple rabotée) diffère de celui de la marchandise aux dimensions proposées sur le site ; le prix figure dans notre offre."
+        ]
+      },
+      {
+        "id": "prices",
+        "title": "Prix et paiement",
+        "body": [
+          "Il n’est pas possible de payer sur le site web ; il n’y a pas de paiement par carte bancaire.",
+          "Le prix figure dans notre offre. Dans les offres adressées aux professionnels, les prix sont des prix nets, auxquels s’ajoute la TVA prévue par la législation. Dans les offres adressées aux consommateurs, nous indiquons le prix total, TVA comprise, ainsi que les frais de livraison.{confirm}",
+          "Le mode de paiement – en règle générale le virement bancaire – et le délai de paiement figurent dans notre offre. Pour la marchandise coupée sur mesure ou usinée, nous pouvons demander un acompte.{confirm}",
+          "En cas de retard de paiement, nous facturons les intérêts de retard prévus par le Code civil hongrois ; pour les contrats conclus avec des professionnels, nous avons également droit à l’indemnité forfaitaire pour frais de recouvrement prévue par la loi.{confirm}",
+          "La marchandise reste notre propriété jusqu’au paiement intégral du prix de vente.{confirm}"
+        ]
+      },
+      {
+        "id": "delivery",
+        "title": "Livraison et enlèvement",
+        "body": [
+          "Selon ce qui a été convenu, vous pouvez retirer la marchandise dans notre dépôt, ou nous la livrons à l’adresse indiquée. Les frais de livraison et le délai de livraison figurent dans notre offre ; ce délai court à compter de l’acceptation de l’offre – ou, si un acompte a été stipulé, à compter de la réception de cet acompte.{confirm}",
+          "Pour une livraison en camion complet, l’adresse de livraison doit être accessible en camion et, sauf accord contraire, le déchargement vous incombe.{confirm}",
+          "À la réception, merci de vérifier la quantité et de vous assurer que la marchandise n’est pas endommagée ; notez tout écart ou dommage sur le bon de livraison ou sur la lettre de voiture.",
+          "Le risque de perte ou d’endommagement de la marchandise vous est transféré lorsque la marchandise est réceptionnée par vous-même ou par la personne que vous avez désignée.{confirm}",
+          "Si nous ne pouvons pas respecter le délai de livraison, nous vous en informons sans délai et convenons avec vous d’une nouvelle date. En tant que consommateur, vous pouvez nous fixer un délai supplémentaire et, si nous n’exécutons toujours pas notre obligation dans ce délai, résoudre le contrat.",
+          "Nous ne répondons pas des retards ou des empêchements résultant d’une circonstance échappant à notre contrôle et imprévisible au moment de la conclusion du contrat – par exemple de conditions météorologiques exceptionnelles, d’une fermeture de route ou d’une mesure des autorités. Dans un tel cas, nous vous en informons sans délai.{confirm}"
+        ]
+      },
+      {
+        "id": "wood",
+        "title": "Le bois est un matériau naturel",
+        "body": [
+          "Le bois est un matériau naturel : sa couleur, son veinage et sa structure varient d’une pièce à l’autre, voire au sein d’une même pièce. Les nœuds, les variations de teinte et les autres caractéristiques naturelles propres à l’essence ne constituent pas des défauts, dans les limites de la qualité indiquée dans l’offre.",
+          "Le bois travaille avec l’humidité de l’air : selon son taux d’humidité, il se rétracte ou gonfle et, s’il n’est pas stocké dans les règles de l’art, il peut se déformer ou se fendre. L’état d’humidité de la marchandise (par exemple séché à l’air ou séché en séchoir) est indiqué dans notre offre ; le stockage et la mise en œuvre dans les règles de l’art après la réception vous incombent.{confirm}",
+          "Les dimensions des sciages sont des dimensions nominales ; les écarts d’usage dans la profession, dus au sciage et au séchage, sont admis. Pour la marchandise de largeur variable commandée au mètre cube ou au mètre carré, la quantité livrée peut, en raison de la nature de la marchandise, différer légèrement de la quantité commandée ; la facture porte sur la quantité effectivement livrée.{confirm}",
+          "Sur le site web, les images des sciages proposés en série sont des images d’illustration. Les photos des pièces uniques montrent la pièce même qui est proposée à la vente ; selon l’écran, les couleurs peuvent différer de la réalité."
+        ]
+      },
+      {
+        "id": "withdrawal",
+        "title": "Droit de rétractation – pour les consommateurs",
+        "body": [
+          "Le présent point ne s’applique qu’aux consommateurs. En tant que professionnel, vous ne pouvez résoudre le contrat que dans les cas prévus par la législation ou par le contrat.",
+          "Si, en tant que consommateur, vous concluez avec nous un contrat à distance – au moyen d’une commande passée sur le site web et de déclarations échangées par e-mail –, vous pouvez vous en rétracter dans un délai de 14 jours, sans indiquer de motif. Le délai court à compter du jour où vous-même ou la personne que vous avez désignée réceptionnez la marchandise ; pour une marchandise livrée en plusieurs lots, à compter de la réception du dernier lot.",
+          "Vous pouvez exercer votre droit de rétractation au moyen d’une déclaration dénuée d’ambiguïté, par exemple par un e-mail envoyé à l’adresse {contactEmail}. Vous pouvez également utiliser le modèle figurant à la fin du présent point, mais ce n’est pas obligatoire. Le délai est respecté si vous envoyez votre déclaration avant son expiration.",
+          "En cas de rétractation, vous devez nous retourner la marchandise sans retard injustifié et, au plus tard, dans un délai de 14 jours à compter de la communication de votre rétractation. Les frais directs de renvoi sont à votre charge. En raison de ses dimensions et de son poids, le bois ne peut généralement pas être expédié par la poste, de sorte que ces frais peuvent être élevés ; sur demande, nous vous en indiquons à l’avance le montant prévisible.{confirm}",
+          "Dans un délai de 14 jours à compter du jour où nous avons connaissance de votre rétractation, nous vous remboursons la totalité de la somme que vous avez payée, frais de livraison compris – à l’exception des frais supplémentaires résultant du fait que vous avez choisi un mode de livraison autre que le mode de livraison standard le moins coûteux que nous proposions. Nous pouvons différer le remboursement jusqu’à ce que nous ayons récupéré la marchandise ou jusqu’à ce que vous ayez fourni la preuve de son renvoi – la date retenue étant celle du premier de ces faits. Nous effectuons le remboursement par le même moyen de paiement que celui que vous avez utilisé, sauf si nous en convenons autrement.",
+          "Vous pouvez examiner la marchandise comme vous le feriez en magasin. Si vous allez au-delà – par exemple en l’usinant ou en la coupant à dimension –, vous répondez de la dépréciation qui en résulte.",
+          "Vous ne disposez pas du droit de rétractation pour la marchandise que nous avons produite selon vos instructions ou à votre demande expresse – tel est le cas du bois coupé sur mesure ou usiné à votre demande (par exemple raboté). Le droit de rétractation s’applique à la marchandise commandée dans les dimensions proposées sur le site, sans usinage, ainsi qu’aux pièces uniques.{confirm}",
+          { "h": "Modèle de déclaration de rétractation" },
+          "Veuillez ne le compléter et ne l’envoyer que si vous souhaitez vous rétracter du contrat.",
+          [
+            "À l’attention de : {company}, {seat}, {contactEmail}",
+            "Je soussigné(e) déclare me rétracter du contrat portant sur la vente de la marchandise suivante : …",
+            "Date de conclusion du contrat ou de réception de la marchandise : …",
+            "Nom du consommateur : …",
+            "Adresse du consommateur : …",
+            "Signature du consommateur (uniquement en cas de déclaration sur papier) : …",
+            "Date : …"
+          ]
+        ]
+      },
+      {
+        "id": "warranty",
+        "title": "Exécution défectueuse et garantie légale",
+        "body": [
+          "Si, au moment de sa remise, la marchandise n’est pas conforme au contrat ou aux exigences de la législation, notre exécution est défectueuse et vous bénéficiez de la garantie légale du vendeur pour les défauts, prévue par le Code civil hongrois (kellékszavatosság). L’exécution n’est pas défectueuse si vous connaissiez le défaut au moment de la conclusion du contrat ou si vous deviez le connaître.",
+          "Au titre de la garantie légale du vendeur, vous pouvez demander – à votre choix – la réparation ou le remplacement, sauf s’il est impossible de satisfaire à la demande choisie ou si celle-ci devait entraîner pour nous des frais supplémentaires disproportionnés. Si la réparation ou le remplacement n’est pas possible, si nous n’acceptons pas d’y procéder ou si nous n’y procédons pas dans un délai approprié, vous pouvez demander une réduction proportionnelle du prix ou – sauf en cas de défaut mineur – résoudre le contrat.",
+          "Vous devez signaler le défaut sans retard après l’avoir découvert. Pour le consommateur, un défaut communiqué dans un délai de deux mois à compter de sa découverte est réputé communiqué sans retard.",
+          "En tant que consommateur, vous pouvez faire valoir vos droits au titre de la garantie légale du vendeur dans un délai de deux ans à compter de la réception de la marchandise. Tout défaut constaté dans un délai d’un an à compter de la réception est présumé avoir déjà existé au moment de la réception – sauf si cette présomption est incompatible avec la nature de la marchandise ou avec le caractère du défaut. Si nous réparons la marchandise, le délai ouvert pour faire valoir la garantie légale du vendeur est prolongé une seule fois de douze mois.{confirm}",
+          "Conformément à l’article 6:157, paragraphe 3, du Code civil hongrois, les règles de garantie applicables aux consommateurs s’appliquent également aux micro, petites et moyennes entreprises qui achètent en dehors du cadre de leur profession, de leur activité indépendante ou de leur activité commerciale.{confirm}",
+          "Dans tous les autres cas, en tant que professionnel, vous pouvez faire valoir vos droits dans un délai d’un an à compter de la réception. Merci de signaler tout écart de quantité et tout défaut apparent dans un délai de {todo} jours à compter de la réception, et de ne pas transformer la marchandise contestée tant qu’elle n’a pas été examinée.{confirm}",
+          "En tant que consommateur, vous pouvez également – à votre choix, à la place de la garantie légale du vendeur – faire valoir à l’encontre du fabricant la garantie légale du fabricant pour les défauts du produit (termékszavatosság) : vous pouvez demander la réparation ou le remplacement de la marchandise défectueuse dans un délai de deux ans à compter de sa mise sur le marché par le fabricant. Pour un même défaut, ces deux droits ne peuvent pas être exercés simultanément, en parallèle.",
+          "Nous n’accordons pas de garantie commerciale contractuelle (jótállás), et la législation n’impose pas non plus de garantie obligatoire de ce type pour le bois.{confirm}",
+          "Nous ne répondons pas des défauts résultant d’un stockage, d’un usinage ou d’une mise en œuvre non conformes aux règles de l’art après la réception."
+        ]
+      },
+      {
+        "id": "complaints",
+        "title": "Réclamations et règlement des litiges",
+        "body": [
+          "Vous pouvez nous adresser votre réclamation par e-mail ({contactEmail}), par téléphone ({phone}) ou par courrier envoyé à notre siège social.",
+          "Nous répondons par écrit à toute réclamation écrite dans un délai de 30 jours à compter de sa réception ; si nous rejetons la réclamation, nous motivons notre décision. Nous examinons immédiatement toute réclamation orale et, si nous ne pouvons pas y remédier sur-le-champ, nous en dressons un procès-verbal. Nous conservons le procès-verbal et la copie de notre réponse pendant trois ans.",
+          { "h": "Pour les consommateurs" },
+          "Si nous rejetons votre réclamation, vous pouvez saisir la commission de conciliation (békéltető testület) compétente pour votre domicile ou votre lieu de séjour ; la procédure est gratuite, et nous y coopérons. Si vous ne résidez pas en Hongrie, c’est la commission de conciliation de Budapest (Budapesti Békéltető Testület) qui est compétente.{confirm}",
+          "Nom, siège, adresse postale, numéro de téléphone et site web des commissions de conciliation : {todo}. Vous trouverez également leurs coordonnées sur le site www.bekeltetes.hu.",
+          "En cas d’infraction aux règles de protection des consommateurs, vous pouvez également vous adresser à l’autorité de protection des consommateurs de l’office gouvernemental du comitat ou de la capitale (vármegyei / fővárosi kormányhivatal) compétent pour votre domicile ; vous en trouverez les coordonnées sur le site www.kormanyhivatalok.hu.",
+          "Vous pouvez également faire valoir vos droits en justice."
+        ]
+      },
+      {
+        "id": "data",
+        "title": "Traitement des données",
+        "body": [
+          "Nous traitons les données à caractère personnel communiquées lors de la commande et de l’exécution du contrat conformément à notre {privacyLink}."
+        ]
+      },
+      {
+        "id": "final",
+        "title": "Droit applicable et modification des conditions",
+        "body": [
+          "Le contrat est régi par le droit hongrois, en particulier par la loi hongroise n° V de 2013 sur le Code civil et par la loi hongroise n° CVIII de 2001 sur les services de commerce électronique ; pour les consommateurs, s’y ajoutent le décret gouvernemental hongrois n° 45/2014. (II. 26.) relatif aux règles détaillées des contrats conclus entre un consommateur et un professionnel et le décret gouvernemental hongrois n° 373/2021. (VI. 30.) relatif aux règles détaillées des contrats conclus entre un consommateur et un professionnel portant sur la vente de biens ainsi que sur la fourniture de contenus numériques et de services numériques.",
+          "Si vous êtes un consommateur résidant dans un autre État membre de l’Union européenne, vous bénéficiez en outre des règles impératives de protection des consommateurs du pays de votre résidence habituelle.",
+          "Pour les contrats conclus avec des professionnels, nous excluons l’application de la convention des Nations unies sur les contrats de vente internationale de marchandises (convention de Vienne), et le tribunal du lieu de notre siège social est compétent pour tout litige découlant du contrat.{confirm}",
+          "Nous ne nous sommes soumis à aucun code de conduite.{confirm}",
+          "Nous pouvons modifier les présentes conditions ; le contrat est régi par la version en vigueur au moment de l’acceptation de notre offre. La version en vigueur est disponible sur cette page, d’où elle peut être imprimée ou enregistrée."
         ]
       }
     ]

@@ -401,13 +401,15 @@ const listWords = (t) => {
   return {
     species: Object.fromEntries(products.map((p) => [p.id, t.products.items[p.id].name])),
     types: t.catalog.types, dryings: t.catalog.dryings, kinds: t.unique.kinds,
-    s: { uniqueLabel: t.unique.listLabel, unitM3: b.unitM3, unitPcs: b.unitPcs, customBadge: b.customBadge, remove: b.remove, total: b.total, truckHint: b.truckHint, invalid: b.invalid, varWidthTag: b.varWidthTag, planedTag: b.planedTag, memoLabel: b.memoLabel, added: b.added },
+    s: { uniqueLabel: t.unique.listLabel, unitM3: b.unitM3, unitPcs: b.unitPcs, customBadge: b.customBadge, remove: b.remove, total: b.total, truckHint: b.truckHint, invalid: b.invalid, varWidthTag: b.varWidthTag, planedTag: b.planedTag, memoLabel: b.memoLabel, added: b.added, quantity: b.quantity },
   };
 };
 // ownerFrom: az űrlapos oldalak (Kapcsolat, Kosár) nyelve – idegen nyelvű oldalon az alapnyelv szótára is megy az oldallal,
 // mert a cégnek menő levélben a tételek az alapnyelven állnak.
-const listData = (t, { ownerFrom = '' } = {}) => {
+// thumbs: a Kosár oldal tételsoraihoz fafajonként egy kép – az érték az oldaltól a gyökérig vezető útvonal
+const listData = (t, { ownerFrom = '', thumbs = null } = {}) => {
   const data = { ...listWords(t), items: catalog.items, truck: site.truckVolumeM3 || 0 };
+  if (thumbs !== null) data.img = Object.fromEntries(products.map((p) => [p.id, `${thumbs}assets/img/${p.image}-640.webp`]));
   if (ownerFrom && ownerFrom !== site.defaultLang) data.owner = { lang: site.defaultLang, ...listWords(locales[site.defaultLang]) };
   return `<script type="application/json" id="ml-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 };
@@ -423,29 +425,40 @@ const ownWords = (kind) => {
       values: { ...Object.fromEntries(products.map((p) => [p.id, O.products.items[p.id].name])), ...f.volumeOptions } });
 };
 
-// A kosár doboza: a tételek táblázata, az összesítés és a műveletek. A Termékek oldalon az összeállító alatt áll
-// (innen visz tovább a rendeléshez), a Kosár oldalon (cart) ez maga a lista.
+// A kosár doboza: a tételek, az összesítés és a műveletek. A Termékek oldalon az összeállító alatt áll tömör táblázatként
+// (innen visz tovább a rendeléshez); a Kosár oldalon (cart) képes tételsorok állnak benne, az összesítés ott az űrlap fölé kerül.
 const listBox = (t, { href }, { cart = false } = {}) => {
   const b = t.builder;
+  if (cart) return `<div class="mylist is-cart" id="mylist" hidden>
+        <p class="mylist-empty">${esc(t.cart.empty)}</p>
+        <p class="mylist-empty mylist-empty-cta"><a class="btn btn-dark" href="${href('products')}">${esc(t.cart.emptyCta)}</a></p>
+        <ul class="cart-items"></ul>
+        <div class="mylist-foot">
+          <a class="text-link" href="${href('products', '#kereso')}">${esc(t.cart.more)}</a>
+          <div class="mylist-actions">
+            <button type="button" class="cat-reset" id="mylist-print">${esc(t.extra.print)}</button>
+            <button type="button" class="cat-reset" id="mylist-clear">${esc(b.clear)}</button>
+          </div>
+        </div>
+      </div>`;
   return `<div class="mylist" id="mylist" hidden>
-        ${cart ? '' : `<h3>${esc(b.listTitle)}</h3>`}
-        <p class="mylist-empty">${esc(cart ? t.cart.empty : b.empty)}</p>
-        ${cart ? `<p class="mylist-empty mylist-empty-cta"><a class="btn btn-dark" href="${href('products')}">${esc(t.cart.emptyCta)}</a></p>` : ''}
+        <h3>${esc(b.listTitle)}</h3>
+        <p class="mylist-empty">${esc(b.empty)}</p>
         <table class="cat-table mylist-table"><thead><tr><th>${esc(b.item)}</th><th>${esc(b.quantity)}</th><th></th></tr></thead><tbody></tbody></table>
         <div class="mylist-foot">
           <p class="mylist-total" role="status" aria-live="polite"></p>
           <div class="mylist-actions">
             <button type="button" class="cat-reset" id="mylist-clear">${esc(b.clear)}</button>
             <button type="button" class="cat-reset" id="mylist-print">${esc(t.extra.print)}</button>
-            ${cart ? `<a class="text-link" href="${href('products', '#kereso')}">${esc(t.cart.more)}</a>` : `<a class="btn btn-oak" href="${href('cart')}">${esc(b.send)}</a>`}
+            <a class="btn btn-oak" href="${href('cart')}">${esc(b.send)}</a>
           </div>
         </div>
       </div>`;
 };
 
-// Kosár oldal: balra a tételek, jobbra a rendelés űrlapja. Fizetés nincs az oldalon – a rendelést a cég árral és
-// szállítási határidővel igazolja vissza. Üres kosárnál az űrlap nem látszik (site.js).
-function cartSection(t, { href, lang }) {
+// Kosár oldal: balra a tételek és a rendelés menete, jobbra az összesítés és a rendelés űrlapja. Fizetés nincs az oldalon –
+// a rendelést a cég árral és szállítási határidővel igazolja vissza. Üres kosárnál a jobb oldal és a lépések nem látszanak (site.js).
+function cartSection(t, { href, r, lang }) {
   const c = t.cart;
   const f = t.contact.form;
   return `
@@ -460,26 +473,41 @@ function cartSection(t, { href, lang }) {
         <div class="cart-list">
           ${listBox(t, { href }, { cart: true })}
         </div>
-        <form class="form cart-form" id="order" novalidate hidden data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"
-          data-subject="${esc(c.subject)}" data-success="${esc(c.success)}" data-mailto="${esc(c.mailto)}" data-error="${esc(c.error)}" data-invalid="${esc(f.invalid)}" data-sending="${esc(f.sending)}"
-          data-need="${esc(c.needItems)}" data-listhead="${esc(c.listHead)}" data-own="${esc(ownWords('order'))}">
-          <h2 class="field-wide">${esc(c.orderTitle)}</h2>
-          <div class="field field-wide"><label for="f-company">${esc(c.name)} <span aria-hidden="true">*</span></label><input id="f-company" name="company" autocomplete="organization" required></div>
-          <div class="field"><label for="f-email">${esc(f.email)} <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="f-phone">${esc(f.phone)}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="field field-wide"><label for="f-delivery">${esc(c.delivery)}</label><input id="f-delivery" name="delivery" aria-describedby="h-delivery"><small id="h-delivery">${esc(c.deliveryHint)}</small></div>
-          <div class="field field-wide"><label for="f-message">${esc(c.note)}</label><textarea id="f-message" name="message" rows="3"></textarea></div>
-          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-          <p class="field-wide cart-pay">${esc(c.payNote)}</p>
-          <div class="field-wide form-foot">
-            <button class="btn btn-oak" type="submit">${esc(c.submit)}</button>
-            <p class="form-req">* ${esc(f.required)}</p>
+        <div class="cart-side" id="cart-side" hidden>
+          <div class="cart-sum">
+            <h2>${esc(c.sumTitle)}</h2>
+            <dl>
+              <div><dt>${esc(c.sumItems)}</dt><dd id="cart-count"></dd></div>
+              <div><dt>${esc(t.builder.quantity)}</dt><dd><span class="mylist-total" role="status" aria-live="polite"></span><small id="cart-truck"></small></dd></div>
+              <div><dt>${esc(c.sumPrice)}</dt><dd>${esc(c.sumPriceValue)}</dd></div>
+            </dl>
           </div>
-          <p class="form-status field-wide" role="status" aria-live="polite"></p>
-          <p class="field-wide form-privacy">${esc(c.privacyNote)} <a href="${href('privacy')}">${esc(legalTexts[lang].privacy.title)}</a></p>
-        </form>
+          <form class="form cart-form" id="order" novalidate data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"
+            data-subject="${esc(c.subject)}" data-success="${esc(c.success)}" data-mailto="${esc(c.mailto)}" data-error="${esc(c.error)}" data-invalid="${esc(f.invalid)}" data-sending="${esc(f.sending)}"
+            data-need="${esc(c.needItems)}" data-listhead="${esc(c.listHead)}" data-own="${esc(ownWords('order'))}">
+            <h2 class="field-wide">${esc(c.orderTitle)}</h2>
+            <div class="field field-wide"><label for="f-company">${esc(c.name)} <span aria-hidden="true">*</span></label><input id="f-company" name="company" autocomplete="organization" required></div>
+            <div class="field"><label for="f-email">${esc(f.email)} <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-phone">${esc(f.phone)}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field field-wide"><label for="f-delivery">${esc(c.delivery)}</label><input id="f-delivery" name="delivery" aria-describedby="h-delivery"><small id="h-delivery">${esc(c.deliveryHint)}</small></div>
+            <div class="field field-wide"><label for="f-message">${esc(c.note)}</label><textarea id="f-message" name="message" rows="3"></textarea></div>
+            <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="field-wide form-foot">
+              <button class="btn btn-oak" type="submit">${esc(c.submit)}</button>
+              <p class="form-req">* ${esc(f.required)}</p>
+            </div>
+            <p class="form-status field-wide" role="status" aria-live="polite"></p>
+            <p class="field-wide cart-pay">${esc(c.payNote)}</p>
+            <p class="field-wide form-privacy">${esc(c.privacyNote)} <a href="${href('privacy')}">${esc(legalTexts[lang].privacy.title)}</a></p>
+          </form>
+        </div>
+        <div class="cart-next" id="cart-next" hidden>
+          <h2>${esc(c.nextTitle)}</h2>
+          <ol>${c.next.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+          ${site.phone ? `<p class="cart-help">${esc(c.help)} <a href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a></p>` : ''}
+        </div>
       </div>
-      ${listData(t, { ownerFrom: lang })}
+      ${listData(t, { ownerFrom: lang, thumbs: r })}
     </div>
   </section>`;
 }

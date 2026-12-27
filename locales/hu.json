@@ -200,7 +200,7 @@
   },
   "cart": {
     "title": "Kosár",
-    "intro": "Itt látja, amit összeválogatott. Az oldalon nem kell fizetni: a rendelésre árral és szállítási határidővel válaszolunk.",
+    "intro": "Ellenőrizze a tételeket és a mennyiségeket, majd adja le a rendelést.",
     "empty": "A kosár még üres.",
     "emptyCta": "Termékek megtekintése",
     "more": "További tételek",
@@ -217,7 +217,18 @@
     "needItems": "A kosár üres. Előbb tegyen bele legalább egy tételt.",
     "subject": "Rendelés",
     "listHead": "Rendelt tételek",
-    "privacyNote": "Az űrlapon megadott adatokat a rendelés teljesítéséhez és a kapcsolattartáshoz használjuk. Részletek:"
+    "privacyNote": "Az űrlapon megadott adatokat a rendelés teljesítéséhez és a kapcsolattartáshoz használjuk. Részletek:",
+    "sumTitle": "Összesítés",
+    "sumItems": "Tételek",
+    "sumPrice": "Ár",
+    "sumPriceValue": "Válaszunkban küldjük",
+    "nextTitle": "Mi történik a rendelés után?",
+    "next": [
+      "Elküldi a rendelést – az oldalon fizetni nem kell.",
+      "Árral és szállítási határidővel válaszolunk.",
+      "Ha elfogadja, a rendelés végleges, és egyeztetjük a szállítást vagy az átvételt."
+    ],
+    "help": "Kérdése van? Hívjon minket:"
   },
   "catalog": {
     "title": "Fűrészáru-kereső",

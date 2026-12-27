@@ -200,7 +200,7 @@
   },
   "cart": {
     "title": "Panier",
-    "intro": "Vous retrouvez ici votre sélection. Aucun paiement en ligne : nous répondons à votre commande avec le prix et le délai de livraison.",
+    "intro": "Vérifiez les articles et les quantités, puis envoyez votre commande.",
     "empty": "Votre panier est encore vide.",
     "emptyCta": "Voir les produits",
     "more": "Ajouter d'autres articles",
@@ -217,7 +217,18 @@
     "needItems": "Votre panier est vide. Ajoutez d'abord au moins un article.",
     "subject": "Commande",
     "listHead": "Articles commandés",
-    "privacyNote": "Les données saisies servent à traiter votre commande et à échanger avec vous. Détails :"
+    "privacyNote": "Les données saisies servent à traiter votre commande et à échanger avec vous. Détails :",
+    "sumTitle": "Récapitulatif",
+    "sumItems": "Articles",
+    "sumPrice": "Prix",
+    "sumPriceValue": "Communiqué dans notre réponse",
+    "nextTitle": "Que se passe-t-il après votre commande ?",
+    "next": [
+      "Vous envoyez votre commande – aucun paiement sur le site.",
+      "Nous vous répondons avec le prix et le délai de livraison.",
+      "Si vous acceptez, la commande devient définitive et nous convenons de la livraison ou de l'enlèvement."
+    ],
+    "help": "Une question ? Appelez-nous :"
   },
   "catalog": {
     "title": "Recherche de sciages",

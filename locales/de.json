@@ -200,7 +200,7 @@
   },
   "cart": {
     "title": "Warenkorb",
-    "intro": "Hier sehen Sie Ihre Auswahl. Auf der Website wird nichts bezahlt: Wir antworten auf Ihre Bestellung mit Preis und Liefertermin.",
+    "intro": "Prüfen Sie Positionen und Mengen und senden Sie dann Ihre Bestellung ab.",
     "empty": "Ihr Warenkorb ist noch leer.",
     "emptyCta": "Produkte ansehen",
     "more": "Weitere Positionen",
@@ -217,7 +217,18 @@
     "needItems": "Ihr Warenkorb ist leer. Bitte legen Sie zuerst mindestens eine Position hinein.",
     "subject": "Bestellung",
     "listHead": "Bestellte Positionen",
-    "privacyNote": "Die im Formular angegebenen Daten verwenden wir zur Abwicklung Ihrer Bestellung und für den Kontakt mit Ihnen. Details:"
+    "privacyNote": "Die im Formular angegebenen Daten verwenden wir zur Abwicklung Ihrer Bestellung und für den Kontakt mit Ihnen. Details:",
+    "sumTitle": "Übersicht",
+    "sumItems": "Positionen",
+    "sumPrice": "Preis",
+    "sumPriceValue": "Folgt mit unserer Antwort",
+    "nextTitle": "Wie geht es nach der Bestellung weiter?",
+    "next": [
+      "Sie senden die Bestellung ab – auf der Website wird nichts bezahlt.",
+      "Wir antworten mit Preis und Liefertermin.",
+      "Wenn Sie zustimmen, ist die Bestellung verbindlich, und wir stimmen Lieferung oder Abholung mit Ihnen ab."
+    ],
+    "help": "Fragen? Rufen Sie uns an:"
   },
   "catalog": {
     "title": "Schnittholz-Suche",

@@ -200,7 +200,7 @@
   },
   "cart": {
     "title": "Coș",
-    "intro": "Aici vedeți ce ați ales. Pe site nu se plătește nimic: răspundem la comandă cu prețul și termenul de livrare.",
+    "intro": "Verificați articolele și cantitățile, apoi trimiteți comanda.",
     "empty": "Coșul este încă gol.",
     "emptyCta": "Vedeți produsele",
     "more": "Alte articole",
@@ -217,7 +217,18 @@
     "needItems": "Coșul este gol. Adăugați mai întâi cel puțin un articol.",
     "subject": "Comandă",
     "listHead": "Articole comandate",
-    "privacyNote": "Datele introduse în formular le folosim pentru onorarea comenzii și pentru a ține legătura cu dumneavoastră. Detalii:"
+    "privacyNote": "Datele introduse în formular le folosim pentru onorarea comenzii și pentru a ține legătura cu dumneavoastră. Detalii:",
+    "sumTitle": "Rezumat",
+    "sumItems": "Articole",
+    "sumPrice": "Preț",
+    "sumPriceValue": "Îl primiți în răspunsul nostru",
+    "nextTitle": "Ce urmează după comandă?",
+    "next": [
+      "Trimiteți comanda – pe site nu se plătește nimic.",
+      "Vă răspundem cu prețul și termenul de livrare.",
+      "Dacă acceptați, comanda devine fermă și stabilim împreună livrarea sau ridicarea."
+    ],
+    "help": "Aveți întrebări? Sunați-ne:"
   },
   "catalog": {
     "title": "Căutare cherestea",

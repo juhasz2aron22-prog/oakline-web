@@ -329,11 +329,18 @@
     const describe = (i) => (i.mode === 'unique'
       ? `${D.s.uniqueLabel} ${i.id}: ${[D.species[i.species], D.kinds[i.kind], i.size].filter(Boolean).join(', ')}`
       : describeTimber(i));
+    // változó szélességnél a szélesség helyén a jelölés áll: „52 mm × változó szélesség × 3000 mm”
+    const dims = (i) => (i.wvar
+      ? [i.t ? `${i.t} mm` : '', D.s.varWidthTag, i.l ? `${i.l} mm` : ''].filter(Boolean).join(' × ')
+      : `${[i.t, i.w, i.l].filter(Boolean).join(' × ')} mm`);
     const describeTimber = (i) => [
       D.species[i.species], D.types[i.type],
-      i.mode === 'custom' ? `${[i.t, i.w, i.l].filter(Boolean).join(' × ')} mm` : `${i.size} mm`,
+      i.mode === 'custom' ? dims(i) : `${i.size} mm`,
       i.mode === 'custom' ? null : D.dryings[i.drying],
+      i.planed ? D.s.planedTag : null,
     ].filter(Boolean).join(', ');
+    // a vevő saját megjegyzése a tételhez: egy sor, vezérlőjelek nélkül (az ajánlatkérő levélbe is bekerül)
+    const memoOf = (v) => (typeof v === 'string' ? [...v.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').trim()].slice(0, 80).join('').trim() : '');
     const units = { m3: D.s.unitM3, m2: 'm²', pcs: D.s.unitPcs };
     const qty = (i) => `${num(i.qty)} ${units[i.unit]}`;
     // köbméter: m³ közvetlenül; m² × vastagság; darab × egyedi méret. Ami nem számolható, null.
@@ -344,7 +351,7 @@
       return i.mode === 'custom' && i.t && i.w && i.l ? (i.t * i.w * i.l / 1e9) * i.qty : null;
     };
     list = {
-      lines: () => load().map((i) => `${describe(i)} – ${qty(i)}${i.mode === 'custom' ? ` (${D.s.customBadge})` : ''}`),
+      lines: () => load().map((i) => `${describe(i)} – ${qty(i)}${i.mode === 'custom' ? ` (${D.s.customBadge})` : ''}${memoOf(i.memo) ? ` – ${D.s.memoLabel}: ${memoOf(i.memo)}` : ''}`),
       clear: () => save([]),
     };
 
@@ -366,15 +373,24 @@
         const m2 = b.unit.querySelector('[value=m2]');
         m2.disabled = b.type.value === 'beam';
         if (m2.disabled && b.unit.value === 'm2') b.unit.value = 'm3';
+        // gerendának keresztmetszete van, változó szélességben nem kérhető
+        b.wvar.disabled = b.type.value === 'beam';
+        if (b.wvar.disabled) b.wvar.checked = false;
         toggle();
       };
+      const wvarHint = document.getElementById('b-wvar-hint');
       const toggle = () => {
         const custom = b.mode.value === 'custom';
         stdBox.hidden = custom;
         customBox.hidden = !custom;
+        // változó szélesség: a szélesség mezője kiesik, a deszkák vegyes szélességben adják ki a kért mennyiséget
+        b.w.disabled = b.wvar.checked;
+        if (b.wvar.checked) b.w.value = '';
+        wvarHint.hidden = !b.wvar.checked;
       };
       const render = () => {
         const items = load();
+        if (status.classList.contains('is-ok')) status.textContent = ''; // a lista változott: a korábbi „listára került” már nem érvényes
         tbody.replaceChildren(...items.map((i, idx) => {
           const tr = document.createElement('tr');
           const name = document.createElement('td');
@@ -384,6 +400,12 @@
             badge.className = 'custom-badge';
             badge.textContent = D.s.customBadge;
             name.append(badge);
+          }
+          if (memoOf(i.memo)) {
+            const memo = document.createElement('span');
+            memo.className = 'item-memo';
+            memo.textContent = memoOf(i.memo);
+            name.append(memo);
           }
           const q = document.createElement('td');
           q.textContent = qty(i);
@@ -410,22 +432,35 @@
       b.species.addEventListener('change', fillSizes);
       b.type.addEventListener('change', fillSizes);
       b.querySelectorAll('[name=mode]').forEach((r) => r.addEventListener('change', toggle));
+      b.wvar.addEventListener('change', () => {
+        // vegyes szélességű deszkát területre szokás kérni: a mértékegység m²-re vált (utána átállítható) –
+        // de csak ha még nincs beírt mennyiség, hogy egy már megadott szám mértékegysége ne változzon meg észrevétlenül
+        if (b.wvar.checked && !b.qty.value && !b.unit.querySelector('[value=m2]').disabled) b.unit.value = 'm2';
+        toggle();
+      });
+      // a „listára került” visszajelzés a következő módosításig marad kint
+      b.addEventListener('input', () => { if (status.classList.contains('is-ok')) status.textContent = ''; });
       b.addEventListener('submit', (e) => {
         e.preventDefault();
         const custom = b.mode.value === 'custom';
         const n = (el) => Math.max(0, Number(el.value) || 0);
         const item = { species: b.species.value, type: b.type.value, mode: custom ? 'custom' : 'std', qty: n(b.qty), unit: b.unit.value };
-        if (custom) Object.assign(item, { t: n(b.t), w: n(b.w), l: n(b.l) });
-        else { const [size, drying] = b.size.value.split('|'); Object.assign(item, { size, drying }); }
+        if (custom) {
+          Object.assign(item, { t: n(b.t), w: b.wvar.checked ? 0 : n(b.w), l: n(b.l) });
+          if (b.wvar.checked) item.wvar = true;
+        } else { const [size, drying] = b.size.value.split('|'); Object.assign(item, { size, drying }); }
+        if (b.planed.checked) item.planed = true;
+        if (memoOf(b.memo.value)) item.memo = memoOf(b.memo.value);
         if (!item.qty || (custom ? !item.t : !item.size)) {
           status.textContent = D.s.invalid; status.className = 'form-status is-error';
           (custom && !item.t ? b.t : b.qty).focus();
           return;
         }
-        status.textContent = '';
         save([...load(), item]);
-        b.qty.value = '';
+        // a gyalulás és a megjegyzés egy tételre szól: a következő tétel tiszta lappal indul
+        b.qty.value = ''; b.memo.value = ''; b.planed.checked = false;
         render();
+        status.textContent = D.s.added; status.className = 'form-status is-ok';
       });
       document.getElementById('mylist-clear').addEventListener('click', () => { save([]); render(); });
       document.getElementById('mylist-print').addEventListener('click', () => { doc.classList.add('print-list'); window.print(); });

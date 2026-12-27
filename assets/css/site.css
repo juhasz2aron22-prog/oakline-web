@@ -310,15 +310,25 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .b-mode label{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer}
 .b-mode input{width:18px;height:18px;margin:0;accent-color:var(--oak)}
 .b-mode input:disabled+*,.b-mode label:has(input:disabled){opacity:.45;cursor:default}
-.b-custom{display:grid;gap:20px 24px}
+/* egyedi méret: a három méretmező telefonon is egy sorban áll; a mezők alja egy vonalban marad, ha egy felirat két sorba törik */
+.b-custom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;align-items:end}
+.b-custom>.b-note,.b-custom>.b-check,.b-custom>.b-hint{grid-column:1/-1}
+.b-custom .field input{padding-inline:10px}
 .b-note{margin:0;padding:10px 16px;border-left:3px solid var(--oak);background:var(--white);font-size:.95rem}
 .b-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+/* pipálható kérések: változó szélesség, gyalulás */
+.b-check{display:flex;align-items:center;gap:10px;font:600 .95rem var(--head);cursor:pointer;justify-self:start}
+.b-check input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--oak)}
+.b-check:has(input:disabled){opacity:.45;cursor:default}
+.b-hint{margin:-6px 0 0;color:var(--muted);font-size:.92rem}
+.b-hint[hidden]{display:none}
+.field input:disabled{background:rgba(23,25,24,.06);border-color:var(--line);cursor:not-allowed}
+.item-memo{display:block;margin-top:2px;color:var(--muted);font-size:.9rem}
 @media(min-width:760px){
   .builder{grid-template-columns:repeat(4,1fr)}
   .builder>.field{grid-column:span 2}
-  .b-mode,.b-custom,.b-foot{grid-column:1/-1}
-  .b-custom{grid-template-columns:repeat(3,1fr)}
-  .b-note{grid-column:1/-1}
+  .b-mode,.b-custom,.b-foot,.builder>.b-check,.builder>.b-memo{grid-column:1/-1}
+  .b-custom{gap:20px 24px}
   .builder>.b-qty,.builder>.b-unit{grid-column:span 1}
 }
 .mylist{margin-top:clamp(40px,5vw,64px)}
@@ -739,6 +749,9 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
   .bench-side .b-mode legend{margin-bottom:6px}
   /* a három méretmező egy vonalban marad akkor is, ha valamelyik felirat két sorba törik */
   .bench-side .b-custom{gap:12px;align-items:end}
+  /* a keskeny dobozban az egyedi méret megjegyzése keret nélküli, rövidebb sor */
+  .bench-side .b-note{padding:0 0 0 12px;border-left-width:2px;background:none;font-size:.88rem;color:var(--muted)}
+  .bench-side .b-hint{margin-top:-4px;font-size:.88rem}
   /* a „Megadott méret” feliratot a fölötte álló választó már kiírja: itt csak a felolvasóprogramoknak marad meg */
   .bench-side .b-std label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .bench-side .builder>.field{grid-column:1/-1}

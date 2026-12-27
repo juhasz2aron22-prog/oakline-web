@@ -29,25 +29,29 @@
       "products": "termekek",
       "about": "rolunk",
       "processing": "feldolgozas",
-      "contact": "kapcsolat"
+      "contact": "kapcsolat",
+      "cart": "kosar"
     },
     "fr": {
       "products": "produits",
       "about": "a-propos",
       "processing": "transformation",
-      "contact": "contact"
+      "contact": "contact",
+      "cart": "panier"
     },
     "de": {
       "products": "produkte",
       "about": "ueber-uns",
       "processing": "verarbeitung",
-      "contact": "kontakt"
+      "contact": "kontakt",
+      "cart": "warenkorb"
     },
     "ro": {
       "products": "produse",
       "about": "despre-noi",
       "processing": "prelucrare",
-      "contact": "contact"
+      "contact": "contact",
+      "cart": "cos"
     }
   },
   "images": {

@@ -78,7 +78,9 @@ const only = (v, lang) => (typeof v === 'string' ? v : v?.[lang] ?? '');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const langDir = (l) => (l === site.defaultLang ? '' : `${l}/`);
 const abs = (path) => `${site.baseUrl}/${path}`;
-const PAGES = ['home', 'products', 'about', 'processing', 'contact', 'imprint', 'privacy'];
+const PAGES = ['home', 'products', 'about', 'processing', 'contact', 'cart', 'imprint', 'privacy'];
+// amit a kereső ne vegyen fel: a kosár a látogató saját listája, nincs benne kereshető tartalom
+const NOINDEX_PAGES = ['cart'];
 const LEGAL_PAGES = ['imprint', 'privacy'];
 
 let locales = {};
@@ -103,6 +105,7 @@ function img(name, alt, { sizes = '100vw', eager = false, cls = '', r = '' } = {
 
 // ---- közös keret ----
 function layout(t, lang, page, { title, description: fullDescription, body, bodyClass = '', extra = '' }) {
+  const noindex = NOINDEX_PAGES.includes(page);
   // a keresőben kb. 155 karakter látszik: szóhatáron vágunk
   const description = fullDescription.length <= 158 ? fullDescription : fullDescription.slice(0, 155).replace(/\s+\S*$/, '') + '…';
   const path = pathOf(lang, page);
@@ -131,7 +134,7 @@ function layout(t, lang, page, { title, description: fullDescription, body, body
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}">${preview ? '\n  <meta name="robots" content="noindex, nofollow">' : ''}
+  <meta name="description" content="${esc(description)}">${preview ? '\n  <meta name="robots" content="noindex, nofollow">' : noindex ? '\n  <meta name="robots" content="noindex">' : ''}
   <link rel="canonical" href="${abs(path)}">
   ${alternates}
   <link rel="alternate" hreflang="x-default" href="${abs(pathOf(site.defaultLang, page))}">
@@ -156,8 +159,8 @@ function layout(t, lang, page, { title, description: fullDescription, body, body
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-open="${esc(t.nav.menu)}" data-close="${esc(t.nav.close)}"><span class="nav-toggle-label">${esc(t.nav.menu)}</span></button>
     <nav class="nav" id="nav" aria-label="${esc(t.nav.menu)}">
       <ul class="nav-links">${links}</ul>
-      <a class="nav-list" id="nav-list" href="${href('products', '#kereso')}" hidden>${esc(t.extra.list)} (<span>0</span>)</a>
       <ul class="langs" aria-label="${esc(t.nav.language)}">${langs}</ul>    </nav>
+    <a class="nav-list" id="nav-list" href="${href('cart')}"${page === 'cart' ? ' aria-current="page"' : ''} hidden>${esc(t.extra.list)} (<span>0</span>)</a>
   </div>
 </header>
 <main id="main">
@@ -245,26 +248,23 @@ const audienceSection = (t, { r, href }) => {
 function productBlock(t, p, { r, href }) {
   const x = t.products.items[p.id];
   const L = t.products.labels;
-  const rows = [
-    [L.botanical, p.botanical || x.botanical],
-    [L.colour, x.colour],
-    [L.forms, t.products.formsValue],
-    [L.uses, x.uses],
-    [L.grade, t.products.gradeValue],
-  ].filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd${k === L.botanical && p.botanical ? ' lang="la"' : ''}>${esc(v)}</dd></div>`).join('');
+  // A jellemzők a kártyán állnak, kattintás nélkül: a latin név a cím alatt, alatta a szín és a jellemző felhasználás.
+  // Csak megnevezett fafajnál (van botanikai név) – az „egyéb fajok” kártyán a leírás mond el mindent.
+  // Ami minden fafajra ugyanaz (kiszerelés, minőség, méretek), a kártyák alatt egyszer szerepel (productsSection).
+  const facts = p.botanical
+    ? `<dl class="species-facts">${[[L.colour, x.colour], [L.uses, x.uses]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`
+    : '';
   const dims = p.dimensions?.length
-    ? `<table class="dims"><thead><tr><th>${esc(t.products.dimThickness)}</th><th>${esc(t.products.dimWidth)}</th><th>${esc(t.products.dimLength)}</th></tr></thead><tbody>${p.dimensions.map((d) => `<tr><td>${esc(d.thickness)}</td><td>${esc(d.width)}</td><td>${esc(d.length)}</td></tr>`).join('')}</tbody></table>`
-    : `<p>${esc(t.products.dimsFallback)}</p>`;
+    ? `<h4>${esc(t.products.dimsTitle)}</h4><table class="dims"><thead><tr><th>${esc(t.products.dimThickness)}</th><th>${esc(t.products.dimWidth)}</th><th>${esc(t.products.dimLength)}</th></tr></thead><tbody>${p.dimensions.map((d) => `<tr><td>${esc(d.thickness)}</td><td>${esc(d.width)}</td><td>${esc(d.length)}</td></tr>`).join('')}</tbody></table>`
+    : '';
   return `<article class="species reveal" id="${p.id}">
       <figure>${img(p.image, x.imgAlt, { sizes: '(min-width: 1100px) 25vw, (min-width: 640px) 50vw, 100vw', r })}</figure>
-      <h3>${esc(x.name)}</h3>
-      <p>${esc(x.desc)}</p>
-      <details>
-        <summary>${esc(t.nav.details)}</summary>
-        <dl class="specs">${rows}</dl>
-        <h4>${esc(t.products.dimsTitle)}</h4>
-        ${dims}
-      </details>
+      <div class="species-head">
+        <h3>${esc(x.name)}</h3>
+        ${p.botanical ? `<p class="species-latin" lang="la">${esc(p.botanical)}</p>` : ''}
+      </div>
+      <p class="species-desc">${esc(x.desc)}</p>
+      <div class="species-more">${facts}${dims}</div>
       <p class="species-actions">
         ${catalog.items.some((i) => i.species === p.id) ? `<a class="text-link" href="#kereso" data-species="${p.id}">${esc(t.extra.sizesLink)}</a>` : ''}
         <a class="text-link" href="${href('contact', `?p=${p.id}`)}">${esc(t.products.cta)}</a>
@@ -306,6 +306,11 @@ ${uniqueSection(t, ctx)}
       <div class="species-grid">
       ${products.map((p) => productBlock(t, p, ctx)).join('\n      ')}
       </div>
+      <dl class="species-common reveal">
+        <div><dt>${esc(t.products.labels.forms)}</dt><dd>${esc(t.products.formsValue)}</dd></div>
+        <div><dt>${esc(t.products.labels.grade)}</dt><dd>${esc(t.products.gradeValue)}</dd></div>
+        <div><dt>${esc(t.products.dimsTitle)}</dt><dd>${esc(t.products.dimsFallback)}</dd></div>
+      </dl>
     </div>
   </section>`;
 };
@@ -401,7 +406,68 @@ const listData = (t) => {
   return `<script type="application/json" id="ml-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 };
 
-// Méretlista-összeállító: megadott méretből vagy egyedi mérettel (eltérő ár) rakható össze az ajánlatkérés.
+// A kosár doboza: a tételek táblázata, az összesítés és a műveletek. A Termékek oldalon az összeállító alatt áll
+// (innen visz tovább a rendeléshez), a Kosár oldalon (cart) ez maga a lista.
+const listBox = (t, { href }, { cart = false } = {}) => {
+  const b = t.builder;
+  return `<div class="mylist" id="mylist" hidden>
+        ${cart ? '' : `<h3>${esc(b.listTitle)}</h3>`}
+        <p class="mylist-empty">${esc(cart ? t.cart.empty : b.empty)}</p>
+        ${cart ? `<p class="mylist-empty mylist-empty-cta"><a class="btn btn-dark" href="${href('products')}">${esc(t.cart.emptyCta)}</a></p>` : ''}
+        <table class="cat-table mylist-table"><thead><tr><th>${esc(b.item)}</th><th>${esc(b.quantity)}</th><th></th></tr></thead><tbody></tbody></table>
+        <div class="mylist-foot">
+          <p class="mylist-total" role="status" aria-live="polite"></p>
+          <div class="mylist-actions">
+            <button type="button" class="cat-reset" id="mylist-clear">${esc(b.clear)}</button>
+            <button type="button" class="cat-reset" id="mylist-print">${esc(t.extra.print)}</button>
+            ${cart ? `<a class="text-link" href="${href('products', '#kereso')}">${esc(t.cart.more)}</a>` : `<a class="btn btn-oak" href="${href('cart')}">${esc(b.send)}</a>`}
+          </div>
+        </div>
+      </div>`;
+};
+
+// Kosár oldal: balra a tételek, jobbra a rendelés űrlapja. Fizetés nincs az oldalon – a rendelést a cég árral és
+// szállítási határidővel igazolja vissza. Üres kosárnál az űrlap nem látszik (site.js).
+function cartSection(t, { href, lang }) {
+  const c = t.cart;
+  const f = t.contact.form;
+  return `
+  <section class="section cart">
+    <div class="wrap">
+      <header class="section-head">
+        <h1>${esc(c.title)}</h1>
+        <p>${esc(c.intro)}</p>
+      </header>
+      <p class="cart-done" id="cart-done" role="status" tabindex="-1" hidden>${esc(c.success)}</p>
+      <div class="cart-in">
+        <div class="cart-list">
+          ${listBox(t, { href }, { cart: true })}
+        </div>
+        <form class="form cart-form" id="order" novalidate hidden data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"
+          data-subject="${esc(c.subject)}" data-success="${esc(c.success)}" data-mailto="${esc(c.mailto)}" data-error="${esc(c.error)}" data-invalid="${esc(f.invalid)}" data-sending="${esc(f.sending)}"
+          data-need="${esc(c.needItems)}" data-listhead="${esc(c.listHead)}">
+          <h2 class="field-wide">${esc(c.orderTitle)}</h2>
+          <div class="field field-wide"><label for="f-company">${esc(c.name)} <span aria-hidden="true">*</span></label><input id="f-company" name="company" autocomplete="organization" required></div>
+          <div class="field"><label for="f-email">${esc(f.email)} <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-phone">${esc(f.phone)}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field field-wide"><label for="f-delivery">${esc(c.delivery)}</label><input id="f-delivery" name="delivery" aria-describedby="h-delivery"><small id="h-delivery">${esc(c.deliveryHint)}</small></div>
+          <div class="field field-wide"><label for="f-message">${esc(c.note)}</label><textarea id="f-message" name="message" rows="3"></textarea></div>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="field-wide cart-pay">${esc(c.payNote)}</p>
+          <div class="field-wide form-foot">
+            <button class="btn btn-oak" type="submit">${esc(c.submit)}</button>
+            <p class="form-req">* ${esc(f.required)}</p>
+          </div>
+          <p class="form-status field-wide" role="status" aria-live="polite"></p>
+          <p class="field-wide form-privacy">${esc(c.privacyNote)} <a href="${href('privacy')}">${esc(legalTexts[lang].privacy.title)}</a></p>
+        </form>
+      </div>
+      ${listData(t)}
+    </div>
+  </section>`;
+}
+
+// Méretlista-összeállító: megadott méretből vagy egyedi mérettel (eltérő ár) rakható össze a rendelés.
 function builderSection(t, { href }) {
   const b = t.builder, c = t.catalog;
   const opt = (obj) => Object.entries(obj).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
@@ -443,19 +509,7 @@ function builderSection(t, { href }) {
           <p class="form-status" role="status" aria-live="polite"></p>
         </div>
       </form>
-      <div class="mylist" id="mylist" hidden>
-        <h3>${esc(b.listTitle)}</h3>
-        <p class="mylist-empty">${esc(b.empty)}</p>
-        <table class="cat-table mylist-table"><thead><tr><th>${esc(b.item)}</th><th>${esc(b.quantity)}</th><th></th></tr></thead><tbody></tbody></table>
-        <div class="mylist-foot">
-          <p class="mylist-total" role="status" aria-live="polite"></p>
-          <div class="mylist-actions">
-            <button type="button" class="cat-reset" id="mylist-clear">${esc(b.clear)}</button>
-            <button type="button" class="cat-reset" id="mylist-print">${esc(t.extra.print)}</button>
-            <a class="btn btn-oak" href="${href('contact')}">${esc(b.send)}</a>
-          </div>
-        </div>
-      </div>
+      ${listBox(t, { href })}
       </div>
 ${catalogBlock(t, { href })}
       </div>
@@ -627,7 +681,7 @@ function contactSection(t, { href, r, lang }) {
         <div class="field-wide list-summary" id="list-summary" hidden>
           <h2>${esc(t.builder.onContact)}</h2>
           <ul></ul>
-          <a href="${href('products', '#kereso')}">${esc(t.builder.edit)}</a>
+          <a href="${href('cart')}">${esc(t.builder.edit)}</a>
         </div>
         <div class="field"><label for="f-company">${esc(f.company)} <span aria-hidden="true">*</span></label><input id="f-company" name="company" autocomplete="organization" required></div>
         <div class="field"><label for="f-person">${esc(f.person)} <span aria-hidden="true">*</span></label><input id="f-person" name="person" autocomplete="name" required></div>
@@ -705,6 +759,10 @@ ${ctaSection(t, c)}`,
   contact: (t, lang) => layout(t, lang, 'contact', {
     title: sub(t, t.contact.title), description: t.contact.text, bodyClass: 'page-contact',
     body: (c) => contactSection(t, c),
+  }),
+  cart: (t, lang) => layout(t, lang, 'cart', {
+    title: sub(t, t.cart.title), description: t.cart.intro,
+    body: (c) => cartSection(t, c),
   }),
   imprint: (t, lang) => legalPage(t, lang, 'imprint'),
   privacy: (t, lang) => legalPage(t, lang, 'privacy'),
@@ -803,7 +861,7 @@ for (const lang of site.languages)
   for (const page of PAGES) {
     const p = pathOf(lang, page);
     out(`${p}index.html`, pages[page](locales[lang], lang));
-    urls.push(p);
+    if (!NOINDEX_PAGES.includes(page)) urls.push(p);
   }
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${abs(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
 // 404: bármely mélységből kiszolgálható, ezért gyökérhöz kötött címekkel, mind a négy nyelven.

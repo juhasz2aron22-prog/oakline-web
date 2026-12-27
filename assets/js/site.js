@@ -340,10 +340,14 @@
         : describeTimber(i));
       const units = { m3: W.s.unitM3, m2: 'm²', pcs: W.s.unitPcs };
       const qty = (i) => `${num(i.qty)} ${units[i.unit]}`;
+      // ugyanez részekre bontva a Kosár oldal tételsorához: a cím, alatta a jellemzők, külön sorban a kért megmunkálás
+      const facts = (i) => (i.mode === 'unique'
+        ? { title: `${W.s.uniqueLabel} ${i.id}`, meta: [W.species[i.species], W.kinds[i.kind], i.size], extra: '' }
+        : { title: W.species[i.species], meta: [W.types[i.type], i.mode === 'custom' ? dims(i) : `${i.size} mm`, i.mode === 'custom' ? null : W.dryings[i.drying]], extra: i.planed ? W.s.planedTag : '' });
       const line = (i) => `${describe(i)} – ${qty(i)}${i.mode === 'custom' ? ` (${W.s.customBadge})` : ''}${memoOf(i.memo) ? ` – ${W.s.memoLabel}: ${memoOf(i.memo)}` : ''}`;
-      return { num, describe, units, qty, line };
+      return { num, describe, units, qty, line, facts };
     };
-    const { num, describe, units, qty, line } = wording(D, doc.lang);
+    const { num, describe, units, qty, line, facts } = wording(D, doc.lang);
     const ownerLine = D.owner ? wording(D.owner, D.owner.lang).line : line;
     // köbméter: m³ közvetlenül; m² × vastagság; darab × egyedi méret. Ami nem számolható, null.
     const volume = (i) => {
@@ -358,51 +362,123 @@
       clear: () => { save([]); render(); },
     };
 
-    // A kosár doboza: a Termékek oldalon az összeállító alatt áll, a Kosár oldalon önállóan – ott mellette a rendelés űrlapja.
+    // A kosár doboza: a Termékek oldalon az összeállító alatt áll tömör táblázatként; a Kosár oldalon képes tételsorok
+    // állnak benne átírható mennyiséggel, az összesítés pedig a rendelés űrlapja fölé kerül.
     const box = document.getElementById('mylist');
     const b = document.getElementById('builder');
-    const orderForm = document.getElementById('order');
+    const side = document.getElementById('cart-side');
+    const next = document.getElementById('cart-next');
+    const rich = box && box.querySelector('.cart-items');
     const status = b && b.querySelector('.form-status');
+    const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const totals = (items) => {
+      const m3 = items.reduce((s, i) => s + (volume(i) ?? 0), 0);
+      const rest = (u) => items.reduce((s, i) => s + (volume(i) === null && i.unit === u ? i.qty : 0), 0);
+      const sum = [m3 ? `${num(m3)} m³` : '', ...['m2', 'pcs'].map((u) => (rest(u) ? `${num(rest(u))} ${units[u]}` : ''))].filter(Boolean).join(' + ');
+      const truck = D.truck && m3 ? D.s.truckHint.replace('{n}', num(m3 / D.truck, 1)) : '';
+      if (rich) {
+        document.querySelector('.mylist-total').textContent = sum;
+        document.getElementById('cart-count').textContent = String(items.length);
+        document.getElementById('cart-truck').textContent = truck;
+      } else box.querySelector('.mylist-total').textContent = items.length ? `${D.s.total}: ${sum}${truck ? ` – ${truck}` : ''}` : '';
+    };
+    // törlés után a fókusz a helyére lépő tétel gombjára kerül, hogy billentyűzettel se vesszen el
+    const removeAt = (idx) => {
+      const l = load(); l.splice(idx, 1); save(l); render();
+      const btns = box.querySelectorAll('.cat-pick');
+      const to = btns[Math.min(idx, btns.length - 1)] || box.querySelector('.mylist-empty-cta a');
+      if (to) to.focus();
+    };
+    const removeBtn = (idx, title) => {
+      const rm = mk('button', 'cat-pick', D.s.remove);
+      rm.type = 'button';
+      if (title) rm.setAttribute('aria-label', `${D.s.remove}: ${title}`);
+      rm.addEventListener('click', () => removeAt(idx));
+      return rm;
+    };
+    const tableRow = (i, idx) => {
+      const tr = document.createElement('tr');
+      const name = mk('td', '', describe(i));
+      if (i.mode === 'custom') name.append(mk('span', 'custom-badge', D.s.customBadge));
+      if (memoOf(i.memo)) name.append(mk('span', 'item-memo', memoOf(i.memo)));
+      const act = mk('td', 'cat-act');
+      act.append(removeBtn(idx));
+      tr.append(name, mk('td', '', qty(i)), act);
+      return tr;
+    };
+    // mennyiség a kosárban: tizedesvesszővel és ponttal is beírható; darabnál egész szám. Ami nem értelmes szám, 0.
+    // Két tizedesig tartjuk, mert a rendelés szövege és az összesítés is ennyit ír ki – a mezőben ugyanaz álljon, ami elmegy.
+    const sep = num(1.5).charAt(1) || ',';
+    const shown = (n) => String(Math.round(n * 100) / 100).replace('.', sep);
+    const parseQty = (v, unit) => {
+      let t = String(v).replace(/\s/g, '');
+      // ha pont és vessző is van benne, az utolsó a tizedesjel, a másik ezres tagolás: „1.234,5” = 1234,5
+      const c = t.lastIndexOf(','), d = t.lastIndexOf('.');
+      t = c >= 0 && d >= 0 ? (c > d ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '')) : t.replace(',', '.');
+      const n = Number(t);
+      if (!Number.isFinite(n) || n <= 0) return 0;
+      return unit === 'pcs' ? Math.max(1, Math.round(n)) : Math.round(n * 100) / 100;
+    };
+    // a tétel képe: egyedi darabnál a saját fotója (ha a kosárba tételkor megvolt), különben a fafaj képe
+    const thumbOf = (i) => (i.mode === 'unique' && typeof i.img === 'string' && /^https?:\/\//.test(i.img) ? i.img : '') || (D.img && D.img[i.species]) || '';
+    const cartRow = (i, idx) => {
+      const f = facts(i);
+      const li = mk('li', 'cart-item');
+      const fig = mk('figure', 'cart-thumb');
+      const src = thumbOf(i);
+      if (src) {
+        const im = mk('img');
+        im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 224; im.height = 224;
+        const fallback = D.img && D.img[i.species];
+        if (fallback && fallback !== src) im.addEventListener('error', () => { im.src = fallback; }, { once: true });
+        im.src = src;
+        fig.append(im);
+      }
+      const main = mk('div', 'cart-item-main');
+      // az elválasztó pont és a „mm” elé nem törhető szóköz kerül: sor ne kezdődjön ponttal, a szám ne váljon el a mértékegységtől
+      main.append(mk('p', 'cart-item-title', f.title), mk('p', 'cart-item-meta', f.meta.filter(Boolean).join('\u00a0· ').replace(/(\d) mm/g, '$1\u00a0mm')));
+      if (f.extra) main.append(mk('p', 'cart-item-extra', f.extra));
+      if (i.mode === 'custom') main.append(mk('p', 'custom-badge', D.s.customBadge));
+      if (memoOf(i.memo)) main.append(mk('p', 'item-memo', `${D.s.memoLabel}: ${memoOf(i.memo)}`));
+      const cell = mk('div', 'cart-item-side');
+      const q = mk('div', 'cart-item-qty');
+      const vol = mk('small', 'cart-item-vol');
+      // m²-ben vagy darabra kért tételnél a köbméter is látszik, ha kiszámolható
+      const showVol = (it) => { const v = it.unit === 'm3' ? null : volume(it); vol.textContent = v ? `≈ ${num(v)} m³` : ''; };
+      if (i.mode === 'unique') q.append(mk('span', 'cart-item-fixed', qty(i)));
+      else {
+        const inp = mk('input');
+        inp.type = 'text'; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        inp.setAttribute('aria-label', `${D.s.quantity}: ${f.title} (${units[i.unit]})`);
+        inp.value = shown(i.qty);
+        inp.addEventListener('change', () => {
+          const l = load();
+          const v = l[idx] ? parseQty(inp.value, l[idx].unit) : 0;
+          if (!v) { inp.value = shown(l[idx] ? l[idx].qty : i.qty); return; } // értelmetlen érték: marad az előző
+          l[idx].qty = v; save(l);
+          inp.value = shown(v);
+          showVol(l[idx]); totals(l);
+        });
+        q.append(inp, mk('span', 'cart-item-unit', units[i.unit]));
+      }
+      showVol(i);
+      cell.append(q, vol, removeBtn(idx, f.title));
+      li.append(fig, main, cell);
+      return li;
+    };
     const render = () => {
       if (!box) return;
       const items = load();
       if (status && status.classList.contains('is-ok')) status.textContent = ''; // a kosár változott: a korábbi „kosárba került” már nem érvényes
-      box.querySelector('tbody').replaceChildren(...items.map((i, idx) => {
-        const tr = document.createElement('tr');
-        const name = document.createElement('td');
-        name.textContent = describe(i);
-        if (i.mode === 'custom') {
-          const badge = document.createElement('span');
-          badge.className = 'custom-badge';
-          badge.textContent = D.s.customBadge;
-          name.append(badge);
-        }
-        if (memoOf(i.memo)) {
-          const memo = document.createElement('span');
-          memo.className = 'item-memo';
-          memo.textContent = memoOf(i.memo);
-          name.append(memo);
-        }
-        const q = document.createElement('td');
-        q.textContent = qty(i);
-        const act = document.createElement('td');
-        act.className = 'cat-act';
-        const rm = document.createElement('button');
-        rm.type = 'button'; rm.className = 'cat-pick'; rm.textContent = D.s.remove;
-        rm.addEventListener('click', () => { const l = load(); l.splice(idx, 1); save(l); render(); });
-        act.append(rm);
-        tr.append(name, q, act);
-        return tr;
-      }));
-      const m3 = items.reduce((s, i) => s + (volume(i) ?? 0), 0);
-      const rest = (u) => items.reduce((s, i) => s + (volume(i) === null && i.unit === u ? i.qty : 0), 0);
-      const parts = [m3 ? `${num(m3)} m³` : '', ...['m2', 'pcs'].map((u) => (rest(u) ? `${num(rest(u))} ${units[u]}` : ''))].filter(Boolean).join(' + ');
-      const truck = D.truck && m3 ? ` – ${D.s.truckHint.replace('{n}', num(m3 / D.truck, 1))}` : '';
-      box.querySelector('.mylist-total').textContent = items.length ? `${D.s.total}: ${parts}${truck}` : '';
+      if (rich) rich.replaceChildren(...items.map(cartRow));
+      else box.querySelector('tbody').replaceChildren(...items.map(tableRow));
+      totals(items);
       box.querySelectorAll('.mylist-empty').forEach((n) => { n.hidden = items.length > 0; });
-      box.querySelector('.mylist-table').hidden = !items.length;
+      (rich || box.querySelector('.mylist-table')).hidden = !items.length;
       box.querySelector('.mylist-foot').hidden = !items.length;
-      if (orderForm) orderForm.hidden = !items.length; // üres kosárral nincs mit megrendelni
+      if (side) side.hidden = !items.length; // üres kosárral nincs mit megrendelni
+      if (next) next.hidden = !items.length;
+      if (rich) box.closest('.cart').classList.toggle('is-empty', !items.length); // üres kosárnál a „nézze át a tételeket” bevezető nem látszik
       syncUnique();
     };
     if (box) {
@@ -498,7 +574,14 @@
         const li = btn.closest('[data-sp]'); // a kártya, vagy a részletes nézet szöveges része
         if (!li) return;
         if (items.some((i) => i.mode === 'unique' && i.id === id)) save(items.filter((i) => !(i.mode === 'unique' && i.id === id)));
-        else save([...items, { mode: 'unique', id, species: li.dataset.sp, kind: btn.dataset.kind, size: btn.dataset.size, qty: 1, unit: 'pcs' }]);
+        else {
+          // a darab fotója is megy a tétellel (a kis változat), hogy a Kosár oldalon a saját képe álljon mellette
+          const card = [...document.querySelectorAll('.piece')].find((p) => p.dataset.code === id);
+          const shot = card && card.querySelector('.piece-shot img');
+          let pic = '';
+          try { if (shot) pic = new URL((shot.getAttribute('srcset') || '').split(',')[0].trim().split(/\s+/)[0] || shot.getAttribute('src'), location.href).href; } catch { /* kép nélkül is kosárba kerül */ }
+          save([...items, { mode: 'unique', id, species: li.dataset.sp, kind: btn.dataset.kind, size: btn.dataset.size, qty: 1, unit: 'pcs', ...(pic ? { img: pic } : {}) }]);
+        }
         render();
       });
       const pf = document.getElementById('piece-filter');

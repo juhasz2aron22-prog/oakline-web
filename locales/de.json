@@ -187,7 +187,16 @@
     "onContact": "Der Anfrage beigefügte Maßliste",
     "edit": "Liste bearbeiten",
     "truckHint": "das entspricht etwa {n} LKW-Ladung(en)",
-    "invalid": "Bitte geben Sie Maß und Menge an."
+    "invalid": "Bitte geben Sie Maß und Menge an.",
+    "varWidth": "Fallende Breiten",
+    "varWidthHint": "Bretter in unterschiedlichen Breiten, die zusammen die gewünschte Menge ergeben.",
+    "varWidthTag": "fallende Breiten",
+    "planed": "Gehobelt gewünscht",
+    "planedTag": "gehobelt",
+    "memo": "Anmerkung zur Bearbeitung",
+    "memoPlaceholder": "z. B. vierseitig gehobelt",
+    "memoLabel": "Anmerkung",
+    "added": "Die Position wurde zur Liste hinzugefügt."
   },
   "catalog": {
     "title": "Schnittholz-Suche",

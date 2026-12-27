@@ -187,7 +187,16 @@
     "onContact": "Lista de dimensiuni atașată cererii",
     "edit": "Modificați lista",
     "truckHint": "adică aproximativ {n} camion(e) complet(e)",
-    "invalid": "Indicați dimensiunea și cantitatea."
+    "invalid": "Indicați dimensiunea și cantitatea.",
+    "varWidth": "Lățime variabilă",
+    "varWidthHint": "Scânduri de lățimi diferite, care dau împreună cantitatea cerută.",
+    "varWidthTag": "lățime variabilă",
+    "planed": "Doresc rindeluire",
+    "planedTag": "cu rindeluire",
+    "memo": "Observație privind prelucrarea",
+    "memoPlaceholder": "de ex. rindeluit pe patru fețe",
+    "memoLabel": "Observație",
+    "added": "Articolul a fost adăugat în listă."
   },
   "catalog": {
     "title": "Căutare cherestea",

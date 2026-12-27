@@ -187,7 +187,16 @@
     "onContact": "Az ajánlatkéréshez csatolt méretlista",
     "edit": "Lista szerkesztése",
     "truckHint": "ez kb. {n} kamionrakomány",
-    "invalid": "Adja meg a méretet és a mennyiséget."
+    "invalid": "Adja meg a méretet és a mennyiséget.",
+    "varWidth": "Változó szélesség",
+    "varWidthHint": "Vegyes szélességű deszkák, amelyek együtt adják ki a kért mennyiséget.",
+    "varWidthTag": "változó szélesség",
+    "planed": "Gyalulva kérem",
+    "planedTag": "gyalulva",
+    "memo": "Megjegyzés a megmunkáláshoz",
+    "memoPlaceholder": "pl. négy oldalon gyalulva",
+    "memoLabel": "Megjegyzés",
+    "added": "A tétel a listára került."
   },
   "catalog": {
     "title": "Fűrészáru-kereső",

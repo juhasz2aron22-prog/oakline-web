@@ -187,7 +187,16 @@
     "onContact": "Liste de débit jointe à la demande",
     "edit": "Modifier la liste",
     "truckHint": "soit environ {n} camion(s) complet(s)",
-    "invalid": "Indiquez la dimension et la quantité."
+    "invalid": "Indiquez la dimension et la quantité.",
+    "varWidth": "Largeurs variables",
+    "varWidthHint": "Planches de largeurs différentes, qui donnent ensemble la quantité demandée.",
+    "varWidthTag": "largeurs variables",
+    "planed": "Rabotage souhaité",
+    "planedTag": "avec rabotage",
+    "memo": "Remarque sur l’usinage",
+    "memoPlaceholder": "p. ex. raboté 4 faces",
+    "memoLabel": "Remarque",
+    "added": "L’article a été ajouté à la liste."
   },
   "catalog": {
     "title": "Recherche de sciages",

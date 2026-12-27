@@ -396,7 +396,7 @@ const listData = (t) => {
     species: Object.fromEntries(products.map((p) => [p.id, t.products.items[p.id].name])),
     types: t.catalog.types, dryings: t.catalog.dryings, items: catalog.items, truck: site.truckVolumeM3 || 0,
     kinds: t.unique.kinds,
-    s: { uniqueLabel: t.unique.listLabel, unitM3: b.unitM3, unitPcs: b.unitPcs, customBadge: b.customBadge, remove: b.remove, total: b.total, truckHint: b.truckHint, invalid: b.invalid },
+    s: { uniqueLabel: t.unique.listLabel, unitM3: b.unitM3, unitPcs: b.unitPcs, customBadge: b.customBadge, remove: b.remove, total: b.total, truckHint: b.truckHint, invalid: b.invalid, varWidthTag: b.varWidthTag, planedTag: b.planedTag, memoLabel: b.memoLabel, added: b.added },
   };
   return `<script type="application/json" id="ml-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 };
@@ -430,8 +430,12 @@ function builderSection(t, { href }) {
           <div class="field"><label for="b-t">${esc(b.thickness)}</label><input id="b-t" name="t" type="number" min="1" step="1" inputmode="numeric"></div>
           <div class="field"><label for="b-w">${esc(b.width)}</label><input id="b-w" name="w" type="number" min="1" step="1" inputmode="numeric"></div>
           <div class="field"><label for="b-l">${esc(b.length)}</label><input id="b-l" name="l" type="number" min="1" step="1" inputmode="numeric"></div>
+          <label class="b-check"><input type="checkbox" name="wvar" aria-describedby="b-wvar-hint"> ${esc(b.varWidth)}</label>
+          <p class="b-hint" id="b-wvar-hint" hidden>${esc(b.varWidthHint)}</p>
           <p class="b-note">${esc(b.customNote)}</p>
         </div>
+        <label class="b-check"><input type="checkbox" name="planed"> ${esc(b.planed)}</label>
+        <div class="field b-memo"><label for="b-memo">${esc(b.memo)}</label><input id="b-memo" name="memo" type="text" maxlength="80" autocomplete="off" placeholder="${esc(b.memoPlaceholder)}"></div>
         <div class="field b-qty"><label for="b-qty">${esc(b.quantity)}</label><input id="b-qty" name="qty" type="number" min="0" step="any" inputmode="decimal"></div>
         <div class="field b-unit"><label for="b-unit">${esc(b.unit)}</label><select id="b-unit" name="unit"><option value="m3">${esc(b.unitM3)}</option><option value="m2">m²</option><option value="pcs">${esc(b.unitPcs)}</option></select></div>
         <div class="b-foot">

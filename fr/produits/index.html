@@ -23,7 +23,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="../../assets/css/site.css?v=0d3ecf85">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=4713988a">
 </head>
 <body class="page-plain ">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -45,32 +45,43 @@
         <h1>Produits</h1>
         <p>Deux façons d'acheter : les pièces rares sont proposées une à une, avec photo ; les sciages en série et sur mesure se commandent sur liste de débit, jusqu'au camion complet.</p>
       </header>
-      <nav class="jump" aria-label="Produits"><a href="#egyedi">Pièces uniques</a><a href="#sorozat">Sciages en série et sur mesure</a><a href="#kereso">Composer votre liste de débit</a></nav>
+      <ul class="paths">
+        <li class="reveal" style="--d:0s"><a href="#egyedi">
+          <figure><img src="../../assets/img/mat-colour-1200.webp" srcset="../../assets/img/mat-colour-640.webp 640w, ../../assets/img/mat-colour-1200.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async"></figure>
+          <span class="paths-label"><strong>Pièces uniques</strong><span>Pièces rares avec photo, vendues à l’unité</span></span>
+        </a></li>
+        <li class="reveal" style="--d:0.1s"><a href="#sorozat">
+          <figure><img src="../../assets/img/about-1200.webp" srcset="../../assets/img/about-640.webp 640w, ../../assets/img/about-1200.webp 1200w, ../../assets/img/about-1800.webp 1800w" sizes="(min-width: 760px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async"></figure>
+          <span class="paths-label"><strong>Sciages en série et sur mesure</strong><span>Sur liste de débit, jusqu’au camion complet</span></span>
+        </a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section unique" id="egyedi" data-live>
+  <section class="section unique" id="egyedi" data-live data-close="Fermer" data-photo="photo" data-zoom-tap="Touchez la photo pour l’agrandir.">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Pièces uniques</h2>
-        <p>Des pièces rares, dont il n'existe qu'un exemplaire. Chacune est présentée avec sa photo et ses dimensions exactes : la pièce que vous voyez est celle que vous recevez.</p>
+      <header class="shop-head reveal">
+        <div>
+          <h2>Pièces uniques</h2>
+          <p>Des pièces rares, dont il n'existe qu'un exemplaire. Chacune est présentée avec sa photo et ses dimensions exactes : la pièce que vous voyez est celle que vous recevez.</p>
+        </div>
+        <div class="piece-filter" id="piece-filter" hidden></div>
       </header>
-      <div class="piece-filter" id="piece-filter" hidden></div>
       <p class="pieces-state" id="pieces-state" role="status" hidden>Chargement des pièces…</p>
       <noscript><p class="pieces-state">La liste des pièces uniques est momentanément indisponible. Merci de réessayer plus tard ou de nous écrire via la page Contact.</p></noscript>
       <ul class="pieces" id="pieces-live"></ul>
       
     </div>
-    <script type="application/json" id="pieces-data">{"api":"https://fntsobzwvrmqtzemgsvf.supabase.co","key":"sb_publishable_5-T9tpgIB-hv-kEMkzuZzQ_VU_Yxngg","bucket":"pieces","species":{"oak":"Chêne européen","walnut":"Noyer noir","acacia":"Robinier (acacia)","other":"Autres essences feuillues"},"kinds":{"slab":"Tranche de grume","plank":"Plateau large","pair":"Paire de plateaux assortis"},"dryings":{"air":"Séché à l'air","kiln":"Séché en séchoir"},"status":{"available":"Disponible","reserved":"Réservée","sold":"Vendue"},"s":{"priceOnRequest":"Prix sur demande","add":"Cette pièce m'intéresse","added":"Dans la liste","remove":"Retirer","photo":"photo","all":"Toutes","none":"Aucune pièce unique n’est en ligne pour le moment. Si vous cherchez une pièce particulière, décrivez-nous votre besoin : nous verrons ce que nous pouvons vous proposer.","unavailable":"La liste des pièces uniques est momentanément indisponible. Merci de réessayer plus tard ou de nous écrire via la page Contact."}}</script>
+    <script type="application/json" id="pieces-data">{"api":"https://fntsobzwvrmqtzemgsvf.supabase.co","key":"sb_publishable_5-T9tpgIB-hv-kEMkzuZzQ_VU_Yxngg","bucket":"pieces","open":"#darab-","species":{"oak":"Chêne européen","walnut":"Noyer noir","acacia":"Robinier (acacia)","other":"Autres essences feuillues"},"kinds":{"slab":"Tranche de grume","plank":"Plateau large","pair":"Paire de plateaux assortis"},"dryings":{"air":"Séché à l'air","kiln":"Séché en séchoir"},"status":{"available":"Disponible","reserved":"Réservée","sold":"Vendue"},"s":{"priceOnRequest":"Prix sur demande","add":"Cette pièce m'intéresse","added":"Dans la liste","remove":"Retirer","photo":"photo","all":"Toutes","none":"Aucune pièce unique n’est en ligne pour le moment. Si vous cherchez une pièce particulière, décrivez-nous votre besoin : nous verrons ce que nous pouvons vous proposer.","unavailable":"La liste des pièces uniques est momentanément indisponible. Merci de réessayer plus tard ou de nous écrire via la page Contact."}}</script>
   </section>
   <section class="section products" id="sorozat">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Sciages en série et sur mesure</h2>
+      <header class="shop-head reveal">
         <div>
+          <h2>Sciages en série et sur mesure</h2>
           <p>Les volumes importants, les dimensions répétitives et les camions complets ne se vendent pas à la pièce mais sur liste de débit. Choisissez l'essence, composez votre liste, nous établissons l'offre.</p>
-          <a class="btn btn-dark head-btn" href="#kereso">Composer votre liste de débit</a>
         </div>
+        <a class="btn btn-dark" href="#kereso">Composer votre liste de débit</a>
       </header>
       <div class="species-grid">
       <article class="species reveal" id="oak">
@@ -139,11 +150,15 @@
 
   <section class="section builder-section" id="kereso">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Composer votre liste de débit</h2>
-        <p>Composez votre besoin : choisissez parmi les dimensions proposées ou indiquez une dimension sur mesure. Vous envoyez ensuite la liste complète en une seule demande de devis.</p>
+      <header class="shop-head reveal">
+        <div>
+          <h2>Composer votre liste de débit</h2>
+          <p>Composez votre besoin : choisissez parmi les dimensions proposées ou indiquez une dimension sur mesure. Vous envoyez ensuite la liste complète en une seule demande de devis.</p>
+        </div>
       </header>
       <p class="draft">Données d'exemple : cette liste illustre le fonctionnement de la recherche, l'offre réelle reste à saisir.</p>
+      <div class="bench">
+      <div class="bench-side">
       <form class="builder" id="builder" novalidate hidden>
         <div class="field"><label for="b-species">Essence</label><select id="b-species" name="species"><option value="oak">Chêne européen</option><option value="walnut">Noyer noir</option><option value="acacia">Robinier (acacia)</option><option value="other">Autres essences feuillues</option></select></div>
         <div class="field"><label for="b-type">Type</label><select id="b-type" name="type"><option value="unedged">Plateau non déligné</option><option value="edged">Avivé</option><option value="beam">Poutre</option></select></div>
@@ -179,16 +194,10 @@
           </div>
         </div>
       </div>
-      <script type="application/json" id="ml-data">{"species":{"oak":"Chêne européen","walnut":"Noyer noir","acacia":"Robinier (acacia)","other":"Autres essences feuillues"},"types":{"unedged":"Plateau non déligné","edged":"Avivé","beam":"Poutre"},"dryings":{"air":"Séché à l'air","kiln":"Séché en séchoir"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"kinds":{"slab":"Tranche de grume","plank":"Plateau large","pair":"Paire de plateaux assortis"},"s":{"uniqueLabel":"Pièce unique","unitM3":"m³","unitPcs":"pièces","customBadge":"Sur mesure – prix différent","remove":"Supprimer","total":"Total","truckHint":"soit environ {n} camion(s) complet(s)","invalid":"Indiquez la dimension et la quantité."}}</script>
-    </div>
-  </section>
-
-  <section class="section catalog" id="gyakori">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Dimensions courantes</h2>
-        <p>Filtrez par essence, type et épaisseur, ou saisissez ce que vous cherchez.</p>
-      </header>
+      </div>
+      <div class="bench-main" id="gyakori">
+      <h3>Dimensions courantes</h3>
+      <p class="bench-intro">Filtrez par essence, type et épaisseur, ou saisissez ce que vous cherchez.</p>
       <form class="cat-filters" id="cat-filters" role="search" hidden>
         <div class="field cat-search"><label for="c-q">Recherche</label><input id="c-q" type="search" placeholder="ex. chêne 52 non déligné" autocomplete="off"></div>
         <div class="field"><label for="c-species">Essence</label><select id="c-species" data-filter="species"><option value="">Tous</option><option value="oak">Chêne européen</option><option value="walnut">Noyer noir</option><option value="acacia">Robinier (acacia)</option></select></div>
@@ -238,6 +247,9 @@
       </table>
       <p class="cat-more"><button type="button" class="btn btn-dark" id="cat-more" hidden>Afficher toutes les dimensions</button></p>
       <p class="cat-none" id="cat-none" hidden>Aucun article ne correspond à votre recherche. Indiquez-nous votre besoin : nous débitons aussi sur mesure. <a href="../../fr/contact/">Demande de devis</a></p>
+      </div>
+      </div>
+      <script type="application/json" id="ml-data">{"species":{"oak":"Chêne européen","walnut":"Noyer noir","acacia":"Robinier (acacia)","other":"Autres essences feuillues"},"types":{"unedged":"Plateau non déligné","edged":"Avivé","beam":"Poutre"},"dryings":{"air":"Séché à l'air","kiln":"Séché en séchoir"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"kinds":{"slab":"Tranche de grume","plank":"Plateau large","pair":"Paire de plateaux assortis"},"s":{"uniqueLabel":"Pièce unique","unitM3":"m³","unitPcs":"pièces","customBadge":"Sur mesure – prix différent","remove":"Supprimer","total":"Total","truckHint":"soit environ {n} camion(s) complet(s)","invalid":"Indiquez la dimension et la quantité."}}</script>
     </div>
   </section>
 
@@ -313,7 +325,7 @@
   <div class="lang-offer-body"><p></p><a class="text-link"></a></div>
   <button type="button" aria-label="Fermer"></button>
 </aside>
-<script src="../../assets/js/site.js?v=bca57c9c" defer></script>
+<script src="../../assets/js/site.js?v=1e2a0a7b" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://juhasz2aron22-prog.github.io/oakline-web/fr/"},{"@type":"ListItem","position":2,"name":"Produits","item":"https://juhasz2aron22-prog.github.io/oakline-web/fr/produits/"}]}</script>
 
 </body>

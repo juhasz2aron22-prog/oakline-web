@@ -23,7 +23,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="../../assets/css/site.css?v=0d3ecf85">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=4713988a">
 </head>
 <body class="page-plain ">
 <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -45,32 +45,43 @@
         <h1>Produkte</h1>
         <p>Zwei Wege zum Holz: Seltene Einzelstücke bieten wir stückweise mit Foto an; Schnittholz in Serie und nach Maß liefern wir nach Maßliste – bis zur kompletten LKW-Ladung.</p>
       </header>
-      <nav class="jump" aria-label="Produkte"><a href="#egyedi">Einzelstücke</a><a href="#sorozat">Schnittholz in Serie und nach Maß</a><a href="#kereso">Maßliste zusammenstellen</a></nav>
+      <ul class="paths">
+        <li class="reveal" style="--d:0s"><a href="#egyedi">
+          <figure><img src="../../assets/img/mat-colour-1200.webp" srcset="../../assets/img/mat-colour-640.webp 640w, ../../assets/img/mat-colour-1200.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async"></figure>
+          <span class="paths-label"><strong>Einzelstücke</strong><span>Seltene Stücke mit Foto, einzeln verkauft</span></span>
+        </a></li>
+        <li class="reveal" style="--d:0.1s"><a href="#sorozat">
+          <figure><img src="../../assets/img/about-1200.webp" srcset="../../assets/img/about-640.webp 640w, ../../assets/img/about-1200.webp 1200w, ../../assets/img/about-1800.webp 1800w" sizes="(min-width: 760px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async"></figure>
+          <span class="paths-label"><strong>Schnittholz in Serie und nach Maß</strong><span>Nach Maßliste, bis zur kompletten LKW-Ladung</span></span>
+        </a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section unique" id="egyedi" data-live>
+  <section class="section unique" id="egyedi" data-live data-close="Schließen" data-photo="Foto" data-zoom-tap="Zum Vergrößern auf das Foto tippen.">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Einzelstücke</h2>
-        <p>Seltene Stücke, die es nur einmal gibt. Jedes zeigen wir mit Foto und genauen Maßen – Sie erhalten genau das Stück, das Sie sehen.</p>
+      <header class="shop-head reveal">
+        <div>
+          <h2>Einzelstücke</h2>
+          <p>Seltene Stücke, die es nur einmal gibt. Jedes zeigen wir mit Foto und genauen Maßen – Sie erhalten genau das Stück, das Sie sehen.</p>
+        </div>
+        <div class="piece-filter" id="piece-filter" hidden></div>
       </header>
-      <div class="piece-filter" id="piece-filter" hidden></div>
       <p class="pieces-state" id="pieces-state" role="status" hidden>Einzelstücke werden geladen …</p>
       <noscript><p class="pieces-state">Die Liste der Einzelstücke ist im Moment nicht erreichbar. Bitte versuchen Sie es später erneut oder schreiben Sie uns über die Kontaktseite.</p></noscript>
       <ul class="pieces" id="pieces-live"></ul>
       
     </div>
-    <script type="application/json" id="pieces-data">{"api":"https://fntsobzwvrmqtzemgsvf.supabase.co","key":"sb_publishable_5-T9tpgIB-hv-kEMkzuZzQ_VU_Yxngg","bucket":"pieces","species":{"oak":"Europäische Eiche","walnut":"Schwarznuss (Amerikanischer Nussbaum)","acacia":"Robinie (Akazie)","other":"Weitere Hartholzarten"},"kinds":{"slab":"Stammscheibe","plank":"Breite Bohle","pair":"Zusammengehöriges Bohlenpaar"},"dryings":{"air":"Luftgetrocknet","kiln":"Technisch getrocknet"},"status":{"available":"Verfügbar","reserved":"Reserviert","sold":"Verkauft"},"s":{"priceOnRequest":"Preis auf Anfrage","add":"Dieses Stück interessiert mich","added":"Auf der Liste","remove":"Entfernen","photo":"Foto","all":"Alle","none":"Derzeit ist kein Einzelstück eingestellt. Wenn Sie ein besonderes Stück suchen, schreiben Sie uns, was Sie brauchen – wir sehen nach, was wir anbieten können.","unavailable":"Die Liste der Einzelstücke ist im Moment nicht erreichbar. Bitte versuchen Sie es später erneut oder schreiben Sie uns über die Kontaktseite."}}</script>
+    <script type="application/json" id="pieces-data">{"api":"https://fntsobzwvrmqtzemgsvf.supabase.co","key":"sb_publishable_5-T9tpgIB-hv-kEMkzuZzQ_VU_Yxngg","bucket":"pieces","open":"#darab-","species":{"oak":"Europäische Eiche","walnut":"Schwarznuss (Amerikanischer Nussbaum)","acacia":"Robinie (Akazie)","other":"Weitere Hartholzarten"},"kinds":{"slab":"Stammscheibe","plank":"Breite Bohle","pair":"Zusammengehöriges Bohlenpaar"},"dryings":{"air":"Luftgetrocknet","kiln":"Technisch getrocknet"},"status":{"available":"Verfügbar","reserved":"Reserviert","sold":"Verkauft"},"s":{"priceOnRequest":"Preis auf Anfrage","add":"Dieses Stück interessiert mich","added":"Auf der Liste","remove":"Entfernen","photo":"Foto","all":"Alle","none":"Derzeit ist kein Einzelstück eingestellt. Wenn Sie ein besonderes Stück suchen, schreiben Sie uns, was Sie brauchen – wir sehen nach, was wir anbieten können.","unavailable":"Die Liste der Einzelstücke ist im Moment nicht erreichbar. Bitte versuchen Sie es später erneut oder schreiben Sie uns über die Kontaktseite."}}</script>
   </section>
   <section class="section products" id="sorozat">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Schnittholz in Serie und nach Maß</h2>
+      <header class="shop-head reveal">
         <div>
+          <h2>Schnittholz in Serie und nach Maß</h2>
           <p>Größere Mengen, wiederkehrende Maße und komplette LKW-Ladungen bieten wir nicht stückweise, sondern nach Maßliste an. Wählen Sie die Holzart, stellen Sie Ihre Liste zusammen – wir erstellen das Angebot.</p>
-          <a class="btn btn-dark head-btn" href="#kereso">Maßliste zusammenstellen</a>
         </div>
+        <a class="btn btn-dark" href="#kereso">Maßliste zusammenstellen</a>
       </header>
       <div class="species-grid">
       <article class="species reveal" id="oak">
@@ -139,11 +150,15 @@
 
   <section class="section builder-section" id="kereso">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Maßliste zusammenstellen</h2>
-        <p>Stellen Sie Ihren Bedarf zusammen: Wählen Sie aus den angegebenen Maßen oder geben Sie ein Sondermaß an. Die fertige Liste senden Sie in einer Anfrage.</p>
+      <header class="shop-head reveal">
+        <div>
+          <h2>Maßliste zusammenstellen</h2>
+          <p>Stellen Sie Ihren Bedarf zusammen: Wählen Sie aus den angegebenen Maßen oder geben Sie ein Sondermaß an. Die fertige Liste senden Sie in einer Anfrage.</p>
+        </div>
       </header>
       <p class="draft">Beispieldaten: Die Liste zeigt die Funktionsweise der Suche, das tatsächliche Sortiment wird noch eingepflegt.</p>
+      <div class="bench">
+      <div class="bench-side">
       <form class="builder" id="builder" novalidate hidden>
         <div class="field"><label for="b-species">Holzart</label><select id="b-species" name="species"><option value="oak">Europäische Eiche</option><option value="walnut">Schwarznuss (Amerikanischer Nussbaum)</option><option value="acacia">Robinie (Akazie)</option><option value="other">Weitere Hartholzarten</option></select></div>
         <div class="field"><label for="b-type">Typ</label><select id="b-type" name="type"><option value="unedged">Unbesäumte Bretter, Bohlen</option><option value="edged">Besäumte Bretter, Bohlen</option><option value="beam">Balken</option></select></div>
@@ -179,16 +194,10 @@
           </div>
         </div>
       </div>
-      <script type="application/json" id="ml-data">{"species":{"oak":"Europäische Eiche","walnut":"Schwarznuss (Amerikanischer Nussbaum)","acacia":"Robinie (Akazie)","other":"Weitere Hartholzarten"},"types":{"unedged":"Unbesäumte Bretter, Bohlen","edged":"Besäumte Bretter, Bohlen","beam":"Balken"},"dryings":{"air":"Luftgetrocknet","kiln":"Technisch getrocknet"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"kinds":{"slab":"Stammscheibe","plank":"Breite Bohle","pair":"Zusammengehöriges Bohlenpaar"},"s":{"uniqueLabel":"Einzelstück","unitM3":"m³","unitPcs":"Stück","customBadge":"Sondermaß – abweichender Preis","remove":"Entfernen","total":"Gesamt","truckHint":"das entspricht etwa {n} LKW-Ladung(en)","invalid":"Bitte geben Sie Maß und Menge an."}}</script>
-    </div>
-  </section>
-
-  <section class="section catalog" id="gyakori">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Gängige Maße</h2>
-        <p>Filtern Sie nach Holzart, Typ und Stärke oder geben Sie ein, was Sie suchen.</p>
-      </header>
+      </div>
+      <div class="bench-main" id="gyakori">
+      <h3>Gängige Maße</h3>
+      <p class="bench-intro">Filtern Sie nach Holzart, Typ und Stärke oder geben Sie ein, was Sie suchen.</p>
       <form class="cat-filters" id="cat-filters" role="search" hidden>
         <div class="field cat-search"><label for="c-q">Suche</label><input id="c-q" type="search" placeholder="z. B. Eiche 52 unbesäumt" autocomplete="off"></div>
         <div class="field"><label for="c-species">Holzart</label><select id="c-species" data-filter="species"><option value="">Alle</option><option value="oak">Europäische Eiche</option><option value="walnut">Schwarznuss (Amerikanischer Nussbaum)</option><option value="acacia">Robinie (Akazie)</option></select></div>
@@ -238,6 +247,9 @@
       </table>
       <p class="cat-more"><button type="button" class="btn btn-dark" id="cat-more" hidden>Alle Maße anzeigen</button></p>
       <p class="cat-none" id="cat-none" hidden>Kein Artikel entspricht Ihrer Suche. Schreiben Sie uns, was Sie benötigen – wir fertigen auch Sondermaße. <a href="../../de/kontakt/">Angebot anfragen</a></p>
+      </div>
+      </div>
+      <script type="application/json" id="ml-data">{"species":{"oak":"Europäische Eiche","walnut":"Schwarznuss (Amerikanischer Nussbaum)","acacia":"Robinie (Akazie)","other":"Weitere Hartholzarten"},"types":{"unedged":"Unbesäumte Bretter, Bohlen","edged":"Besäumte Bretter, Bohlen","beam":"Balken"},"dryings":{"air":"Luftgetrocknet","kiln":"Technisch getrocknet"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"kinds":{"slab":"Stammscheibe","plank":"Breite Bohle","pair":"Zusammengehöriges Bohlenpaar"},"s":{"uniqueLabel":"Einzelstück","unitM3":"m³","unitPcs":"Stück","customBadge":"Sondermaß – abweichender Preis","remove":"Entfernen","total":"Gesamt","truckHint":"das entspricht etwa {n} LKW-Ladung(en)","invalid":"Bitte geben Sie Maß und Menge an."}}</script>
     </div>
   </section>
 
@@ -313,7 +325,7 @@
   <div class="lang-offer-body"><p></p><a class="text-link"></a></div>
   <button type="button" aria-label="Schließen"></button>
 </aside>
-<script src="../../assets/js/site.js?v=bca57c9c" defer></script>
+<script src="../../assets/js/site.js?v=1e2a0a7b" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://juhasz2aron22-prog.github.io/oakline-web/de/"},{"@type":"ListItem","position":2,"name":"Produkte","item":"https://juhasz2aron22-prog.github.io/oakline-web/de/produkte/"}]}</script>
 
 </body>

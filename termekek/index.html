@@ -23,7 +23,7 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="../assets/css/site.css?v=0d3ecf85">
+  <link rel="stylesheet" href="../assets/css/site.css?v=4713988a">
 </head>
 <body class="page-plain ">
 <a class="skip" href="#main">Ugrás a tartalomra</a>
@@ -45,32 +45,43 @@
         <h1>Termékek</h1>
         <p>Kétféleképpen vásárolhat: a ritka, egyedi darabokat fotóval, darabonként kínáljuk; a fűrészárut sorozatban és méretre, méretlista alapján, akár kamionos tételben is.</p>
       </header>
-      <nav class="jump" aria-label="Termékek"><a href="#egyedi">Egyedi darabok</a><a href="#sorozat">Fűrészáru sorozatban és méretre</a><a href="#kereso">Méretlista-összeállító</a></nav>
+      <ul class="paths">
+        <li class="reveal" style="--d:0s"><a href="#egyedi">
+          <figure><img src="../assets/img/mat-colour-1200.webp" srcset="../assets/img/mat-colour-640.webp 640w, ../assets/img/mat-colour-1200.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async"></figure>
+          <span class="paths-label"><strong>Egyedi darabok</strong><span>Ritka darabok fotóval, darabonként</span></span>
+        </a></li>
+        <li class="reveal" style="--d:0.1s"><a href="#sorozat">
+          <figure><img src="../assets/img/about-1200.webp" srcset="../assets/img/about-640.webp 640w, ../assets/img/about-1200.webp 1200w, ../assets/img/about-1800.webp 1800w" sizes="(min-width: 760px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async"></figure>
+          <span class="paths-label"><strong>Fűrészáru sorozatban és méretre</strong><span>Méretlista alapján, akár kamionos tételben</span></span>
+        </a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section unique" id="egyedi" data-live>
+  <section class="section unique" id="egyedi" data-live data-close="Bezárás" data-photo="fotó" data-zoom-tap="Koppintson a fotóra a nagyításhoz.">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Egyedi darabok</h2>
-        <p>Ritka, különleges darabok – mindegyikből egyetlen van. Fotóval és pontos mérettel kínáljuk őket; amit itt lát, azt a darabot kapja.</p>
+      <header class="shop-head reveal">
+        <div>
+          <h2>Egyedi darabok</h2>
+          <p>Ritka, különleges darabok – mindegyikből egyetlen van. Fotóval és pontos mérettel kínáljuk őket; amit itt lát, azt a darabot kapja.</p>
+        </div>
+        <div class="piece-filter" id="piece-filter" hidden></div>
       </header>
-      <div class="piece-filter" id="piece-filter" hidden></div>
       <p class="pieces-state" id="pieces-state" role="status" hidden>A darabok betöltése…</p>
       <noscript><p class="pieces-state">Az egyedi darabok listája most nem érhető el. Kérjük, próbálja meg később, vagy érdeklődjön a Kapcsolat oldalon.</p></noscript>
       <ul class="pieces" id="pieces-live"></ul>
       
     </div>
-    <script type="application/json" id="pieces-data">{"api":"https://fntsobzwvrmqtzemgsvf.supabase.co","key":"sb_publishable_5-T9tpgIB-hv-kEMkzuZzQ_VU_Yxngg","bucket":"pieces","species":{"oak":"Európai tölgy","walnut":"Fekete dió","acacia":"Akác","other":"Egyéb keményfa fajok"},"kinds":{"slab":"Rönkszelet","plank":"Széles palló","pair":"Összetartozó pallópár"},"dryings":{"air":"Légszáraz","kiln":"Műszárított"},"status":{"available":"Elérhető","reserved":"Foglalt","sold":"Elkelt"},"s":{"priceOnRequest":"Ár ajánlatkérésre","add":"Érdekel ez a darab","added":"A listán van","remove":"Levétel","photo":"fotó","all":"Összes","none":"Jelenleg nincs feltöltött egyedi darab. Ha különleges darabot keres, írja meg, mire van szüksége – megnézzük, mit tudunk kínálni.","unavailable":"Az egyedi darabok listája most nem érhető el. Kérjük, próbálja meg később, vagy érdeklődjön a Kapcsolat oldalon."}}</script>
+    <script type="application/json" id="pieces-data">{"api":"https://fntsobzwvrmqtzemgsvf.supabase.co","key":"sb_publishable_5-T9tpgIB-hv-kEMkzuZzQ_VU_Yxngg","bucket":"pieces","open":"#darab-","species":{"oak":"Európai tölgy","walnut":"Fekete dió","acacia":"Akác","other":"Egyéb keményfa fajok"},"kinds":{"slab":"Rönkszelet","plank":"Széles palló","pair":"Összetartozó pallópár"},"dryings":{"air":"Légszáraz","kiln":"Műszárított"},"status":{"available":"Elérhető","reserved":"Foglalt","sold":"Elkelt"},"s":{"priceOnRequest":"Ár ajánlatkérésre","add":"Érdekel ez a darab","added":"A listán van","remove":"Levétel","photo":"fotó","all":"Összes","none":"Jelenleg nincs feltöltött egyedi darab. Ha különleges darabot keres, írja meg, mire van szüksége – megnézzük, mit tudunk kínálni.","unavailable":"Az egyedi darabok listája most nem érhető el. Kérjük, próbálja meg később, vagy érdeklődjön a Kapcsolat oldalon."}}</script>
   </section>
   <section class="section products" id="sorozat">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Fűrészáru sorozatban és méretre</h2>
+      <header class="shop-head reveal">
         <div>
+          <h2>Fűrészáru sorozatban és méretre</h2>
           <p>Nagyobb mennyiséget, ismétlődő méreteket és kamionos tételt nem darabonként, hanem méretlista alapján adunk. Válasszon fafajt, állítsa össze a listát, és ajánlatot adunk rá.</p>
-          <a class="btn btn-dark head-btn" href="#kereso">Méretlista-összeállító</a>
         </div>
+        <a class="btn btn-dark" href="#kereso">Méretlista-összeállító</a>
       </header>
       <div class="species-grid">
       <article class="species reveal" id="oak">
@@ -139,11 +150,15 @@
 
   <section class="section builder-section" id="kereso">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Méretlista-összeállító</h2>
-        <p>Állítsa össze, mire van szüksége: válasszon a megadott méretekből, vagy adjon meg egyedi méretet. A kész listát egyben küldheti el ajánlatkérésre.</p>
+      <header class="shop-head reveal">
+        <div>
+          <h2>Méretlista-összeállító</h2>
+          <p>Állítsa össze, mire van szüksége: válasszon a megadott méretekből, vagy adjon meg egyedi méretet. A kész listát egyben küldheti el ajánlatkérésre.</p>
+        </div>
       </header>
       <p class="draft">Mintaadatok: a lista a kereső működését mutatja, a tényleges kínálat feltöltésre vár.</p>
+      <div class="bench">
+      <div class="bench-side">
       <form class="builder" id="builder" novalidate hidden>
         <div class="field"><label for="b-species">Fafaj</label><select id="b-species" name="species"><option value="oak">Európai tölgy</option><option value="walnut">Fekete dió</option><option value="acacia">Akác</option><option value="other">Egyéb keményfa fajok</option></select></div>
         <div class="field"><label for="b-type">Típus</label><select id="b-type" name="type"><option value="unedged">Szélezetlen deszka, palló</option><option value="edged">Szélezett deszka, palló</option><option value="beam">Gerenda</option></select></div>
@@ -179,16 +194,10 @@
           </div>
         </div>
       </div>
-      <script type="application/json" id="ml-data">{"species":{"oak":"Európai tölgy","walnut":"Fekete dió","acacia":"Akác","other":"Egyéb keményfa fajok"},"types":{"unedged":"Szélezetlen deszka, palló","edged":"Szélezett deszka, palló","beam":"Gerenda"},"dryings":{"air":"Légszáraz","kiln":"Műszárított"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"kinds":{"slab":"Rönkszelet","plank":"Széles palló","pair":"Összetartozó pallópár"},"s":{"uniqueLabel":"Egyedi darab","unitM3":"m³","unitPcs":"db","customBadge":"Egyedi méret – eltérő ár","remove":"Törlés","total":"Összesen","truckHint":"ez kb. {n} kamionrakomány","invalid":"Adja meg a méretet és a mennyiséget."}}</script>
-    </div>
-  </section>
-
-  <section class="section catalog" id="gyakori">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Gyakori méretek</h2>
-        <p>Szűrjön fafajra, típusra és vastagságra, vagy írja be, mit keres.</p>
-      </header>
+      </div>
+      <div class="bench-main" id="gyakori">
+      <h3>Gyakori méretek</h3>
+      <p class="bench-intro">Szűrjön fafajra, típusra és vastagságra, vagy írja be, mit keres.</p>
       <form class="cat-filters" id="cat-filters" role="search" hidden>
         <div class="field cat-search"><label for="c-q">Keresés</label><input id="c-q" type="search" placeholder="pl. tölgy 52 szélezetlen" autocomplete="off"></div>
         <div class="field"><label for="c-species">Fafaj</label><select id="c-species" data-filter="species"><option value="">Mind</option><option value="oak">Európai tölgy</option><option value="walnut">Fekete dió</option><option value="acacia">Akác</option></select></div>
@@ -238,6 +247,9 @@
       </table>
       <p class="cat-more"><button type="button" class="btn btn-dark" id="cat-more" hidden>Összes méret mutatása</button></p>
       <p class="cat-none" id="cat-none" hidden>Nincs a keresésnek megfelelő tétel. Írja meg, mire van szüksége – egyedi méretet is vállalunk. <a href="../kapcsolat/">Ajánlatkérés</a></p>
+      </div>
+      </div>
+      <script type="application/json" id="ml-data">{"species":{"oak":"Európai tölgy","walnut":"Fekete dió","acacia":"Akác","other":"Egyéb keményfa fajok"},"types":{"unedged":"Szélezetlen deszka, palló","edged":"Szélezett deszka, palló","beam":"Gerenda"},"dryings":{"air":"Légszáraz","kiln":"Műszárított"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"kinds":{"slab":"Rönkszelet","plank":"Széles palló","pair":"Összetartozó pallópár"},"s":{"uniqueLabel":"Egyedi darab","unitM3":"m³","unitPcs":"db","customBadge":"Egyedi méret – eltérő ár","remove":"Törlés","total":"Összesen","truckHint":"ez kb. {n} kamionrakomány","invalid":"Adja meg a méretet és a mennyiséget."}}</script>
     </div>
   </section>
 
@@ -313,7 +325,7 @@
   <div class="lang-offer-body"><p></p><a class="text-link"></a></div>
   <button type="button" aria-label="Bezárás"></button>
 </aside>
-<script src="../assets/js/site.js?v=bca57c9c" defer></script>
+<script src="../assets/js/site.js?v=1e2a0a7b" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Főoldal","item":"https://juhasz2aron22-prog.github.io/oakline-web/"},{"@type":"ListItem","position":2,"name":"Termékek","item":"https://juhasz2aron22-prog.github.io/oakline-web/termekek/"}]}</script>
 
 </body>

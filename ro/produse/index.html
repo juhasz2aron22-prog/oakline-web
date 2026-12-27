@@ -23,7 +23,7 @@
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="../../assets/css/site.css?v=0d3ecf85">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=4713988a">
 </head>
 <body class="page-plain ">
 <a class="skip" href="#main">Salt la conținut</a>
@@ -45,32 +45,43 @@
         <h1>Produse</h1>
         <p>Două moduri de a cumpăra: piesele rare, unicat, le oferim bucată cu bucată, cu fotografie; cheresteaua în serie și la comandă o livrăm pe baza listei de dimensiuni, inclusiv camion complet.</p>
       </header>
-      <nav class="jump" aria-label="Produse"><a href="#egyedi">Piese unicat</a><a href="#sorozat">Cherestea în serie și la comandă</a><a href="#kereso">Alcătuiți lista de dimensiuni</a></nav>
+      <ul class="paths">
+        <li class="reveal" style="--d:0s"><a href="#egyedi">
+          <figure><img src="../../assets/img/mat-colour-1200.webp" srcset="../../assets/img/mat-colour-640.webp 640w, ../../assets/img/mat-colour-1200.webp 1200w" sizes="(min-width: 760px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async"></figure>
+          <span class="paths-label"><strong>Piese unicat</strong><span>Piese rare cu fotografie, vândute la bucată</span></span>
+        </a></li>
+        <li class="reveal" style="--d:0.1s"><a href="#sorozat">
+          <figure><img src="../../assets/img/about-1200.webp" srcset="../../assets/img/about-640.webp 640w, ../../assets/img/about-1200.webp 1200w, ../../assets/img/about-1800.webp 1800w" sizes="(min-width: 760px) 50vw, 100vw" alt="" fetchpriority="high" decoding="async"></figure>
+          <span class="paths-label"><strong>Cherestea în serie și la comandă</strong><span>Pe baza listei de dimensiuni, până la camion complet</span></span>
+        </a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section unique" id="egyedi" data-live>
+  <section class="section unique" id="egyedi" data-live data-close="Închide" data-photo="fotografie" data-zoom-tap="Atingeți fotografia pentru a o mări.">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Piese unicat</h2>
-        <p>Piese rare, din care există un singur exemplar. Le prezentăm cu fotografie și dimensiuni exacte – primiți exact piesa pe care o vedeți.</p>
+      <header class="shop-head reveal">
+        <div>
+          <h2>Piese unicat</h2>
+          <p>Piese rare, din care există un singur exemplar. Le prezentăm cu fotografie și dimensiuni exacte – primiți exact piesa pe care o vedeți.</p>
+        </div>
+        <div class="piece-filter" id="piece-filter" hidden></div>
       </header>
-      <div class="piece-filter" id="piece-filter" hidden></div>
       <p class="pieces-state" id="pieces-state" role="status" hidden>Se încarcă piesele…</p>
       <noscript><p class="pieces-state">Lista pieselor unicat nu este disponibilă în acest moment. Vă rugăm să reveniți mai târziu sau să ne scrieți din pagina Contact.</p></noscript>
       <ul class="pieces" id="pieces-live"></ul>
       
     </div>
-    <script type="application/json" id="pieces-data">{"api":"https://fntsobzwvrmqtzemgsvf.supabase.co","key":"sb_publishable_5-T9tpgIB-hv-kEMkzuZzQ_VU_Yxngg","bucket":"pieces","species":{"oak":"Stejar european","walnut":"Nuc negru","acacia":"Salcâm","other":"Alte specii de esență tare"},"kinds":{"slab":"Felie de buștean","plank":"Dulap lat","pair":"Pereche de dulapi asortați"},"dryings":{"air":"Uscată natural","kiln":"Uscată în uscător"},"status":{"available":"Disponibilă","reserved":"Rezervată","sold":"Vândută"},"s":{"priceOnRequest":"Preț la cerere","add":"Mă interesează această piesă","added":"În listă","remove":"Eliminați","photo":"fotografie","all":"Toate","none":"Momentan nu este publicată nicio piesă unicat. Dacă sunteți în căutarea unei piese deosebite, scrieți-ne ce vă trebuie – vedem ce vă putem oferi.","unavailable":"Lista pieselor unicat nu este disponibilă în acest moment. Vă rugăm să reveniți mai târziu sau să ne scrieți din pagina Contact."}}</script>
+    <script type="application/json" id="pieces-data">{"api":"https://fntsobzwvrmqtzemgsvf.supabase.co","key":"sb_publishable_5-T9tpgIB-hv-kEMkzuZzQ_VU_Yxngg","bucket":"pieces","open":"#darab-","species":{"oak":"Stejar european","walnut":"Nuc negru","acacia":"Salcâm","other":"Alte specii de esență tare"},"kinds":{"slab":"Felie de buștean","plank":"Dulap lat","pair":"Pereche de dulapi asortați"},"dryings":{"air":"Uscată natural","kiln":"Uscată în uscător"},"status":{"available":"Disponibilă","reserved":"Rezervată","sold":"Vândută"},"s":{"priceOnRequest":"Preț la cerere","add":"Mă interesează această piesă","added":"În listă","remove":"Eliminați","photo":"fotografie","all":"Toate","none":"Momentan nu este publicată nicio piesă unicat. Dacă sunteți în căutarea unei piese deosebite, scrieți-ne ce vă trebuie – vedem ce vă putem oferi.","unavailable":"Lista pieselor unicat nu este disponibilă în acest moment. Vă rugăm să reveniți mai târziu sau să ne scrieți din pagina Contact."}}</script>
   </section>
   <section class="section products" id="sorozat">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Cherestea în serie și la comandă</h2>
+      <header class="shop-head reveal">
         <div>
+          <h2>Cherestea în serie și la comandă</h2>
           <p>Cantitățile mari, dimensiunile repetitive și camioanele complete nu se vând la bucată, ci pe baza listei de dimensiuni. Alegeți specia, alcătuiți lista și vă întocmim oferta.</p>
-          <a class="btn btn-dark head-btn" href="#kereso">Alcătuiți lista de dimensiuni</a>
         </div>
+        <a class="btn btn-dark" href="#kereso">Alcătuiți lista de dimensiuni</a>
       </header>
       <div class="species-grid">
       <article class="species reveal" id="oak">
@@ -139,11 +150,15 @@
 
   <section class="section builder-section" id="kereso">
     <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Alcătuiți lista de dimensiuni</h2>
-        <p>Alcătuiți necesarul: alegeți dintre dimensiunile disponibile sau indicați o dimensiune la comandă. Lista completă o trimiteți într-o singură cerere de ofertă.</p>
+      <header class="shop-head reveal">
+        <div>
+          <h2>Alcătuiți lista de dimensiuni</h2>
+          <p>Alcătuiți necesarul: alegeți dintre dimensiunile disponibile sau indicați o dimensiune la comandă. Lista completă o trimiteți într-o singură cerere de ofertă.</p>
+        </div>
       </header>
       <p class="draft">Date exemplificative: lista arată cum funcționează căutarea, oferta reală urmează să fie încărcată.</p>
+      <div class="bench">
+      <div class="bench-side">
       <form class="builder" id="builder" novalidate hidden>
         <div class="field"><label for="b-species">Specie</label><select id="b-species" name="species"><option value="oak">Stejar european</option><option value="walnut">Nuc negru</option><option value="acacia">Salcâm</option><option value="other">Alte specii de esență tare</option></select></div>
         <div class="field"><label for="b-type">Tip</label><select id="b-type" name="type"><option value="unedged">Cherestea netivită</option><option value="edged">Cherestea tivită</option><option value="beam">Grinzi</option></select></div>
@@ -179,16 +194,10 @@
           </div>
         </div>
       </div>
-      <script type="application/json" id="ml-data">{"species":{"oak":"Stejar european","walnut":"Nuc negru","acacia":"Salcâm","other":"Alte specii de esență tare"},"types":{"unedged":"Cherestea netivită","edged":"Cherestea tivită","beam":"Grinzi"},"dryings":{"air":"Uscată natural","kiln":"Uscată în uscător"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"kinds":{"slab":"Felie de buștean","plank":"Dulap lat","pair":"Pereche de dulapi asortați"},"s":{"uniqueLabel":"Piesă unicat","unitM3":"m³","unitPcs":"buc.","customBadge":"La comandă – preț diferit","remove":"Ștergeți","total":"Total","truckHint":"adică aproximativ {n} camion(e) complet(e)","invalid":"Indicați dimensiunea și cantitatea."}}</script>
-    </div>
-  </section>
-
-  <section class="section catalog" id="gyakori">
-    <div class="wrap">
-      <header class="section-head reveal">
-        <h2>Dimensiuni uzuale</h2>
-        <p>Filtrați după specie, tip și grosime sau scrieți ce căutați.</p>
-      </header>
+      </div>
+      <div class="bench-main" id="gyakori">
+      <h3>Dimensiuni uzuale</h3>
+      <p class="bench-intro">Filtrați după specie, tip și grosime sau scrieți ce căutați.</p>
       <form class="cat-filters" id="cat-filters" role="search" hidden>
         <div class="field cat-search"><label for="c-q">Căutare</label><input id="c-q" type="search" placeholder="ex. stejar 52 netivit" autocomplete="off"></div>
         <div class="field"><label for="c-species">Specie</label><select id="c-species" data-filter="species"><option value="">Toate</option><option value="oak">Stejar european</option><option value="walnut">Nuc negru</option><option value="acacia">Salcâm</option></select></div>
@@ -238,6 +247,9 @@
       </table>
       <p class="cat-more"><button type="button" class="btn btn-dark" id="cat-more" hidden>Afișează toate dimensiunile</button></p>
       <p class="cat-none" id="cat-none" hidden>Niciun articol nu corespunde căutării. Scrieți-ne de ce aveți nevoie – executăm și dimensiuni la comandă. <a href="../../ro/contact/">Cerere de ofertă</a></p>
+      </div>
+      </div>
+      <script type="application/json" id="ml-data">{"species":{"oak":"Stejar european","walnut":"Nuc negru","acacia":"Salcâm","other":"Alte specii de esență tare"},"types":{"unedged":"Cherestea netivită","edged":"Cherestea tivită","beam":"Grinzi"},"dryings":{"air":"Uscată natural","kiln":"Uscată în uscător"},"items":[{"species":"oak","type":"unedged","size":"27","drying":"air"},{"species":"oak","type":"unedged","size":"27","drying":"kiln"},{"species":"oak","type":"unedged","size":"32","drying":"air"},{"species":"oak","type":"unedged","size":"32","drying":"kiln"},{"species":"oak","type":"unedged","size":"40","drying":"air"},{"species":"oak","type":"unedged","size":"40","drying":"kiln"},{"species":"oak","type":"unedged","size":"52","drying":"air"},{"species":"oak","type":"unedged","size":"52","drying":"kiln"},{"species":"oak","type":"unedged","size":"65","drying":"air"},{"species":"oak","type":"unedged","size":"65","drying":"kiln"},{"species":"oak","type":"unedged","size":"80","drying":"air"},{"species":"oak","type":"edged","size":"27","drying":"kiln"},{"species":"oak","type":"edged","size":"32","drying":"kiln"},{"species":"oak","type":"edged","size":"40","drying":"kiln"},{"species":"oak","type":"edged","size":"52","drying":"kiln"},{"species":"oak","type":"beam","size":"100 × 100","drying":"air"},{"species":"oak","type":"beam","size":"120 × 120","drying":"air"},{"species":"oak","type":"beam","size":"150 × 150","drying":"air"},{"species":"walnut","type":"unedged","size":"27","drying":"kiln"},{"species":"walnut","type":"unedged","size":"40","drying":"kiln"},{"species":"walnut","type":"unedged","size":"52","drying":"air"},{"species":"walnut","type":"unedged","size":"52","drying":"kiln"},{"species":"walnut","type":"unedged","size":"65","drying":"kiln"},{"species":"walnut","type":"unedged","size":"80","drying":"air"},{"species":"walnut","type":"edged","size":"27","drying":"kiln"},{"species":"walnut","type":"edged","size":"40","drying":"kiln"},{"species":"acacia","type":"unedged","size":"27","drying":"air"},{"species":"acacia","type":"unedged","size":"32","drying":"air"},{"species":"acacia","type":"unedged","size":"40","drying":"air"},{"species":"acacia","type":"unedged","size":"52","drying":"air"},{"species":"acacia","type":"edged","size":"27","drying":"air"},{"species":"acacia","type":"edged","size":"40","drying":"air"},{"species":"acacia","type":"beam","size":"100 × 100","drying":"air"},{"species":"acacia","type":"beam","size":"120 × 120","drying":"air"}],"truck":0,"kinds":{"slab":"Felie de buștean","plank":"Dulap lat","pair":"Pereche de dulapi asortați"},"s":{"uniqueLabel":"Piesă unicat","unitM3":"m³","unitPcs":"buc.","customBadge":"La comandă – preț diferit","remove":"Ștergeți","total":"Total","truckHint":"adică aproximativ {n} camion(e) complet(e)","invalid":"Indicați dimensiunea și cantitatea."}}</script>
     </div>
   </section>
 
@@ -313,7 +325,7 @@
   <div class="lang-offer-body"><p></p><a class="text-link"></a></div>
   <button type="button" aria-label="Închide"></button>
 </aside>
-<script src="../../assets/js/site.js?v=bca57c9c" defer></script>
+<script src="../../assets/js/site.js?v=1e2a0a7b" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Acasă","item":"https://juhasz2aron22-prog.github.io/oakline-web/ro/"},{"@type":"ListItem","position":2,"name":"Produse","item":"https://juhasz2aron22-prog.github.io/oakline-web/ro/produse/"}]}</script>
 
 </body>

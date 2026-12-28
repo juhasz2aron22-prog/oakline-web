@@ -1,27 +1,59 @@
 [
   {
     "id": "oak",
+    "supply": "stock",
+    "pieces": true,
     "image": "prod-oak",
     "botanical": "Quercus robur, Quercus petraea",
     "dimensions": [],
     "density": 700
   },
   {
-    "id": "walnut",
-    "image": "prod-walnut",
-    "botanical": "Juglans nigra",
-    "dimensions": [],
-    "density": 610
-  },
-  {
     "id": "acacia",
+    "supply": "stock",
+    "pieces": true,
     "image": "prod-acacia",
     "botanical": "Robinia pseudoacacia",
     "dimensions": [],
     "density": 750
   },
   {
+    "id": "beech",
+    "supply": "order"
+  },
+  {
+    "id": "ash",
+    "supply": "order"
+  },
+  {
+    "id": "walnut",
+    "supply": "order",
+    "pieces": true,
+    "image": "prod-walnut",
+    "botanical": "Juglans nigra",
+    "dimensions": [],
+    "density": 610
+  },
+  {
+    "id": "cherry",
+    "supply": "order"
+  },
+  {
+    "id": "maple",
+    "supply": "order"
+  },
+  {
+    "id": "alder",
+    "supply": "order"
+  },
+  {
+    "id": "linden",
+    "supply": "order"
+  },
+  {
     "id": "other",
+    "supply": "ask",
+    "pieces": true,
     "image": "prod-other",
     "botanical": "",
     "dimensions": []

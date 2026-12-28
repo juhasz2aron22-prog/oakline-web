@@ -4,6 +4,12 @@ Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
 
 - Szövegek: `locales/<nyelv>.json`
 - Termékek: `data/products.json` · gyakori méretek: `data/catalog.json`
+  (a termékek `supply` mezője: `stock` = állandó kínálat, gyakori méretekkel, az összeállítóban választható – fotó kötelező;
+  `order` = megrendelésre beszerzett fafaj, csak érdeklődni lehet rá; `ask` = az „egyéb fafaj” lehetőség. A Termékek oldalon
+  mind egy futó sorban áll; akinek nincs fotója (`image`), annál a név áll a kép helyén. A `pieces: true` fafajok választhatók
+  egyedi darabnál – ez a négy (oak, walnut, acacia, other) az adatbázisban is rögzített, a build ellenőrzi.
+  Ha a fafajok listája változik, a mondatokba írt felsorolást is át kell írni mind a négy nyelven: `meta.description`,
+  `hero.sub`, `home.speciesOrder`, `products.stockText`, `about.p1`.)
 - Egyedi darabok: kétféleképp vihetők fel (lásd lent) – a bejelentkezős kezelővel az oldalon (`/kezelo/`),
   vagy mappából (`darabok/`, darabonként egy mappa fotókkal és kitöltött `adatok.txt`-vel)
 - Cégadatok, címek, űrlap-végpont: `data/site.json`

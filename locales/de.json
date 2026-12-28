@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "OAKLINE – Europäisches Hartholz: Eiche, Schwarznuss, Robinie",
-    "description": "Hartholzhandel und -verarbeitung aus Ungarn. Schnittholz aus Eiche, Schwarznuss und Robinie nach Maß – für Wiederverkäufer auch als LKW-Ladung.",
+    "title": "OAKLINE – Europäisches Hartholz: Eiche, Robinie und weitere Holzarten",
+    "description": "Hartholzhandel und -verarbeitung aus Ungarn. Eiche und Robinie fest im Sortiment; Buche, Esche, Nuss, Kirsche auf Bestellung – auch als LKW-Ladung.",
     "ogLocale": "de_DE",
     "titles": {
-      "products": "Eiche, Nuss, Robinie: Schnittholz und Einzelstücke",
+      "products": "Schnittholz: Eiche, Robinie, weitere auf Bestellung",
       "about": "Über uns: Hartholzhandel und -verarbeitung",
       "processing": "Verarbeitung: Maßzuschnitt, Hobeln, Sortierung",
       "contact": "Angebotsanfrage und Kontakt"
@@ -25,7 +25,7 @@
   },
   "hero": {
     "title": "Der natürliche Maßstab für Hartholz.",
-    "sub": "Schnittholz aus Eiche, Schwarznuss und Robinie – als Einzelstück, nach Maß und als LKW-Ladung.",
+    "sub": "Schnittholz aus Eiche und Robinie im festen Sortiment, weitere Holzarten auf Bestellung – als Einzelstück, nach Maß und als LKW-Ladung.",
     "ctaProducts": "Unsere Produkte",
     "ctaQuote": "Angebot anfragen",
     "note": "Für Wiederverkäufer liefern wir auch komplette LKW-Ladungen.",
@@ -56,11 +56,12 @@
         "cta": "Einzelstücke"
       }
     ],
-    "speciesTitle": "Holzarten"
+    "speciesTitle": "Holzarten",
+    "speciesOrder": "Auf Bestellung beschaffen wir: Buche, Esche, Schwarznuss, Kirschbaum, Ahorn, Erle und Linde."
   },
   "about": {
     "title": "Alles beginnt mit der Qualität des Holzes.",
-    "p1": "OAKLINE ist ein auf Hartholz spezialisierter Händler und Verarbeiter aus Ungarn. Wir arbeiten mit Eiche, Schwarznuss, Robinie und weiteren Hartholzarten – für gewerbliche Kunden im In- und Ausland.",
+    "p1": "OAKLINE ist ein auf Hartholz spezialisierter Händler und Verarbeiter aus Ungarn. Wir arbeiten vor allem mit Eiche und Robinie, weitere Holzarten beschaffen wir auf Bestellung – für gewerbliche Kunden im In- und Ausland.",
     "p2": "Unsere Arbeit beginnt bei der Auswahl von Rundholz und Schnittholz. Wir kennen das Material, das wir verkaufen: Wir wissen, woher es kommt, wie es eingeschnitten wurde und wofür es sich eignet. Das sagen wir auch dem Kunden, bevor er bestellt.",
     "p3": "Wir denken in langfristigen Geschäftsbeziehungen. Was wir zusagen – Maße, Qualität, Termin –, halten wir ein.",
     "imgAlt": "In Stapeln gelagertes Schnittholz im Lager"
@@ -108,12 +109,48 @@
       },
       "other": {
         "name": "Weitere Hartholzarten",
-        "desc": "Neben Eiche, Nussbaum und Robinie beschaffen wir auf Bestellung auch andere Hartholzarten. Teilen Sie uns mit, welche Holzart, Abmessung und Menge Sie benötigen – wir sagen Ihnen, was wir liefern können.",
+        "desc": "Sie suchen eine andere Holzart? Teilen Sie uns mit, welche Holzart, Abmessung und Menge Sie benötigen – wir sagen Ihnen, was wir liefern können.",
         "colour": "Je nach Holzart",
         "uses": "Nach Bestellung",
         "botanical": "Nach Absprache",
         "imgAlt": "Bretter verschiedener Holzarten nebeneinander"
+      },
+      "beech": {
+        "name": "Buche",
+        "note": "Auch in größeren Mengen. Hart, gleichmäßig strukturiert – für Möbel, Treppen und Arbeitsplatten."
+      },
+      "ash": {
+        "name": "Esche",
+        "note": "Material für die Möbelindustrie: zäh, elastisch, mit markanter Zeichnung."
+      },
+      "cherry": {
+        "name": "Kirschbaum",
+        "note": "Premium-Möbelholz: warmer, rötlichbrauner Farbton, feine Struktur."
+      },
+      "maple": {
+        "name": "Ahorn",
+        "note": "Helles Holz mit feiner Struktur – für Möbel und Innenausbau."
+      },
+      "alder": {
+        "name": "Erle",
+        "note": "Gleichmäßig strukturiert, leicht zu bearbeiten – für besondere Anforderungen."
+      },
+      "linden": {
+        "name": "Linde",
+        "note": "Weich, gleichmäßig strukturiert – zum Schnitzen und Drechseln."
       }
+    },
+    "stockTitle": "Festes Sortiment",
+    "stockText": "Eiche und Robinie haben wir in der Regel vorrätig. Wählen Sie aus den gängigen Maßen oder fragen Sie ein Sondermaß an.",
+    "orderText": "Die übrigen Holzarten beschaffen wir auf Bestellung. Schreiben Sie uns, welche Holzart Sie in welchen Maßen und in welcher Menge benötigen – wir teilen Ihnen mit, was derzeit verfügbar ist, zu welchem Preis und mit welchem Liefertermin.",
+    "orderCta": "Anfragen",
+    "orderNav": "Weitere Holzarten",
+    "orderLabel": "Auf Bestellung",
+    "strip": {
+      "prev": "Vorherige Holzarten",
+      "next": "Nächste Holzarten",
+      "pause": "Bewegung anhalten",
+      "play": "Bewegung fortsetzen"
     }
   },
   "unique": {
@@ -202,7 +239,8 @@
     "memo": "Anmerkung zur Position",
     "memoPlaceholder": "z. B. vierseitig gehobelt, mindestens 2 m lang",
     "memoLabel": "Anmerkung",
-    "added": "Die Position wurde in den Warenkorb gelegt."
+    "added": "Die Position wurde in den Warenkorb gelegt.",
+    "otherSpecies": "Andere Holzarten beschaffen wir auf Bestellung:"
   },
   "cart": {
     "title": "Warenkorb",

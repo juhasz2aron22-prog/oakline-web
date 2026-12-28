@@ -20,6 +20,29 @@ if (preview) site.baseUrl = preview.replace(/\/$/, '');
 const basePath = `${new URL(site.baseUrl).pathname.replace(/\/$/, '')}/`;
 const products = read('data/products.json');
 const catalog = read('data/catalog.json');
+// Fafajok (data/products.json „supply” mezője): "stock" = állandó kínálat (az összeállítóban választható, gyakori méretekkel),
+// "order" = megrendelésre beszerzett fafaj (csak érdeklődni lehet rá), "ask" = az „egyéb fafaj” lehetőség.
+// A Termékek oldalon mind egy futó sorban áll (productsSection); a főoldal csempéi az állandó kínálatot mutatják.
+// A "pieces": true fafajok adhatók meg egyedi darabnál – ezt a listát az adatbázis is őrzi (supabase/egyedi-darabok.sql).
+const stockProducts = products.filter((p) => p.supply === 'stock');
+const orderProducts = products.filter((p) => p.supply === 'order');
+const pieceProducts = products.filter((p) => p.pieces);
+// Őrök: elírt adat ne jusson ki az oldalra.
+for (const p of products) {
+  if (!['stock', 'order', 'ask'].includes(p.supply)) throw new Error(`data/products.json – ${p.id}: a "supply" értéke stock, order vagy ask lehet`);
+  if (p.supply === 'stock' && !p.image) throw new Error(`data/products.json – ${p.id}: állandó kínálatban lévő fafajhoz fotó kell ("image")`);
+  if (p.image && !existsSync(join(root, `src/assets/img/${p.image}-640.webp`))) throw new Error(`data/products.json – ${p.id}: nincs meg a fotó (src/assets/img/${p.image}-640.webp)`);
+}
+// a „További fafajok” hivatkozások a futó sor első megrendelésre beszerzett fafajára mutatnak (ha nincs ilyen, a sor elejére)
+const orderAnchor = `#${orderProducts[0]?.id ?? 'sorozat'}`;
+// az egyedi darabok fafajait az adatbázis is ellenőrzi (supabase/egyedi-darabok.sql): a két lista csak együtt bővíthető
+if (pieceProducts.map((p) => p.id).sort().join() !== 'acacia,oak,other,walnut') throw new Error('data/products.json – a "pieces": true fafajok listája eltér az adatbázisban rögzítettől (oak, walnut, acacia, other)');
+// gyakori méret csak az állandó kínálat fafajaihoz tartozik; a többi sor nem jelenik meg
+{
+  const dropped = catalog.items.filter((i) => !stockProducts.some((p) => p.id === i.species));
+  if (dropped.length) console.warn(`Figyelem: data/catalog.json – ${dropped.length} sor kimarad, mert a fafaja nincs állandó kínálatban (${[...new Set(dropped.map((i) => i.species))].join(', ')}).`);
+  catalog.items = catalog.items.filter((i) => !dropped.includes(i));
+}
 const unique = read('data/unique.json');
 // Egyedi darabok élőben: ha a site.json "pieces" része ki van töltve, a darabokat a bejelentkezős kezelő (/kezelo/)
 // tárolja, és a látogató böngészője mentés után azonnal a friss listát tölti be. Próbához felülírható környezeti változóval.
@@ -116,7 +139,8 @@ function layout(t, lang, page, { title, crumb = '', description: fullDescription
   // a Termékek alatt lenyíló almenü: egyedi darabok, fafajok, a rendelés összeállítója
   const subnav = [
     [href('products', '#egyedi'), t.unique.title],
-    ...products.map((p) => [href('products', `#${p.id}`), t.products.items[p.id].name]),
+    ...stockProducts.map((p) => [href('products', `#${p.id}`), t.products.items[p.id].name]),
+    [href('products', orderAnchor), t.products.orderNav],
     [href('products', '#kereso'), t.builder.title],
   ];
   const links = navItems.map(([p, label]) => `<li${p === 'products' ? ' class="has-sub"' : ''}><a href="${href(p)}"${p === page ? ' aria-current="page"' : ''}>${esc(label)}</a>${p === 'products' ? `<ul class="sub">${subnav.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('')}</ul>` : ''}</li>`).join('');
@@ -247,34 +271,50 @@ const audienceSection = (t, { r, href }) => {
   </section>`;
 };
 
+// Egy fafaj kártyája a Termékek oldal futó sorában (productsSection).
+// Állandó kínálat: fotó, leírás, jellemzők, „Gyakori méretek” és ajánlatkérés. Megrendelésre beszerzett fafaj: rövid leírás és érdeklődés.
+// Amelyik fafajhoz nincs fotó, annál a név áll a kép helyén – a fotó a data/products.json „image” mezőjével pótolható.
+// Ami minden fafajra ugyanaz (minőség, méretek), a sor alatt egyszer szerepel.
 function productBlock(t, p, { r, href }) {
   const x = t.products.items[p.id];
   const L = t.products.labels;
-  // A jellemzők a kártyán állnak, kattintás nélkül: a latin név a cím alatt, alatta a szín és a jellemző felhasználás.
-  // Csak megnevezett fafajnál (van botanikai név) – az „egyéb fajok” kártyán a leírás mond el mindent.
-  // Ami minden fafajra ugyanaz (minőség, méretek), a kártyák alatt egyszer szerepel (productsSection).
-  const facts = p.botanical
-    ? `<dl class="species-facts">${[[L.colour, x.colour], [L.uses, x.uses]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`
-    : '';
+  const stock = p.supply === 'stock';
+  const name = `<h4>${esc(x.name)}</h4>`;
+  if (!x || !x.name || !(x.desc || x.note) || (p.image && !x.imgAlt)) throw new Error(`locales – products.items.${p.id}: hiányzik a név, a leírás (desc vagy note) vagy a kép leírása (imgAlt)`);
+  // jellemzők (szín, felhasználás) csak megnevezett fafajnál – ahol botanikai név is van
+  const facts = p.botanical ? [[L.colour, x.colour], [L.uses, x.uses]].filter(([, v]) => v) : [];
   const dims = p.dimensions?.length
-    ? `<h4>${esc(t.products.dimsTitle)}</h4><table class="dims"><thead><tr><th>${esc(t.products.dimThickness)}</th><th>${esc(t.products.dimWidth)}</th><th>${esc(t.products.dimLength)}</th></tr></thead><tbody>${p.dimensions.map((d) => `<tr><td>${esc(d.thickness)}</td><td>${esc(d.width)}</td><td>${esc(d.length)}</td></tr>`).join('')}</tbody></table>`
+    ? `<h5>${esc(t.products.dimsTitle)}</h5><table class="dims"><thead><tr><th>${esc(t.products.dimThickness)}</th><th>${esc(t.products.dimWidth)}</th><th>${esc(t.products.dimLength)}</th></tr></thead><tbody>${p.dimensions.map((d) => `<tr><td>${esc(d.thickness)}</td><td>${esc(d.width)}</td><td>${esc(d.length)}</td></tr>`).join('')}</tbody></table>`
     : '';
-  return `<article class="species reveal" id="${p.id}">
-      <figure>${img(p.image, x.imgAlt, { sizes: '(min-width: 1100px) 25vw, (min-width: 640px) 50vw, 100vw', r })}</figure>
-      <div class="species-head">
-        <h3>${esc(x.name)}</h3>
+  const ask = href('contact', `?p=${p.id}`);
+  const actions = stock
+    ? `${catalog.items.some((i) => i.species === p.id) ? `<a class="text-link" href="#kereso" data-species="${p.id}">${esc(t.extra.sizesLink)}</a>` : ''}
+        <a class="text-link" href="${ask}">${esc(t.products.cta)}</a>`
+    : `<a class="text-link" href="${ask}" aria-label="${esc(`${t.products.orderCta}: ${x.name}`)}">${esc(t.products.orderCta)}</a>`;
+  return `<article class="species" id="${p.id}">
+        ${p.image
+    ? `<figure>${img(p.image, x.imgAlt, { sizes: '(min-width: 1334px) 320px, (min-width: 1084px) 24vw, 260px', r })}</figure>\n        ${name}`
+    : `<div class="species-ph">${name}</div>`}
+        <p class="species-status${stock ? ' is-stock' : ''}">${esc(stock ? t.products.stockTitle : t.products.orderLabel)}</p>
         ${p.botanical ? `<p class="species-latin" lang="la">${esc(p.botanical)}</p>` : ''}
-      </div>
-      <p class="species-desc">${esc(x.desc)}</p>
-      <div class="species-more">${facts}${dims}</div>
-      <p class="species-actions">
-        ${catalog.items.some((i) => i.species === p.id) ? `<a class="text-link" href="#kereso" data-species="${p.id}">${esc(t.extra.sizesLink)}</a>` : ''}
-        <a class="text-link" href="${href('contact', `?p=${p.id}`)}">${esc(t.products.cta)}</a>
-      </p>
-    </article>`;
+        <p class="species-desc">${esc(x.desc || x.note)}</p>
+        ${facts.length ? `<dl class="species-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}${dims}
+        <p class="species-actions">
+        ${actions}
+        </p>
+      </article>`;
 }
 
+// A futó fafaj-sor gombjainak rajza (előző, következő, megállítás / indítás).
+const stripIcon = {
+  prev: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+  next: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+  pause: '<svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3v10M10.5 3v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+  play: '<svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>',
+};
+
 // A Termékek oldal eleje: cím, alatta a két vásárlási út egy-egy fotós belépővel (egyedi darabok · fűrészáru sorozatban).
+// A fűrészáru fafajai egy futó sorban állnak (állandó kínálat és megrendelésre beszerzett fafajok, a kártyán jelölve); a mozgást a site.js adja.
 const productsSection = (t, ctx) => {
   const paths = [
     ['#egyedi', t.unique.title, t.products.pathUnique, site.images.materials.colour],
@@ -305,10 +345,24 @@ ${uniqueSection(t, ctx)}
         </div>
         <a class="btn btn-dark" href="#kereso">${esc(t.builder.title)}</a>
       </header>
-      <div class="species-grid">
+      <div class="strip-head reveal">
+        <h3 id="fafajok-cim">${esc(t.home.speciesTitle)}</h3>
+        <div class="strip-ctrl" data-strip-ctrl hidden>
+          <button type="button" data-strip-prev aria-label="${esc(t.products.strip.prev)}">${stripIcon.prev}</button>
+          <button type="button" data-strip-next aria-label="${esc(t.products.strip.next)}">${stripIcon.next}</button>
+          <button type="button" data-strip-toggle aria-label="${esc(t.products.strip.pause)}" data-pause="${esc(t.products.strip.pause)}" data-play="${esc(t.products.strip.play)}">${stripIcon.pause}${stripIcon.play}</button>
+        </div>
+      </div>
+    </div>
+    <div class="strip reveal" data-strip role="group" aria-labelledby="fafajok-cim">
+      <div class="strip-track">
       ${products.map((p) => productBlock(t, p, ctx)).join('\n      ')}
       </div>
+    </div>
+    <div class="wrap">
       <dl class="species-common reveal">
+        <div><dt>${esc(t.products.stockTitle)}</dt><dd>${esc(t.products.stockText)}</dd></div>
+        <div><dt>${esc(t.products.orderLabel)}</dt><dd>${esc(t.products.orderText)}</dd></div>
         <div><dt>${esc(t.products.labels.grade)}</dt><dd>${esc(t.products.gradeValue)}</dd></div>
         <div><dt>${esc(t.products.dimsTitle)}</dt><dd>${esc(t.products.dimsFallback)}</dd></div>
       </dl>
@@ -413,7 +467,7 @@ const listWords = (t) => {
 // thumbs: a Kosár oldal tételsoraihoz fafajonként egy kép – az érték az oldaltól a gyökérig vezető útvonal
 const listData = (t, { ownerFrom = '', thumbs = null } = {}) => {
   const data = { ...listWords(t), items: catalog.items, truck: site.truckVolumeM3 || 0 };
-  if (thumbs !== null) data.img = Object.fromEntries(products.map((p) => [p.id, `${thumbs}assets/img/${p.image}-640.webp`]));
+  if (thumbs !== null) data.img = Object.fromEntries(products.filter((p) => p.image).map((p) => [p.id, `${thumbs}assets/img/${p.image}-640.webp`]));
   if (ownerFrom && ownerFrom !== site.defaultLang) data.owner = { lang: site.defaultLang, ...listWords(locales[site.defaultLang]) };
   return `<script type="application/json" id="ml-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 };
@@ -534,7 +588,7 @@ function builderSection(t, { href }) {
       <div class="bench">
       <div class="bench-side">
       <form class="builder" id="builder" novalidate hidden>
-        <div class="field"><label for="b-species">${esc(c.species)}</label><select id="b-species" name="species">${products.map((p) => `<option value="${p.id}">${esc(t.products.items[p.id].name)}</option>`).join('')}</select></div>
+        <div class="field"><label for="b-species">${esc(c.species)}</label><select id="b-species" name="species" aria-describedby="h-species">${stockProducts.map((p) => `<option value="${p.id}">${esc(t.products.items[p.id].name)}</option>`).join('')}</select><small id="h-species">${esc(b.otherSpecies)} <a href="${orderAnchor}">${esc(t.products.orderNav)}</a></small></div>
         <div class="field"><label for="b-type">${esc(c.type)}</label><select id="b-type" name="type">${opt(c.types)}</select></div>
         <fieldset class="b-mode">
           <legend>${esc(b.sizeMode)}</legend>
@@ -618,12 +672,13 @@ const categoriesSection =(t, { r, href }) => `
         <h2>${esc(t.home.speciesTitle)}</h2>
       </header>
       <ul class="cats">
-        ${products.map((p, k) => { const x = t.products.items[p.id]; return `<li class="reveal" style="--d:${(k % 2) * 0.12}s"><a href="${href('products', `#${p.id}`)}">
+        ${stockProducts.map((p, k) => { const x = t.products.items[p.id]; return `<li class="reveal" style="--d:${(k % 2) * 0.12}s"><a href="${href('products', `#${p.id}`)}">
           <figure>${img(p.image, x.imgAlt, { sizes: '(min-width: 800px) 50vw, 100vw', r })}</figure>
           <h3>${esc(x.name)}</h3>
           <span class="more">${esc(t.nav.details)}</span>
         </a></li>`; }).join('\n        ')}
       </ul>
+      <p class="cats-more reveal">${esc(t.home.speciesOrder)} <a class="text-link" href="${href('products', orderAnchor)}">${esc(t.nav.details)}</a></p>
     </div>
   </section>`;
 
@@ -955,7 +1010,7 @@ out('404.html', `<!doctype html>
   const statusNames = { ...hu.unique.status, hidden: 'Rejtett (az oldalon nem látszik)' };
   const data = {
     api: live.api, key: live.key, bucket: live.bucket,
-    species: Object.fromEntries(products.map((p) => [p.id, hu.products.items[p.id].name])),
+    species: Object.fromEntries(pieceProducts.map((p) => [p.id, hu.products.items[p.id].name])),
     kinds: hu.unique.kinds,
     status: statusNames,
     statusShort: { available: 'elérhető', reserved: 'foglalt', sold: 'elkelt', hidden: 'rejtett' },

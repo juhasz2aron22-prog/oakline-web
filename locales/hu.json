@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "OAKLINE – Prémium európai keményfa: tölgy, fekete dió, akác",
-    "description": "Magyarországi keményfa-kereskedő és -feldolgozó. Tölgy, fekete dió és akác fűrészáru egyedi méretre, viszonteladóknak kamionos tételben is.",
+    "title": "OAKLINE – Prémium európai keményfa: tölgy, akác és más fafajok",
+    "description": "Magyarországi keményfa-kereskedő és -feldolgozó. Tölgy és akác állandó kínálatban; bükk, kőris, dió, cseresznye megrendelésre – kamionos tételben is.",
     "ogLocale": "hu_HU",
     "titles": {
-      "products": "Tölgy, dió és akác fűrészáru, egyedi darabok",
+      "products": "Tölgy és akác fűrészáru, más fafajok megrendelésre",
       "about": "Rólunk: keményfa-kereskedő és -feldolgozó",
       "processing": "Feldolgozás: méretre vágás, gyalulás, válogatás",
       "contact": "Ajánlatkérés és kapcsolat"
@@ -25,7 +25,7 @@
   },
   "hero": {
     "title": "A keményfa természetes mércéje.",
-    "sub": "Tölgy, fekete dió és akác fűrészáru – egyedi darabként, méretre és kamionos tételben.",
+    "sub": "Tölgy és akác fűrészáru állandó kínálatban, további fafajok megrendelésre – egyedi darabként, méretre és kamionos tételben.",
     "ctaProducts": "Termékeink",
     "ctaQuote": "Ajánlatkérés",
     "note": "Viszonteladóknak kamionos tételben is szállítunk.",
@@ -56,11 +56,12 @@
         "cta": "Egyedi darabok"
       }
     ],
-    "speciesTitle": "Fafajok"
+    "speciesTitle": "Fafajok",
+    "speciesOrder": "Megrendelésre beszerezzük: bükk, kőris, fekete dió, cseresznye, juhar, éger és hárs."
   },
   "about": {
     "title": "A fa minőségére épül minden.",
-    "p1": "Az OAKLINE keményfára szakosodott magyarországi kereskedő és feldolgozó. Tölggyel, fekete dióval, akáccal és más keményfa fajokkal dolgozunk – hazai és külföldi üzleti megrendelőknek.",
+    "p1": "Az OAKLINE keményfára szakosodott magyarországi kereskedő és feldolgozó. Elsősorban tölggyel és akáccal dolgozunk, más fafajokat megrendelésre szerzünk be – hazai és külföldi üzleti megrendelőknek.",
     "p2": "A munkánk a rönk és a fűrészáru kiválasztásánál kezdődik. Ismerjük az anyagot, amit eladunk: tudjuk, honnan jön, hogyan lett felvágva, és mire alkalmas. Ezt a vevőnek is elmondjuk, mielőtt megrendel.",
     "p3": "Hosszú távú kapcsolatokban gondolkodunk. Amit megígérünk – méretet, minőséget, határidőt –, azt tartjuk.",
     "imgAlt": "Rakatokba rendezett fűrészáru a raktárban"
@@ -108,12 +109,48 @@
       },
       "other": {
         "name": "Egyéb keményfa fajok",
-        "desc": "A tölgyön, a dión és az akácon túl más keményfa fajokat is beszerzünk egyedi megrendelésre. Írja meg, milyen fajra, méretre és mennyiségre van szüksége – megmondjuk, mit tudunk vállalni.",
+        "desc": "Más fafajt keres? Írja meg, milyen fajra, méretre és mennyiségre van szüksége – megmondjuk, mit tudunk vállalni.",
         "colour": "Fafajtól függően",
         "uses": "Megrendelés szerint",
         "botanical": "Egyeztetés szerint",
         "imgAlt": "Különböző fafajú deszkák egymás mellett"
+      },
+      "beech": {
+        "name": "Bükk",
+        "note": "Nagyobb tételben is. Kemény, egyenletes szövetű – bútorhoz, lépcsőhöz, munkalaphoz."
+      },
+      "ash": {
+        "name": "Kőris",
+        "note": "Bútoripari alapanyag: szívós, rugalmas, markáns rajzolatú."
+      },
+      "cherry": {
+        "name": "Cseresznye",
+        "note": "Prémium bútorfa: meleg, vörösesbarna szín, finom szövet."
+      },
+      "maple": {
+        "name": "Juhar",
+        "note": "Világos, finom szövetű fa – bútorhoz, belsőépítészethez."
+      },
+      "alder": {
+        "name": "Éger",
+        "note": "Egyenletes szövetű, könnyen megmunkálható – különleges igényekre."
+      },
+      "linden": {
+        "name": "Hárs",
+        "note": "Puha, egyenletes szövetű – faragáshoz, esztergáláshoz."
       }
+    },
+    "stockTitle": "Állandó kínálat",
+    "stockText": "Tölgyből és akácból jellemzően van készletünk. Válasszon a gyakori méretekből, vagy kérjen egyedi méretet.",
+    "orderText": "A többi fafajt megrendelésre szerezzük be. Írja meg, melyikből, milyen méretben és mennyit szeretne – megírjuk, mi érhető el éppen, mennyiért és milyen határidővel.",
+    "orderCta": "Érdeklődöm",
+    "orderNav": "További fafajok",
+    "orderLabel": "Megrendelésre",
+    "strip": {
+      "prev": "Előző fafajok",
+      "next": "Következő fafajok",
+      "pause": "Mozgás megállítása",
+      "play": "Mozgás indítása"
     }
   },
   "unique": {
@@ -202,7 +239,8 @@
     "memo": "Megjegyzés a tételhez",
     "memoPlaceholder": "pl. négy oldalon gyalulva, legalább 2 m hosszú",
     "memoLabel": "Megjegyzés",
-    "added": "A tétel a kosárba került."
+    "added": "A tétel a kosárba került.",
+    "otherSpecies": "Más fafajt megrendelésre szerzünk be:"
   },
   "cart": {
     "title": "Kosár",

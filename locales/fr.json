@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "OAKLINE – Bois feuillus européens : chêne, noyer noir, robinier",
-    "description": "Négoce et transformation de bois feuillus en Hongrie. Sciages de chêne, noyer noir et robinier sur mesure, en camion complet pour les revendeurs.",
+    "title": "OAKLINE – Bois feuillus européens : chêne, robinier et autres essences",
+    "description": "Négoce et transformation de feuillus en Hongrie. Chêne et robinier en gamme permanente ; hêtre, frêne, noyer, merisier sur commande – aussi en camion complet.",
     "ogLocale": "fr_FR",
     "titles": {
-      "products": "Chêne, noyer, robinier : sciages et pièces uniques",
+      "products": "Sciages de chêne et de robinier, autres sur commande",
       "about": "À propos : négoce et transformation de feuillus",
       "processing": "Transformation : coupe sur mesure, rabotage, tri",
       "contact": "Demande de devis et contact"
@@ -25,7 +25,7 @@
   },
   "hero": {
     "title": "La référence naturelle du bois feuillu.",
-    "sub": "Sciages de chêne, noyer noir et robinier – en pièces uniques, sur mesure et en camion complet.",
+    "sub": "Sciages de chêne et de robinier en gamme permanente, autres essences sur commande – en pièces uniques, sur mesure et en camion complet.",
     "ctaProducts": "Nos produits",
     "ctaQuote": "Demande de devis",
     "note": "Pour les revendeurs, nous livrons également en camion complet.",
@@ -56,11 +56,12 @@
         "cta": "Pièces uniques"
       }
     ],
-    "speciesTitle": "Essences de bois"
+    "speciesTitle": "Essences de bois",
+    "speciesOrder": "Sur commande, nous fournissons aussi : hêtre, frêne, noyer noir, merisier, érable, aulne et tilleul."
   },
   "about": {
     "title": "Tout repose sur la qualité du bois.",
-    "p1": "OAKLINE est un négociant et transformateur hongrois spécialisé dans les bois feuillus. Nous travaillons le chêne, le noyer noir, le robinier et d'autres essences feuillues, pour une clientèle professionnelle en Hongrie et à l'étranger.",
+    "p1": "OAKLINE est un négociant et transformateur hongrois spécialisé dans les bois feuillus. Nous travaillons principalement le chêne et le robinier et fournissons d'autres essences sur commande – pour une clientèle professionnelle en Hongrie et à l'étranger.",
     "p2": "Notre travail commence par le choix des grumes et des sciages. Nous connaissons le bois que nous vendons : son origine, la façon dont il a été débité, les usages auxquels il convient. Nous le disons aussi au client, avant qu'il ne passe commande.",
     "p3": "Nous privilégions les relations durables. Ce que nous promettons, en dimensions, en qualité et en délais, nous le tenons.",
     "imgAlt": "Sciages rangés en piles dans l'entrepôt"
@@ -108,12 +109,48 @@
       },
       "other": {
         "name": "Autres essences feuillues",
-        "desc": "Outre le chêne, le noyer et le robinier, nous approvisionnons d'autres essences feuillues sur commande. Indiquez-nous l'essence, les dimensions et la quantité recherchées : nous vous dirons ce que nous pouvons fournir.",
+        "desc": "Vous cherchez une autre essence ? Indiquez-nous l'essence, les dimensions et la quantité recherchées : nous vous dirons ce que nous pouvons fournir.",
         "colour": "Selon l'essence",
         "uses": "Selon la commande",
         "botanical": "À convenir",
         "imgAlt": "Planches de différentes essences côte à côte"
+      },
+      "beech": {
+        "name": "Hêtre",
+        "note": "Disponible aussi en grandes quantités. Dur, au grain régulier – pour meubles, escaliers et plans de travail."
+      },
+      "ash": {
+        "name": "Frêne",
+        "note": "Matière première pour l'industrie du meuble : tenace, élastique, au veinage marqué."
+      },
+      "cherry": {
+        "name": "Merisier",
+        "note": "Bois d'ameublement haut de gamme : brun rougeâtre chaud, grain fin."
+      },
+      "maple": {
+        "name": "Érable",
+        "note": "Bois clair au grain fin – pour meubles et agencement intérieur."
+      },
+      "alder": {
+        "name": "Aulne",
+        "note": "Au grain régulier, facile à travailler – pour des besoins particuliers."
+      },
+      "linden": {
+        "name": "Tilleul",
+        "note": "Tendre, au grain régulier – pour la sculpture et le tournage."
       }
+    },
+    "stockTitle": "Gamme permanente",
+    "stockText": "Nous avons généralement du chêne et du robinier en stock. Choisissez parmi les dimensions courantes ou demandez une dimension sur mesure.",
+    "orderText": "Nous nous procurons les autres essences sur commande. Indiquez-nous l'essence, les dimensions et la quantité souhaitées – nous vous dirons ce qui est disponible actuellement, à quel prix et dans quel délai.",
+    "orderCta": "Se renseigner",
+    "orderNav": "Autres essences",
+    "orderLabel": "Sur commande",
+    "strip": {
+      "prev": "Essences précédentes",
+      "next": "Essences suivantes",
+      "pause": "Arrêter le défilement",
+      "play": "Relancer le défilement"
     }
   },
   "unique": {
@@ -202,7 +239,8 @@
     "memo": "Remarque sur l'article",
     "memoPlaceholder": "p. ex. raboté 4 faces, au moins 2 m de long",
     "memoLabel": "Remarque",
-    "added": "L'article a été ajouté au panier."
+    "added": "L'article a été ajouté au panier.",
+    "otherSpecies": "D'autres bois sont fournis sur commande :"
   },
   "cart": {
     "title": "Panier",

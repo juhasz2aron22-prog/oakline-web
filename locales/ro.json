@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "OAKLINE – Lemn de esență tare: stejar, nuc negru, salcâm",
-    "description": "Comerț și prelucrare de lemn de esență tare din Ungaria. Cherestea de stejar, nuc negru și salcâm la comandă, pentru revânzători și camion complet.",
+    "title": "OAKLINE – Lemn de esență tare: stejar, salcâm și alte specii",
+    "description": "Comerț și prelucrare de foioase tari din Ungaria. Stejar și salcâm în sortiment permanent; fag, frasin, nuc, cireș la cerere – și la camion complet.",
     "ogLocale": "ro_RO",
     "titles": {
-      "products": "Cherestea de stejar, nuc și salcâm, piese unicat",
+      "products": "Cherestea de stejar și salcâm, alte specii la cerere",
       "about": "Despre noi: comerț și prelucrare de foioase tari",
       "processing": "Prelucrare: tăiere pe măsură, rindeluire, sortare",
       "contact": "Cerere de ofertă și contact"
@@ -25,7 +25,7 @@
   },
   "hero": {
     "title": "Etalonul natural al lemnului de esență tare.",
-    "sub": "Cherestea de stejar, nuc negru și salcâm – ca piese unicat, la dimensiunea dorită și în camioane complete.",
+    "sub": "Cherestea de stejar și salcâm în sortimentul permanent, alte specii la cerere – ca piese unicat, la dimensiunea dorită și în camioane complete.",
     "ctaProducts": "Produsele noastre",
     "ctaQuote": "Cerere de ofertă",
     "note": "Pentru revânzători livrăm și camioane complete.",
@@ -56,11 +56,12 @@
         "cta": "Piese unicat"
       }
     ],
-    "speciesTitle": "Specii de lemn"
+    "speciesTitle": "Specii de lemn",
+    "speciesOrder": "La cerere procurăm: fag, frasin, nuc negru, cireș, paltin, arin și tei."
   },
   "about": {
     "title": "Totul pornește de la calitatea lemnului.",
-    "p1": "OAKLINE este un comerciant și procesator din Ungaria, specializat în lemn de esență tare. Lucrăm cu stejar, nuc negru, salcâm și alte specii de foioase tari, pentru clienți comerciali din Ungaria și din străinătate.",
+    "p1": "OAKLINE este un comerciant și procesator din Ungaria, specializat în lemn de esență tare. Lucrăm în principal cu stejar și salcâm, iar alte specii le procurăm la cerere – pentru clienți comerciali din Ungaria și din străinătate.",
     "p2": "Munca noastră începe cu alegerea bușteanului și a cherestelei. Cunoaștem materialul pe care îl vindem: știm de unde provine, cum a fost debitat și la ce este potrivit. Îi spunem toate acestea și clientului, înainte de a comanda.",
     "p3": "Gândim în relații pe termen lung. Ce promitem – dimensiune, calitate, termen – respectăm.",
     "imgAlt": "Cherestea așezată în stive în depozit"
@@ -108,12 +109,48 @@
       },
       "other": {
         "name": "Alte specii de esență tare",
-        "desc": "Pe lângă stejar, nuc și salcâm, procurăm la comandă și alte specii de foioase tari. Scrieți-ne de ce specie, dimensiune și cantitate aveți nevoie – vă spunem ce ne putem asuma.",
+        "desc": "Căutați o altă specie? Scrieți-ne de ce specie, dimensiune și cantitate aveți nevoie – vă spunem ce ne putem asuma.",
         "colour": "În funcție de specie",
         "uses": "Conform comenzii",
         "botanical": "Se stabilește de comun acord",
         "imgAlt": "Scânduri din specii diferite, așezate una lângă alta"
+      },
+      "beech": {
+        "name": "Fag",
+        "note": "Disponibil și în cantități mari. Dur, cu textură uniformă – pentru mobilă, scări, blaturi de lucru."
+      },
+      "ash": {
+        "name": "Frasin",
+        "note": "Materie primă pentru industria mobilei: tenace, elastic, cu desen pronunțat."
+      },
+      "cherry": {
+        "name": "Cireș",
+        "note": "Lemn premium pentru mobilă: culoare caldă, brun-roșcată, textură fină."
+      },
+      "maple": {
+        "name": "Paltin",
+        "note": "Lemn de culoare deschisă, cu textură fină – pentru mobilă și amenajări interioare."
+      },
+      "alder": {
+        "name": "Arin",
+        "note": "Cu textură uniformă, ușor de prelucrat – pentru cerințe speciale."
+      },
+      "linden": {
+        "name": "Tei",
+        "note": "Moale, cu textură uniformă – pentru sculptură și strunjire."
       }
+    },
+    "stockTitle": "Sortiment permanent",
+    "stockText": "De regulă, avem stejar și salcâm în stoc. Alegeți dintre dimensiunile uzuale sau solicitați o dimensiune la comandă.",
+    "orderText": "Celelalte specii le procurăm la cerere. Scrieți-ne ce specie, ce dimensiune și ce cantitate doriți – vă comunicăm ce este disponibil în prezent, la ce preț și cu ce termen de livrare.",
+    "orderCta": "Solicit informații",
+    "orderNav": "Alte specii",
+    "orderLabel": "La cerere",
+    "strip": {
+      "prev": "Speciile anterioare",
+      "next": "Speciile următoare",
+      "pause": "Opriți derularea",
+      "play": "Porniți derularea"
     }
   },
   "unique": {
@@ -202,7 +239,8 @@
     "memo": "Observație la articol",
     "memoPlaceholder": "de ex. rindeluit pe patru fețe, lungime minimă 2 m",
     "memoLabel": "Observație",
-    "added": "Articolul a fost adăugat în coș."
+    "added": "Articolul a fost adăugat în coș.",
+    "otherSpecies": "Celelalte specii le procurăm la cerere:"
   },
   "cart": {
     "title": "Coș",

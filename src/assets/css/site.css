@@ -501,20 +501,46 @@ h1,h2,h3{overflow-wrap:break-word}
 .piece-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .piece-note{margin:6px 0 0;font-size:.95rem;max-width:44ch}
 
-/* fafajok kártyán: a jellemzők (latin név, szín, felhasználás) kattintás nélkül láthatók */
-.species-grid{display:grid;gap:48px 24px;align-items:start}
-.species{scroll-margin-top:100px}
-.species figure{aspect-ratio:4/3;margin-bottom:18px}
-.species-head{margin-bottom:10px}
-.species h3{font-size:1.4rem;margin:0}
-.species-latin{margin:3px 0 0;font-size:.9rem;font-style:italic;color:var(--muted)}
-.species-desc{margin:0;color:var(--muted);font-size:.97rem}
+/* fafajok futó sorban (Termékek oldal): a kártyák folyamatosan haladnak, rámutatásra megállnak.
+   JS nélkül és csökkentett mozgásnál ugyanez kézzel görgethető sor; a mozgást a site.js kapcsolja be (.is-live). */
+.strip-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin:0 0 clamp(20px,2.4vw,28px)}
+.strip-head h3{font-size:clamp(1.3rem,1.9vw,1.55rem)}
+.strip-ctrl{display:flex;gap:8px}
+.strip-ctrl[hidden]{display:none}
+.strip-ctrl button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.strip-ctrl button:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.strip-ctrl svg{width:16px;height:16px}
+.strip-ctrl .i-play,.strip-ctrl [data-state=paused] .i-pause{display:none}
+.strip-ctrl [data-state=paused] .i-play{display:block}
+.strip{--inset:max(var(--gut),calc((100% - var(--wrap))/2));overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:var(--inset);padding-bottom:12px}
+.strip-track{position:relative;display:flex;gap:24px;width:max-content;padding-inline:var(--inset)}
+.strip.is-live{overflow:hidden;overflow-x:clip;overflow-y:visible;padding-bottom:0;touch-action:pan-y pinch-zoom;cursor:grab}
+.strip.is-live .strip-track{padding-inline:0;will-change:transform}
+.strip.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.strip.is-dragging a{pointer-events:none}
+.species{display:flex;flex-direction:column;flex:0 0 clamp(260px,24vw,320px);scroll-margin-top:150px}
+.species figure,.species-ph{flex:none;aspect-ratio:4/3;margin-bottom:16px}
+.species-ph{display:flex;align-items:flex-end;padding:18px 20px;background:#ebe7de}
+.species h4{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+.species-status{margin:4px 0 0;font:600 .88rem var(--head);color:var(--oak-deep)}
+.species-status.is-stock{color:var(--forest)}
+.species-latin{margin:6px 0 0;font-size:.9rem;font-style:italic;color:var(--muted)}
+.species-desc{margin:10px 0 0;color:var(--muted);font-size:.97rem}
 .species-facts{margin:16px 0 0;border-top:1px solid var(--line)}
 .species-facts div{padding:10px 0;border-bottom:1px solid var(--line)}
 .species-facts dt{font-size:.85rem;color:var(--muted)}
 .species-facts dd{margin:2px 0 0;font-size:.95rem}
-.species h4{font:600 .9rem var(--head);margin:16px 0 4px}
+.species h5{font:600 .9rem var(--head);margin:16px 0 4px}
 .species-actions{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 0}
+/* telefonon a kártyák tömörebbek: a szín és a felhasználás sorai nélkül, hogy a sor ne legyen egy képernyőnél magasabb */
+@media(max-width:699px){.strip .species-facts{display:none}}
+/* nyomtatásban a sor áll, minden fafaj egyszer szerepel */
+@media print{
+  .strip,.strip.is-live{overflow:visible!important;padding-bottom:0}
+  .strip .strip-track{flex-wrap:wrap;width:auto;padding-inline:var(--inset);transform:none!important}
+  .strip [data-clone],.strip-ctrl{display:none!important}
+  .species{break-inside:avoid}
+}
 /* ami minden fafajra ugyanaz, a kártyák alatt egyszer áll */
 .species-common{display:grid;margin:clamp(32px,4vw,48px) 0 0;border-top:1px solid var(--line)}
 .species-common div{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -526,8 +552,6 @@ h1,h2,h3{overflow-wrap:break-word}
 }
 .cat-more{margin:28px 0 0}
 .cat-more:has([hidden]){display:none}
-@media(min-width:640px){.species-grid{grid-template-columns:1fr 1fr}}
-@media(min-width:1100px){.species-grid{grid-template-columns:repeat(4,1fr);gap:32px}}
 
 /* egyedi darabok */
 .products-head{padding-bottom:0}
@@ -736,11 +760,6 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
   .pview-info{padding:22px var(--gut) 40px}
 }
 
-/* fafaj-kártyák: cím, leírás, jellemzők és a hivatkozások kártyánként egy vonalban */
-@supports(grid-template-rows:subgrid){
-  .species-grid{align-items:stretch}
-  .species{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
-}
 @media(min-width:1040px){.pillars h3{min-height:2.5em}}
 
 /* űrlapmezők egységes magassággal; a szűrősor mezői egy vonalban */
@@ -901,5 +920,11 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
   .contact-direct a,.list-summary a,.cart-help a{display:inline-block;padding-block:9px}
   .contact-direct a{border-bottom:0;text-decoration:underline;text-decoration-color:var(--line-light);text-decoration-thickness:1px;text-underline-offset:6px}
   .text-link,.site-footer li a{padding-block:10px}
+  .builder .field small a{display:inline-block;padding-block:8px}
   .site-footer li{padding:0}
 }
+
+/* főoldal: a fafaj-csempék alatt egy sor a megrendelésre beszerzett fafajokról */
+.cats-more{margin:clamp(28px,3.4vw,44px) 0 0;max-width:70ch;color:var(--muted)}
+/* az összeállító fafaj-választója alatt: a többi fafaj megrendelésre */
+.builder .field small a{color:var(--oak-deep);font-weight:600;text-underline-offset:3px;white-space:nowrap}

@@ -117,27 +117,39 @@
       },
       "beech": {
         "name": "Hêtre",
-        "note": "Disponible aussi en grandes quantités. Dur, au grain régulier – pour meubles, escaliers et plans de travail."
+        "desc": "Bois dur au grain fin et régulier, qui se rabote, se tourne et se teinte bien. Un classique de l'ameublement – nous le fournissons aussi en plus grandes quantités.",
+        "colour": "Clair, du crème au brun rosé pâle",
+        "uses": "Meubles, escaliers, plans de travail, pièces cintrées, jouets"
       },
       "ash": {
         "name": "Frêne",
-        "note": "Matière première pour l'industrie du meuble : tenace, élastique, au veinage marqué."
+        "desc": "Feuillu tenace et élastique, pourtant facile à travailler. Sa teinte claire et son veinage marqué en font un bois très apprécié en ameublement.",
+        "colour": "Clair, du blanc crème au brun pâle",
+        "uses": "Meubles, escaliers, parquet, manches d'outils, articles de sport"
       },
       "cherry": {
         "name": "Merisier",
-        "note": "Bois d'ameublement haut de gamme : brun rougeâtre chaud, grain fin."
+        "desc": "Bois d'ébénisterie haut de gamme : grain fin, surface soyeuse, teinte chaleureuse. Sa couleur fonce encore avec le temps, sous l'effet de la lumière.",
+        "colour": "Brun rougeâtre chaud, fonce avec le temps",
+        "uses": "Meubles, agencement intérieur, placage, pièces décoratives"
       },
       "maple": {
         "name": "Érable",
-        "note": "Bois clair au grain fin – pour meubles et agencement intérieur."
+        "desc": "Feuillu clair au grain fin et régulier, à la surface lisse et résistante à l'usure. Recherché pour le meuble, l'agencement intérieur et le tournage.",
+        "colour": "Blanc crème, à l'éclat soyeux",
+        "uses": "Meubles, plateaux de table, agencement intérieur, lutherie, tournage"
       },
       "alder": {
         "name": "Aulne",
-        "note": "Au grain régulier, facile à travailler – pour des besoins particuliers."
+        "desc": "Bois léger au grain régulier, facile à travailler. Il se teinte et se sculpte bien : on le choisit pour le meuble et l'agencement intérieur sur mesure.",
+        "colour": "Brun rougeâtre clair, aux reflets orangés",
+        "uses": "Meubles, agencement intérieur, sculpture, tournage"
       },
       "linden": {
         "name": "Tilleul",
-        "note": "Tendre, au grain régulier – pour la sculpture et le tournage."
+        "desc": "Bois tendre au grain régulier, qui se sculpte bien dans tous les sens. Le matériau traditionnel des sculpteurs sur bois.",
+        "colour": "Crème pâle, au veinage à peine visible",
+        "uses": "Sculpture, tournage, modélisme, moulures"
       }
     },
     "stockTitle": "Gamme permanente",

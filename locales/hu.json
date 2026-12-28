@@ -117,27 +117,39 @@
       },
       "beech": {
         "name": "Bükk",
-        "note": "Nagyobb tételben is. Kemény, egyenletes szövetű – bútorhoz, lépcsőhöz, munkalaphoz."
+        "desc": "Kemény, egyenletes szövetű fa, amely jól gyalulható, esztergálható és pácolható. A bútorgyártás egyik alapanyaga – nagyobb tételben is beszerezzük.",
+        "colour": "Világos, krémszíntől a halvány rózsásbarnáig",
+        "uses": "Bútor, lépcső, munkalap, hajlított alkatrész, játék"
       },
       "ash": {
         "name": "Kőris",
-        "note": "Bútoripari alapanyag: szívós, rugalmas, markáns rajzolatú."
+        "desc": "Szívós, rugalmas, mégis jól megmunkálható keményfa. Világos színe és erőteljes rajzolata miatt a bútoripar kedvelt alapanyaga.",
+        "colour": "Világos, krémfehértől a halványbarnáig",
+        "uses": "Bútor, lépcső, padló, szerszámnyél, sportszer"
       },
       "cherry": {
         "name": "Cseresznye",
-        "note": "Prémium bútorfa: meleg, vörösesbarna szín, finom szövet."
+        "desc": "Prémium bútorfa: finom szövetű, selymes felületű, meleg tónusú anyag. Színe a fény hatására idővel tovább mélyül.",
+        "colour": "Meleg vörösesbarna, idővel mélyül",
+        "uses": "Bútor, belsőépítészet, furnér, díszmunka"
       },
       "maple": {
         "name": "Juhar",
-        "note": "Világos, finom szövetű fa – bútorhoz, belsőépítészethez."
+        "desc": "Világos, finom és egyenletes szövetű keményfa, sima, kopásálló felülettel. Bútorhoz, belsőépítészethez és esztergált munkához keresik.",
+        "colour": "Krémfehér, selymes fényű",
+        "uses": "Bútor, asztallap, belsőépítészet, hangszer, esztergált munka"
       },
       "alder": {
         "name": "Éger",
-        "note": "Egyenletes szövetű, könnyen megmunkálható – különleges igényekre."
+        "desc": "Könnyű, egyenletes szövetű, könnyen megmunkálható fa. Jól pácolható és faragható, ezért bútorhoz és egyedi belsőépítészeti munkához keresik.",
+        "colour": "Világos vörösesbarna, narancsos árnyalattal",
+        "uses": "Bútor, belsőépítészet, faragás, esztergált munka"
       },
       "linden": {
         "name": "Hárs",
-        "note": "Puha, egyenletes szövetű – faragáshoz, esztergáláshoz."
+        "desc": "Puha, egyenletes szövetű fa, amely minden irányban jól faragható. A fafaragók és szobrászok hagyományos alapanyaga.",
+        "colour": "Halvány krémszín, alig látható rajzolattal",
+        "uses": "Faragás, szobrászat, esztergált munka, modellezés, díszléc"
       }
     },
     "stockTitle": "Állandó kínálat",

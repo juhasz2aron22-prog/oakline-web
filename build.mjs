@@ -32,6 +32,8 @@ for (const p of products) {
   if (!['stock', 'order', 'ask'].includes(p.supply)) throw new Error(`data/products.json – ${p.id}: a "supply" értéke stock, order vagy ask lehet`);
   if (p.supply === 'stock' && !p.image) throw new Error(`data/products.json – ${p.id}: állandó kínálatban lévő fafajhoz fotó kell ("image")`);
   if (p.image && !existsSync(join(root, `src/assets/img/${p.image}-640.webp`))) throw new Error(`data/products.json – ${p.id}: nincs meg a fotó (src/assets/img/${p.image}-640.webp)`);
+  // amíg egy fafajnak nincs fotója, a kártyáján a fa színárnyalata áll a kép helyén
+  if (!p.image && p.supply !== 'ask' && !/^#[0-9a-f]{6}$/i.test(p.tone ?? '')) throw new Error(`data/products.json – ${p.id}: fotó ("image") vagy színárnyalat ("tone", pl. "#d8b99b") kell`);
 }
 // a „További fafajok” hivatkozások a futó sor első megrendelésre beszerzett fafajára mutatnak (ha nincs ilyen, a sor elejére)
 const orderAnchor = `#${orderProducts[0]?.id ?? 'sorozat'}`;
@@ -272,17 +274,34 @@ const audienceSection = (t, { r, href }) => {
 };
 
 // Egy fafaj kártyája a Termékek oldal futó sorában (productsSection).
-// Állandó kínálat: fotó, leírás, jellemzők, „Gyakori méretek” és ajánlatkérés. Megrendelésre beszerzett fafaj: rövid leírás és érdeklődés.
-// Amelyik fafajhoz nincs fotó, annál a név áll a kép helyén – a fotó a data/products.json „image” mezőjével pótolható.
-// Ami minden fafajra ugyanaz (minőség, méretek), a sor alatt egyszer szerepel.
+// Minden fafaj kártyája egyforma felépítésű: kép sötét névtáblával (név, alatta „Állandó kínálat” vagy „Megrendelésre”), latin név,
+// leírás, szín és felhasználás, legalul a teendő – a sorok a kártyák között egy vonalban állnak (a rácsot a site.css adja).
+// Amelyik fafajhoz még nincs fotó, annál a fa színárnyalata áll a kép helyén (data/products.json: „tone”); a fotó az „image” mezővel pótolható.
+// A záró kártya („ask”: más fafaj) egyetlen magas, képes hivatkozás. Ami minden fafajra ugyanaz (minőség, méretek), a sor alatt egyszer szerepel.
 function productBlock(t, p, { r, href }) {
   const x = t.products.items[p.id];
+  const more = p.supply === 'ask';
+  if (!x || !x.name || !x.desc || (p.image && !more && !x.imgAlt)) throw new Error(`locales – products.items.${p.id}: hiányzik a név, a leírás (desc) vagy a kép leírása (imgAlt)`);
   const L = t.products.labels;
   const stock = p.supply === 'stock';
-  const name = `<h4>${esc(x.name)}</h4>`;
-  if (!x || !x.name || !(x.desc || x.note) || (p.image && !x.imgAlt)) throw new Error(`locales – products.items.${p.id}: hiányzik a név, a leírás (desc vagy note) vagy a kép leírása (imgAlt)`);
-  // jellemzők (szín, felhasználás) csak megnevezett fafajnál – ahol botanikai név is van
-  const facts = p.botanical ? [[L.colour, x.colour], [L.uses, x.uses]].filter(([, v]) => v) : [];
+  const shot = (sizes, alt = x.imgAlt) => (p.image ? `<figure>${img(p.image, alt, { sizes, r })}</figure>` : '');
+  if (more) {
+    // a magas kártyát a kép a magasságával tölti ki, ezért a kártya szélességénél jóval szélesebb forrás kell;
+    // a kép itt díszítés (üres leírással), hogy a hivatkozás neve a kártya címével kezdődjön, mint a többi képes csempénél
+    return `<article class="species species-more" id="${p.id}">
+        <a href="${href('contact', `?p=${p.id}`)}">
+          ${shot('(min-width: 700px) 880px, 400px', '')}
+          <div class="species-label">
+            <h4>${esc(x.name)}</h4>
+            <p>${esc(x.desc)}</p>
+            <span class="species-go">${esc(t.products.orderCta)}</span>
+          </div>
+        </a>
+      </article>`;
+  }
+  // megnevezett fafajnál a szín és a felhasználás is kell, hogy a kártyák egyformák legyenek (a latin név elmaradhat, a sora ilyenkor üres)
+  if (!(x.colour && x.uses)) throw new Error(`locales – products.items.${p.id}: megnevezett fafajnál kell a szín (colour) és a felhasználás (uses)`);
+  const facts = [[L.colour, x.colour], [L.uses, x.uses]];
   const dims = p.dimensions?.length
     ? `<h5>${esc(t.products.dimsTitle)}</h5><table class="dims"><thead><tr><th>${esc(t.products.dimThickness)}</th><th>${esc(t.products.dimWidth)}</th><th>${esc(t.products.dimLength)}</th></tr></thead><tbody>${p.dimensions.map((d) => `<tr><td>${esc(d.thickness)}</td><td>${esc(d.width)}</td><td>${esc(d.length)}</td></tr>`).join('')}</tbody></table>`
     : '';
@@ -292,13 +311,16 @@ function productBlock(t, p, { r, href }) {
         <a class="text-link" href="${ask}">${esc(t.products.cta)}</a>`
     : `<a class="text-link" href="${ask}" aria-label="${esc(`${t.products.orderCta}: ${x.name}`)}">${esc(t.products.orderCta)}</a>`;
   return `<article class="species" id="${p.id}">
-        ${p.image
-    ? `<figure>${img(p.image, x.imgAlt, { sizes: '(min-width: 1334px) 320px, (min-width: 1084px) 24vw, 260px', r })}</figure>\n        ${name}`
-    : `<div class="species-ph">${name}</div>`}
-        <p class="species-status${stock ? ' is-stock' : ''}">${esc(stock ? t.products.stockTitle : t.products.orderLabel)}</p>
+        <div class="species-media${p.image ? '' : ' is-tone'}"${p.image ? '' : ` style="--tone:${p.tone}"`}>
+          ${shot('(min-width: 1334px) 320px, (min-width: 1084px) 24vw, 260px')}
+          <div class="species-label">
+            <h4>${esc(x.name)}</h4>
+            <p class="species-status${stock ? ' is-stock' : ''}">${esc(stock ? t.products.stockTitle : t.products.orderLabel)}</p>
+          </div>
+        </div>
         ${p.botanical ? `<p class="species-latin" lang="la">${esc(p.botanical)}</p>` : ''}
-        <p class="species-desc">${esc(x.desc || x.note)}</p>
-        ${facts.length ? `<dl class="species-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}${dims}
+        <div class="species-text"><p class="species-desc">${esc(x.desc)}</p>${dims}</div>
+        <dl class="species-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         <p class="species-actions">
         ${actions}
         </p>
@@ -361,8 +383,8 @@ ${uniqueSection(t, ctx)}
     </div>
     <div class="wrap">
       <dl class="species-common reveal">
-        <div><dt>${esc(t.products.stockTitle)}</dt><dd>${esc(t.products.stockText)}</dd></div>
-        <div><dt>${esc(t.products.orderLabel)}</dt><dd>${esc(t.products.orderText)}</dd></div>
+        <div><dt class="species-mark is-stock">${esc(t.products.stockTitle)}</dt><dd>${esc(t.products.stockText)}</dd></div>
+        <div><dt class="species-mark">${esc(t.products.orderLabel)}</dt><dd>${esc(t.products.orderText)}</dd></div>
         <div><dt>${esc(t.products.labels.grade)}</dt><dd>${esc(t.products.gradeValue)}</dd></div>
         <div><dt>${esc(t.products.dimsTitle)}</dt><dd>${esc(t.products.dimsFallback)}</dd></div>
       </dl>
@@ -955,8 +977,15 @@ const wantedLanguages = site.languages;
 site.languages = site.languages.filter((l) => existsSync(join(root, `locales/${l}.json`)) && existsSync(join(root, `legal/${l}.json`)));
 const skippedLanguages = wantedLanguages.filter((l) => !site.languages.includes(l));
 if (skippedLanguages.length) console.warn(`FIGYELEM: kimaradt nyelv (hiányzik a locales/ vagy a legal/ fájlja): ${skippedLanguages.join(', ')}`);
-locales = Object.fromEntries(site.languages.map((l) => [l, read(`locales/${l}.json`)]));
-legalTexts = Object.fromEntries(site.languages.map((l) => [l, read(`legal/${l}.json`)]));
+// Francia tipográfia: a : ; ? ! és a » előtt, illetve a « után nem törhet a sor – oda nem törő szóköz kerül.
+// A nyelvi fájlokban sima szóköz marad (könnyebb szerkeszteni); a csere beolvasáskor történik, csak a szövegértékeken.
+const frSpaces = (v) => (typeof v === 'string' ? v.replace(/ (?=[:;?!»])/g, '\u00a0').replace(/(?<=«) /g, '\u00a0')
+  : Array.isArray(v) ? v.map(frSpaces)
+  : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, w]) => [k, frSpaces(w)]))
+  : v);
+const readTexts = (dir, l) => (l === 'fr' ? frSpaces(read(`${dir}/${l}.json`)) : read(`${dir}/${l}.json`));
+locales = Object.fromEntries(site.languages.map((l) => [l, readTexts('locales', l)]));
+legalTexts = Object.fromEntries(site.languages.map((l) => [l, readTexts('legal', l)]));
 
 if (existsSync(dist)) for (const e of readdirSync(dist)) rmSync(join(dist, e), { recursive: true, force: true });
 const out = (p, s) => { mkdirSync(dirname(join(dist, p)), { recursive: true }); writeFileSync(join(dist, p), s, 'utf8'); };

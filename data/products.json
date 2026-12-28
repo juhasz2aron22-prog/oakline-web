@@ -19,11 +19,15 @@
   },
   {
     "id": "beech",
-    "supply": "order"
+    "supply": "order",
+    "botanical": "Fagus sylvatica",
+    "tone": "#d9bc9f"
   },
   {
     "id": "ash",
-    "supply": "order"
+    "supply": "order",
+    "botanical": "Fraxinus excelsior",
+    "tone": "#d8ccb2"
   },
   {
     "id": "walnut",
@@ -36,19 +40,27 @@
   },
   {
     "id": "cherry",
-    "supply": "order"
+    "supply": "order",
+    "botanical": "Prunus avium",
+    "tone": "#a4633f"
   },
   {
     "id": "maple",
-    "supply": "order"
+    "supply": "order",
+    "botanical": "Acer pseudoplatanus",
+    "tone": "#ebe0cb"
   },
   {
     "id": "alder",
-    "supply": "order"
+    "supply": "order",
+    "botanical": "Alnus glutinosa",
+    "tone": "#cf9f72"
   },
   {
     "id": "linden",
-    "supply": "order"
+    "supply": "order",
+    "botanical": "Tilia cordata, Tilia platyphyllos",
+    "tone": "#e2d4ad"
   },
   {
     "id": "other",

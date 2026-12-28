@@ -94,7 +94,7 @@
         "imgAlt": "Unbesäumte Eichenbohlen, gebündelt"
       },
       "walnut": {
-        "name": "Schwarznuss (Amerikanischer Nussbaum)",
+        "name": "Schwarznuss",
         "desc": "Ein Edelholz von tiefem, schokoladenbraunem Farbton. Feinporig, formstabil, mit gut zu behandelnder Oberfläche – eingesetzt dort, wo das Material selbst die Wirkung ausmacht.",
         "colour": "Dunkelbraun mit violettbrauner Maserung und hellem Splint",
         "uses": "Möbel, Tischplatten, Innenausbau, Furnier, Zierarbeiten",
@@ -117,27 +117,39 @@
       },
       "beech": {
         "name": "Buche",
-        "note": "Auch in größeren Mengen. Hart, gleichmäßig strukturiert – für Möbel, Treppen und Arbeitsplatten."
+        "desc": "Hartes, gleichmäßig strukturiertes Holz, das sich gut hobeln, drechseln und beizen lässt. Ein Klassiker im Möbelbau – wir beschaffen es auch in größeren Mengen.",
+        "colour": "Hell, von cremefarben bis zart rötlichbraun",
+        "uses": "Möbel, Treppen, Arbeitsplatten, Biegeteile, Spielzeug"
       },
       "ash": {
         "name": "Esche",
-        "note": "Material für die Möbelindustrie: zäh, elastisch, mit markanter Zeichnung."
+        "desc": "Zähes, elastisches und dennoch gut zu bearbeitendes Hartholz. Die helle Farbe und die markante Maserung machen es zu einem beliebten Möbelholz.",
+        "colour": "Hell, von cremeweiß bis hellbraun",
+        "uses": "Möbel, Treppen, Böden, Werkzeugstiele, Sportgeräte"
       },
       "cherry": {
         "name": "Kirschbaum",
-        "note": "Premium-Möbelholz: warmer, rötlichbrauner Farbton, feine Struktur."
+        "desc": "Edles Möbelholz: feine Struktur, seidige Oberfläche, warmer Farbton. Unter Lichteinfluss dunkelt es mit der Zeit weiter nach.",
+        "colour": "Warmes Rötlichbraun, dunkelt mit der Zeit nach",
+        "uses": "Möbel, Innenausbau, Furnier, Zierarbeiten"
       },
       "maple": {
         "name": "Ahorn",
-        "note": "Helles Holz mit feiner Struktur – für Möbel und Innenausbau."
+        "desc": "Helles Hartholz mit feiner, gleichmäßiger Struktur und glatter, abriebfester Oberfläche. Gefragt für Möbel, Innenausbau und Drechselarbeiten.",
+        "colour": "Cremeweiß mit seidigem Glanz",
+        "uses": "Möbel, Tischplatten, Innenausbau, Instrumentenbau, Drechselarbeiten"
       },
       "alder": {
         "name": "Erle",
-        "note": "Gleichmäßig strukturiert, leicht zu bearbeiten – für besondere Anforderungen."
+        "desc": "Leichtes, gleichmäßig strukturiertes und gut zu bearbeitendes Holz. Es lässt sich sauber beizen und schnitzen – gefragt für Möbel und individuellen Innenausbau.",
+        "colour": "Helles Rötlichbraun mit orangefarbenem Ton",
+        "uses": "Möbel, Innenausbau, Schnitzarbeiten, Drechselarbeiten"
       },
       "linden": {
         "name": "Linde",
-        "note": "Weich, gleichmäßig strukturiert – zum Schnitzen und Drechseln."
+        "desc": "Weiches, gleichmäßig strukturiertes Holz, das sich in alle Richtungen gut schnitzen lässt. Das traditionelle Material der Holzschnitzer und Bildhauer.",
+        "colour": "Blasses Cremeweiß mit kaum sichtbarer Maserung",
+        "uses": "Schnitz- und Bildhauerarbeiten, Drechselarbeiten, Modellbau, Zierleisten"
       }
     },
     "stockTitle": "Festes Sortiment",

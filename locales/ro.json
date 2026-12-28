@@ -117,27 +117,39 @@
       },
       "beech": {
         "name": "Fag",
-        "note": "Disponibil și în cantități mari. Dur, cu textură uniformă – pentru mobilă, scări, blaturi de lucru."
+        "desc": "Lemn tare, cu textură uniformă, care se rindeluiește, se strunjește și se băițuiește bine. Un material de bază în industria mobilei – îl procurăm și în cantități mai mari.",
+        "colour": "Deschis, de la crem la brun-roz pal",
+        "uses": "Mobilă, scări, blaturi de lucru, piese curbate, jucării"
       },
       "ash": {
         "name": "Frasin",
-        "note": "Materie primă pentru industria mobilei: tenace, elastic, cu desen pronunțat."
+        "desc": "Lemn de esență tare, tenace și elastic, totuși ușor de prelucrat. Culoarea deschisă și desenul pronunțat îl fac foarte apreciat în industria mobilei.",
+        "colour": "Deschis, de la alb-crem la brun pal",
+        "uses": "Mobilă, scări, pardoseli, cozi de unelte, articole sportive"
       },
       "cherry": {
         "name": "Cireș",
-        "note": "Lemn premium pentru mobilă: culoare caldă, brun-roșcată, textură fină."
+        "desc": "Lemn premium pentru mobilă: textură fină, suprafață mătăsoasă, ton cald. Culoarea se închide cu timpul, sub acțiunea luminii.",
+        "colour": "Brun-roșcat cald, se închide cu timpul",
+        "uses": "Mobilă, amenajări interioare, furnir, lucrări decorative"
       },
       "maple": {
         "name": "Paltin",
-        "note": "Lemn de culoare deschisă, cu textură fină – pentru mobilă și amenajări interioare."
+        "desc": "Lemn de esență tare, deschis la culoare, cu textură fină și uniformă și suprafață netedă, rezistentă la uzură. Căutat pentru mobilă, amenajări interioare și strunjire.",
+        "colour": "Alb-crem, cu luciu mătăsos",
+        "uses": "Mobilă, blaturi de masă, amenajări interioare, instrumente muzicale, strunjire"
       },
       "alder": {
         "name": "Arin",
-        "note": "Cu textură uniformă, ușor de prelucrat – pentru cerințe speciale."
+        "desc": "Lemn ușor, cu textură uniformă, ușor de prelucrat. Se băițuiește și se sculptează bine – căutat pentru mobilă și amenajări interioare personalizate.",
+        "colour": "Brun-roșcat deschis, cu nuanțe portocalii",
+        "uses": "Mobilă, amenajări interioare, sculptură, strunjire"
       },
       "linden": {
         "name": "Tei",
-        "note": "Moale, cu textură uniformă – pentru sculptură și strunjire."
+        "desc": "Lemn moale, cu textură uniformă, care se sculptează bine în orice direcție. Materialul tradițional al sculptorilor în lemn.",
+        "colour": "Crem pal, cu desen abia vizibil",
+        "uses": "Sculptură, strunjire, machete, baghete decorative"
       }
     },
     "stockTitle": "Sortiment permanent",

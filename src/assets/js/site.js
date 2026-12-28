@@ -165,7 +165,9 @@
     const lift = (e) => { if (drag && e.pointerId === drag.id) drop(); };
     window.addEventListener('pointerup', lift);
     window.addEventListener('pointercancel', lift);
-    strip.addEventListener('lostpointercapture', lift);
+    // csak a sor saját rögzítésének elvesztése zárja le a húzást: érintésnél a böngésző előbb a megérintett elemhez köti
+    // az ujjat, és amikor a sor átveszi, annak az elemnek az (ide is felbuborékoló) eseménye nem jelenti a húzás végét
+    strip.addEventListener('lostpointercapture', (e) => { if (e.target === strip) lift(e); });
     window.addEventListener('blur', drop);
     // érintőpadon a vízszintes görgetés a sort mozgatja
     strip.addEventListener('wheel', (e) => {

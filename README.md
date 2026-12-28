@@ -6,7 +6,13 @@ Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
 - Termékek: `data/products.json` · gyakori méretek: `data/catalog.json`
   (a termékek `supply` mezője: `stock` = állandó kínálat, gyakori méretekkel, az összeállítóban választható – fotó kötelező;
   `order` = megrendelésre beszerzett fafaj, csak érdeklődni lehet rá; `ask` = az „egyéb fafaj” lehetőség. A Termékek oldalon
-  mind egy futó sorban áll; akinek nincs fotója (`image`), annál a név áll a kép helyén. A `pieces: true` fafajok választhatók
+  mind egy futó sorban áll. A megnevezett fafajok kártyája egyforma felépítésű: kép sötét névtáblával, latin név
+  (`botanical`, elmaradhat), leírás, szín, felhasználás – a `desc`, `colour`, `uses` szöveg mind a négy nyelven kötelező.
+  Az „egyéb fafaj” kártyája más: egyetlen magas, képes hivatkozás a sor végén. Akinek még nincs fotója (`image`), annál a
+  fa színárnyalata áll a kép helyén (`tone`, pl. `"#d9bc9f"`). Fotó pótlása: a kép WebP-ben az `src/assets/img/` mappába
+  `<név>-640.webp`, `<név>-1200.webp`, `<név>-1800.webp` néven (a szám a kép szélessége képpontban; a 640-es kötelező, a
+  másik kettő az éles képhez ajánlott), az `image` mezőbe csak a `<név>` kerül (méret és kiterjesztés nélkül), a kép
+  leírása (`imgAlt`) pedig a négy nyelvi fájlba – a `tone` ezután már nem kell. A `pieces: true` fafajok választhatók
   egyedi darabnál – ez a négy (oak, walnut, acacia, other) az adatbázisban is rögzített, a build ellenőrzi.
   Ha a fafajok listája változik, a mondatokba írt felsorolást is át kell írni mind a négy nyelven: `meta.description`,
   `hero.sub`, `home.speciesOrder`, `products.stockText`, `about.p1`.)

@@ -34,6 +34,187 @@
     setTimeout(() => reveals.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); }), 600);
   } else reveals.forEach((el) => el.classList.add('is-in'));
 
+  // futó fafaj-sor (Termékek oldal): a kártyák folyamatosan haladnak; megállnak, ha rámutatnak, billentyűzettel rálépnek vagy megfogják.
+  // Húzható, a nyilakkal kártyánként léptethető, a gombbal megállítható. Csökkentett mozgásnál és JS nélkül kézzel görgethető sor marad.
+  const strip = document.querySelector('[data-strip]');
+  const stripTrack = strip && strip.querySelector('.strip-track');
+  if (stripTrack && stripTrack.children.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const track = stripTrack;
+    const head = document.querySelector('.strip-head');
+    const ctrl = document.querySelector('[data-strip-ctrl]');
+    const originals = [...track.children];
+    const SPEED = 38; // képpont másodpercenként
+    const holds = new Set(); // ami éppen megállítja a sort: rámutatás, fókusz, lenyomás, gomb, időzített szünet
+    const timers = {};
+    let setW = 1, inset = 0, lo = 0, x = 0, builtW = -1, last = 0, raf = 0, rt = 0, glide = null, drag = null;
+
+    const hold = (key, ms) => { holds.add(key); clearTimeout(timers[key]); if (ms) timers[key] = setTimeout(() => holds.delete(key), ms); };
+    const release = (key) => { clearTimeout(timers[key]); holds.delete(key); };
+    // egy hely a sor egy készletnyi tartományába hozva – a látvány ettől nem változik, mert a kártyák készletenként ismétlődnek
+    const wrap = (v) => lo + ((((v - lo) % setW) + setW) % setW);
+    // billentyűzetről érkezett-e a fókusz (ahol a böngésző ezt nem tudja megmondani, annak vesszük)
+    const byKeyboard = (el) => { try { return el.matches(':focus-visible'); } catch { return true; } };
+
+    // a másolatok töltik ki a sort a végtelenítéshez: kattinthatók, de a felolvasó és a Tab csak az eredeti kártyákat látja
+    const copy = (el) => {
+      const c = el.cloneNode(true);
+      c.removeAttribute('id'); c.dataset.clone = ''; c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+      c.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
+      return c;
+    };
+    const place = () => {
+      const n = wrap(x);
+      if (!glide && !(drag && drag.moved)) x = n;
+      track.style.transform = `translate3d(${-n}px,0,0)`;
+    };
+    const later = () => { clearTimeout(rt); rt = setTimeout(build, 150); };
+    const build = () => {
+      if (strip.clientWidth === builtW) return;
+      if (drag) { later(); return; } // húzás közben nem rendezzük át a sort
+      const rel = (x - lo) / setW;
+      builtW = strip.clientWidth;
+      track.querySelectorAll('[data-clone]').forEach((n) => n.remove());
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const end = originals[originals.length - 1];
+      setW = Math.max(1, end.offsetLeft + end.offsetWidth - originals[0].offsetLeft + gap);
+      // egy másolat a sor elé (a bal margót tölti ki), mögé annyi, amennyi a képernyő szélességéhez kell
+      track.prepend(...originals.map(copy));
+      for (let k = Math.ceil(builtW / setW); k > 0; k--) track.append(...originals.map(copy));
+      inset = head ? Math.max(0, head.getBoundingClientRect().left - strip.getBoundingClientRect().left) : 0;
+      lo = originals[0].offsetLeft - inset;
+      glide = null; x = lo + rel * setW; place();
+    };
+
+    const tick = (now) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(now - last, 60); last = now;
+      if (glide) {
+        const p = Math.min(1, Math.max(0, (now - glide.t0) / glide.dur));
+        x = glide.from + (glide.to - glide.from) * (1 - (1 - p) ** 3);
+        if (p === 1) glide = null;
+      } else if (!holds.size) x += (SPEED * dt) / 1000;
+      else return;
+      place();
+    };
+    // csak akkor fut, amíg a sor a képernyőn van
+    const run = (on) => {
+      if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+      else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
+
+    strip.classList.add('is-live');
+    build();
+    if ('IntersectionObserver' in window) new IntersectionObserver((entries) => run(entries[entries.length - 1].isIntersecting), { rootMargin: '120px 0px' }).observe(strip);
+    else run(true);
+    if ('ResizeObserver' in window) new ResizeObserver(later).observe(strip);
+
+    // megáll, amíg az egér a soron vagy a gombokon áll
+    [strip, ctrl].filter(Boolean).forEach((el) => {
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold('hover'); });
+      el.addEventListener('pointerleave', () => release('hover'));
+    });
+    // … és amíg billentyűzettel a kártyákon jár a fókusz; az így elért kártya a látható részre kerül
+    strip.addEventListener('focusin', (e) => {
+      if (!byKeyboard(e.target)) return;
+      hold('focus');
+      const card = e.target.closest('.species');
+      if (!card || 'clone' in card.dataset) return;
+      const r = card.getBoundingClientRect();
+      const s = strip.getBoundingClientRect();
+      if (r.left < s.left || r.right > s.right) { glide = null; x = card.offsetLeft - inset; place(); }
+    });
+    strip.addEventListener('focusout', (e) => { if (!strip.contains(e.relatedTarget)) release('focus'); });
+
+    // húzás egérrel vagy ujjal; a függőleges görgetés és a kétujjas nagyítás a böngészőé marad (touch-action)
+    const drop = () => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      strip.classList.remove('is-dragging');
+      if (d.moved && !d.touch) {
+        // egérrel húzás után az elengedés ne számítson kattintásnak a kártya hivatkozásán
+        const block = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+        strip.addEventListener('click', block, true);
+        setTimeout(() => strip.removeEventListener('click', block, true), 0);
+      }
+      if (d.touch) hold('touch', 3500);
+      release('press'); place();
+    };
+    strip.addEventListener('dragstart', (e) => e.preventDefault());
+    strip.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !e.isPrimary) return;
+      drop(); // ha egy korábbi lenyomás elengedése elveszett volna
+      const touch = e.pointerType !== 'mouse';
+      drag = { id: e.pointerId, x0: e.clientX, from: x, moved: false, touch, slop: touch ? 12 : 6 };
+      glide = null; hold('press');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.touch && !e.buttons) { drop(); return; } // az egérgomb felengedése elveszett (helyi menü, ablakváltás)
+      const dx = e.clientX - drag.x0;
+      if (!drag.moved) {
+        if (Math.abs(dx) < drag.slop) return;
+        drag.moved = true;
+        try { strip.setPointerCapture(e.pointerId); } catch { /* a mutató közben megszűnt: a húzás rögzítés nélkül megy tovább */ }
+        strip.classList.add('is-dragging');
+        const sel = window.getSelection && window.getSelection();
+        if (sel) sel.removeAllRanges();
+      }
+      x = drag.from - dx; place();
+    });
+    const lift = (e) => { if (drag && e.pointerId === drag.id) drop(); };
+    window.addEventListener('pointerup', lift);
+    window.addEventListener('pointercancel', lift);
+    strip.addEventListener('lostpointercapture', lift);
+    window.addEventListener('blur', drop);
+    // érintőpadon a vízszintes görgetés a sort mozgatja
+    strip.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); glide = null; x += e.deltaX; place(); hold('wheel', 1500);
+    }, { passive: false });
+
+    // nyilak: a következő / előző kártya kerül a sor elejére
+    const step = (dir) => {
+      // a kiindulás a készlet tartományába kerül (a látvány nem változik), így mindkét irányban mindig van hová lépni
+      const from = glide ? glide.to : x;
+      const d = wrap(from) - from;
+      if (d) { x += d; if (glide) { glide.from += d; glide.to += d; } }
+      const edge = from + d + inset;
+      const lefts = [...track.children].map((c) => c.offsetLeft);
+      const to = dir > 0 ? lefts.find((l) => l > edge + 2) : lefts.reverse().find((l) => l < edge - 2);
+      if (to === undefined) return;
+      glide = { from: x, to: to - inset, t0: performance.now(), dur: 420 };
+      hold('step', 4000);
+    };
+    if (ctrl) {
+      ctrl.hidden = false;
+      ctrl.querySelector('[data-strip-prev]').addEventListener('click', () => step(-1));
+      ctrl.querySelector('[data-strip-next]').addEventListener('click', () => step(1));
+      const toggle = ctrl.querySelector('[data-strip-toggle]');
+      toggle.addEventListener('click', () => {
+        const stop = !holds.has('user');
+        if (stop) hold('user'); else release('user');
+        toggle.dataset.state = stop ? 'paused' : 'running';
+        toggle.setAttribute('aria-label', stop ? toggle.dataset.play : toggle.dataset.pause);
+      });
+    }
+
+    // hivatkozás egy fafajra (#oak, #beech …): a kártya a sor elejére áll, és a sor néhány másodpercig vár
+    const jump = (hash) => {
+      let id = '';
+      try { id = decodeURIComponent((hash || '').slice(1)); } catch { /* hibás kódolású horgony: nincs teendő */ }
+      const el = id && originals.find((o) => o.id === id);
+      if (!el) return;
+      glide = null; x = el.offsetLeft - inset; place(); hold('jump', 6000);
+    };
+    jump(location.hash);
+    window.addEventListener('hashchange', () => jump(location.hash));
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (a && a.pathname === location.pathname) jump(a.hash);
+    });
+  }
+
   // fűrészáru-kereső: szabad szavas keresés + szűrők a táblázat sorain
   const cat = document.getElementById('cat-filters');
   if (cat) {
@@ -551,9 +732,12 @@
         status.textContent = D.s.added; status.className = 'form-status is-ok';
       });
       // „Gyakori méretek” link a terméknél: a fafaj előre kiválasztva
-      document.querySelectorAll('a[data-species]').forEach((a) => a.addEventListener('click', () => {
+      // (a futó fafaj-sor másolt kártyáin is működnie kell, ezért a figyelés a dokumentumon ül)
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('a[data-species]');
+        if (!a) return;
         b.species.value = a.dataset.species; b.mode.value = 'std'; fillSizes();
-      }));
+      });
       // egyedi darabok: egy kattintással a kosárba; ami már benne van, azt jelezzük
       syncUnique = () => {
         const ids = new Set(load().filter((i) => i.mode === 'unique').map((i) => i.id));

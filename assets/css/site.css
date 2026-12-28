@@ -296,7 +296,7 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
   .cat-table td.cat-act{display:block;text-align:left;padding-top:10px}
 }
 
-/* méretlista-összeállító */
+/* a rendelés összeállítója */
 .builder-section{background:var(--white);border-top:1px solid var(--line)}
 .builder-section .draft{margin-bottom:32px;max-width:760px;background:var(--paper)}
 .builder{display:grid;gap:20px 24px;padding:clamp(20px,3vw,36px);background:var(--paper);border:1px solid var(--line);border-radius:2px}
@@ -414,10 +414,8 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 @media(max-width:760px){.mylist-table td::before{content:none}.mylist-table td{display:block}}
 .list-summary{padding:18px 20px;background:var(--white);border-left:3px solid var(--oak)}
 .list-summary[hidden]{display:none}
-.list-summary h2{font:700 1rem var(--head);letter-spacing:0;margin-bottom:10px}
-.list-summary li{padding:4px 0;font-size:.95rem;border-top:1px solid var(--line)}
-.list-summary li:first-child{border-top:0}
-.list-summary a{display:inline-block;margin-top:10px;font:600 .9rem var(--head);color:var(--oak-deep)}
+.list-summary p{margin:0;font-size:.97rem}
+.list-summary a{display:inline-block;margin-top:6px;font:600 .9rem var(--head);color:var(--oak-deep)}
 
 /* kiegészítők: listaszámláló, gyorsugrás, szöveges link, összehasonlító, lépések, nyelvajánló, 404 */
 /* kosár a fejlécben: a menün kívül áll, így telefonon is mindig látszik (a Menü gomb mellett), gépen a sor jobb szélén */
@@ -523,7 +521,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .species-common dt{font:600 .95rem var(--head)}
 .species-common dd{margin:3px 0 0;color:var(--muted);font-size:.95rem}
 @media(min-width:900px){
-  .species-common{grid-template-columns:repeat(3,1fr);gap:0 32px}
+  .species-common{grid-template-columns:repeat(2,1fr);gap:0 32px}
   .species-common div{padding:18px 0 0;border-bottom:0}
 }
 .cat-more{margin:28px 0 0}
@@ -810,22 +808,22 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
 .piece-price.is-ask{font-weight:600;font-size:.97rem;color:var(--muted)}
 @media(min-width:900px){
   /* egyetlen darab: széles kártya – nagy fotó balra, adatok jobbra */
-  .pieces:not(.pieces-teaser)>.piece:only-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:clamp(32px,4.5vw,72px)}
-  .pieces:not(.pieces-teaser)>.piece:only-child .piece-media{flex:1.45;min-width:0;margin:0}
-  .pieces:not(.pieces-teaser)>.piece:only-child .piece-body{flex:1;min-width:0}
-  .pieces:not(.pieces-teaser)>.piece:only-child h3{font-size:clamp(1.7rem,2.6vw,2.2rem);margin-bottom:10px}
-  .pieces:not(.pieces-teaser)>.piece:only-child .piece-meta{font-size:1.02rem}
-  .pieces:not(.pieces-teaser)>.piece:only-child .piece-note{margin-top:14px;font-size:1.02rem}
-  .pieces:not(.pieces-teaser)>.piece:only-child .piece-buy{margin-top:22px;padding-top:18px}
-  .pieces:not(.pieces-teaser)>.piece:only-child .piece-price{font-size:1.5rem}
-  .pieces:not(.pieces-teaser)>.piece:only-child .piece-price.is-ask{font-size:1.05rem}
-  .pieces:not(.pieces-teaser)>.piece:only-child .btn{margin-top:8px;min-height:52px;padding:0 28px}
+  .pieces>.piece:only-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:clamp(32px,4.5vw,72px)}
+  .pieces>.piece:only-child .piece-media{flex:1.45;min-width:0;margin:0}
+  .pieces>.piece:only-child .piece-body{flex:1;min-width:0}
+  .pieces>.piece:only-child h3{font-size:clamp(1.7rem,2.6vw,2.2rem);margin-bottom:10px}
+  .pieces>.piece:only-child .piece-meta{font-size:1.02rem}
+  .pieces>.piece:only-child .piece-note{margin-top:14px;font-size:1.02rem}
+  .pieces>.piece:only-child .piece-buy{margin-top:22px;padding-top:18px}
+  .pieces>.piece:only-child .piece-price{font-size:1.5rem}
+  .pieces>.piece:only-child .piece-price.is-ask{font-size:1.05rem}
+  .pieces>.piece:only-child .btn{margin-top:8px;min-height:52px;padding:0 28px}
   /* két darab: két széles oszlop */
-  .pieces:not(.pieces-teaser):has(>.piece:first-child:nth-last-child(2)){grid-template-columns:1fr 1fr}
-  .pieces:not(.pieces-teaser):has(>.piece:first-child:nth-last-child(2)) figure{aspect-ratio:3/2}
+  .pieces:has(>.piece:first-child:nth-last-child(2)){grid-template-columns:1fr 1fr}
+  .pieces:has(>.piece:first-child:nth-last-child(2)) figure{aspect-ratio:3/2}
 }
 
-/* méretlista: balra a gyakori méretek táblázata, jobbra – görgetés közben is szem előtt – az összeállító és a lista */
+/* a rendelés összeállítója: balra a gyakori méretek táblázata, jobbra – görgetés közben is szem előtt – az összeállító és a lista */
 .builder-section{background:var(--paper)}
 .builder-section .draft{background:var(--white)}
 .bench-side{--pad:clamp(18px,2.2vw,24px);background:var(--white);border:1px solid var(--line);border-radius:2px;padding:var(--pad)}
@@ -850,7 +848,7 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
   /* a keskeny dobozban az egyedi méret megjegyzése keret nélküli, rövidebb sor */
   .bench-side .b-note{padding:0 0 0 12px;border-left-width:2px;background:none;font-size:.88rem;color:var(--muted)}
   .bench-side .b-hint{margin-top:-4px;font-size:.88rem}
-  /* a „Megadott méret” feliratot a fölötte álló választó már kiírja: itt csak a felolvasóprogramoknak marad meg */
+  /* a „Gyakori méret” feliratot a fölötte álló választó már kiírja: itt csak a felolvasóprogramoknak marad meg */
   .bench-side .b-std label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .bench-side .builder>.field{grid-column:1/-1}
   .bench-side .builder>.b-qty,.bench-side .builder>.b-unit{grid-column:auto}
@@ -875,4 +873,33 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
   .print-list .bench-side{position:static;max-height:none;overflow:visible;padding:0;border:0;background:none}
   .print-list .bench .mylist{margin-top:0;padding-top:0;border-top:0}
   .print-list .bench .mylist-foot{position:static;margin:14px 0 0;padding:0;border-top:0;background:none}
+}
+
+/* telefonszám a fejlécben: széles képernyőn a nyelvválasztó mellett, a lenyíló menüben a végén */
+.nav-phone{font:600 .9rem var(--head);text-decoration:none;white-space:nowrap}
+.nav-phone:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:1021px) and (max-width:1239px){.nav-phone{display:none}}
+@media(max-width:1020px){
+  .nav{flex-direction:row;flex-wrap:wrap;align-items:center;align-content:flex-start;justify-content:space-between;gap:24px 12px}
+  .nav-phone{font-size:1.05rem;padding:10px 0}
+  .langs a{padding-inline:9px}
+  .langs a[aria-current]::after{left:9px;right:9px}
+}
+/* Feldolgozás oldal: a lista alatt gomb a rendelés összeállítójához */
+.capabilities-cta{margin:32px 0 0}
+/* kamionos blokk: a gomb mellett hivatkozás a kosár összeállítójára */
+.truck-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:0}
+.truck-link{font:600 .95rem var(--head);color:var(--paper);text-underline-offset:4px;padding-block:8px}
+.truck-link:hover{color:var(--bronze)}
+/* Kapcsolat oldal: utalás a kosárra a bevezető alatt */
+.contact-hint{margin:18px 0 0;max-width:40ch;font-size:.98rem;color:rgba(244,242,237,.8)}
+.contact-hint a{color:var(--paper);font-weight:600;text-underline-offset:4px;white-space:nowrap}
+.contact-hint a:hover{color:var(--bronze)}
+/* érintőképernyőn a szöveges gombok és a kapcsolati hivatkozások is kényelmesen eltalálhatók */
+@media(pointer:coarse){
+  .cat-pick,.cat-reset{min-height:44px;padding-block:10px}
+  .contact-direct a,.list-summary a,.cart-help a{display:inline-block;padding-block:9px}
+  .contact-direct a{border-bottom:0;text-decoration:underline;text-decoration-color:var(--line-light);text-decoration-thickness:1px;text-underline-offset:6px}
+  .text-link,.site-footer li a{padding-block:10px}
+  .site-footer li{padding:0}
 }

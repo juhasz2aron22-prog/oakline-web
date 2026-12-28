@@ -213,7 +213,7 @@
       show(Math.max(0, [...li.querySelectorAll('.piece-thumbs button')].findIndex((b) => b.getAttribute('aria-pressed') === 'true')));
       const h = mk('h2', '', title);
       h.id = 'pview-title';
-      // a szöveges rész a kártya sorai – és ugyanaz az „Érdekel” gomb, amelyet a méretlista kezelője tart karban
+      // a szöveges rész a kártya sorai – és ugyanaz az „Érdekel” gomb, amelyet a kosár kezelője tart karban
       info.replaceChildren(h, ...[...li.querySelectorAll('.piece-meta, .piece-note, .piece-buy, [data-unique]')].map((n) => n.cloneNode(true)));
       info.dataset.sp = li.dataset.sp || '';
       info.dataset.status = li.dataset.status || '';
@@ -270,10 +270,10 @@
   window.addEventListener('popstate', () => { leaving = false; syncPiece(); });
   window.addEventListener('hashchange', () => { leaving = false; syncPiece(); });
 
-  // az egyedi darabok „Érdekel” gombjait a méretlista kezelője élesíti (lent); a darabok később is érkezhetnek
+  // az egyedi darabok „Érdekel” gombjait a kosár kezelője élesíti (lent); a darabok később is érkezhetnek
   let syncUnique = () => {};
 
-  // fejléc: méretlista-számláló, ha van már tétel a listán
+  // fejléc: kosár-számláló, ha van már tétel a kosárban
   const navList = document.getElementById('nav-list');
   const updateNavList = () => {
     let n = 0;
@@ -311,7 +311,7 @@
     }
   } catch { /* a sáv nélkül is működik az oldal */ }
 
-  // méretlista: a böngészőben tárolt ajánlatkérő lista (megadott vagy egyedi méretű tételek)
+  // kosár: a böngészőben tárolt lista (gyakori vagy egyedi méretű tételek, egyedi darabok)
   let list = null;
   const dataEl = document.getElementById('ml-data');
   if (dataEl) {
@@ -526,7 +526,7 @@
         if (b.wvar.checked && !b.qty.value && !b.unit.querySelector('[value=m2]').disabled) b.unit.value = 'm2';
         toggle();
       });
-      // a „listára került” visszajelzés a következő módosításig marad kint
+      // a „kosárba került” visszajelzés a következő módosításig marad kint
       b.addEventListener('input', () => { if (status.classList.contains('is-ok')) status.textContent = ''; });
       b.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -550,17 +550,17 @@
         render();
         status.textContent = D.s.added; status.className = 'form-status is-ok';
       });
-      // „Megadott méretek” link a terméknél: a fafaj előre kiválasztva
+      // „Gyakori méretek” link a terméknél: a fafaj előre kiválasztva
       document.querySelectorAll('a[data-species]').forEach((a) => a.addEventListener('click', () => {
         b.species.value = a.dataset.species; b.mode.value = 'std'; fillSizes();
       }));
-      // egyedi darabok: egy kattintással a listára; ami már rajta van, azt jelezzük
+      // egyedi darabok: egy kattintással a kosárba; ami már benne van, azt jelezzük
       syncUnique = () => {
         const ids = new Set(load().filter((i) => i.mode === 'unique').map((i) => i.id));
         document.querySelectorAll('[data-unique]').forEach((btn) => {
           const on = ids.has(btn.dataset.unique);
           btn.classList.toggle('is-on', on);
-          // ami a listán van, azt ugyanezzel a gombbal le is lehet venni: „A listán van  Levétel”
+          // ami a kosárban van, azt ugyanezzel a gombbal ki is lehet venni
           if (on) btn.replaceChildren(btn.dataset.added, Object.assign(document.createElement('span'), { className: 'piece-undo', textContent: btn.dataset.remove }));
           else btn.textContent = btn.dataset.add;
           btn.hidden = false;
@@ -652,7 +652,7 @@
     };
     // mekkora helyre kerül a kártya fotója: egy darabnál széles kártya, kettőnél két hasáb, különben három.
     // Telefonon szándékosan kisebbet mondunk, hogy a kártyára a kis változat töltődjön le – a nagy a részletes nézetben jön.
-    const sizesFor = (n) => `${limit || n > 2 ? '(min-width: 1000px) 33vw, ' : n === 2 ? '(min-width: 900px) 50vw, ' : '(min-width: 900px) 58vw, '}(min-width: 640px) 50vw, 45vw`;
+    const sizesFor = (n) => `${n > 2 ? '(min-width: 1000px) 33vw, ' : n === 2 ? '(min-width: 900px) 50vw, ' : '(min-width: 900px) 58vw, '}(min-width: 640px) 50vw, 45vw`;
     let shotSizes = sizesFor(3);
     const rank = { available: 0, reserved: 1, sold: 2 };
     const has = (obj, key) => typeof key === 'string' && Object.prototype.hasOwnProperty.call(obj, key);
@@ -706,7 +706,7 @@
       }
       return li;
     };
-    // Ha a látogató már a szakasz alatt jár (pl. a méretlistára mutató hivatkozással érkezett), a darabok megjelenése
+    // Ha a látogató már a szakasz alatt jár (pl. a rendelés összeállítójára mutató hivatkozással érkezett), a darabok megjelenése
     // ne tolja el alóla az oldalt: a következő szakasz elmozdulásával visszagörgetünk.
     let touched = false; // a látogató már maga görgetett vagy kattintott
     ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, () => { touched = true; }, { once: true, passive: true }));
@@ -772,17 +772,23 @@
       .catch(() => { clearTimeout(timer); finish(P.s.unavailable); });
   }
 
-  // űrlap: ajánlatkérés (Kapcsolat oldal) vagy rendelés (Kosár oldal). A küldés ugyanaz; a rendelés a kosár tartalmával megy,
+  // űrlap: ajánlatkérés (Kapcsolat oldal, a kosár nélkül) vagy rendelés (Kosár oldal). A küldés ugyanaz; a rendelés a kosár tartalmával megy,
   // fizetés nincs – a cég árral és szállítási határidővel igazolja vissza.
   const form = document.getElementById('inquiry') || document.getElementById('order');
   if (!form) return;
   const isOrder = form.id === 'order';
+  // A kosár csak a Kosár oldalról megy el, rendelésként. A Kapcsolat oldalon, ha van benne tétel, egy sor jelzi ezt a kosárra mutató hivatkozással.
   const summary = document.getElementById('list-summary');
-  const lines = () => (list ? list.lines() : []); // a Kosár oldalon a lista küldés előtt még változhat
-  if (summary && lines().length) {
-    summary.querySelector('ul').replaceChildren(...lines().map((t) => Object.assign(document.createElement('li'), { textContent: t })));
-    summary.hidden = false;
-  }
+  const lines = () => (isOrder && list ? list.lines() : []); // a Kosár oldalon a lista küldés előtt még változhat
+  const showCartHint = () => {
+    if (!summary || isOrder) return;
+    let n = 0;
+    try { n = (JSON.parse(localStorage.getItem('oakline-list')) || []).length; } catch { /* nincs tároló */ }
+    if (n) summary.querySelector('p').textContent = summary.dataset.tpl.replace('{n}', n);
+    summary.hidden = !n;
+  };
+  showCartHint();
+  window.addEventListener('pageshow', (e) => { if (e.persisted) showCartHint(); });
   const status = form.querySelector('.form-status');
   const say = (msg, cls) => { status.textContent = msg; status.className = `form-status field-wide ${cls || ''}`; };
 
@@ -816,7 +822,7 @@
     const label = (name) => form.querySelector(`label[for="f-${name}"]`).textContent.replace('*', '').trim();
     let body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${label(k)}: ${v}`).join('\n');
     if (listLines.length) {
-      body += `\n\n${isOrder ? form.dataset.listhead : summary.querySelector('h2').textContent}:\n${listLines.map((l) => `- ${l}`).join('\n')}`;
+      body += `\n\n${form.dataset.listhead}:\n${listLines.map((l) => `- ${l}`).join('\n')}`;
     }
     const subject = `${form.dataset.subject} – ${data.company}`;
 
@@ -848,7 +854,6 @@
           done.hidden = false; done.focus();
         } else {
           say(form.dataset.success, 'is-ok');
-          if (list) { list.clear(); summary.hidden = true; }
         }
       } catch { say(form.dataset.error, 'is-error'); }
       btn.disabled = false; btn.textContent = txt;

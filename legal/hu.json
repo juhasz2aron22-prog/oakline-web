@@ -120,7 +120,7 @@
           { "h": "Ajánlatkérés, rendelés és kapcsolattartás" },
           {
             "rows": [
-              ["Kezelt adatok", "név vagy cégnév, a kapcsolattartó neve, e-mail-cím, ország, telefonszám és szállítási cím (ha megadja), továbbá az ajánlatkérés vagy a rendelés tartalma: a keresett termék, a méretek, a mennyiség, a kosár tételei és az üzenet szövege"],
+              ["Kezelt adatok", "név vagy cégnév, a kapcsolattartó neve, e-mail-cím, ország, telefonszám és szállítási cím (ha megadja), továbbá az ajánlatkérés vagy a rendelés tartalma: a keresett termék, a méretek, a mennyiség, a szállítás gyakorisága, a kosár tételei és az üzenet szövege"],
               ["Cél", "az ajánlat elkészítése és megküldése, a rendelés visszaigazolása, a megkeresés megválaszolása, kérésre visszahívás"],
               ["Jogalap", "Ha Ön a saját nevében kér ajánlatot (magánszemélyként vagy egyéni vállalkozóként): a szerződés megkötését megelőzően az Ön kérésére megtett lépések – GDPR 6. cikk (1) bekezdés b) pont. Ha egy cég kapcsolattartójaként ír nekünk: jogos érdekünk, hogy az üzleti megkeresésre válaszoljunk és a cégével kapcsolatot tartsunk – GDPR 6. cikk (1) bekezdés f) pont."],
               ["Megőrzés", "Ha a megkeresésből nem lesz megrendelés, az adatokat az utolsó üzenetváltástól számított {months} hónap elteltével töröljük.{confirm} Ha megrendelés lesz belőle, a következő pont szerint járunk el."]
@@ -172,8 +172,8 @@
           "A weboldal nem használ sütiket (cookie-kat) – sem követő, sem statisztikai, sem hirdetési célút –, ezért sütikezelő ablakot sem jelenítünk meg.{confirm}",
           "Két adatot az Ön böngészője tárol a saját eszközén, mert ezek nélkül az Ön által használt funkció nem működne:",
           [
-            { "when": "mailto", "t": "a kosár tételeit (a böngésző helyi tárolójában, „oakline-list” néven), hogy oldalváltáskor és a következő látogatáskor is megmaradjanak. A kosár tartalma az Ön eszközén marad, amíg ki nem üríti; hozzánk csak akkor jut el, amikor az ajánlatkéréssel vagy a rendeléssel együtt elküldi;" },
-            { "when": "form", "t": "a kosár tételeit (a böngésző helyi tárolójában, „oakline-list” néven), hogy oldalváltáskor és a következő látogatáskor is megmaradjanak. A kosár tartalma az Ön eszközén marad, amíg ki nem üríti, vagy az ajánlatkérést, illetve a rendelést sikeresen el nem küldi; hozzánk csak az ajánlatkéréssel vagy a rendeléssel együtt jut el;" },
+            { "when": "mailto", "t": "a kosár tételeit (a böngésző helyi tárolójában, „oakline-list” néven), hogy oldalváltáskor és a következő látogatáskor is megmaradjanak. A kosár tartalma az Ön eszközén marad, amíg ki nem üríti; hozzánk csak akkor jut el, amikor a rendeléssel együtt elküldi;" },
+            { "when": "form", "t": "a kosár tételeit (a böngésző helyi tárolójában, „oakline-list” néven), hogy oldalváltáskor és a következő látogatáskor is megmaradjanak. A kosár tartalma az Ön eszközén marad, amíg ki nem üríti, vagy a rendelést sikeresen el nem küldi; hozzánk csak a rendeléssel együtt jut el;" },
             "azt a jelzést, hogy a nyelvajánló értesítést bezárta vagy nyelvet váltott (a böngésző munkamenet-tárolójában, „oakline-lang” néven), hogy az értesítés ne jelenjen meg újra. Ez a böngészőlap bezárásakor törlődik."
           ],
           "Ezekhez az adatokhoz mi nem férünk hozzá, és nem alkalmasak az Ön követésére. Mivel az Ön által kért funkció működéséhez feltétlenül szükségesek, tárolásukhoz az elektronikus hírközlési adatvédelmi irányelv (2002/58/EK irányelv) 5. cikk (3) bekezdése értelmében nem kell külön hozzájárulás."

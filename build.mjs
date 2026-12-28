@@ -104,7 +104,7 @@ function img(name, alt, { sizes = '100vw', eager = false, cls = '', r = '' } = {
 }
 
 // ---- közös keret ----
-function layout(t, lang, page, { title, description: fullDescription, body, bodyClass = '', extra = '' }) {
+function layout(t, lang, page, { title, crumb = '', description: fullDescription, body, bodyClass = '', extra = '' }) {
   const noindex = NOINDEX_PAGES.includes(page);
   // a keresőben kb. 155 karakter látszik: szóhatáron vágunk
   const description = fullDescription.length <= 158 ? fullDescription : fullDescription.slice(0, 155).replace(/\s+\S*$/, '') + '…';
@@ -113,7 +113,7 @@ function layout(t, lang, page, { title, description: fullDescription, body, body
   const href = (p, hash = '') => `${r}${pathOf(lang, p)}${hash}` || './';
   const alternates = site.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(pathOf(l, page))}">`).join('\n  ');
   const navItems = [['home', t.nav.home], ['products', t.nav.products], ['about', t.nav.about], ['processing', t.nav.processing], ['contact', t.nav.contact]];
-  // a Termékek alatt lenyíló almenü: egyedi darabok, fafajok, méretlista
+  // a Termékek alatt lenyíló almenü: egyedi darabok, fafajok, a rendelés összeállítója
   const subnav = [
     [href('products', '#egyedi'), t.unique.title],
     ...products.map((p) => [href('products', `#${p.id}`), t.products.items[p.id].name]),
@@ -159,7 +159,9 @@ function layout(t, lang, page, { title, description: fullDescription, body, body
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" data-open="${esc(t.nav.menu)}" data-close="${esc(t.nav.close)}"><span class="nav-toggle-label">${esc(t.nav.menu)}</span></button>
     <nav class="nav" id="nav" aria-label="${esc(t.nav.menu)}">
       <ul class="nav-links">${links}</ul>
-      <ul class="langs" aria-label="${esc(t.nav.language)}">${langs}</ul>    </nav>
+      <ul class="langs" aria-label="${esc(t.nav.language)}">${langs}</ul>${site.phone ? `
+      <a class="nav-phone" href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a>` : ''}
+    </nav>
     <a class="nav-list" id="nav-list" href="${href('cart')}"${page === 'cart' ? ' aria-current="page"' : ''} hidden>${esc(t.extra.list)} (<span>0</span>)</a>
   </div>
 </header>
@@ -193,7 +195,7 @@ ${body({ r, href, lang })}
   <button type="button" aria-label="${esc(t.nav.close)}"></button>
 </aside>
 <script src="${r}assets/js/site.js?v=${jsV}" defer></script>
-${page === 'home' ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(pathOf(lang, 'home')) }, { '@type': 'ListItem', position: 2, name: title.split(' – ')[0], item: abs(path) }] })}</script>`}
+${page === 'home' ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(pathOf(lang, 'home')) }, { '@type': 'ListItem', position: 2, name: crumb || title.split(' – ')[0], item: abs(path) }] })}</script>`}
 ${extra}
 </body>
 </html>
@@ -213,7 +215,7 @@ const aboutSection = (t, { r, href }, { H = 'h2', full = true } = {}) => `
     </div>
   </section>`;
 
-// Főoldal: méretlista-ajánló (kép balra, szöveg jobbra) és a három vevőtípus-csempe.
+// Főoldal: kosár-ajánló (kép balra, szöveg jobbra) és a három vevőtípus-csempe (ez utóbbi közvetlenül a nyitó alatt áll).
 const listTeaserSection = (t, { r, href }) => `
   <section class="section split">
     <div class="wrap split-in">
@@ -250,7 +252,7 @@ function productBlock(t, p, { r, href }) {
   const L = t.products.labels;
   // A jellemzők a kártyán állnak, kattintás nélkül: a latin név a cím alatt, alatta a szín és a jellemző felhasználás.
   // Csak megnevezett fafajnál (van botanikai név) – az „egyéb fajok” kártyán a leírás mond el mindent.
-  // Ami minden fafajra ugyanaz (kiszerelés, minőség, méretek), a kártyák alatt egyszer szerepel (productsSection).
+  // Ami minden fafajra ugyanaz (minőség, méretek), a kártyák alatt egyszer szerepel (productsSection).
   const facts = p.botanical
     ? `<dl class="species-facts">${[[L.colour, x.colour], [L.uses, x.uses]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`
     : '';
@@ -307,7 +309,6 @@ ${uniqueSection(t, ctx)}
       ${products.map((p) => productBlock(t, p, ctx)).join('\n      ')}
       </div>
       <dl class="species-common reveal">
-        <div><dt>${esc(t.products.labels.forms)}</dt><dd>${esc(t.products.formsValue)}</dd></div>
         <div><dt>${esc(t.products.labels.grade)}</dt><dd>${esc(t.products.gradeValue)}</dd></div>
         <div><dt>${esc(t.products.dimsTitle)}</dt><dd>${esc(t.products.dimsFallback)}</dd></div>
       </dl>
@@ -329,6 +330,7 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
         <div>
           <h2>${esc(u.title)}</h2>
           <p>${esc(u.intro)}</p>
+          <p>${esc(u.holdNote)}</p>
         </div>
         ${filter}
       </header>`);
@@ -363,13 +365,15 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
     </div>
   </section>`;
   const species = [...new Set(all.map((i) => i.species))];
+  // mekkora helyre kerül a kártya fotója: egy darabnál széles kártya, kettőnél két hasáb, különben három (mint a site.js sizesFor-ja)
+  const shotSizes = `${items.length > 2 ? '(min-width: 1000px) 33vw, ' : items.length === 2 ? '(min-width: 900px) 50vw, ' : '(min-width: 900px) 58vw, '}(min-width: 640px) 50vw, 100vw`;
   const cards = items.map((i, k) => {
     const title = only(i.name, lang) || `${t.products.items[i.species].name} – ${u.kinds[i.kind]}`;
     const note = only(i.note, lang);
     const link = open + encodeURIComponent(i.id);
     return `<li class="piece reveal" style="--d:${(k % 3) * 0.1}s" data-sp="${i.species}" data-status="${i.status}" data-code="${esc(i.id)}">
           <div class="piece-media">
-            <a class="piece-shot" href="${esc(link)}" tabindex="-1" aria-hidden="true"><figure>${img(i.image, title, { sizes: '(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw', r })}</figure></a>
+            <a class="piece-shot" href="${esc(link)}" tabindex="-1" aria-hidden="true"><figure>${img(i.image, title, { sizes: shotSizes, r })}</figure></a>
             ${!limit && i.images?.length ? `<div class="piece-thumbs">${[i.image, ...i.images].map((n, k) => `<button type="button" aria-label="${esc(title)} – ${k + 1}. ${esc(u.photo)}" aria-pressed="${k === 0}">${img(n, '', { sizes: '80px', r })}</button>`).join('')}</div>` : ''}
           </div>
           <div class="piece-body">
@@ -394,7 +398,7 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
   </section>`;
 }
 
-// A méretlista feliratai és a megadott méretek – a böngészőoldali listakezelő ebből dolgozik.
+// A kosár feliratai és a gyakori méretek – a böngészőoldali kosárkezelő ebből dolgozik.
 // szótár a tételek szöveges leírásához egy nyelven
 const listWords = (t) => {
   const b = t.builder;
@@ -420,9 +424,9 @@ const ownWords = (kind) => {
   const common = { lang: O.nav.language, yes: f.yes };
   return JSON.stringify(kind === 'order'
     ? { ...common, subject: O.cart.subject, list: O.cart.listHead, fields: { company: O.cart.name, phone: f.phone, delivery: O.cart.delivery, message: O.cart.note }, values: {} }
-    : { ...common, subject: f.subject, list: O.builder.onContact,
-      fields: { company: f.company, person: f.person, country: f.country, phone: f.phone, callback: f.callback, product: f.product, volume: f.volume, dimensions: f.dimensions, quantity: f.quantity, message: f.message },
-      values: { ...Object.fromEntries(products.map((p) => [p.id, O.products.items[p.id].name])), ...f.volumeOptions } });
+    : { ...common, subject: f.subject,
+      fields: { company: f.company, person: f.person, country: f.country, phone: f.phone, callback: f.callback, product: f.product, volume: f.volume, schedule: f.schedule, dimensions: f.dimensions, quantity: f.quantity, message: f.message },
+      values: { ...Object.fromEntries(products.map((p) => [p.id, O.products.items[p.id].name])), ...f.volumeOptions, ...f.scheduleOptions } });
 };
 
 // A kosár doboza: a tételek, az összesítés és a műveletek. A Termékek oldalon az összeállító alatt áll tömör táblázatként
@@ -492,12 +496,12 @@ function cartSection(t, { href, r, lang }) {
             <div class="field field-wide"><label for="f-delivery">${esc(c.delivery)}</label><input id="f-delivery" name="delivery" aria-describedby="h-delivery"><small id="h-delivery">${esc(c.deliveryHint)}</small></div>
             <div class="field field-wide"><label for="f-message">${esc(c.note)}</label><textarea id="f-message" name="message" rows="3"></textarea></div>
             <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <p class="field-wide cart-pay">${esc(c.payNote)}</p>
             <div class="field-wide form-foot">
               <button class="btn btn-oak" type="submit">${esc(c.submit)}</button>
               <p class="form-req">* ${esc(f.required)}</p>
             </div>
             <p class="form-status field-wide" role="status" aria-live="polite"></p>
-            <p class="field-wide cart-pay">${esc(c.payNote)}</p>
             <p class="field-wide form-privacy">${esc(c.privacyNote)} <a href="${href('privacy')}">${esc(legalTexts[lang].privacy.title)}</a></p>
             <p class="field-wide form-privacy">${esc(c.termsNote)} <a href="${href('terms')}">${esc(legalTexts[lang].terms.title)}</a></p>
           </form>
@@ -513,7 +517,7 @@ function cartSection(t, { href, r, lang }) {
   </section>`;
 }
 
-// Méretlista-összeállító: megadott méretből vagy egyedi mérettel (eltérő ár) rakható össze a rendelés.
+// A rendelés összeállítója: gyakori méretből vagy egyedi mérettel (eltérő ár) rakható össze a kosár.
 function builderSection(t, { href }) {
   const b = t.builder, c = t.catalog;
   const opt = (obj) => Object.entries(obj).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
@@ -565,7 +569,7 @@ ${catalogBlock(t, { href })}
 }
 
 // Gyakori méretek: a sorok a data/catalog.json-ból jönnek; JS nélkül teljes listaként látszik.
-// A méretlista-összeállító mellett áll (bal oszlop): egy sor „Listára” gombja a jobb oldali összeállítót tölti ki.
+// A rendelés összeállítója mellett áll (bal oszlop): egy sor „Kiválasztom” gombja a jobb oldali összeállítót tölti ki.
 function catalogBlock(t, { href }) {
   const c = t.catalog;
   const items = catalog.items;
@@ -611,8 +615,7 @@ const categoriesSection =(t, { r, href }) => `
   <section class="section cats-section">
     <div class="wrap">
       <header class="section-head reveal">
-        <h2>${esc(t.products.title)}</h2>
-        <p>${esc(t.products.intro)}</p>
+        <h2>${esc(t.home.speciesTitle)}</h2>
       </header>
       <ul class="cats">
         ${products.map((p, k) => { const x = t.products.items[p.id]; return `<li class="reveal" style="--d:${(k % 2) * 0.12}s"><a href="${href('products', `#${p.id}`)}">
@@ -641,7 +644,7 @@ const materialsSection = (t, { r }) => `
     </div>
   </section>`;
 
-const processingSection = (t, { r }) => `
+const processingSection = (t, { r, href }) => `
   <section class="section processing">
     <div class="wrap processing-in">
       <div class="processing-side reveal">
@@ -649,7 +652,10 @@ const processingSection = (t, { r }) => `
         <p class="lead">${esc(t.processing.intro)}</p>
         <div class="offset"><figure>${img(site.images.processing, t.processing.imgAlt, { sizes: '(min-width: 900px) 40vw, 100vw', r, eager: true })}</figure></div>
       </div>
-      <dl class="capabilities reveal">${Object.values(t.processing.items).map((m) => `<div><dt>${esc(m.title)}</dt><dd>${esc(m.text)}</dd></div>`).join('')}</dl>
+      <div class="capabilities-col reveal">
+        <dl class="capabilities">${Object.values(t.processing.items).map((m) => `<div><dt>${esc(m.title)}</dt><dd>${esc(m.text)}</dd></div>`).join('')}</dl>
+        <p class="capabilities-cta"><a class="btn btn-dark" href="${href('products', '#kereso')}">${esc(t.builder.title)}</a></p>
+      </div>
     </div>
   </section>`;
 
@@ -683,7 +689,10 @@ const truckSection = (t, { r, href }) => `
       <h2>${esc(t.truck.title)}</h2>
       <p class="lead">${esc(t.truck.text)}</p>
       <ul class="plain-list">${t.truck.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <a class="btn btn-oak" href="${href('contact', '?v=truck')}">${esc(t.truck.cta)}</a>
+      <p class="truck-actions">
+        <a class="btn btn-oak" href="${href('contact', '?v=truck')}">${esc(t.truck.cta)}</a>
+        <a class="truck-link" href="${href('products', '#kereso')}">${esc(t.truck.ctaList)}</a>
+      </p>
     </div>
   </section>`;
 
@@ -707,6 +716,7 @@ function contactSection(t, { href, r, lang }) {
       <div class="contact-side">
         <h1>${esc(t.contact.title)}</h1>
         <p class="lead">${esc(t.contact.text)}</p>
+        <p class="contact-hint">${esc(t.contact.cartHint)} <a href="${href('products', '#kereso')}">${esc(t.builder.title)}</a></p>
         <h2>${esc(t.extra.steps.title)}</h2>
         <ul class="contact-steps">${t.extra.steps.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         ${site.email || site.phone ? `<h2>${esc(t.contact.directTitle)}</h2>
@@ -724,21 +734,21 @@ function contactSection(t, { href, r, lang }) {
       </div>
       <form class="form" id="inquiry" novalidate data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"
         data-subject="${esc(f.subject)}" data-success="${esc(f.success)}" data-mailto="${esc(f.mailto)}" data-error="${esc(f.error)}" data-invalid="${esc(f.invalid)}" data-sending="${esc(f.sending)}" data-own="${esc(ownWords('inquiry'))}">
-        <div class="field-wide list-summary" id="list-summary" hidden>
-          <h2>${esc(t.builder.onContact)}</h2>
-          <ul></ul>
+        <div class="field-wide list-summary" id="list-summary" data-tpl="${esc(t.builder.onContact)}" hidden>
+          <p></p>
           <a href="${href('cart')}">${esc(t.builder.edit)}</a>
         </div>
         <div class="field"><label for="f-company">${esc(f.company)} <span aria-hidden="true">*</span></label><input id="f-company" name="company" autocomplete="organization" required></div>
-        <div class="field"><label for="f-person">${esc(f.person)} <span aria-hidden="true">*</span></label><input id="f-person" name="person" autocomplete="name" required></div>
+        <div class="field"><label for="f-person">${esc(f.person)}</label><input id="f-person" name="person" autocomplete="name"></div>
         <div class="field"><label for="f-email">${esc(f.email)} <span aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-country">${esc(f.country)} <span aria-hidden="true">*</span></label><input id="f-country" name="country" autocomplete="country-name" required></div>
         <div class="field"><label for="f-phone">${esc(f.phone)}</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
         <div class="field field-check"><input id="f-callback" name="callback" type="checkbox" value="${esc(f.yes)}"><label for="f-callback">${esc(f.callback)}</label></div>
         <div class="field"><label for="f-product">${esc(f.product)}</label><select id="f-product" name="product"><option value="">${esc(f.productPlaceholder)}</option>${productOptions}</select></div>
         <div class="field"><label for="f-volume">${esc(f.volume)}</label><select id="f-volume" name="volume"><option value="">${esc(f.productPlaceholder)}</option><option data-key="truck">${esc(f.volumeOptions.truck)}</option><option data-key="partial">${esc(f.volumeOptions.partial)}</option><option data-key="unsure">${esc(f.volumeOptions.unsure)}</option></select></div>
-        <div class="field"><label for="f-dimensions">${esc(f.dimensions)}</label><input id="f-dimensions" name="dimensions" aria-describedby="h-dimensions"><small id="h-dimensions">${esc(f.dimensionsHint)}</small></div>
+        <div class="field"><label for="f-schedule">${esc(f.schedule)}</label><select id="f-schedule" name="schedule"><option value="">${esc(f.productPlaceholder)}</option><option data-key="once">${esc(f.scheduleOptions.once)}</option><option data-key="regular">${esc(f.scheduleOptions.regular)}</option></select></div>
         <div class="field"><label for="f-quantity">${esc(f.quantity)}</label><input id="f-quantity" name="quantity" aria-describedby="h-quantity"><small id="h-quantity">${esc(f.quantityHint)}</small></div>
+        <div class="field field-wide"><label for="f-dimensions">${esc(f.dimensions)}</label><textarea id="f-dimensions" name="dimensions" rows="3" aria-describedby="h-dimensions"></textarea><small id="h-dimensions">${esc(f.dimensionsHint)}</small></div>
         <div class="field field-wide"><label for="f-message">${esc(f.message)}</label><textarea id="f-message" name="message" rows="5"></textarea></div>
         <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="field-wide form-privacy">${esc(f.privacyNote)} <a href="${href('privacy')}">${esc(legalTexts[lang].privacy.title)}</a></p>
@@ -748,7 +758,6 @@ function contactSection(t, { href, r, lang }) {
         </div>
         <p class="form-status field-wide" role="status" aria-live="polite"></p>
       </form>
-      ${listData(t, { ownerFrom: lang })}
     </div>
   </section>`;
 }
@@ -781,9 +790,9 @@ const pages = {
       </div>
     </div>
   </section>
+${audienceSection(t, c)}
 ${aboutSection(t, c, { full: false })}
 ${listTeaserSection(t, c)}
-${audienceSection(t, c)}
 ${categoriesSection(t, c)}
 ${uniqueSection(t, c, { limit: 3 })}
 ${truckSection(t, c)}
@@ -791,19 +800,19 @@ ${ctaSection(t, c)}`,
     });
   },
   products: (t, lang) => layout(t, lang, 'products', {
-    title: sub(t, t.products.title), description: t.products.intro,
-    body: (c) => `${productsSection(t, c)}\n${builderSection(t, c)}\n${materialsSection(t, c)}\n${truckSection(t, c)}`,
+    title: sub(t, t.meta.titles.products), crumb: t.nav.products, description: t.products.intro,
+    body: (c) => `${productsSection(t, c)}\n${builderSection(t, c)}\n${truckSection(t, c)}`,
   }),
   about: (t, lang) => layout(t, lang, 'about', {
-    title: sub(t, t.nav.about), description: t.about.p1,
+    title: sub(t, t.meta.titles.about), crumb: t.nav.about, description: t.about.p1,
     body: (c) => `${aboutSection(t, c, { H: 'h1' })}\n${whySection(t)}\n${b2bSection(t, c)}\n${truckSection(t, c)}`,
   }),
   processing: (t, lang) => layout(t, lang, 'processing', {
-    title: sub(t, t.processing.title), description: t.processing.intro,
+    title: sub(t, t.meta.titles.processing), crumb: t.processing.title, description: t.processing.intro,
     body: (c) => `${processingSection(t, c)}\n${materialsSection(t, c)}\n${ctaSection(t, c)}`,
   }),
   contact: (t, lang) => layout(t, lang, 'contact', {
-    title: sub(t, t.contact.title), description: t.contact.text, bodyClass: 'page-contact',
+    title: sub(t, t.meta.titles.contact), crumb: t.contact.title, description: t.contact.text, bodyClass: 'page-contact',
     body: (c) => contactSection(t, c),
   }),
   cart: (t, lang) => layout(t, lang, 'cart', {

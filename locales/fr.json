@@ -2,7 +2,13 @@
   "meta": {
     "title": "OAKLINE – Bois feuillus européens : chêne, noyer noir, robinier",
     "description": "Négoce et transformation de bois feuillus en Hongrie. Sciages de chêne, noyer noir et robinier sur mesure, en camion complet pour les revendeurs.",
-    "ogLocale": "fr_FR"
+    "ogLocale": "fr_FR",
+    "titles": {
+      "products": "Chêne, noyer, robinier : sciages et pièces uniques",
+      "about": "À propos : négoce et transformation de feuillus",
+      "processing": "Transformation : coupe sur mesure, rabotage, tri",
+      "contact": "Demande de devis et contact"
+    }
   },
   "nav": {
     "home": "Accueil",
@@ -19,7 +25,7 @@
   },
   "hero": {
     "title": "La référence naturelle du bois feuillu.",
-    "sub": "Bois feuillus européens de qualité. Sélectionnés avec soin, transformés dans les règles de l'art, livrés de manière fiable.",
+    "sub": "Sciages de chêne, noyer noir et robinier – en pièces uniques, sur mesure et en camion complet.",
     "ctaProducts": "Nos produits",
     "ctaQuote": "Demande de devis",
     "note": "Pour les revendeurs, nous livrons également en camion complet.",
@@ -27,9 +33,9 @@
   },
   "home": {
     "list": {
-      "title": "Votre liste de débit en quelques minutes, un devis en une seule demande.",
-      "text": "Choisissez parmi les dimensions proposées ou indiquez vos propres cotes. Envoyez la liste complète en une fois : nous vous répondons par un devis détaillé, avec prix, qualité et délai de livraison.",
-      "cta": "Composer ma liste de débit",
+      "title": "Composez votre panier : nous vous répondons avec le prix et le délai.",
+      "text": "Choisissez parmi les dimensions courantes ou indiquez une dimension sur mesure – également avec rabotage ou en largeurs variables. Vous envoyez le panier en une seule fois ; nous vous répondons par e-mail avec le prix et le délai de livraison. Aucun paiement sur le site.",
+      "cta": "Composer votre commande",
       "imgAlt": "Avivés de bois feuillus rabotés et coupés à dimension, empilés"
     },
     "audienceLabel": "Nos clients",
@@ -41,7 +47,7 @@
       },
       {
         "title": "Menuisiers et fabricants de meubles",
-        "text": "Sciages en série et sur mesure. Choisissez parmi les dimensions proposées ou demandez vos propres cotes.",
+        "text": "Planches, plateaux et poutres en série et sur mesure – même en petit lot, avec rabotage ou en largeurs variables.",
         "cta": "Sciages et dimensions"
       },
       {
@@ -49,7 +55,8 @@
         "text": "Tranches de grume et plateaux larges, photographiés et mesurés un par un. Chaque pièce n’existe qu’en un seul exemplaire.",
         "cta": "Pièces uniques"
       }
-    ]
+    ],
+    "speciesTitle": "Essences de bois"
   },
   "about": {
     "title": "Tout repose sur la qualité du bois.",
@@ -61,22 +68,20 @@
   "products": {
     "title": "Produits",
     "pathUnique": "Pièces rares avec photo, vendues à l’unité",
-    "pathBulk": "Sur liste de débit, jusqu’au camion complet",
-    "intro": "Deux façons d'acheter : les pièces rares sont proposées une à une, avec photo ; les sciages en série et sur mesure se commandent sur liste de débit, jusqu'au camion complet.",
+    "pathBulk": "Sur mesure, du petit lot au camion complet",
+    "intro": "Deux façons d'acheter : les pièces rares et uniques sont proposées une à une, avec photo ; les sciages se commandent en série et sur mesure, du petit lot au camion complet.",
     "specsTitle": "Caractéristiques",
     "dimsTitle": "Dimensions disponibles",
-    "dimsFallback": "Épaisseur, largeur et longueur selon vos besoins. Les dimensions disponibles sont précisées lors de la demande de devis.",
+    "dimsFallback": "En dimensions courantes ou à vos dimensions – vous choisissez en composant votre commande.",
     "dimThickness": "Épaisseur",
     "dimWidth": "Largeur",
     "dimLength": "Longueur",
     "labels": {
       "botanical": "Nom botanique",
       "colour": "Couleur",
-      "forms": "Présentation",
       "uses": "Usages courants",
       "grade": "Qualité, taux d'humidité"
     },
-    "formsValue": "Sciages, plateaux, poutres, débits sur mesure",
     "gradeValue": "Selon la commande, précisés dans le devis",
     "cta": "Demander un devis",
     "items": {
@@ -115,7 +120,7 @@
     "title": "Pièces uniques",
     "intro": "Des pièces rares, dont il n'existe qu'un exemplaire. Chacune est présentée avec sa photo et ses dimensions exactes : la pièce que vous voyez est celle que vous recevez.",
     "bulkTitle": "Sciages en série et sur mesure",
-    "bulkIntro": "Les volumes importants, les dimensions répétitives et les camions complets ne se vendent pas à la pièce mais sur liste de débit. Choisissez l'essence, composez votre liste, nous établissons l'offre.",
+    "bulkIntro": "Du petit lot mixte au camion complet. Choisissez l'essence et la dimension, ajoutez l'article au panier – nous vous envoyons le prix et le délai de livraison par e-mail.",
     "kinds": {
       "slab": "Tranche de grume",
       "plank": "Plateau large",
@@ -138,18 +143,19 @@
     "none": "Aucune pièce unique n’est en ligne pour le moment. Si vous cherchez une pièce particulière, décrivez-nous votre besoin : nous verrons ce que nous pouvons vous proposer.",
     "unavailable": "La liste des pièces uniques est momentanément indisponible. Merci de réessayer plus tard ou de nous écrire via la page Contact.",
     "remove": "Retirer",
-    "zoomTap": "Touchez la photo pour l’agrandir."
+    "zoomTap": "Touchez la photo pour l’agrandir.",
+    "holdNote": "L'ajout au panier ne réserve pas encore la pièce : elle est réservée une fois que vous avez accepté notre offre."
   },
   "extra": {
     "list": "Panier",
     "langOffer": "Cette page existe aussi en français.",
     "langGo": "Passer au français",
-    "sizesLink": "Dimensions proposées",
+    "sizesLink": "Dimensions courantes",
     "print": "Imprimer",
     "steps": {
       "title": "Déroulement d'une demande",
       "items": [
-        "Vous nous envoyez votre besoin, par le formulaire ou avec une liste de débit.",
+        "Vous nous décrivez votre besoin dans ce formulaire.",
         "Nous établissons une offre détaillée : prix, qualité et délai de livraison.",
         "Après commande, nous préparons le bois et convenons de la livraison."
       ]
@@ -160,12 +166,12 @@
     }
   },
   "builder": {
-    "title": "Composer votre liste de débit",
-    "intro": "Composez votre besoin : choisissez parmi les dimensions proposées ou indiquez une dimension sur mesure. Chaque article va dans le panier, d'où vous passez la commande en une seule fois.",
+    "title": "Composer votre commande",
+    "intro": "Choisissez parmi les dimensions courantes ou indiquez une dimension sur mesure. Chaque article va dans le panier, d'où vous envoyez le tout en une seule fois. Vous ne trouverez pas de prix ici : nous répondons à votre commande par e-mail, avec le prix et le délai de livraison. Aucun paiement sur le site.",
     "sizeMode": "Dimension",
-    "standard": "Dimension proposée",
+    "standard": "Dimension courante",
     "custom": "Sur mesure",
-    "customNote": "Pour les dimensions sur mesure, le prix diffère de celui des dimensions proposées ; il est indiqué séparément dans l'offre.",
+    "customNote": "Pour les dimensions sur mesure, le prix diffère de celui des dimensions courantes ; il est indiqué séparément dans l'offre.",
     "thickness": "Épaisseur (mm)",
     "width": "Largeur (mm)",
     "length": "Longueur (mm)",
@@ -184,7 +190,7 @@
     "send": "Passer à la commande",
     "choose": "Choisir",
     "commonTitle": "Dimensions courantes",
-    "onContact": "Panier joint à la demande",
+    "onContact": "Votre panier contient {n} article(s). Vous pouvez l'envoyer comme commande depuis la page Panier.",
     "edit": "Ouvrir le panier",
     "truckHint": "soit environ {n} camion(s) complet(s)",
     "invalid": "Indiquez la dimension et la quantité.",
@@ -193,8 +199,8 @@
     "varWidthTag": "largeurs variables",
     "planed": "Rabotage souhaité",
     "planedTag": "avec rabotage",
-    "memo": "Remarque sur l’usinage",
-    "memoPlaceholder": "p. ex. raboté 4 faces",
+    "memo": "Remarque sur l'article",
+    "memoPlaceholder": "p. ex. raboté 4 faces, au moins 2 m de long",
     "memoLabel": "Remarque",
     "added": "L'article a été ajouté au panier."
   },
@@ -277,7 +283,7 @@
       },
       "durability": {
         "title": "Durabilité",
-        "text": "Un bois feuillu au grain serré sert pendant des décennies. Le robinier et le duramen de chêne tiennent aussi en extérieur."
+        "text": "Un bois feuillu au grain serré sert pendant des décennies. Le bois de cœur du robinier et du chêne tient aussi en extérieur."
       },
       "applications": {
         "title": "Usages",
@@ -291,16 +297,24 @@
     "imgAlt": "Grume sur la scie à ruban",
     "items": {
       "sawn": {
-        "title": "Préparation des sciages",
-        "text": "Préparation de planches, de plateaux et de poutres dans la qualité convenue."
-      },
-      "custom": {
-        "title": "Dimensions sur mesure",
-        "text": "Pour une section ou une longueur hors standard, nous travaillons d'après votre liste de débit."
+        "title": "Sciages",
+        "text": "Planches et plateaux, non délignés ou avivés, et poutres – dans les dimensions courantes ou à vos dimensions."
       },
       "cutting": {
-        "title": "Coupe et mise à dimension",
-        "text": "Mise à longueur et à largeur, pour un bois directement utilisable."
+        "title": "Coupe sur mesure",
+        "text": "Nous coupons le bois à longueur et à largeur, pour qu'il soit directement utilisable. Vous indiquez vos dimensions sous « Sur mesure » en composant votre commande."
+      },
+      "planing": {
+        "title": "Rabotage",
+        "text": "Sur demande, nous fournissons le bois raboté. Dans la commande, vous pouvez le demander article par article et préciser en remarque le nombre de faces à raboter."
+      },
+      "varwidth": {
+        "title": "Largeurs variables",
+        "text": "Quand c'est la surface qui compte, nous composons les mètres carrés demandés avec des planches de largeurs différentes."
+      },
+      "drying": {
+        "title": "Séchage",
+        "text": "L'état de séchage – séché à l'air ou en séchoir – est précisé dans l'offre, article par article."
       },
       "selection": {
         "title": "Tri",
@@ -328,7 +342,7 @@
         "text": "Des échanges directs, des engagements tenus, un interlocuteur attitré."
       },
       "supply": {
-        "title": "Un service souple pour les professionnels",
+        "title": "Du petit lot au camion complet",
         "text": "Du petit lot mixte au camion complet, en livraison ponctuelle ou régulière."
       }
     }
@@ -348,21 +362,22 @@
   },
   "truck": {
     "title": "En camion complet pour les revendeurs.",
-    "text": "Nous livrons également des camions complets aux négociants en bois et aux revendeurs. Le chargement est composé par essence, dimensions et qualité selon la demande du client, pour la Hongrie comme pour l'étranger.",
+    "text": "Nous livrons également des camions complets aux négociants en bois et aux revendeurs. Le chargement est composé par essence, dimensions et qualité selon votre demande, pour la Hongrie comme pour l'étranger.",
     "points": [
       "Camion complet en une seule essence ou en chargement mixte",
       "Commande ponctuelle ou livraisons régulières planifiées",
-      "Chargement composé d'après la liste de débit du client"
+      "Chargement composé selon vos dimensions"
     ],
     "cta": "Demander un devis pour un camion complet",
-    "imgAlt": "Camion transportant du bois sur la route"
+    "imgAlt": "Camion transportant du bois sur la route",
+    "ctaList": "Indiquer les dimensions article par article"
   },
   "contact": {
     "title": "Demande de devis",
     "text": "Indiquez-nous le bois dont vous avez besoin. Plus les dimensions et les quantités sont précises, plus notre offre le sera.",
     "directTitle": "Contact direct",
     "form": {
-      "company": "Société",
+      "company": "Nom ou société",
       "person": "Interlocuteur",
       "email": "Adresse e-mail",
       "country": "Pays",
@@ -375,7 +390,7 @@
         "unsure": "À préciser ensemble"
       },
       "dimensions": "Dimensions souhaitées",
-      "dimensionsHint": "p. ex. épaisseur × largeur × longueur",
+      "dimensionsHint": "p. ex. épaisseur × largeur × longueur, une ligne par article",
       "quantity": "Quantité estimée",
       "quantityHint": "p. ex. m³ ou nombre de pièces",
       "message": "Message",
@@ -390,10 +405,16 @@
       "phone": "Téléphone",
       "callback": "Je souhaite être rappelé",
       "yes": "oui",
-      "privacyNote": "Les données saisies dans ce formulaire servent à établir votre devis et à échanger avec vous au sujet de votre demande. En savoir plus :"
+      "privacyNote": "Les données saisies dans ce formulaire servent à établir votre devis et à vous répondre. Détails :",
+      "schedule": "Fréquence de livraison",
+      "scheduleOptions": {
+        "once": "Ponctuelle",
+        "regular": "Régulière, planifiée"
+      }
     },
     "teamTitle": "Vos interlocuteurs",
-    "teamLangs": "Langues"
+    "teamLangs": "Langues",
+    "cartHint": "Vous avez besoin de plusieurs dimensions ? Composez votre panier et envoyez-le depuis la page Panier – nous voyons ainsi, article par article, ce qu'il vous faut."
   },
   "footer": {
     "tagline": "Bois feuillus européens de qualité, depuis la Hongrie.",

@@ -2,7 +2,13 @@
   "meta": {
     "title": "OAKLINE – Lemn de esență tare: stejar, nuc negru, salcâm",
     "description": "Comerț și prelucrare de lemn de esență tare din Ungaria. Cherestea de stejar, nuc negru și salcâm la comandă, pentru revânzători și camion complet.",
-    "ogLocale": "ro_RO"
+    "ogLocale": "ro_RO",
+    "titles": {
+      "products": "Cherestea de stejar, nuc și salcâm, piese unicat",
+      "about": "Despre noi: comerț și prelucrare de foioase tari",
+      "processing": "Prelucrare: tăiere pe măsură, rindeluire, sortare",
+      "contact": "Cerere de ofertă și contact"
+    }
   },
   "nav": {
     "home": "Acasă",
@@ -19,7 +25,7 @@
   },
   "hero": {
     "title": "Etalonul natural al lemnului de esență tare.",
-    "sub": "Lemn european de esență tare, calitate premium. Sortat cu grijă, prelucrat profesionist, livrat la termen.",
+    "sub": "Cherestea de stejar, nuc negru și salcâm – ca piese unicat, la dimensiunea dorită și în camioane complete.",
     "ctaProducts": "Produsele noastre",
     "ctaQuote": "Cerere de ofertă",
     "note": "Pentru revânzători livrăm și camioane complete.",
@@ -27,9 +33,9 @@
   },
   "home": {
     "list": {
-      "title": "Lista de dimensiuni în câteva minute, oferta dintr-un singur pas.",
-      "text": "Alegeți dintre dimensiunile disponibile sau indicați o dimensiune la comandă. Trimiteți lista completă o singură dată, iar noi vă răspundem cu o ofertă detaliată: preț, calitate și termen de livrare.",
-      "cta": "Alcătuiți lista de dimensiuni",
+      "title": "Alcătuiți-vă coșul – vă trimitem prețul și termenul de livrare.",
+      "text": "Alegeți dintre dimensiunile uzuale sau indicați o dimensiune la comandă – inclusiv cu rindeluire sau cu lățime variabilă. Trimiteți tot coșul o singură dată; vă răspundem prin e-mail cu prețul și termenul de livrare. Pe site nu se plătește nimic.",
+      "cta": "Alcătuiți comanda",
       "imgAlt": "Rigle din lemn de esență tare, rindeluite și tăiate la dimensiune, stivuite"
     },
     "audienceLabel": "Clienții noștri",
@@ -41,7 +47,7 @@
       },
       {
         "title": "Pentru tâmplari și producători de mobilă",
-        "text": "Cherestea în serie și la comandă. Alegeți dintre dimensiunile disponibile sau cereți o dimensiune la comandă.",
+        "text": "Scânduri, dulapi și grinzi în serie și la comandă – și în loturi mici, cu rindeluire sau cu lățime variabilă.",
         "cta": "Cherestea și dimensiuni"
       },
       {
@@ -49,7 +55,8 @@
         "text": "Felii de buștean și dulapi lați, fotografiați și măsurați bucată cu bucată. Fiecare piesă există într-un singur exemplar.",
         "cta": "Piese unicat"
       }
-    ]
+    ],
+    "speciesTitle": "Specii de lemn"
   },
   "about": {
     "title": "Totul pornește de la calitatea lemnului.",
@@ -61,22 +68,20 @@
   "products": {
     "title": "Produse",
     "pathUnique": "Piese rare cu fotografie, vândute la bucată",
-    "pathBulk": "Pe baza listei de dimensiuni, până la camion complet",
-    "intro": "Două moduri de a cumpăra: piesele rare, unicat, le oferim bucată cu bucată, cu fotografie; cheresteaua în serie și la comandă o livrăm pe baza listei de dimensiuni, inclusiv camion complet.",
+    "pathBulk": "La dimensiunea dorită, de la loturi mici până la camion complet",
+    "intro": "Două moduri de a cumpăra: piesele rare, unicat, le oferim bucată cu bucată, cu fotografie; cheresteaua o oferim în serie și la comandă, de la loturi mici până la camion complet.",
     "specsTitle": "Caracteristici",
     "dimsTitle": "Dimensiuni disponibile",
-    "dimsFallback": "Grosime, lățime și lungime la cerere. Dimensiunile disponibile în prezent le stabilim împreună la cererea de ofertă.",
+    "dimsFallback": "În dimensiuni uzuale sau după dimensiunile dumneavoastră – puteți alege atunci când alcătuiți comanda.",
     "dimThickness": "Grosime",
     "dimWidth": "Lățime",
     "dimLength": "Lungime",
     "labels": {
       "botanical": "Denumire botanică",
       "colour": "Culoare",
-      "forms": "Sortimente",
       "uses": "Utilizări tipice",
       "grade": "Calitate, umiditate"
     },
-    "formsValue": "Cherestea, dulapi, grinzi, dimensiuni la comandă",
     "gradeValue": "Conform comenzii, le consemnăm în ofertă",
     "cta": "Solicit ofertă",
     "items": {
@@ -115,7 +120,7 @@
     "title": "Piese unicat",
     "intro": "Piese rare, din care există un singur exemplar. Le prezentăm cu fotografie și dimensiuni exacte – primiți exact piesa pe care o vedeți.",
     "bulkTitle": "Cherestea în serie și la comandă",
-    "bulkIntro": "Cantitățile mari, dimensiunile repetitive și camioanele complete nu se vând la bucată, ci pe baza listei de dimensiuni. Alegeți specia, alcătuiți lista și vă întocmim oferta.",
+    "bulkIntro": "De la loturi mici, mixte, până la camion complet. Alegeți specia și dimensiunea, adăugați în coș – prețul și termenul de livrare vi le trimitem prin e-mail.",
     "kinds": {
       "slab": "Felie de buștean",
       "plank": "Dulap lat",
@@ -138,18 +143,19 @@
     "none": "Momentan nu este publicată nicio piesă unicat. Dacă sunteți în căutarea unei piese deosebite, scrieți-ne ce vă trebuie – vedem ce vă putem oferi.",
     "unavailable": "Lista pieselor unicat nu este disponibilă în acest moment. Vă rugăm să reveniți mai târziu sau să ne scrieți din pagina Contact.",
     "remove": "Eliminați",
-    "zoomTap": "Atingeți fotografia pentru a o mări."
+    "zoomTap": "Atingeți fotografia pentru a o mări.",
+    "holdNote": "Prin adăugarea în coș, piesa nu este încă rezervată: rezervarea devine valabilă după ce ați acceptat oferta noastră."
   },
   "extra": {
     "list": "Coș",
     "langOffer": "Această pagină este disponibilă și în română.",
     "langGo": "Treceți la română",
-    "sizesLink": "Dimensiuni disponibile",
+    "sizesLink": "Dimensiuni uzuale",
     "print": "Tipăriți",
     "steps": {
       "title": "Cum decurge cererea de ofertă",
       "items": [
-        "Ne trimiteți necesarul – prin formular sau cu lista de dimensiuni.",
+        "Ne scrieți în acest formular de ce aveți nevoie.",
         "Întocmim oferta: preț, calitate și termen de livrare pentru fiecare poziție.",
         "După comandă pregătim materialul și stabilim livrarea."
       ]
@@ -160,12 +166,12 @@
     }
   },
   "builder": {
-    "title": "Alcătuiți lista de dimensiuni",
-    "intro": "Alcătuiți necesarul: alegeți dintre dimensiunile disponibile sau indicați o dimensiune la comandă. Fiecare articol ajunge în coș, de unde trimiteți comanda dintr-un singur pas.",
+    "title": "Alcătuiți comanda",
+    "intro": "Alegeți dintre dimensiunile uzuale sau indicați o dimensiune la comandă. Tot ce alegeți ajunge în coș, de unde trimiteți totul o singură dată. Aici nu găsiți prețuri: răspundem la comanda dumneavoastră prin e-mail, cu prețul și termenul de livrare. Pe site nu se plătește nimic.",
     "sizeMode": "Dimensiune",
-    "standard": "Dimensiune disponibilă",
+    "standard": "Dimensiune uzuală",
     "custom": "Dimensiune la comandă",
-    "customNote": "La dimensiunile la comandă prețul diferă de cel al dimensiunilor disponibile – îl indicăm separat în ofertă.",
+    "customNote": "La dimensiunile la comandă prețul diferă de cel al dimensiunilor uzuale – îl indicăm separat în ofertă.",
     "thickness": "Grosime (mm)",
     "width": "Lățime (mm)",
     "length": "Lungime (mm)",
@@ -184,7 +190,7 @@
     "send": "Continuați spre comandă",
     "choose": "Alegeți",
     "commonTitle": "Dimensiuni uzuale",
-    "onContact": "Coșul atașat cererii de ofertă",
+    "onContact": "Articole în coș: {n}. Coșul îl puteți trimite drept comandă din pagina Coș.",
     "edit": "Deschideți coșul",
     "truckHint": "adică aproximativ {n} camion(e) complet(e)",
     "invalid": "Indicați dimensiunea și cantitatea.",
@@ -193,8 +199,8 @@
     "varWidthTag": "lățime variabilă",
     "planed": "Doresc rindeluire",
     "planedTag": "cu rindeluire",
-    "memo": "Observație privind prelucrarea",
-    "memoPlaceholder": "de ex. rindeluit pe patru fețe",
+    "memo": "Observație la articol",
+    "memoPlaceholder": "de ex. rindeluit pe patru fețe, lungime minimă 2 m",
     "memoLabel": "Observație",
     "added": "Articolul a fost adăugat în coș."
   },
@@ -277,7 +283,7 @@
       },
       "durability": {
         "title": "Durabilitate",
-        "text": "Lemnul de esență tare, cu structură densă, servește zeci de ani. Salcâmul și duramenul de stejar își fac treaba și la exterior."
+        "text": "Lemnul de esență tare, cu structură densă, servește zeci de ani. Duramenul de salcâm și de stejar își face treaba și la exterior."
       },
       "applications": {
         "title": "Utilizare",
@@ -291,16 +297,24 @@
     "imgAlt": "Buștean pe ferăstrăul panglică",
     "items": {
       "sawn": {
-        "title": "Pregătirea cherestelei",
-        "text": "Pregătirea scândurilor, dulapilor și grinzilor la calitatea convenită."
-      },
-      "custom": {
-        "title": "Dimensiuni la comandă",
-        "text": "Dacă aveți nevoie de o secțiune sau o lungime nestandard, lucrăm după lista de dimensiuni primită."
+        "title": "Cherestea",
+        "text": "Scânduri și dulapi netiviți sau tiviți, precum și grinzi – în dimensiunile uzuale sau după dimensiunile dumneavoastră."
       },
       "cutting": {
         "title": "Debitare la dimensiune",
-        "text": "Tăiere la lungime și la lățime, pentru ca materialul să poată fi prelucrat direct."
+        "text": "Tăiem la lungime și la lățime, pentru ca materialul să poată fi prelucrat direct. Când alcătuiți comanda, indicați dimensiunile la „Dimensiune la comandă”."
+      },
+      "planing": {
+        "title": "Rindeluire",
+        "text": "La cerere, rindeluim materialul. Când alcătuiți comanda, puteți cere rindeluirea pentru fiecare articol în parte, iar în observație puteți scrie pe câte fețe o doriți."
+      },
+      "varwidth": {
+        "title": "Lățime variabilă",
+        "text": "Dacă suprafața este cea care contează, alcătuim metrii pătrați ceruți din scânduri de lățimi diferite."
+      },
+      "drying": {
+        "title": "Uscare",
+        "text": "Starea de uscare – uscată natural sau în uscător – o precizăm în ofertă pentru fiecare articol în parte."
       },
       "selection": {
         "title": "Sortare",
@@ -328,7 +342,7 @@
         "text": "Comunicare directă, înțelegeri respectate, persoană de contact permanentă."
       },
       "supply": {
-        "title": "Deservire B2B flexibilă",
+        "title": "De la loturi mici la camion complet",
         "text": "De la loturi mici, mixte, până la camion complet, cu livrare unică sau periodică."
       }
     }
@@ -348,21 +362,22 @@
   },
   "truck": {
     "title": "Pentru revânzători, și în camioane complete.",
-    "text": "Comercianților de cherestea și revânzătorilor le livrăm și încărcături complete de camion. Alcătuim încărcătura pe specii, dimensiuni și calități, după cerințele clientului, atât pentru livrări interne, cât și externe.",
+    "text": "Comercianților de cherestea și revânzătorilor le livrăm și încărcături complete de camion. Alcătuim încărcătura pe specii, dimensiuni și calități, după cerințele dumneavoastră, atât pentru livrări interne, cât și externe.",
     "points": [
       "Camion complet dintr-o singură specie sau mixt",
       "Comandă unică sau livrări periodice, planificate",
-      "Încărcătură alcătuită după lista de dimensiuni a clientului"
+      "Încărcătură alcătuită după dimensiunile dumneavoastră"
     ],
     "cta": "Solicit ofertă pentru camion complet",
-    "imgAlt": "Camion cu material lemnos pe șosea"
+    "imgAlt": "Camion cu material lemnos pe șosea",
+    "ctaList": "Indicați dimensiunile articol cu articol"
   },
   "contact": {
     "title": "Cerere de ofertă",
     "text": "Scrieți-ne de ce material aveți nevoie. Cu cât dimensiunile și cantitatea sunt mai precise, cu atât oferta noastră va fi mai exactă.",
     "directTitle": "Contact direct",
     "form": {
-      "company": "Denumirea firmei",
+      "company": "Nume sau firmă",
       "person": "Persoană de contact",
       "email": "Adresă de e-mail",
       "country": "Țară",
@@ -375,7 +390,7 @@
         "unsure": "Aș dori să discutăm"
       },
       "dimensions": "Dimensiuni solicitate",
-      "dimensionsHint": "de ex. grosime × lățime × lungime",
+      "dimensionsHint": "de ex. grosime × lățime × lungime, fiecare articol pe un rând nou",
       "quantity": "Cantitate estimată",
       "quantityHint": "de ex. m³ sau număr de bucăți",
       "message": "Mesaj",
@@ -390,10 +405,16 @@
       "phone": "Telefon",
       "callback": "Doresc să fiu sunat înapoi",
       "yes": "da",
-      "privacyNote": "Datele introduse în formular sunt folosite pentru întocmirea ofertei și pentru comunicarea legată de solicitarea dumneavoastră. Detalii:"
+      "privacyNote": "Datele introduse în formular le folosim pentru întocmirea ofertei și pentru a vă răspunde. Detalii:",
+      "schedule": "Frecvența livrărilor",
+      "scheduleOptions": {
+        "once": "Unică",
+        "regular": "Periodică, planificată"
+      }
     },
     "teamTitle": "Persoane de contact",
-    "teamLangs": "Limbi"
+    "teamLangs": "Limbi",
+    "cartHint": "Aveți nevoie de mai multe dimensiuni? Alcătuiți-vă coșul și trimiteți-l de acolo – astfel vedem articol cu articol ce vă trebuie."
   },
   "footer": {
     "tagline": "Lemn european de esență tare, calitate premium, din Ungaria.",

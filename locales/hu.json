@@ -2,7 +2,13 @@
   "meta": {
     "title": "OAKLINE – Prémium európai keményfa: tölgy, fekete dió, akác",
     "description": "Magyarországi keményfa-kereskedő és -feldolgozó. Tölgy, fekete dió és akác fűrészáru egyedi méretre, viszonteladóknak kamionos tételben is.",
-    "ogLocale": "hu_HU"
+    "ogLocale": "hu_HU",
+    "titles": {
+      "products": "Tölgy, dió és akác fűrészáru, egyedi darabok",
+      "about": "Rólunk: keményfa-kereskedő és -feldolgozó",
+      "processing": "Feldolgozás: méretre vágás, gyalulás, válogatás",
+      "contact": "Ajánlatkérés és kapcsolat"
+    }
   },
   "nav": {
     "home": "Főoldal",
@@ -19,7 +25,7 @@
   },
   "hero": {
     "title": "A keményfa természetes mércéje.",
-    "sub": "Prémium európai keményfa. Gondosan válogatva, szakszerűen feldolgozva, megbízhatóan szállítva.",
+    "sub": "Tölgy, fekete dió és akác fűrészáru – egyedi darabként, méretre és kamionos tételben.",
     "ctaProducts": "Termékeink",
     "ctaQuote": "Ajánlatkérés",
     "note": "Viszonteladóknak kamionos tételben is szállítunk.",
@@ -27,9 +33,9 @@
   },
   "home": {
     "list": {
-      "title": "Méretlista percek alatt, ajánlat egy lépésben.",
-      "text": "Válasszon a megadott méretekből, vagy adjon meg egyedi méretet. A kész listát egyben küldheti el, mi pedig tételes ajánlatot adunk rá: árral, minőséggel és szállítási határidővel.",
-      "cta": "Méretlista összeállítása",
+      "title": "Állítsa össze a kosarát – árat és határidőt küldünk rá.",
+      "text": "Válasszon a gyakori méretekből, vagy adjon meg egyedi méretet – gyalulva vagy változó szélességgel is. A kosarat egyben küldheti el; e-mailben válaszolunk árral és szállítási határidővel. Az oldalon fizetni nem kell.",
+      "cta": "Rendelés összeállítása",
       "imgAlt": "Gyalult, méretre vágott keményfa gerendák egymásra rakva"
     },
     "audienceLabel": "Kinek szállítunk",
@@ -41,7 +47,7 @@
       },
       {
         "title": "Asztalosoknak, bútorgyártóknak",
-        "text": "Fűrészáru sorozatban és méretre. Válasszon a megadott méretekből, vagy kérjen egyedi méretet.",
+        "text": "Deszka, palló és gerenda sorozatban és méretre – kis tételben is, gyalulva vagy változó szélességgel.",
         "cta": "Fűrészáru és méretek"
       },
       {
@@ -49,7 +55,8 @@
         "text": "Rönkszeletek és széles pallók fotóval, pontos mérettel. Mindegyikből egyetlen van.",
         "cta": "Egyedi darabok"
       }
-    ]
+    ],
+    "speciesTitle": "Fafajok"
   },
   "about": {
     "title": "A fa minőségére épül minden.",
@@ -61,22 +68,20 @@
   "products": {
     "title": "Termékek",
     "pathUnique": "Ritka darabok fotóval, darabonként",
-    "pathBulk": "Méretlista alapján, akár kamionos tételben",
-    "intro": "Kétféleképpen vásárolhat: a ritka, egyedi darabokat fotóval, darabonként kínáljuk; a fűrészárut sorozatban és méretre, méretlista alapján, akár kamionos tételben is.",
+    "pathBulk": "Méretre, kis tételtől a kamionos rakományig",
+    "intro": "Kétféleképpen vásárolhat: a ritka, egyedi darabokat fotóval, darabonként kínáljuk; a fűrészárut sorozatban és méretre, kis tételtől a kamionos rakományig.",
     "specsTitle": "Jellemzők",
     "dimsTitle": "Elérhető méretek",
-    "dimsFallback": "Vastagság, szélesség és hossz igény szerint. Az aktuálisan elérhető méreteket ajánlatkéréskor egyeztetjük.",
+    "dimsFallback": "Gyakori méretekben vagy az Ön méretei szerint – a rendelés összeállításakor választhat.",
     "dimThickness": "Vastagság",
     "dimWidth": "Szélesség",
     "dimLength": "Hossz",
     "labels": {
       "botanical": "Botanikai név",
       "colour": "Szín",
-      "forms": "Kiszerelés",
       "uses": "Jellemző felhasználás",
       "grade": "Minőség, nedvességtartalom"
     },
-    "formsValue": "Fűrészáru, palló, gerenda, egyedi méret",
     "gradeValue": "Megrendelés szerint, az ajánlatban rögzítjük",
     "cta": "Ajánlatot kérek",
     "items": {
@@ -115,7 +120,7 @@
     "title": "Egyedi darabok",
     "intro": "Ritka, különleges darabok – mindegyikből egyetlen van. Fotóval és pontos mérettel kínáljuk őket; amit itt lát, azt a darabot kapja.",
     "bulkTitle": "Fűrészáru sorozatban és méretre",
-    "bulkIntro": "Nagyobb mennyiséget, ismétlődő méreteket és kamionos tételt nem darabonként, hanem méretlista alapján adunk. Válasszon fafajt, állítsa össze a listát, és ajánlatot adunk rá.",
+    "bulkIntro": "Kisebb, vegyes tételtől a teljes kamionrakományig. Válasszon fafajt és méretet, tegye a kosárba – az árat és a szállítási határidőt e-mailben küldjük.",
     "kinds": {
       "slab": "Rönkszelet",
       "plank": "Széles palló",
@@ -138,18 +143,19 @@
     "none": "Jelenleg nincs feltöltött egyedi darab. Ha különleges darabot keres, írja meg, mire van szüksége – megnézzük, mit tudunk kínálni.",
     "unavailable": "Az egyedi darabok listája most nem érhető el. Kérjük, próbálja meg később, vagy érdeklődjön a Kapcsolat oldalon.",
     "remove": "Levétel",
-    "zoomTap": "Koppintson a fotóra a nagyításhoz."
+    "zoomTap": "Koppintson a fotóra a nagyításhoz.",
+    "holdNote": "A kosárba tétellel a darab még nincs lefoglalva: a foglalás akkor él, amikor elfogadta az ajánlatunkat."
   },
   "extra": {
     "list": "Kosár",
     "langOffer": "Ez az oldal magyarul is elérhető.",
     "langGo": "Váltás magyarra",
-    "sizesLink": "Megadott méretek",
+    "sizesLink": "Gyakori méretek",
     "print": "Nyomtatás",
     "steps": {
       "title": "Így zajlik az ajánlatkérés",
       "items": [
-        "Elküldi az igényét – űrlapon vagy kész méretlistával.",
+        "Megírja az igényét ezen az űrlapon.",
         "Ajánlatot adunk: ár, minőség és szállítási határidő tételesen.",
         "Megrendelés után előkészítjük az anyagot, és egyeztetjük a szállítást."
       ]
@@ -160,12 +166,12 @@
     }
   },
   "builder": {
-    "title": "Méretlista-összeállító",
-    "intro": "Állítsa össze, mire van szüksége: válasszon a megadott méretekből, vagy adjon meg egyedi méretet. Amit összeállít, a kosárba kerül – onnan egyben adhatja le a rendelést.",
+    "title": "Rendelés összeállítása",
+    "intro": "Válasszon a gyakori méretekből, vagy adjon meg egyedi méretet. Amit összeállít, a kosárba kerül, onnan egyben küldheti el. Árat itt nem talál: a rendelésre e-mailben küldjük az árat és a szállítási határidőt. Az oldalon fizetni nem kell.",
     "sizeMode": "Méret",
-    "standard": "Megadott méret",
+    "standard": "Gyakori méret",
     "custom": "Egyedi méret",
-    "customNote": "Egyedi méretnél az ár eltér a megadott méretekétől – az ajánlatban külön tüntetjük fel.",
+    "customNote": "Egyedi méretnél az ár eltér a gyakori méretekétől – az ajánlatban külön tüntetjük fel.",
     "thickness": "Vastagság (mm)",
     "width": "Szélesség (mm)",
     "length": "Hossz (mm)",
@@ -184,7 +190,7 @@
     "send": "Tovább a rendeléshez",
     "choose": "Kiválasztom",
     "commonTitle": "Gyakori méretek",
-    "onContact": "Az ajánlatkéréshez csatolt kosár",
+    "onContact": "A kosarában {n} tétel van. A kosarat a Kosár oldalon küldheti el rendelésként.",
     "edit": "Kosár megnyitása",
     "truckHint": "ez kb. {n} kamionrakomány",
     "invalid": "Adja meg a méretet és a mennyiséget.",
@@ -193,8 +199,8 @@
     "varWidthTag": "változó szélesség",
     "planed": "Gyalulva kérem",
     "planedTag": "gyalulva",
-    "memo": "Megjegyzés a megmunkáláshoz",
-    "memoPlaceholder": "pl. négy oldalon gyalulva",
+    "memo": "Megjegyzés a tételhez",
+    "memoPlaceholder": "pl. négy oldalon gyalulva, legalább 2 m hosszú",
     "memoLabel": "Megjegyzés",
     "added": "A tétel a kosárba került."
   },
@@ -277,7 +283,7 @@
       },
       "durability": {
         "title": "Tartósság",
-        "text": "A sűrű szövetű keményfa évtizedekig szolgál. Az akác és a tölgy geszt kültéren is megállja a helyét."
+        "text": "A sűrű szövetű keményfa évtizedekig szolgál. Az akác és a tölgy gesztje kültéren is megállja a helyét."
       },
       "applications": {
         "title": "Felhasználás",
@@ -291,16 +297,24 @@
     "imgAlt": "Rönk a szalagfűrészen",
     "items": {
       "sawn": {
-        "title": "Fűrészáru-előkészítés",
-        "text": "Deszka, palló és gerenda előkészítése a megbeszélt minőségben."
-      },
-      "custom": {
-        "title": "Egyedi méretek",
-        "text": "Ha nem szabványos keresztmetszet vagy hossz kell, a megadott méretlistából dolgozunk."
+        "title": "Fűrészáru",
+        "text": "Szélezetlen és szélezett deszka, palló és gerenda – a gyakori méretekben vagy az Ön méretei szerint."
       },
       "cutting": {
-        "title": "Vágás, méretre szabás",
-        "text": "Hosszra és szélességre vágás, hogy az anyag közvetlenül feldolgozható legyen."
+        "title": "Méretre vágás",
+        "text": "Hosszra és szélességre vágjuk, hogy az anyag közvetlenül feldolgozható legyen. A méreteket a rendelés összeállításakor, az „Egyedi méret” alatt adhatja meg."
+      },
+      "planing": {
+        "title": "Gyalulás",
+        "text": "Kérésre gyalulva adjuk az anyagot. A rendelésnél tételenként jelölheti, a megjegyzésbe pedig beírhatja, hány oldalon kéri."
+      },
+      "varwidth": {
+        "title": "Változó szélesség",
+        "text": "Ha a négyzetméter számít, és nem az egyes deszkák szélessége, vegyes szélességű deszkákból állítjuk össze a kért mennyiséget."
+      },
+      "drying": {
+        "title": "Szárítás",
+        "text": "A szárítási állapotot – légszáraz vagy műszárított – az ajánlatban tételenként feltüntetjük."
       },
       "selection": {
         "title": "Válogatás",
@@ -328,7 +342,7 @@
         "text": "Egyenes kommunikáció, betartott megállapodások, állandó kapcsolattartó."
       },
       "supply": {
-        "title": "Rugalmas B2B kiszolgálás",
+        "title": "Kis tételtől a kamionig",
         "text": "Kisebb, vegyes tételtől a teljes kamionrakományig, egyszeri vagy rendszeres szállítással."
       }
     }
@@ -348,21 +362,22 @@
   },
   "truck": {
     "title": "Viszonteladóknak kamionos tételben is.",
-    "text": "Fakereskedőknek és viszonteladóknak teljes kamionrakományt is teljesítünk. A rakományt fafaj, méret és minőség szerint a megrendelő igénye alapján állítjuk össze, belföldre és külföldre egyaránt.",
+    "text": "Fakereskedőknek és viszonteladóknak teljes kamionrakományt is szállítunk. A rakományt fafaj, méret és minőség szerint az Ön igénye alapján állítjuk össze, belföldre és külföldre egyaránt.",
     "points": [
       "Teljes kamionrakomány egy fafajból vagy vegyesen",
       "Egyszeri megrendelés vagy rendszeres, ütemezett szállítás",
-      "Rakományösszeállítás a megrendelő méretlistája szerint"
+      "Rakomány összeállítása az Ön méretei szerint"
     ],
     "cta": "Kamionos tételre kérek ajánlatot",
-    "imgAlt": "Faanyagot szállító kamion az úton"
+    "imgAlt": "Faanyagot szállító kamion az úton",
+    "ctaList": "Méretek megadása tételenként"
   },
   "contact": {
     "title": "Ajánlatkérés",
     "text": "Írja meg, milyen anyagra van szüksége. Minél pontosabb a méret és a mennyiség, annál pontosabb ajánlatot tudunk adni.",
     "directTitle": "Közvetlen elérhetőség",
     "form": {
-      "company": "Cégnév",
+      "company": "Név vagy cégnév",
       "person": "Kapcsolattartó",
       "email": "E-mail-cím",
       "country": "Ország",
@@ -375,7 +390,7 @@
         "unsure": "Még egyeztetném"
       },
       "dimensions": "Kért méretek",
-      "dimensionsHint": "pl. vastagság × szélesség × hossz",
+      "dimensionsHint": "pl. vastagság × szélesség × hossz, tételenként új sorban",
       "quantity": "Becsült mennyiség",
       "quantityHint": "pl. m³ vagy darabszám",
       "message": "Üzenet",
@@ -390,10 +405,16 @@
       "phone": "Telefonszám",
       "callback": "Kérek visszahívást",
       "yes": "igen",
-      "privacyNote": "Az űrlapon megadott adatokat az ajánlatadáshoz és a megkeresésével kapcsolatos kapcsolattartáshoz használjuk. Részletek:"
+      "privacyNote": "Az űrlapon megadott adatokat az ajánlatadáshoz és a válaszadáshoz használjuk. Részletek:",
+      "schedule": "Szállítás gyakorisága",
+      "scheduleOptions": {
+        "once": "Egyszeri",
+        "regular": "Rendszeres, ütemezett"
+      }
     },
     "teamTitle": "Kihez fordulhat",
-    "teamLangs": "Nyelvek"
+    "teamLangs": "Nyelvek",
+    "cartHint": "Több méretre van szüksége? Állítsa össze a kosarát, és onnan küldje el – így tételesen látjuk, mit kér."
   },
   "footer": {
     "tagline": "Prémium európai keményfa Magyarországról.",

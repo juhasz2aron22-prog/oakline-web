@@ -2,7 +2,13 @@
   "meta": {
     "title": "OAKLINE – Europäisches Hartholz: Eiche, Schwarznuss, Robinie",
     "description": "Hartholzhandel und -verarbeitung aus Ungarn. Schnittholz aus Eiche, Schwarznuss und Robinie nach Maß – für Wiederverkäufer auch als LKW-Ladung.",
-    "ogLocale": "de_DE"
+    "ogLocale": "de_DE",
+    "titles": {
+      "products": "Eiche, Nuss, Robinie: Schnittholz und Einzelstücke",
+      "about": "Über uns: Hartholzhandel und -verarbeitung",
+      "processing": "Verarbeitung: Maßzuschnitt, Hobeln, Sortierung",
+      "contact": "Angebotsanfrage und Kontakt"
+    }
   },
   "nav": {
     "home": "Startseite",
@@ -19,7 +25,7 @@
   },
   "hero": {
     "title": "Der natürliche Maßstab für Hartholz.",
-    "sub": "Europäisches Hartholz in Premiumqualität. Sorgfältig sortiert, fachgerecht verarbeitet, zuverlässig geliefert.",
+    "sub": "Schnittholz aus Eiche, Schwarznuss und Robinie – als Einzelstück, nach Maß und als LKW-Ladung.",
     "ctaProducts": "Unsere Produkte",
     "ctaQuote": "Angebot anfragen",
     "note": "Für Wiederverkäufer liefern wir auch komplette LKW-Ladungen.",
@@ -27,9 +33,9 @@
   },
   "home": {
     "list": {
-      "title": "Maßliste in Minuten, Angebot in einem Schritt.",
-      "text": "Wählen Sie aus den angegebenen Maßen oder nennen Sie Ihr Sondermaß. Die fertige Liste senden Sie in einem Zug – wir antworten mit einem detaillierten Angebot: Preis, Qualität und Liefertermin.",
-      "cta": "Maßliste zusammenstellen",
+      "title": "Stellen Sie Ihren Warenkorb zusammen – wir senden Ihnen Preis und Liefertermin.",
+      "text": "Wählen Sie aus den gängigen Maßen oder geben Sie ein Sondermaß an – auch gehobelt oder in fallenden Breiten. Den Warenkorb senden Sie in einem Schritt ab; wir antworten per E-Mail mit Preis und Liefertermin. Auf der Website wird nichts bezahlt.",
+      "cta": "Bestellung zusammenstellen",
       "imgAlt": "Gehobelte, auf Maß geschnittene Hartholzkanteln im Stapel"
     },
     "audienceLabel": "Unsere Kunden",
@@ -41,7 +47,7 @@
       },
       {
         "title": "Für Tischler und Möbelhersteller",
-        "text": "Schnittholz in Serie und nach Maß. Wählen Sie aus den angegebenen Maßen oder fragen Sie Ihr Sondermaß an.",
+        "text": "Bretter, Bohlen und Balken in Serie und nach Maß – auch in kleinen Mengen, gehobelt oder in fallenden Breiten.",
         "cta": "Schnittholz und Maße"
       },
       {
@@ -49,7 +55,8 @@
         "text": "Stammscheiben und breite Bohlen, einzeln fotografiert und genau vermessen. Jedes Stück gibt es nur einmal.",
         "cta": "Einzelstücke"
       }
-    ]
+    ],
+    "speciesTitle": "Holzarten"
   },
   "about": {
     "title": "Alles beginnt mit der Qualität des Holzes.",
@@ -61,22 +68,20 @@
   "products": {
     "title": "Produkte",
     "pathUnique": "Seltene Stücke mit Foto, einzeln verkauft",
-    "pathBulk": "Nach Maßliste, bis zur kompletten LKW-Ladung",
-    "intro": "Zwei Wege zum Holz: Seltene Einzelstücke bieten wir stückweise mit Foto an; Schnittholz in Serie und nach Maß liefern wir nach Maßliste – bis zur kompletten LKW-Ladung.",
+    "pathBulk": "Nach Maß, von der kleinen Menge bis zur LKW-Ladung",
+    "intro": "Zwei Wege zum Holz: Seltene Einzelstücke bieten wir stückweise mit Foto an; Schnittholz liefern wir in Serie und nach Maß – von der kleinen Menge bis zur kompletten LKW-Ladung.",
     "specsTitle": "Eigenschaften",
     "dimsTitle": "Lieferbare Abmessungen",
-    "dimsFallback": "Stärke, Breite und Länge nach Bedarf. Die aktuell lieferbaren Abmessungen stimmen wir bei der Angebotsanfrage mit Ihnen ab.",
+    "dimsFallback": "In gängigen Maßen oder nach Ihren Maßen – die Auswahl treffen Sie beim Zusammenstellen der Bestellung.",
     "dimThickness": "Stärke",
     "dimWidth": "Breite",
     "dimLength": "Länge",
     "labels": {
       "botanical": "Botanischer Name",
       "colour": "Farbe",
-      "forms": "Lieferformen",
       "uses": "Typische Verwendung",
       "grade": "Qualität, Holzfeuchte"
     },
-    "formsValue": "Schnittholz, Bohlen, Balken, Sondermaße",
     "gradeValue": "Nach Bestellung, im Angebot festgehalten",
     "cta": "Angebot anfragen",
     "items": {
@@ -115,7 +120,7 @@
     "title": "Einzelstücke",
     "intro": "Seltene Stücke, die es nur einmal gibt. Jedes zeigen wir mit Foto und genauen Maßen – Sie erhalten genau das Stück, das Sie sehen.",
     "bulkTitle": "Schnittholz in Serie und nach Maß",
-    "bulkIntro": "Größere Mengen, wiederkehrende Maße und komplette LKW-Ladungen bieten wir nicht stückweise, sondern nach Maßliste an. Wählen Sie die Holzart, stellen Sie Ihre Liste zusammen – wir erstellen das Angebot.",
+    "bulkIntro": "Von der kleineren, gemischten Partie bis zur kompletten LKW-Ladung. Wählen Sie Holzart und Maß und legen Sie die Position in den Warenkorb – Preis und Liefertermin senden wir Ihnen per E-Mail.",
     "kinds": {
       "slab": "Stammscheibe",
       "plank": "Breite Bohle",
@@ -138,18 +143,19 @@
     "none": "Derzeit ist kein Einzelstück eingestellt. Wenn Sie ein besonderes Stück suchen, schreiben Sie uns, was Sie brauchen – wir sehen nach, was wir anbieten können.",
     "unavailable": "Die Liste der Einzelstücke ist im Moment nicht erreichbar. Bitte versuchen Sie es später erneut oder schreiben Sie uns über die Kontaktseite.",
     "remove": "Entfernen",
-    "zoomTap": "Zum Vergrößern auf das Foto tippen."
+    "zoomTap": "Zum Vergrößern auf das Foto tippen.",
+    "holdNote": "Ein Stück im Warenkorb ist noch nicht reserviert: Die Reservierung gilt erst, wenn Sie unser Angebot angenommen haben."
   },
   "extra": {
     "list": "Warenkorb",
     "langOffer": "Diese Seite gibt es auch auf Deutsch.",
     "langGo": "Auf Deutsch wechseln",
-    "sizesLink": "Angegebene Maße",
+    "sizesLink": "Gängige Maße",
     "print": "Drucken",
     "steps": {
       "title": "So läuft Ihre Anfrage ab",
       "items": [
-        "Sie senden uns Ihren Bedarf – per Formular oder mit fertiger Maßliste.",
+        "Sie senden uns Ihren Bedarf über dieses Formular.",
         "Wir erstellen ein Angebot mit Preis, Qualität und Liefertermin je Position.",
         "Nach der Bestellung bereiten wir das Holz vor und stimmen die Lieferung ab."
       ]
@@ -160,12 +166,12 @@
     }
   },
   "builder": {
-    "title": "Maßliste zusammenstellen",
-    "intro": "Stellen Sie Ihren Bedarf zusammen: Wählen Sie aus den angegebenen Maßen oder geben Sie ein Sondermaß an. Jede Position kommt in den Warenkorb – von dort geben Sie die Bestellung in einem Schritt auf.",
+    "title": "Bestellung zusammenstellen",
+    "intro": "Wählen Sie aus den gängigen Maßen oder geben Sie ein Sondermaß an. Was Sie zusammenstellen, kommt in den Warenkorb – von dort senden Sie alles in einem Schritt ab. Preise finden Sie hier nicht: Auf Ihre Bestellung antworten wir per E-Mail mit Preis und Liefertermin. Auf der Website wird nichts bezahlt.",
     "sizeMode": "Maß",
-    "standard": "Angegebenes Maß",
+    "standard": "Gängiges Maß",
     "custom": "Sondermaß",
-    "customNote": "Bei Sondermaßen weicht der Preis von dem der angegebenen Maße ab – im Angebot weisen wir ihn gesondert aus.",
+    "customNote": "Bei Sondermaßen weicht der Preis von dem der gängigen Maße ab – im Angebot weisen wir ihn gesondert aus.",
     "thickness": "Stärke (mm)",
     "width": "Breite (mm)",
     "length": "Länge (mm)",
@@ -184,7 +190,7 @@
     "send": "Weiter zur Bestellung",
     "choose": "Auswählen",
     "commonTitle": "Gängige Maße",
-    "onContact": "Der Anfrage beigefügter Warenkorb",
+    "onContact": "Ihr Warenkorb enthält {n} Position(en). Sie senden ihn auf der Warenkorbseite als Bestellung ab.",
     "edit": "Warenkorb öffnen",
     "truckHint": "das entspricht etwa {n} LKW-Ladung(en)",
     "invalid": "Bitte geben Sie Maß und Menge an.",
@@ -193,8 +199,8 @@
     "varWidthTag": "fallende Breiten",
     "planed": "Gehobelt gewünscht",
     "planedTag": "gehobelt",
-    "memo": "Anmerkung zur Bearbeitung",
-    "memoPlaceholder": "z. B. vierseitig gehobelt",
+    "memo": "Anmerkung zur Position",
+    "memoPlaceholder": "z. B. vierseitig gehobelt, mindestens 2 m lang",
     "memoLabel": "Anmerkung",
     "added": "Die Position wurde in den Warenkorb gelegt."
   },
@@ -291,16 +297,24 @@
     "imgAlt": "Stamm auf der Bandsäge",
     "items": {
       "sawn": {
-        "title": "Schnittholzaufbereitung",
-        "text": "Aufbereitung von Brettern, Bohlen und Balken in der vereinbarten Qualität."
-      },
-      "custom": {
-        "title": "Sondermaße",
-        "text": "Wird ein nicht genormter Querschnitt oder eine Sonderlänge benötigt, arbeiten wir nach Ihrer Maßliste."
+        "title": "Schnittholz",
+        "text": "Unbesäumte und besäumte Bretter und Bohlen sowie Balken – in den gängigen Maßen oder nach Ihren Maßen."
       },
       "cutting": {
         "title": "Zuschnitt nach Maß",
-        "text": "Zuschnitt auf Länge und Breite, damit das Material direkt weiterverarbeitet werden kann."
+        "text": "Wir schneiden auf Länge und Breite zu, damit das Material direkt weiterverarbeitet werden kann. Die Maße geben Sie beim Zusammenstellen der Bestellung unter „Sondermaß“ an."
+      },
+      "planing": {
+        "title": "Hobeln",
+        "text": "Auf Wunsch liefern wir das Material gehobelt. Bei der Bestellung wählen Sie das je Position aus; in der Anmerkung können Sie angeben, wie viele Seiten gehobelt werden sollen."
+      },
+      "varwidth": {
+        "title": "Fallende Breiten",
+        "text": "Wenn es auf die Fläche ankommt, stellen wir die gewünschten Quadratmeter aus Brettern in unterschiedlichen Breiten zusammen."
+      },
+      "drying": {
+        "title": "Trocknung",
+        "text": "Den Trocknungszustand – luftgetrocknet oder technisch getrocknet – geben wir im Angebot je Position an."
       },
       "selection": {
         "title": "Sortierung",
@@ -328,7 +342,7 @@
         "text": "Klare Kommunikation, eingehaltene Vereinbarungen, ein fester Ansprechpartner."
       },
       "supply": {
-        "title": "Flexible Belieferung im B2B",
+        "title": "Von der kleinen Menge bis zur LKW-Ladung",
         "text": "Von der kleineren, gemischten Partie bis zur kompletten LKW-Ladung, einmalig oder in regelmäßigen Lieferungen."
       }
     }
@@ -348,21 +362,22 @@
   },
   "truck": {
     "title": "Für Wiederverkäufer auch als Komplettladung.",
-    "text": "Holzhändlern und Wiederverkäufern liefern wir auch komplette LKW-Ladungen. Die Ladung stellen wir nach Holzart, Abmessung und Qualität gemäß den Vorgaben des Kunden zusammen – für das Inland ebenso wie für das Ausland.",
+    "text": "Holzhändlern und Wiederverkäufern liefern wir auch komplette LKW-Ladungen. Die Ladung stellen wir nach Holzart, Abmessung und Qualität gemäß Ihren Vorgaben zusammen – für das Inland ebenso wie für das Ausland.",
     "points": [
       "Komplette LKW-Ladung aus einer Holzart oder gemischt",
       "Einmalige Bestellung oder regelmäßige, terminierte Lieferung",
-      "Zusammenstellung der Ladung nach der Maßliste des Kunden"
+      "Zusammenstellung der Ladung nach Ihren Maßen"
     ],
     "cta": "Angebot für eine Komplettladung anfragen",
-    "imgAlt": "Mit Holz beladener LKW auf der Straße"
+    "imgAlt": "Mit Holz beladener LKW auf der Straße",
+    "ctaList": "Maße Position für Position angeben"
   },
   "contact": {
     "title": "Angebot anfragen",
     "text": "Teilen Sie uns mit, welches Material Sie benötigen. Je genauer Abmessungen und Menge angegeben sind, desto genauer fällt unser Angebot aus.",
     "directTitle": "Direkter Kontakt",
     "form": {
-      "company": "Firma",
+      "company": "Name oder Firma",
       "person": "Ansprechpartner",
       "email": "E-Mail-Adresse",
       "country": "Land",
@@ -375,7 +390,7 @@
         "unsure": "Noch abzustimmen"
       },
       "dimensions": "Gewünschte Abmessungen",
-      "dimensionsHint": "z. B. Stärke × Breite × Länge",
+      "dimensionsHint": "z. B. Stärke × Breite × Länge, jede Position in einer neuen Zeile",
       "quantity": "Geschätzte Menge",
       "quantityHint": "z. B. m³ oder Stückzahl",
       "message": "Nachricht",
@@ -390,10 +405,16 @@
       "phone": "Telefon",
       "callback": "Bitte um Rückruf",
       "yes": "ja",
-      "privacyNote": "Die im Formular angegebenen Daten verwenden wir zur Angebotserstellung und zur Kommunikation zu Ihrer Anfrage. Näheres:"
+      "privacyNote": "Die im Formular angegebenen Daten verwenden wir, um Ihnen ein Angebot zu erstellen und Ihre Anfrage zu beantworten. Details:",
+      "schedule": "Lieferrhythmus",
+      "scheduleOptions": {
+        "once": "Einmalig",
+        "regular": "Regelmäßig, terminiert"
+      }
     },
     "teamTitle": "Ihre Ansprechpartner",
-    "teamLangs": "Sprachen"
+    "teamLangs": "Sprachen",
+    "cartHint": "Sie brauchen mehrere Maße? Stellen Sie Ihren Warenkorb zusammen und senden Sie ihn von dort ab – so sehen wir Position für Position, was Sie benötigen."
   },
   "footer": {
     "tagline": "Europäisches Hartholz in Premiumqualität aus Ungarn.",

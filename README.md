@@ -3,7 +3,7 @@
 Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
 
 - Szövegek: `locales/<nyelv>.json`
-- Termékek: `data/products.json` · megadott méretek: `data/catalog.json`
+- Termékek: `data/products.json` · gyakori méretek: `data/catalog.json`
 - Egyedi darabok: kétféleképp vihetők fel (lásd lent) – a bejelentkezős kezelővel az oldalon (`/kezelo/`),
   vagy mappából (`darabok/`, darabonként egy mappa fotókkal és kitöltött `adatok.txt`-vel)
 - Cégadatok, címek, űrlap-végpont: `data/site.json`

@@ -512,39 +512,74 @@ h1,h2,h3{overflow-wrap:break-word}
 .strip-ctrl svg{width:16px;height:16px}
 .strip-ctrl .i-play,.strip-ctrl [data-state=paused] .i-pause{display:none}
 .strip-ctrl [data-state=paused] .i-play{display:block}
-.strip{--inset:max(var(--gut),calc((100% - var(--wrap))/2));overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:var(--inset);padding-bottom:12px}
-.strip-track{position:relative;display:flex;gap:24px;width:max-content;padding-inline:var(--inset)}
+/* felül 6 képpont belső hely (ugyanennyi negatív margóval): a görgethető sor különben levágná a záró kártya fókuszkeretének felső élét */
+.strip{--inset:max(var(--gut),calc((100% - var(--wrap))/2));overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:var(--inset);margin-top:-6px;padding:6px 0 12px}
+.strip-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,24vw,320px);grid-template-rows:repeat(6,auto);column-gap:24px;width:max-content;padding-inline:var(--inset)}
 .strip.is-live{overflow:hidden;overflow-x:clip;overflow-y:visible;padding-bottom:0;touch-action:pan-y pinch-zoom;cursor:grab}
 .strip.is-live .strip-track{padding-inline:0;will-change:transform}
 .strip.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .strip.is-dragging a{pointer-events:none}
-.species{display:flex;flex-direction:column;flex:0 0 clamp(260px,24vw,320px);scroll-margin-top:150px}
-.species figure,.species-ph{flex:none;aspect-ratio:4/3;margin-bottom:16px}
-.species-ph{display:flex;align-items:flex-end;padding:18px 20px;background:#ebe7de}
-.species h4{font-size:1.4rem;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
-.species-status{margin:4px 0 0;font:600 .88rem var(--head);color:var(--oak-deep)}
-.species-status.is-stock{color:var(--forest)}
-.species-latin{margin:6px 0 0;font-size:.9rem;font-style:italic;color:var(--muted)}
-.species-desc{margin:10px 0 0;color:var(--muted);font-size:.97rem}
-.species-facts{margin:16px 0 0;border-top:1px solid var(--line)}
+/* a fafaj-kártya hat sora (kép, latin név, leírás, szín, felhasználás, teendő) minden kártyán egy vonalban áll:
+   a sorokat a futó sor rácsa adja, a kártyák csak átveszik (subgrid) – így a szöveg hossza nem bontja meg a rendet */
+.species{display:grid;grid-row:span 6;grid-template-rows:subgrid;min-width:0;scroll-margin-top:150px}
+@supports not (grid-template-rows:subgrid){.species{grid-template-rows:auto auto 1fr auto auto auto}}
+/* a kép helye: fotó, vagy amíg nincs, a fa színárnyalata (--tone); a név sötét táblán áll rajta, mint az oldal tetején a két belépő csempén */
+.species-media{position:relative;grid-row:1;aspect-ratio:4/3;overflow:hidden;background:var(--tone,#e4ded2);box-shadow:inset 0 0 0 1px rgba(23,25,24,.07)}
+/* fotó nélkül: öt egymás melletti „deszka” a fa színárnyalatának közeli változataiban (sima színsávok, nem színátmenet) */
+@supports (color:color-mix(in srgb,red,blue)){
+  .species-media.is-tone{background:linear-gradient(90deg,color-mix(in srgb,var(--tone) 86%,#fff) 0 18%,var(--tone) 18% 43%,color-mix(in srgb,var(--tone) 91%,#2a1c10) 43% 57%,color-mix(in srgb,var(--tone) 93%,#fff) 57% 80%,color-mix(in srgb,var(--tone) 96%,#2a1c10) 80% 100%)}
+}
+.species-media figure{height:100%}
+.species-media img,.species-more img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.species:hover .species-media img,.species-more a:hover img{transform:scale(1.04)}
+.species-label{position:absolute;left:0;bottom:0;max-width:calc(100% - 24px);padding:12px 18px 14px;background:var(--ink);color:var(--paper)}
+.species h4{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:0}
+/* a kis négyzet a kínálat jele: teli = állandó kínálat, üres = megrendelésre (a sor alatti magyarázat ugyanezt használja) */
+.species-status{display:flex;align-items:center;gap:8px;margin:5px 0 0;font-size:.85rem;line-height:1.3;color:rgba(244,242,237,.8)}
+.species-status::before{content:"";flex:none;width:7px;height:7px;border:1px solid var(--bronze)}
+.species-status.is-stock::before{background:var(--bronze)}
+.species-latin{grid-row:2;margin:14px 0 0;font-size:.9rem;font-style:italic;color:var(--muted)}
+.species-text{grid-row:3;margin:8px 0 0}
+.species-desc{margin:0;color:var(--muted);font-size:.95rem;line-height:1.6;text-wrap:pretty}
+.species-facts{grid-row:4/span 2;display:grid;grid-template-rows:subgrid;margin:18px 0 0;border-top:1px solid var(--line)}
 .species-facts div{padding:10px 0;border-bottom:1px solid var(--line)}
-.species-facts dt{font-size:.85rem;color:var(--muted)}
-.species-facts dd{margin:2px 0 0;font-size:.95rem}
+.species-facts dt{font-size:.82rem;color:var(--muted)}
+.species-facts dd{margin:2px 0 0;font-size:.93rem;line-height:1.45}
 .species h5{font:600 .9rem var(--head);margin:16px 0 4px}
-.species-actions{display:flex;flex-wrap:wrap;gap:4px 24px;margin:14px 0 0}
+.species-actions{grid-row:6;display:flex;flex-wrap:wrap;align-content:start;gap:2px 24px;margin:12px 0 0}
+/* záró kártya (más fafaj): egyetlen magas, képes hivatkozás – a névtábla a leírást és a teendőt is hordozza */
+.species-more{grid-row:1/-1;grid-template-rows:none}
+.species-more a{position:relative;display:block;overflow:hidden;background:var(--ink);color:var(--paper);text-decoration:none}
+.species-more figure{position:absolute;inset:0}
+.species-more .species-label{padding:18px 20px 20px}
+.species-more .species-label p{margin:8px 0 0;font-size:.9rem;line-height:1.5;color:rgba(244,242,237,.8)}
+.species-go{display:inline-block;margin-top:12px;font:600 .95rem var(--head);color:var(--bronze)}
+.species-go::after{content:" →"}
+@media(prefers-reduced-motion:reduce){.species-media img,.species-more img{transition:none}.species:hover .species-media img,.species-more a:hover img{transform:none}}
 /* telefonon a kártyák tömörebbek: a szín és a felhasználás sorai nélkül, hogy a sor ne legyen egy képernyőnél magasabb */
-@media(max-width:699px){.strip .species-facts{display:none}}
-/* nyomtatásban a sor áll, minden fafaj egyszer szerepel */
+@media(max-width:699px){.strip .species-facts{display:none}.species h4{font-size:1.1rem}}
+/* nyomtatásban a sor áll, minden fafaj egyszer szerepel, három oszlopban; a kártyák itt önálló rácsok (a közös sorok
+   nélkül, különben a sorköz a kártyán belülre is bekerülne), a záró kártya pedig egyszerű szöveges sor a lap alján */
 @media print{
   .strip,.strip.is-live{overflow:visible!important;padding-bottom:0}
-  .strip .strip-track{flex-wrap:wrap;width:auto;padding-inline:var(--inset);transform:none!important}
+  .strip .strip-track,.strip.is-live .strip-track{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-template-rows:none;gap:28px 24px;width:auto;padding-inline:var(--inset);transform:none!important}
   .strip [data-clone],.strip-ctrl{display:none!important}
-  .species{break-inside:avoid}
+  .species{grid-row:auto;grid-template-rows:auto auto 1fr auto auto auto;break-inside:avoid}
+  .species-facts{grid-template-rows:none}
+  .species-more{grid-row:auto;grid-column:1/-1;grid-template-rows:none}
+  .species-more a{background:none;color:var(--ink)}
+  .species-more figure,.species-go{display:none}
+  .species-more .species-label{position:static;max-width:none;padding:14px 0 0;border-top:1px solid var(--line);background:none;color:var(--ink)}
+  .species-more .species-label p{color:var(--muted)}
+  .species-media,.species-label{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 /* ami minden fafajra ugyanaz, a kártyák alatt egyszer áll */
 .species-common{display:grid;margin:clamp(32px,4vw,48px) 0 0;border-top:1px solid var(--line)}
 .species-common div{padding:14px 0;border-bottom:1px solid var(--line)}
 .species-common dt{font:600 .95rem var(--head)}
+.species-mark{display:flex;align-items:center;gap:9px}
+.species-mark::before{content:"";flex:none;width:8px;height:8px;border:1px solid var(--oak)}
+.species-mark.is-stock::before{background:var(--oak)}
 .species-common dd{margin:3px 0 0;color:var(--muted);font-size:.95rem}
 @media(min-width:900px){
   .species-common{grid-template-columns:repeat(2,1fr);gap:0 32px}
@@ -674,6 +709,11 @@ h1,h2,h3{overflow-wrap:break-word}
   .js .reveal{opacity:1;transform:none;transition:none}
   .js .offset::before{transform:none;transition:none}
   .audience img,.audience h2,.audience p{transition:none}
+}
+/* nyomtatásban az is látszik, amihez a látogató még nem görgetett le */
+@media print{
+  .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .js .offset::before{transform:none!important;transition:none!important}
 }
 
 /* ---------- finomhangolás a dizájn-átnézés után ---------- */

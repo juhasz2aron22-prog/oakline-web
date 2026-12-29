@@ -3,19 +3,25 @@
 Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
 
 - Szövegek: `locales/<nyelv>.json`
+  (sima szóközzel és sima kötőjellel írhatók: a sortörés szabályait a generátor teszi hozzá – gondolatjel nem kerül sor
+  elejére, az „e-mail” szó nem törik ketté, franciául a `: ; ? !` előtt nem törik a sor)
 - Termékek: `data/products.json` · gyakori méretek: `data/catalog.json`
   (a termékek `supply` mezője: `stock` = állandó kínálat, gyakori méretekkel, az összeállítóban választható – fotó kötelező;
   `order` = megrendelésre beszerzett fafaj, csak érdeklődni lehet rá; `ask` = az „egyéb fafaj” lehetőség. A Termékek oldalon
-  mind egy futó sorban áll. A megnevezett fafajok kártyája egyforma felépítésű: kép sötét névtáblával, latin név
-  (`botanical`, elmaradhat), leírás, szín, felhasználás – a `desc`, `colour`, `uses` szöveg mind a négy nyelven kötelező.
+  mind egy futó sorban áll. A megnevezett fafajok kártyája egyforma felépítésű: tiszta kép, a sarkában a kínálat jele
+  („Állandó kínálat” vagy „Megrendelésre”), alatta a név és a latin név (`botanical`, elmaradhat), leírás, szín,
+  felhasználás – a `desc`, `colour`, `uses` szöveg mind a négy nyelven kötelező.
   Az „egyéb fafaj” kártyája más: egyetlen magas, képes hivatkozás a sor végén. Akinek még nincs fotója (`image`), annál a
-  fa színárnyalata áll a kép helyén (`tone`, pl. `"#d9bc9f"`). Fotó pótlása: a kép WebP-ben az `src/assets/img/` mappába
+  fa színárnyalata áll a kép helyén egyszínű mezőként, „Jellemző színárnyalat” felirattal (`tone`, pl. `"#d9bc9f"`).
+  Fotó pótlása: a kép WebP-ben az `src/assets/img/` mappába
   `<név>-640.webp`, `<név>-1200.webp`, `<név>-1800.webp` néven (a szám a kép szélessége képpontban; a 640-es kötelező, a
   másik kettő az éles képhez ajánlott), az `image` mezőbe csak a `<név>` kerül (méret és kiterjesztés nélkül), a kép
   leírása (`imgAlt`) pedig a négy nyelvi fájlba – a `tone` ezután már nem kell. A `pieces: true` fafajok választhatók
   egyedi darabnál – ez a négy (oak, walnut, acacia, other) az adatbázisban is rögzített, a build ellenőrzi.
-  Ha a fafajok listája változik, a mondatokba írt felsorolást is át kell írni mind a négy nyelven: `meta.description`,
-  `hero.sub`, `home.speciesOrder`, `products.stockText`, `about.p1`.)
+  A főoldal „Fafajok” része a `products.json`-ból áll össze: az állandó kínálat fafajai képes csempén, a megrendelésre
+  beszerzettek neve alattuk egy sorban – ezt nem kell külön átírni.
+  Ha a fafajok listája változik, a mondatokba írt felsorolást viszont át kell írni mind a négy nyelven: `meta.description`,
+  `hero.sub`, `products.stockText`, `about.p1`.)
 - Egyedi darabok: kétféleképp vihetők fel (lásd lent) – a bejelentkezős kezelővel az oldalon (`/kezelo/`),
   vagy mappából (`darabok/`, darabonként egy mappa fotókkal és kitöltött `adatok.txt`-vel)
 - Cégadatok, címek, űrlap-végpont: `data/site.json`

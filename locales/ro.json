@@ -56,8 +56,7 @@
         "cta": "Piese unicat"
       }
     ],
-    "speciesTitle": "Specii de lemn",
-    "speciesOrder": "La cerere procurăm: fag, frasin, nuc negru, cireș, paltin, arin și tei."
+    "speciesTitle": "Specii de lemn"
   },
   "about": {
     "title": "Totul pornește de la calitatea lemnului.",
@@ -80,7 +79,7 @@
     "labels": {
       "botanical": "Denumire botanică",
       "colour": "Culoare",
-      "uses": "Utilizări tipice",
+      "uses": "Utilizări",
       "grade": "Calitate, umiditate"
     },
     "gradeValue": "Conform comenzii, le consemnăm în ofertă",
@@ -158,6 +157,7 @@
     "orderCta": "Solicit informații",
     "orderNav": "Alte specii",
     "orderLabel": "La cerere",
+    "toneLabel": "Nuanță caracteristică",
     "strip": {
       "prev": "Speciile anterioare",
       "next": "Speciile următoare",
@@ -249,7 +249,7 @@
     "planed": "Doresc rindeluire",
     "planedTag": "cu rindeluire",
     "memo": "Observație la articol",
-    "memoPlaceholder": "de ex. rindeluit pe patru fețe, lungime minimă 2 m",
+    "memoPlaceholder": "de ex. rindeluit pe patru fețe",
     "memoLabel": "Observație",
     "added": "Articolul a fost adăugat în coș.",
     "otherSpecies": "Celelalte specii le procurăm la cerere:"
@@ -258,7 +258,8 @@
     "title": "Coș",
     "intro": "Verificați articolele și cantitățile, apoi trimiteți comanda.",
     "empty": "Coșul este încă gol.",
-    "emptyCta": "Vedeți produsele",
+    "emptyText": "Alcătuiți comanda din dimensiunile uzuale sau cu dimensiuni la comandă ori alegeți dintre piesele unicat. Prețul și termenul de livrare vi le trimitem prin e-mail.",
+    "noScript": "Pentru coș trebuie activat JavaScript în browser. Dacă nu este posibil, scrieți-ne sau sunați-ne – preluăm comanda și așa:",
     "more": "Alte articole",
     "orderTitle": "Trimiterea comenzii",
     "name": "Nume sau firmă",

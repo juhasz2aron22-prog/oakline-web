@@ -56,8 +56,7 @@
         "cta": "Pièces uniques"
       }
     ],
-    "speciesTitle": "Essences de bois",
-    "speciesOrder": "Sur commande, nous fournissons aussi : hêtre, frêne, noyer noir, merisier, érable, aulne et tilleul."
+    "speciesTitle": "Essences de bois"
   },
   "about": {
     "title": "Tout repose sur la qualité du bois.",
@@ -80,7 +79,7 @@
     "labels": {
       "botanical": "Nom botanique",
       "colour": "Couleur",
-      "uses": "Usages courants",
+      "uses": "Usages",
       "grade": "Qualité, taux d'humidité"
     },
     "gradeValue": "Selon la commande, précisés dans le devis",
@@ -158,6 +157,7 @@
     "orderCta": "Se renseigner",
     "orderNav": "Autres essences",
     "orderLabel": "Sur commande",
+    "toneLabel": "Teinte caractéristique",
     "strip": {
       "prev": "Essences précédentes",
       "next": "Essences suivantes",
@@ -249,7 +249,7 @@
     "planed": "Rabotage souhaité",
     "planedTag": "avec rabotage",
     "memo": "Remarque sur l'article",
-    "memoPlaceholder": "p. ex. raboté 4 faces, au moins 2 m de long",
+    "memoPlaceholder": "p. ex. raboté 4 faces",
     "memoLabel": "Remarque",
     "added": "L'article a été ajouté au panier.",
     "otherSpecies": "D'autres bois sont fournis sur commande :"
@@ -258,7 +258,8 @@
     "title": "Panier",
     "intro": "Vérifiez les articles et les quantités, puis envoyez votre commande.",
     "empty": "Votre panier est encore vide.",
-    "emptyCta": "Voir les produits",
+    "emptyText": "Composez votre commande à partir des dimensions courantes ou sur mesure, ou choisissez parmi les pièces uniques. Nous vous envoyons le prix et le délai de livraison par e-mail.",
+    "noScript": "Le panier a besoin de JavaScript, à activer dans votre navigateur. Si ce n'est pas possible, écrivez-nous ou appelez-nous, nous prendrons votre commande directement :",
     "more": "Ajouter d'autres articles",
     "orderTitle": "Passer la commande",
     "name": "Nom ou société",

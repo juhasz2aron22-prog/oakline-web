@@ -56,8 +56,7 @@
         "cta": "Einzelstücke"
       }
     ],
-    "speciesTitle": "Holzarten",
-    "speciesOrder": "Auf Bestellung beschaffen wir: Buche, Esche, Schwarznuss, Kirschbaum, Ahorn, Erle und Linde."
+    "speciesTitle": "Holzarten"
   },
   "about": {
     "title": "Alles beginnt mit der Qualität des Holzes.",
@@ -80,7 +79,7 @@
     "labels": {
       "botanical": "Botanischer Name",
       "colour": "Farbe",
-      "uses": "Typische Verwendung",
+      "uses": "Verwendung",
       "grade": "Qualität, Holzfeuchte"
     },
     "gradeValue": "Nach Bestellung, im Angebot festgehalten",
@@ -158,6 +157,7 @@
     "orderCta": "Anfragen",
     "orderNav": "Weitere Holzarten",
     "orderLabel": "Auf Bestellung",
+    "toneLabel": "Typischer Farbton",
     "strip": {
       "prev": "Vorherige Holzarten",
       "next": "Nächste Holzarten",
@@ -249,7 +249,7 @@
     "planed": "Gehobelt gewünscht",
     "planedTag": "gehobelt",
     "memo": "Anmerkung zur Position",
-    "memoPlaceholder": "z. B. vierseitig gehobelt, mindestens 2 m lang",
+    "memoPlaceholder": "z. B. vierseitig gehobelt",
     "memoLabel": "Anmerkung",
     "added": "Die Position wurde in den Warenkorb gelegt.",
     "otherSpecies": "Andere Holzarten beschaffen wir auf Bestellung:"
@@ -258,7 +258,8 @@
     "title": "Warenkorb",
     "intro": "Prüfen Sie Positionen und Mengen und senden Sie dann Ihre Bestellung ab.",
     "empty": "Ihr Warenkorb ist noch leer.",
-    "emptyCta": "Produkte ansehen",
+    "emptyText": "Stellen Sie Ihre Bestellung aus gängigen Maßen oder mit Sondermaß zusammen, oder wählen Sie aus den Einzelstücken. Preis und Liefertermin senden wir Ihnen per E-Mail.",
+    "noScript": "Für den Warenkorb muss JavaScript in Ihrem Browser aktiviert sein. Ist das nicht möglich, schreiben Sie uns oder rufen Sie an – wir nehmen Ihre Bestellung auch so auf:",
     "more": "Weitere Positionen",
     "orderTitle": "Bestellung aufgeben",
     "name": "Name oder Firma",

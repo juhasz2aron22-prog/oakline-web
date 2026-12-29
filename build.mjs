@@ -221,7 +221,7 @@ ${body({ r, href, lang })}
   <button type="button" aria-label="${esc(t.nav.close)}"></button>
 </aside>
 <script src="${r}assets/js/site.js?v=${jsV}" defer></script>
-${page === 'home' ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(pathOf(lang, 'home')) }, { '@type': 'ListItem', position: 2, name: crumb || title.split(' – ')[0], item: abs(path) }] })}</script>`}
+${page === 'home' ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(pathOf(lang, 'home')) }, { '@type': 'ListItem', position: 2, name: crumb || title.split(/[ \u00a0]– /)[0], item: abs(path) }] })}</script>`}
 ${extra}
 </body>
 </html>
@@ -274,8 +274,9 @@ const audienceSection = (t, { r, href }) => {
 };
 
 // Egy fafaj kártyája a Termékek oldal futó sorában (productsSection).
-// Minden fafaj kártyája egyforma felépítésű: kép sötét névtáblával (név, alatta „Állandó kínálat” vagy „Megrendelésre”), latin név,
-// leírás, szín és felhasználás, legalul a teendő – a sorok a kártyák között egy vonalban állnak (a rácsot a site.css adja).
+// Minden fafaj kártyája egyforma felépítésű: tiszta kép, a bal alsó sarkába vágott fülön a kínálat jele („Állandó kínálat” vagy
+// „Megrendelésre”), alatta a név és a latin név, a leírás, kétoszlopos adatsorok (szín, felhasználás), legalul a teendő –
+// a sorok a kártyák között egy vonalban állnak (a rácsot a site.css adja).
 // Amelyik fafajhoz még nincs fotó, annál a fa színárnyalata áll a kép helyén (data/products.json: „tone”); a fotó az „image” mezővel pótolható.
 // A záró kártya („ask”: más fafaj) egyetlen magas, képes hivatkozás. Ami minden fafajra ugyanaz (minőség, méretek), a sor alatt egyszer szerepel.
 function productBlock(t, p, { r, href }) {
@@ -305,20 +306,22 @@ function productBlock(t, p, { r, href }) {
   const dims = p.dimensions?.length
     ? `<h5>${esc(t.products.dimsTitle)}</h5><table class="dims"><thead><tr><th>${esc(t.products.dimThickness)}</th><th>${esc(t.products.dimWidth)}</th><th>${esc(t.products.dimLength)}</th></tr></thead><tbody>${p.dimensions.map((d) => `<tr><td>${esc(d.thickness)}</td><td>${esc(d.width)}</td><td>${esc(d.length)}</td></tr>`).join('')}</tbody></table>`
     : '';
+  // fotó nélküli kártya: a színmezőre kiírjuk, mit mutat; a felirat színe a mező világosságához igazodik (sötét árnyalaton fehér)
+  const deep = !p.image && toneIsDeep(p.tone);
   const ask = href('contact', `?p=${p.id}`);
   const actions = stock
     ? `${catalog.items.some((i) => i.species === p.id) ? `<a class="text-link" href="#kereso" data-species="${p.id}">${esc(t.extra.sizesLink)}</a>` : ''}
         <a class="text-link" href="${ask}">${esc(t.products.cta)}</a>`
     : `<a class="text-link" href="${ask}" aria-label="${esc(`${t.products.orderCta}: ${x.name}`)}">${esc(t.products.orderCta)}</a>`;
-  return `<article class="species" id="${p.id}">
-        <div class="species-media${p.image ? '' : ' is-tone'}"${p.image ? '' : ` style="--tone:${p.tone}"`}>
-          ${shot('(min-width: 1334px) 320px, (min-width: 1084px) 24vw, 260px')}
-          <div class="species-label">
-            <h4>${esc(x.name)}</h4>
-            <p class="species-status${stock ? ' is-stock' : ''}">${esc(stock ? t.products.stockTitle : t.products.orderLabel)}</p>
-          </div>
+  return `<article class="species" id="${p.id}" aria-labelledby="n-${p.id}">
+        <div class="species-media${p.image ? '' : ` is-tone${deep ? ' is-deep' : ''}`}"${p.image ? '' : ` style="--tone:${p.tone}"`}>
+          ${p.image ? shot('(min-width: 1431px) 372px, (min-width: 1047px) 26vw, (min-width: 700px) 272px, 78vw') : `<p class="species-tone">${esc(t.products.toneLabel)}</p>`}
+          <p class="species-status${stock ? ' is-stock' : ''}">${esc(stock ? t.products.stockTitle : t.products.orderLabel)}</p>
         </div>
-        ${p.botanical ? `<p class="species-latin" lang="la">${esc(p.botanical)}</p>` : ''}
+        <div class="species-name">
+          <h4 id="n-${p.id}">${esc(x.name)}</h4>
+          ${p.botanical ? `<p class="species-latin" lang="la">${esc(p.botanical)}</p>` : ''}
+        </div>
         <div class="species-text"><p class="species-desc">${esc(x.desc)}</p>${dims}</div>
         <dl class="species-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         <p class="species-actions">
@@ -326,6 +329,23 @@ function productBlock(t, p, { r, href }) {
         </p>
       </article>`;
 }
+
+// Sötét-e a színárnyalat annyira, hogy a ráírt szöveg fehérben olvashatóbb, mint a sötét betűszínnel (#171918)?
+function toneIsDeep(hex) {
+  const [r, g, b] = [1, 3, 5].map((k) => parseInt(hex.slice(k, k + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return 1.05 / (L + 0.05) > (L + 0.05) / 0.059;
+}
+
+// Az egyedi darab ára szabad szöveg a kezelőből (pl. „185 000 Ft + áfa”). A hosszú, tagolatlan számot ezres csoportokra bontjuk,
+// a számon belüli és a pénznem előtti szóközt pedig nem törőre cseréljük, hogy az ár ne törjön ketté. Ami nem ár, azt békén
+// hagyjuk: a betűhöz (kötőjellel is) vagy pluszjelhez tapadó számsort – cikkszám, telefonszám – nem tagoljuk.
+// Ugyanez fut a böngészőben is (site.js) – a kettő egyezzen.
+const priceText = (s) => String(s)
+  .replace(/\d{5,}/g, (m, at, all) => (/[\p{L}+]/u.test(all[at - 1] || '') || (/[-/]/.test(all[at - 1] || '') && /\p{L}/u.test(all[at - 2] || ''))
+    ? m : m.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')))
+  .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
+  .replace(/(\d|,-|,–|\.-|\.–) (?=(?:Ft|HUF|forint|EUR|euró|euro|RON|lei|lej|€)(?!\p{L}))/giu, '$1\u00a0');
 
 // A futó fafaj-sor gombjainak rajza (előző, következő, megállítás / indítás).
 const stripIcon = {
@@ -444,7 +464,7 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
   // mekkora helyre kerül a kártya fotója: egy darabnál széles kártya, kettőnél két hasáb, különben három (mint a site.js sizesFor-ja)
   const shotSizes = `${items.length > 2 ? '(min-width: 1000px) 33vw, ' : items.length === 2 ? '(min-width: 900px) 50vw, ' : '(min-width: 900px) 58vw, '}(min-width: 640px) 50vw, 100vw`;
   const cards = items.map((i, k) => {
-    const title = only(i.name, lang) || `${t.products.items[i.species].name} – ${u.kinds[i.kind]}`;
+    const title = only(i.name, lang) || `${t.products.items[i.species].name}\u00a0– ${u.kinds[i.kind]}`;
     const note = only(i.note, lang);
     const link = open + encodeURIComponent(i.id);
     return `<li class="piece reveal" style="--d:${(k % 3) * 0.1}s" data-sp="${i.species}" data-status="${i.status}" data-code="${esc(i.id)}">
@@ -456,7 +476,7 @@ function uniqueSection(t, { r, href, lang }, { limit = 0 } = {}) {
             <h3><a class="piece-open" href="${esc(link)}">${esc(title)}</a></h3>
             <p class="piece-meta">${esc(i.size)}${i.drying ? ` · ${esc(t.catalog.dryings[i.drying])}` : ''} · ${esc(i.id)}</p>
             ${note ? `<p class="piece-note">${esc(note)}</p>` : ''}
-            <p class="piece-buy"><span class="piece-status">${esc(u.status[i.status])}</span>${i.status !== 'sold' ? `<span class="piece-price${i.price ? '' : ' is-ask'}">${esc(i.price || u.priceOnRequest)}</span>` : ''}</p>
+            <p class="piece-buy"><span class="piece-status">${esc(u.status[i.status])}</span>${i.status !== 'sold' ? `<span class="piece-price${i.price ? '' : ' is-ask'}">${esc(i.price ? priceText(i.price) : u.priceOnRequest)}</span>` : ''}</p>
             ${limit || i.status !== 'available' ? '' : `<button type="button" class="btn btn-dark" data-unique="${esc(i.id)}" data-kind="${i.kind}" data-size="${esc(i.size)}" data-add="${esc(u.add)}" data-added="${esc(u.added)}" data-remove="${esc(u.remove)}" hidden>${esc(u.add)}</button>`}
           </div>
         </li>`;
@@ -511,7 +531,8 @@ const listBox = (t, { href }, { cart = false } = {}) => {
   const b = t.builder;
   if (cart) return `<div class="mylist is-cart" id="mylist" hidden>
         <p class="mylist-empty">${esc(t.cart.empty)}</p>
-        <p class="mylist-empty mylist-empty-cta"><a class="btn btn-dark" href="${href('products')}">${esc(t.cart.emptyCta)}</a></p>
+        <p class="mylist-empty mylist-empty-text">${esc(t.cart.emptyText)}</p>
+        <p class="mylist-empty mylist-empty-cta"><a class="btn btn-dark" href="${href('products', '#kereso')}">${esc(b.title)}</a><a class="btn btn-ghost" href="${href('products', '#egyedi')}">${esc(t.unique.title)}</a></p>
         <ul class="cart-items"></ul>
         <div class="mylist-foot">
           <a class="text-link" href="${href('products', '#kereso')}">${esc(t.cart.more)}</a>
@@ -548,6 +569,7 @@ function cartSection(t, { href, r, lang }) {
         <h1>${esc(c.title)}</h1>
         <p>${esc(c.intro)}</p>
       </header>
+      <noscript><p class="cart-noscript">${esc(c.noScript)}${[site.email && `<a href="mailto:${site.email}">${site.email}</a>`, site.phone && `<a href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a>`].filter(Boolean).map((a) => ` ${a}`).join(' ·')}</p></noscript>
       <p class="cart-done" id="cart-done" role="status" tabindex="-1" hidden>${esc(c.success)}</p>
       <div class="cart-in">
         <div class="cart-list">
@@ -663,15 +685,20 @@ function catalogBlock(t, { href }) {
       [c.drying, c.dryings[i.drying]],
     ];
     const text = cells.map(([, v]) => v).join(', ');
-    return `<tr data-species="${i.species}" data-type="${i.type}" data-size="${esc(i.size)}" data-drying="${i.drying}">${cells.map(([k, v]) => `<td data-label="${esc(k)}">${esc(v)}</td>`).join('')}<td class="cat-act"><button type="button" class="cat-pick" data-pick aria-label="${esc(`${t.builder.choose}: ${text}`)}">${esc(t.builder.choose)}</button></td></tr>`;
+    // telefonon a sor három rövid sorból áll: fent a fafaj és a vastagság (a méret nem törik ketté), alatta a típus, a harmadik
+    // sorban a többi adat – ezeket a két első cella végére írt kiegészítés hordozza (széles képernyőn nem látszik),
+    // a többi cella ott rejtve marad. A kereső ezt a kiegészítést nem olvassa be (site.js).
+    const sub = [i.width && `${c.width}: ${i.width}`, i.length && `${c.length}: ${i.length}`, c.dryings[i.drying]].filter(Boolean).join(' · ');
+    const extra = { 0: ['c-main', ` ${mm(i.size).replace(/ /g, '\u00a0')}`], 1: ['c-sub', sub] };
+    return `<tr data-species="${i.species}" data-type="${i.type}" data-size="${esc(i.size)}" data-drying="${i.drying}">${cells.map(([k, v], n) => `<td data-label="${esc(k)}"${extra[n] ? ` class="${extra[n][0]}"` : ''}>${esc(v)}${extra[n] ? `<span class="c-more">${esc(extra[n][1])}</span>` : ''}</td>`).join('')}<td class="cat-act"><button type="button" class="cat-pick" data-pick hidden aria-label="${esc(`${t.builder.choose}: ${text}`)}">${esc(t.builder.choose)}</button></td></tr>`;
   }).join('\n          ');
   return `      <div class="bench-main" id="gyakori">
       <h3>${esc(t.builder.commonTitle)}</h3>
       <p class="bench-intro">${esc(c.intro)}</p>
       <form class="cat-filters" id="cat-filters" role="search" hidden>
         <div class="field cat-search"><label for="c-q">${esc(c.search)}</label><input id="c-q" type="search" placeholder="${esc(c.searchPlaceholder)}" autocomplete="off"></div>
-        <div class="field"><label for="c-species">${esc(c.species)}</label><select id="c-species" data-filter="species">${opts(uniq('species'), (v) => t.products.items[v].name)}</select></div>
-        <div class="field"><label for="c-type">${esc(c.type)}</label><select id="c-type" data-filter="type">${opts(uniq('type'), (v) => c.types[v])}</select></div>
+        <div class="field cat-wide"><label for="c-species">${esc(c.species)}</label><select id="c-species" data-filter="species">${opts(uniq('species'), (v) => t.products.items[v].name)}</select></div>
+        <div class="field cat-wide"><label for="c-type">${esc(c.type)}</label><select id="c-type" data-filter="type">${opts(uniq('type'), (v) => c.types[v])}</select></div>
         <div class="field"><label for="c-size">${esc(c.size)}</label><select id="c-size" data-filter="size">${opts(uniq('size'), mm)}</select></div>
         <div class="field"><label for="c-drying">${esc(c.drying)}</label><select id="c-drying" data-filter="drying">${opts(uniq('drying'), (v) => c.dryings[v])}</select></div>
       </form>
@@ -687,7 +714,10 @@ function catalogBlock(t, { href }) {
       </div>`;
 }
 
-const categoriesSection =(t, { r, href }) => `
+// Főoldal: az állandó kínálat fafajai nagy képes csempén (a kép sarkában ugyanaz a jel, mint a Termékek oldal kártyáin),
+// alattuk egy sorban a megrendelésre beszerzett fafajok neve – mindegyik a saját kártyájára visz. A lista a products.json-ból
+// áll össze, így a fafajok változásakor itt nincs mit átírni.
+const categoriesSection = (t, { r, href }) => `
   <section class="section cats-section">
     <div class="wrap">
       <header class="section-head reveal">
@@ -695,12 +725,14 @@ const categoriesSection =(t, { r, href }) => `
       </header>
       <ul class="cats">
         ${stockProducts.map((p, k) => { const x = t.products.items[p.id]; return `<li class="reveal" style="--d:${(k % 2) * 0.12}s"><a href="${href('products', `#${p.id}`)}">
-          <figure>${img(p.image, x.imgAlt, { sizes: '(min-width: 800px) 50vw, 100vw', r })}</figure>
-          <h3>${esc(x.name)}</h3>
-          <span class="more">${esc(t.nav.details)}</span>
+          <figure>${img(p.image, x.imgAlt, { sizes: '(min-width: 800px) 50vw, 100vw', r })}<figcaption class="species-status is-stock">${esc(t.products.stockTitle)}</figcaption></figure>
+          <div class="cats-row"><h3>${esc(x.name)}</h3><span class="more">${esc(t.nav.details)}</span></div>
         </a></li>`; }).join('\n        ')}
       </ul>
-      <p class="cats-more reveal">${esc(t.home.speciesOrder)} <a class="text-link" href="${href('products', orderAnchor)}">${esc(t.nav.details)}</a></p>
+      ${orderProducts.length ? `<div class="cats-order reveal">
+        <h3 class="species-mark">${esc(t.products.orderLabel)}</h3>
+        <ul>${orderProducts.map((p) => `<li><a href="${href('products', `#${p.id}`)}">${esc(t.products.items[p.id].name)}</a></li>`).join('')}</ul>
+      </div>` : ''}
     </div>
   </section>`;
 
@@ -776,11 +808,14 @@ const truckSection = (t, { r, href }) => `
 const ctaSection = (t, { href }) => `
   <section class="section cta-band">
     <div class="wrap cta-in reveal">
+      <h2>${esc(t.contact.title)}</h2>
       <div>
-        <h2>${esc(t.contact.title)}</h2>
         <p class="lead">${esc(t.contact.text)}</p>
+        <p class="cta-actions">
+          <a class="btn btn-oak" href="${href('contact')}">${esc(t.nav.quote)}</a>${site.phone ? `
+          <a class="btn btn-ghost" href="tel:${site.phone.replace(/\s/g, '')}">${esc(site.phone)}</a>` : ''}
+        </p>
       </div>
-      <a class="btn btn-oak" href="${href('contact')}">${esc(t.nav.quote)}</a>
     </div>
   </section>`;
 
@@ -977,13 +1012,18 @@ const wantedLanguages = site.languages;
 site.languages = site.languages.filter((l) => existsSync(join(root, `locales/${l}.json`)) && existsSync(join(root, `legal/${l}.json`)));
 const skippedLanguages = wantedLanguages.filter((l) => !site.languages.includes(l));
 if (skippedLanguages.length) console.warn(`FIGYELEM: kimaradt nyelv (hiányzik a locales/ vagy a legal/ fájlja): ${skippedLanguages.join(', ')}`);
-// Francia tipográfia: a : ; ? ! és a » előtt, illetve a « után nem törhet a sor – oda nem törő szóköz kerül.
-// A nyelvi fájlokban sima szóköz marad (könnyebb szerkeszteni); a csere beolvasáskor történik, csak a szövegértékeken.
-const frSpaces = (v) => (typeof v === 'string' ? v.replace(/ (?=[:;?!»])/g, '\u00a0').replace(/(?<=«) /g, '\u00a0')
-  : Array.isArray(v) ? v.map(frSpaces)
-  : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, w]) => [k, frSpaces(w)]))
+// Tipográfia beolvasáskor, csak a szövegértékeken (a nyelvi fájlokban sima szóköz és sima kötőjel marad, úgy könnyebb szerkeszteni):
+// – gondolatjellel egyik nyelven sem kezdődhet sor: az előtte álló szóköz nem törő szóköz lesz;
+// – az „e-mail” szó nem törhet ketté a kötőjelnél: a kötőjel után láthatatlan szóösszekötő jel (U+2060) áll
+//   (nem a nem törő kötőjel, mert azt a betűkészlet nem tartalmazza, és más betűből rajzolódna ki);
+// – franciául a : ; ? ! és a » előtt, illetve a « után sem törhet a sor.
+const mapTexts = (v, fn) => (typeof v === 'string' ? fn(v)
+  : Array.isArray(v) ? v.map((w) => mapTexts(w, fn))
+  : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, w]) => [k, mapTexts(w, fn)]))
   : v);
-const readTexts = (dir, l) => (l === 'fr' ? frSpaces(read(`${dir}/${l}.json`)) : read(`${dir}/${l}.json`));
+const lineRules = (s) => s.replace(/ (?=[–—])/g, '\u00a0').replace(/\b([eE])-(?=[mM]ail)/g, '$1-\u2060');
+const frSpaces = (s) => s.replace(/ (?=[:;?!»])/g, '\u00a0').replace(/(?<=«) /g, '\u00a0');
+const readTexts = (dir, l) => mapTexts(read(`${dir}/${l}.json`), (s) => lineRules(l === 'fr' ? frSpaces(s) : s));
 locales = Object.fromEntries(site.languages.map((l) => [l, readTexts('locales', l)]));
 legalTexts = Object.fromEntries(site.languages.map((l) => [l, readTexts('legal', l)]));
 
@@ -1057,6 +1097,7 @@ out('404.html', `<!doctype html>
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="${esc(csp)}">
   <title>Egyedi darabok kezelése – ${esc(site.brand)}</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css?v=${cssV}">
   <link rel="stylesheet" href="../assets/css/kezelo.css?v=${ver('src/assets/css/kezelo.css')}">
 </head>

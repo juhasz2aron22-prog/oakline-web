@@ -56,8 +56,7 @@
         "cta": "Egyedi darabok"
       }
     ],
-    "speciesTitle": "Fafajok",
-    "speciesOrder": "Megrendelésre beszerezzük: bükk, kőris, fekete dió, cseresznye, juhar, éger és hárs."
+    "speciesTitle": "Fafajok"
   },
   "about": {
     "title": "A fa minőségére épül minden.",
@@ -80,7 +79,7 @@
     "labels": {
       "botanical": "Botanikai név",
       "colour": "Szín",
-      "uses": "Jellemző felhasználás",
+      "uses": "Felhasználás",
       "grade": "Minőség, nedvességtartalom"
     },
     "gradeValue": "Megrendelés szerint, az ajánlatban rögzítjük",
@@ -158,6 +157,7 @@
     "orderCta": "Érdeklődöm",
     "orderNav": "További fafajok",
     "orderLabel": "Megrendelésre",
+    "toneLabel": "Jellemző színárnyalat",
     "strip": {
       "prev": "Előző fafajok",
       "next": "Következő fafajok",
@@ -249,7 +249,7 @@
     "planed": "Gyalulva kérem",
     "planedTag": "gyalulva",
     "memo": "Megjegyzés a tételhez",
-    "memoPlaceholder": "pl. négy oldalon gyalulva, legalább 2 m hosszú",
+    "memoPlaceholder": "pl. négy oldalon gyalulva",
     "memoLabel": "Megjegyzés",
     "added": "A tétel a kosárba került.",
     "otherSpecies": "Más fafajt megrendelésre szerzünk be:"
@@ -258,7 +258,8 @@
     "title": "Kosár",
     "intro": "Ellenőrizze a tételeket és a mennyiségeket, majd adja le a rendelést.",
     "empty": "A kosár még üres.",
-    "emptyCta": "Termékek megtekintése",
+    "emptyText": "Válasszon a gyakori méretekből, adjon meg egyedi méretet, vagy nézzen szét az egyedi darabok között. Az árat és a szállítási határidőt e-mailben küldjük.",
+    "noScript": "A kosár használatához be kell kapcsolni a böngészőben a JavaScriptet. Ha ez nem megoldható, írjon vagy telefonáljon – a rendelést így is felvesszük:",
     "more": "További tételek",
     "orderTitle": "Rendelés leadása",
     "name": "Név vagy cégnév",

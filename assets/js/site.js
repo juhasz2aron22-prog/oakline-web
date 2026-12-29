@@ -21,6 +21,16 @@
   toggle.addEventListener('click', () => setNav(!nav.classList.contains('is-open')));
   nav.addEventListener('click', (e) => { if (e.target.closest('a')) setNav(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+  // ablakméret-váltás (pl. tablet elforgatása): amíg tart, a menü áttűnései ki vannak kapcsolva, különben a mobil menü sötét lapja
+  // vagy a lenyíló almenü egy pillanatra felvillanna; ha közben asztali szélességre vált a lap, a nyitott mobil menü bezárul
+  let resizeTimer = 0;
+  const wideNav = matchMedia('(min-width:1021px)');
+  window.addEventListener('resize', () => {
+    doc.classList.add('is-resizing');
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => doc.classList.remove('is-resizing'), 250);
+    if (wideNav.matches && nav.classList.contains('is-open')) setNav(false);
+  });
 
   // megjelenés görgetésre (a hajtás feletti tartalom azonnal látszik)
   const reveals = document.querySelectorAll('.reveal');
@@ -222,7 +232,10 @@
   if (cat) {
     const norm = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
     const rows = [...document.querySelectorAll('#cat-table tbody tr')];
-    rows.forEach((tr) => { tr._text = norm(tr.textContent); });
+    // a keresett szöveg a sor celláiból áll össze; a telefonos nézet kiegészítését (.c-more) nem olvassuk bele, mert az a többi
+    // cella ismétlése a mezők nevével – különben a „hossz” szóra minden olyan sor találat lenne, amelyiknek van megadott hossza
+    const cellText = (td) => [...td.childNodes].filter((n) => !(n.nodeType === 1 && n.classList.contains('c-more'))).map((n) => n.textContent).join('');
+    rows.forEach((tr) => { tr._text = norm([...tr.cells].filter((td) => !td.classList.contains('cat-act')).map(cellText).join(' ')); });
     const q = document.getElementById('c-q');
     const selects = [...cat.querySelectorAll('select')];
     const count = document.getElementById('cat-count');
@@ -780,6 +793,8 @@
           document.querySelectorAll('.piece').forEach((p) => { p.hidden = !!f.dataset.f && p.dataset.sp !== f.dataset.f; p.classList.add('is-in'); });
         });
       }
+      // a „Kiválasztom” gombok szkript nélkül nem működnének, ezért rejtve készülnek – itt kerülnek elő
+      document.querySelectorAll('[data-pick]').forEach((btn) => { btn.hidden = false; });
       document.querySelectorAll('[data-pick]').forEach((btn) => btn.addEventListener('click', () => {
         const d = btn.closest('tr').dataset;
         b.species.value = d.species; b.type.value = d.type;
@@ -842,8 +857,16 @@
     let shotSizes = sizesFor(3);
     const rank = { available: 0, reserved: 1, sold: 2 };
     const has = (obj, key) => typeof key === 'string' && Object.prototype.hasOwnProperty.call(obj, key);
+    // az ár szabad szöveg: a hosszú, tagolatlan számot ezres csoportokra bontjuk, a számon belüli és a pénznem előtti szóköz
+    // pedig nem törő lesz, hogy az ár ne törjön ketté; a betűhöz (kötőjellel is) vagy pluszjelhez tapadó számsort – cikkszám,
+    // telefonszám – nem tagoljuk (ugyanez a szabály a build.mjs-ben: priceText – a kettő egyezzen)
+    const priceText = (s) => s
+      .replace(/\d{5,}/g, (m, at, all) => (/[\p{L}+]/u.test(all[at - 1] || '') || (/[-/]/.test(all[at - 1] || '') && /\p{L}/u.test(all[at - 2] || ''))
+        ? m : m.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')))
+      .replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0')
+      .replace(/(\d|,-|,–|\.-|\.–) (?=(?:Ft|HUF|forint|EUR|euró|euro|RON|lei|lej|€)(?!\p{L}))/giu, '$1\u00a0');
     const card = (i, k) => {
-      const title = str(i.name && i.name[lang]) || `${P.species[i.species]} – ${P.kinds[i.kind]}`;
+      const title = str(i.name && i.name[lang]) || `${P.species[i.species]}\u00a0– ${P.kinds[i.kind]}`;
       const note = str(i.note && i.note[lang]);
       const li = el('li', 'piece reveal');
       li.style.setProperty('--d', `${(k % 3) * 0.1}s`);
@@ -882,7 +905,7 @@
       // állapot és ár egy sorban: balra az állapot, jobbra az ár (ha nincs megadva: „Ár ajánlatkérésre”)
       const buy = el('p', 'piece-buy');
       buy.append(el('span', 'piece-status', P.status[i.status]));
-      if (i.status !== 'sold') buy.append(el('span', `piece-price${str(i.price) ? '' : ' is-ask'}`, str(i.price) || P.s.priceOnRequest));
+      if (i.status !== 'sold') buy.append(el('span', `piece-price${str(i.price) ? '' : ' is-ask'}`, priceText(str(i.price)) || P.s.priceOnRequest));
       body.append(buy);
       if (!limit && i.status === 'available') {
         const btn = el('button', 'btn btn-dark', P.s.add);

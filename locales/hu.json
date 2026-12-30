@@ -289,7 +289,6 @@
     "help": "Kérdése van? Hívjon minket:"
   },
   "catalog": {
-    "title": "Fűrészáru-kereső",
     "intro": "Szűrjön fafajra, típusra és vastagságra, vagy írja be, mit keres.",
     "search": "Keresés",
     "searchPlaceholder": "pl. tölgy 52 szélezetlen",
@@ -299,7 +298,6 @@
     "drying": "Szárítás",
     "width": "Szélesség",
     "length": "Hossz",
-    "all": "Mind",
     "types": {
       "unedged": "Szélezetlen deszka, palló",
       "edged": "Szélezett deszka, palló",
@@ -309,10 +307,13 @@
       "air": "Légszáraz",
       "kiln": "Műszárított"
     },
-    "results": "{n} tétel",
+    "results": {
+      "one": "{n} tétel",
+      "few": "{n} tétel",
+      "other": "{n} tétel"
+    },
     "none": "Nincs a keresésnek megfelelő tétel. Írja meg, mire van szüksége – egyedi méretet is vállalunk.",
     "reset": "Szűrők törlése",
-    "quote": "Ajánlat",
     "sample": "Mintaadatok: a lista a kereső működését mutatja, a tényleges kínálat feltöltésre vár.",
     "showAll": "Összes méret mutatása"
   },

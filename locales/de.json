@@ -289,7 +289,6 @@
     "help": "Fragen? Rufen Sie uns an:"
   },
   "catalog": {
-    "title": "Schnittholz-Suche",
     "intro": "Filtern Sie nach Holzart, Typ und Stärke oder geben Sie ein, was Sie suchen.",
     "search": "Suche",
     "searchPlaceholder": "z. B. Eiche 52 unbesäumt",
@@ -299,7 +298,6 @@
     "drying": "Trocknung",
     "width": "Breite",
     "length": "Länge",
-    "all": "Alle",
     "types": {
       "unedged": "Unbesäumte Bretter, Bohlen",
       "edged": "Besäumte Bretter, Bohlen",
@@ -309,10 +307,13 @@
       "air": "Luftgetrocknet",
       "kiln": "Technisch getrocknet"
     },
-    "results": "{n} Artikel",
+    "results": {
+      "one": "{n} Artikel",
+      "few": "{n} Artikel",
+      "other": "{n} Artikel"
+    },
     "none": "Kein Artikel entspricht Ihrer Suche. Schreiben Sie uns, was Sie benötigen – wir fertigen auch Sondermaße.",
     "reset": "Filter zurücksetzen",
-    "quote": "Anfragen",
     "sample": "Beispieldaten: Die Liste zeigt die Funktionsweise der Suche, das tatsächliche Sortiment wird noch eingepflegt.",
     "showAll": "Alle Maße anzeigen"
   },

@@ -616,7 +616,7 @@ function cartSection(t, { href, r, lang }) {
 }
 
 // A rendelés összeállítója: gyakori méretből vagy egyedi mérettel (eltérő ár) rakható össze a kosár.
-function builderSection(t, { href }) {
+function builderSection(t, { href, lang }) {
   const b = t.builder, c = t.catalog;
   const opt = (obj) => Object.entries(obj).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
   return `
@@ -659,7 +659,7 @@ function builderSection(t, { href }) {
       </form>
       ${listBox(t, { href })}
       </div>
-${catalogBlock(t, { href })}
+${catalogBlock(t, { href, lang })}
       </div>
       ${listData(t)}
     </div>
@@ -668,21 +668,37 @@ ${catalogBlock(t, { href })}
 
 // Gyakori méretek: a sorok a data/catalog.json-ból jönnek; JS nélkül teljes listaként látszik.
 // A rendelés összeállítója mellett áll (bal oszlop): egy sor „Kiválasztom” gombja a jobb oldali összeállítót tölti ki.
-function catalogBlock(t, { href }) {
+function catalogBlock(t, { href, lang }) {
   const c = t.catalog;
   const items = catalog.items;
   const hasW = items.some((i) => i.width), hasL = items.some((i) => i.length);
   const mm = (s) => `${s} mm`;
   const uniq = (key) => [...new Set(items.map((i) => i[key]))];
-  const opts = (list, label) => `<option value="">${esc(c.all)}</option>${list.map((v) => `<option value="${esc(v)}">${esc(label(v))}</option>`).join('')}`;
+  // a találatszám a nyelv többesszám-szabálya szerint (franciául „1 article”, románul 20-tól „de”): a site.js ugyanígy számol
+  const plural = new Intl.PluralRules(lang);
+  const countText = (n) => (c.results[plural.select(n)] || c.results.other).replace('{n}', n);
+  // A szűrő választógombokból áll (nem lenyílókból): minden érték egyszerre látszik, egy kattintás szűkít, egy csoportban több is
+  // bejelölhető. Egy csoport több sorból is állhat – a sima vastagságok és a keresztmetszetek külön sorba kerülnek; a mértékegység
+  // a csoport felirata mellett áll, a gombokon csak a szám (a méret a gombon nem törik ketté).
+  const sizes = uniq('size');
+  // a leghosszabb méret(ek) rejtve a fejlécbe is bekerülnek: az oszlop így mindig akkora, amekkorát a legszélesebb cella kíván,
+  // akkor is, ha az a sor éppen nem látszik (szűrés, rövidített lista) – a táblázat nem ugrál szűrés közben (site.css: c-sizer)
+  const longest = Math.max(...sizes.map((s) => mm(s).length));
+  const sizer = sizes.map(mm).filter((s) => s.length === longest).map(esc).join('<br>');
+  const isCross = (s) => /[×x]/i.test(s);
+  const chipLine = (key, values, text) => `<span class="facet-line">${values.map((v) => `<label class="chip"><input type="checkbox" name="${key}" value="${esc(v)}"><span>${esc(text(v))}</span></label>`).join('')}</span>`;
+  const facet = (key, label, lines, text, unit) => `<div class="facet" role="group" aria-labelledby="f-${key}">
+          <span class="facet-label" id="f-${key}">${esc(label)}${unit ? `\u00a0<span class="facet-unit">(${esc(unit)})</span>` : ''}</span>
+          <div class="facet-opts">${lines.filter((l) => l.length).map((l) => chipLine(key, l, text)).join('')}</div>
+        </div>`;
   const rows = items.map((i) => {
     const cells = [
-      [c.species, t.products.items[i.species].name],
+      [c.species, t.products.items[i.species].name, 'c-fix'],
       [c.type, c.types[i.type]],
-      [c.size, mm(i.size)],
+      [c.size, mm(i.size), 'c-fix'],
       ...(hasW ? [[c.width, i.width || '–']] : []),
       ...(hasL ? [[c.length, i.length || '–']] : []),
-      [c.drying, c.dryings[i.drying]],
+      [c.drying, c.dryings[i.drying], 'c-fix'],
     ];
     const text = cells.map(([, v]) => v).join(', ');
     // telefonon a sor három rövid sorból áll: fent a fafaj és a vastagság (a méret nem törik ketté), alatta a típus, a harmadik
@@ -690,21 +706,23 @@ function catalogBlock(t, { href }) {
     // a többi cella ott rejtve marad. A kereső ezt a kiegészítést nem olvassa be (site.js).
     const sub = [i.width && `${c.width}: ${i.width}`, i.length && `${c.length}: ${i.length}`, c.dryings[i.drying]].filter(Boolean).join(' · ');
     const extra = { 0: ['c-main', ` ${mm(i.size).replace(/ /g, '\u00a0')}`], 1: ['c-sub', sub] };
-    return `<tr data-species="${i.species}" data-type="${i.type}" data-size="${esc(i.size)}" data-drying="${i.drying}">${cells.map(([k, v], n) => `<td data-label="${esc(k)}"${extra[n] ? ` class="${extra[n][0]}"` : ''}>${esc(v)}${extra[n] ? `<span class="c-more">${esc(extra[n][1])}</span>` : ''}</td>`).join('')}<td class="cat-act"><button type="button" class="cat-pick" data-pick hidden aria-label="${esc(`${t.builder.choose}: ${text}`)}">${esc(t.builder.choose)}</button></td></tr>`;
+    // c-fix: széles nézetben nem törik (fafaj, méret, szárítás) – ha szűk a hely, a típus neve törik, a vesszőnél
+    const cls = (n, fix) => [extra[n] && extra[n][0], fix].filter(Boolean).join(' ');
+    return `<tr data-species="${i.species}" data-type="${i.type}" data-size="${esc(i.size)}" data-drying="${i.drying}">${cells.map(([k, v, fix], n) => `<td data-label="${esc(k)}"${cls(n, fix) ? ` class="${cls(n, fix)}"` : ''}>${esc(v)}${extra[n] ? `<span class="c-more">${esc(extra[n][1])}</span>` : ''}</td>`).join('')}<td class="cat-act"><button type="button" class="cat-pick" data-pick hidden aria-label="${esc(`${t.builder.choose}: ${text}`)}">${esc(t.builder.choose)}</button></td></tr>`;
   }).join('\n          ');
   return `      <div class="bench-main" id="gyakori">
       <h3>${esc(t.builder.commonTitle)}</h3>
       <p class="bench-intro">${esc(c.intro)}</p>
       <form class="cat-filters" id="cat-filters" role="search" hidden>
-        <div class="field cat-search"><label for="c-q">${esc(c.search)}</label><input id="c-q" type="search" placeholder="${esc(c.searchPlaceholder)}" autocomplete="off"></div>
-        <div class="field cat-wide"><label for="c-species">${esc(c.species)}</label><select id="c-species" data-filter="species">${opts(uniq('species'), (v) => t.products.items[v].name)}</select></div>
-        <div class="field cat-wide"><label for="c-type">${esc(c.type)}</label><select id="c-type" data-filter="type">${opts(uniq('type'), (v) => c.types[v])}</select></div>
-        <div class="field"><label for="c-size">${esc(c.size)}</label><select id="c-size" data-filter="size">${opts(uniq('size'), mm)}</select></div>
-        <div class="field"><label for="c-drying">${esc(c.drying)}</label><select id="c-drying" data-filter="drying">${opts(uniq('drying'), (v) => c.dryings[v])}</select></div>
+        ${facet('species', c.species, [uniq('species')], (v) => t.products.items[v].name)}
+        ${facet('type', c.type, [uniq('type')], (v) => c.types[v])}
+        ${facet('size', c.size, [sizes.filter((s) => !isCross(s)), sizes.filter(isCross)], (v) => v.replace(/ /g, '\u00a0'), 'mm')}
+        ${facet('drying', c.drying, [uniq('drying')], (v) => c.dryings[v])}
+        <div class="facet facet-search"><label class="facet-label" for="c-q">${esc(c.search)}</label><div class="facet-opts"><input id="c-q" type="search" placeholder="${esc(c.searchPlaceholder)}" autocomplete="off"></div></div>
       </form>
-      <p class="cat-meta"><span id="cat-count" role="status" aria-live="polite" data-tpl="${esc(c.results)}">${esc(c.results.replace('{n}', items.length))}</span> <button type="button" id="cat-reset" class="cat-reset" hidden>${esc(c.reset)}</button></p>
+      <p class="cat-meta"><span id="cat-count" role="status" aria-live="polite" tabindex="-1" data-one="${esc(c.results.one)}" data-few="${esc(c.results.few)}" data-other="${esc(c.results.other)}">${esc(countText(items.length))}</span> <button type="button" id="cat-reset" class="cat-reset" hidden>${esc(c.reset)}</button></p>
       <table class="cat-table" id="cat-table">
-        <thead><tr><th>${esc(c.species)}</th><th>${esc(c.type)}</th><th>${esc(c.size)}</th>${hasW ? `<th>${esc(c.width)}</th>` : ''}${hasL ? `<th>${esc(c.length)}</th>` : ''}<th>${esc(c.drying)}</th><th></th></tr></thead>
+        <thead><tr><th>${esc(c.species)}</th><th>${esc(c.type)}</th><th class="c-tight">${esc(c.size)}<span class="c-sizer" aria-hidden="true">${sizer}</span></th>${hasW ? `<th>${esc(c.width)}</th>` : ''}${hasL ? `<th>${esc(c.length)}</th>` : ''}<th>${esc(c.drying)}</th><th></th></tr></thead>
         <tbody>
           ${rows}
         </tbody>
@@ -1013,7 +1031,8 @@ site.languages = site.languages.filter((l) => existsSync(join(root, `locales/${l
 const skippedLanguages = wantedLanguages.filter((l) => !site.languages.includes(l));
 if (skippedLanguages.length) console.warn(`FIGYELEM: kimaradt nyelv (hiányzik a locales/ vagy a legal/ fájlja): ${skippedLanguages.join(', ')}`);
 // Tipográfia beolvasáskor, csak a szövegértékeken (a nyelvi fájlokban sima szóköz és sima kötőjel marad, úgy könnyebb szerkeszteni):
-// – gondolatjellel egyik nyelven sem kezdődhet sor: az előtte álló szóköz nem törő szóköz lesz;
+// – gondolatjellel és törtvonallal egyik nyelven sem kezdődhet sor: az előtte álló szóköz nem törő szóköz lesz
+//   („Vastagság / keresztmetszet” így mindig a törtvonal után törik);
 // – az „e-mail” szó nem törhet ketté a kötőjelnél: a kötőjel után láthatatlan szóösszekötő jel (U+2060) áll
 //   (nem a nem törő kötőjel, mert azt a betűkészlet nem tartalmazza, és más betűből rajzolódna ki);
 // – franciául a : ; ? ! és a » előtt, illetve a « után sem törhet a sor.
@@ -1021,7 +1040,7 @@ const mapTexts = (v, fn) => (typeof v === 'string' ? fn(v)
   : Array.isArray(v) ? v.map((w) => mapTexts(w, fn))
   : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, w]) => [k, mapTexts(w, fn)]))
   : v);
-const lineRules = (s) => s.replace(/ (?=[–—])/g, '\u00a0').replace(/\b([eE])-(?=[mM]ail)/g, '$1-\u2060');
+const lineRules = (s) => s.replace(/ (?=[–—]|\/ )/g, '\u00a0').replace(/\b([eE])-(?=[mM]ail)/g, '$1-\u2060');
 const frSpaces = (s) => s.replace(/ (?=[:;?!»])/g, '\u00a0').replace(/(?<=«) /g, '\u00a0');
 const readTexts = (dir, l) => mapTexts(read(`${dir}/${l}.json`), (s) => lineRules(l === 'fr' ? frSpaces(s) : s));
 locales = Object.fromEntries(site.languages.map((l) => [l, readTexts('locales', l)]));

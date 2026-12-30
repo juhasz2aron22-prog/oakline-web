@@ -284,19 +284,86 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .cats-order a:hover{color:var(--oak-deep);text-decoration-color:currentColor}
 @media(min-width:800px){.cats{grid-template-columns:1fr 1fr;gap:56px 32px}}
 
-/* fűrészáru-kereső */
-.cat-filters{display:grid;gap:16px 20px}
+/* fűrészáru-kereső: lenyílók helyett választógombok – minden érték egyszerre látszik, egy kattintás szűkít.
+   Egy sor = egy szempont: balra a neve, jobbra a gombjai (telefonon a név a gombok fölött áll). A gomb valódi jelölőnégyzet,
+   amely láthatatlanul az egész gombot lefedi; a látható rész a mellette álló felirat. */
+.cat-filters{display:grid;gap:16px}
 .cat-filters[hidden]{display:none}
+.facet{display:grid;gap:7px;min-width:0}
+.facet-label{font:600 .88rem/1.35 var(--head)}
+.facet-unit{font-weight:400;color:var(--muted);white-space:nowrap}
+.facet-opts{display:grid;gap:8px;min-width:0}
+.facet-line{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;max-width:100%}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:40px;padding:6px 14px;border:1px solid rgba(23,25,24,.28);border-radius:2px;background:var(--white);font:500 .92rem/1.25 var(--head);text-align:center;transition:background-color .15s,border-color .15s,color .15s;user-select:none;-webkit-user-select:none}
+/* rámutatás csak egérrel: érintőképernyőn a koppintás után „ragadna” a sötét keret a kikapcsolt gombon */
+@media(hover:hover){.chip input:not([aria-disabled=true]):hover+span{border-color:var(--ink)}}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip input:focus-visible+span{outline:2px solid var(--oak);outline-offset:2px}
+/* nem választható gomb: halvány. (aria-disabled: az a nem választható gomb, amelyiken éppen a kijelölés áll – site.js) */
+.chip input:disabled,.chip input[aria-disabled=true]{cursor:default}
+.chip input:disabled+span,.chip input[aria-disabled=true]+span{border-color:var(--line);background:transparent;color:rgba(23,25,24,.36)}
+.facet-search input{width:100%;max-width:23rem;height:40px;padding:0 14px;border:1px solid rgba(23,25,24,.28);border-radius:2px;background:var(--white);font:inherit;font-size:1rem;color:inherit;appearance:none;-webkit-appearance:none}
+.facet-search input:focus{outline:2px solid var(--oak);outline-offset:0;border-color:var(--oak)}
+/* a mező törlő keresztje a böngésző saját kék színe helyett szürke */
+.facet-search input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.75;cursor:pointer}
+@media(min-width:640px){
+  .cat-filters{gap:12px}
+  .facet{grid-template-columns:9.75rem minmax(0,1fr);gap:8px 20px;align-items:baseline}
+}
+/* telefonon szorosabb gombok: a hat vastagság 340 képpont széles képernyőn is elfér egy sorban */
+@media(max-width:639px){
+  .facet-search input{max-width:none}
+  .facet-line{gap:6px}
+  .chip span{min-width:44px;padding-inline:12px}
+}
+/* a legkeskenyebb telefonokon (320 képpont) is egy sorban marad a hat vastagság */
+@media(max-width:339px){
+  .facet-line{gap:5px}
+  .chip span{min-width:42px;padding-inline:8px}
+}
+@media(pointer:coarse){
+  .chip span{min-height:44px}
+  .facet-search input{height:46px}
+}
+/* nagy kontrasztú megjelenítésben a rendszer színeivel: a bejelölt gomb kiemelt, a nem választható szürke */
+@media(forced-colors:active){
+  .chip input:checked+span{forced-color-adjust:none;background:Highlight;border-color:Highlight;color:HighlightText}
+  .chip input:disabled+span,.chip input[aria-disabled=true]+span{border-color:GrayText;color:GrayText}
+}
+@media(prefers-reduced-motion:reduce){.chip span{transition:none}}
+/* a rövidített lista többi sora (site.js) csak a képernyőn rejtett */
+@media screen{#cat-table tr.is-cut{display:none}}
+/* nyomtatásban a teljes szűrt lista szerepel, gombok nélkül; a szűrőből csak az látszik, ami be van állítva
+   (a bejelölt gombok és a beírt keresőszó) – ha semmi, az egész szűrő kimarad */
+@media print{
+  .cat-filters:not(:has(input:checked,input[type=search]:not(:placeholder-shown))),.facet:not(:has(input:checked,input[type=search]:not(:placeholder-shown))),.facet-line:not(:has(input:checked)),.chip:not(:has(input:checked)),.cat-more,#cat-reset,#cat-table .cat-pick{display:none!important}
+  .chip input:checked+span{min-height:0;padding:3px 10px;background:none;color:var(--ink)}
+  .facet-search input{height:auto;padding:3px 10px}
+  .facet-search input::-webkit-search-cancel-button{display:none}
+}
 .cat-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:28px 0 8px;font:600 .95rem var(--head)}
 .cat-reset{background:none;border:0;padding:4px 0;font:inherit;color:var(--oak-deep);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .cat-table{width:100%;border-collapse:collapse;font-size:.97rem}
 .cat-table th{text-align:left;font:600 .85rem var(--head);letter-spacing:0;color:var(--muted);padding:12px 16px 12px 0;border-bottom:1px solid var(--ink)}
 .cat-table td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle}
 .cat-table td:first-child{font-weight:600}
+/* gyakori méretek táblázata széles nézetben: a sorok egysorosak maradnak, ameddig csak lehet. A fafaj, a méret és a szárítás
+   cellája nem törik (c-fix); a méret oszlopa a legszélesebb méretéhez igazodik, ezért hosszú fejléce törik két sorba – a
+   törtvonal után –, nem az adatok (c-tight). Ha így sem fér ki, egyedül a típus neve törik – a vesszőnél. A fejlécek az
+   aljukhoz igazodnak, így a kétsoros fejléc mellett is egy vonalon állnak. (Csak erre a táblázatra: a kosár listája
+   ugyanezt az osztályt viseli.)
+   c-sizer: a fejlécben rejtve ott áll a leghosszabb méret a cellák betűjével; az oszlop így akkor is ugyanakkora, ha a
+   legszélesebb sor éppen nem látszik (szűrés, rövidített lista) – a táblázat nem ugrál szűrés közben. */
+.c-sizer{display:block;height:0;overflow:hidden;visibility:hidden;white-space:nowrap;font:400 .97rem/1 var(--body)}
+@media(min-width:761px){
+  #cat-table th{vertical-align:bottom}
+  #cat-table th.c-tight{width:1%}
+  #cat-table td.c-fix{white-space:nowrap}
+}
 .cat-table tbody tr:hover{background:rgba(155,117,75,.07)}
 .cat-act{text-align:right;padding-right:0!important;white-space:nowrap}
-.cat-act a{font:600 .9rem var(--head);color:var(--oak-deep);text-underline-offset:4px}
-.cat-act a::after{content:" →"}
 .cat-none{padding:32px 0;border-bottom:1px solid var(--line);color:var(--muted);max-width:60ch}
 .cat-none a{color:var(--oak-deep);font-weight:600}
 @media(max-width:760px){
@@ -494,7 +561,7 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 /* átvizsgálás utáni javítások: hosszú szavak törése, nagyobb kattintható felület */
 h1,h2,h3{overflow-wrap:break-word}
 .page-plain h1{hyphens:auto}
-.site-footer li a,.cat-pick,.cat-reset,.text-link,.more,.cat-act a,.list-summary a,.prose a{display:inline-block;padding-block:4px}
+.site-footer li a,.cat-pick,.cat-reset,.text-link,.more,.list-summary a,.prose a{display:inline-block;padding-block:4px}
 .langs a{padding-block:10px}
 .prose h1{font-size:clamp(1.6rem,7.2vw,3.4rem)}
 .site-header .logo,.hero-note a,.consent a{display:inline-block;padding-block:6px}
@@ -818,9 +885,8 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
 
 @media(min-width:1040px){.pillars h3{min-height:2.5em}}
 
-/* űrlapmezők egységes magassággal; a szűrősor mezői egy vonalban */
+/* űrlapmezők egységes magassággal */
 .field input:not([type=checkbox]):not([type=radio]),.field select{height:52px;min-height:0}
-.cat-filters{align-items:end}
 
 /* fűrészáru-táblázat telefonon: három rövid sor – fent a fafaj és a vastagság, alatta a típus, majd a szárítás –,
    a „Kiválasztom” jobb oldalt; a kiegészítést a cellák végére írt .c-more hordozza (széles képernyőn nem látszik) */
@@ -851,8 +917,8 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
 .footer-base{align-items:center}
 
 /* visszajelzés egérmutatóra; az aloldalak címe gyorsabban jelenik meg */
-.text-link,.cat-act a{transition:color .2s,text-decoration-color .2s}
-.text-link:hover,.cat-act a:hover{color:var(--ink);text-decoration-color:currentColor}
+.text-link{transition:color .2s,text-decoration-color .2s}
+.text-link:hover{color:var(--ink);text-decoration-color:currentColor}
 @media(prefers-reduced-motion:reduce){.text-link::after,.truck-link::after{transition:none}.text-link:hover::after,.truck-link:hover::after{transform:none}}
 .js .page-plain main>section:first-child .reveal{transition-duration:.5s}
 
@@ -919,17 +985,6 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
 .bench-main{margin-top:clamp(40px,5vw,56px)}
 .bench-main h3{font-size:clamp(1.3rem,2vw,1.6rem)}
 .bench-intro{margin:8px 0 22px;color:var(--muted);max-width:60ch}
-.bench .cat-filters{grid-template-columns:1fr 1fr}
-.bench .cat-search{grid-column:1/-1}
-/* telefonon a hosszú értékű mezők (fafaj, típus) teljes szélességűek, hogy a kiválasztott érték ne legyen levágva;
-   a két rövid mező (vastagság, szárítás) egymás mellett áll, ha a leghosszabb értékük is kifér – ha nem (pl. németül), egymás alá kerül.
-   A lenyíló itt nem százalékos szélességű, hanem a mezőjével együtt nyúlik: így a saját tartalma számít bele abba, hogy kifér-e. */
-@media(max-width:639px){
-  .bench .cat-filters:not([hidden]){display:flex;flex-wrap:wrap}
-  .bench .cat-filters>.field{flex:1 1 0;min-width:min-content}
-  .bench .cat-filters>.cat-search,.bench .cat-filters>.cat-wide{flex-basis:100%;min-width:0}
-  .bench .cat-filters select{width:auto}
-}
 @media(min-width:1200px){
   /* két hasáb csak akkor, ha a jobb oldali dobozban van mit mutatni (szkript nélkül a táblázat teljes szélességű marad) */
   .bench:has(.bench-side>:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,30vw,410px);gap:clamp(32px,4vw,56px);align-items:start}

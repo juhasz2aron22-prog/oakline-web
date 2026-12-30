@@ -3,8 +3,8 @@
 Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
 
 - Szövegek: `locales/<nyelv>.json`
-  (sima szóközzel és sima kötőjellel írhatók: a sortörés szabályait a generátor teszi hozzá – gondolatjel nem kerül sor
-  elejére, az „e-mail” szó nem törik ketté, franciául a `: ; ? !` előtt nem törik a sor)
+  (sima szóközzel és sima kötőjellel írhatók: a sortörés szabályait a generátor teszi hozzá – gondolatjel és törtvonal
+  nem kerül sor elejére, az „e-mail” szó nem törik ketté, franciául a `: ; ? !` előtt nem törik a sor)
 - Termékek: `data/products.json` · gyakori méretek: `data/catalog.json`
   (a termékek `supply` mezője: `stock` = állandó kínálat, gyakori méretekkel, az összeállítóban választható – fotó kötelező;
   `order` = megrendelésre beszerzett fafaj, csak érdeklődni lehet rá; `ask` = az „egyéb fafaj” lehetőség. A Termékek oldalon
@@ -22,6 +22,14 @@ Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
   beszerzettek neve alattuk egy sorban – ezt nem kell külön átírni.
   Ha a fafajok listája változik, a mondatokba írt felsorolást viszont át kell írni mind a négy nyelven: `meta.description`,
   `hero.sub`, `products.stockText`, `about.p1`.)
+- A gyakori méretek szűrője (Termékek oldal) a `data/catalog.json` soraiból áll össze: minden fafaj, típus, méret és
+  szárítás egy-egy választógomb, új sor felvételekor nincs vele külön teendő. A `×` jelet tartalmazó méret
+  (keresztmetszet, pl. `100 × 100`) a sima vastagságok alatt külön sorba kerül; a gombokon csak a szám áll, a
+  mértékegység (mm) a csoport felirata mellett. Ami a többi választás mellett nem kapható, az halvány; ha egy már
+  bejelölt gombnak nem marad sora, magától lekapcsol – gombokkal így nem lehet üres listába jutni.
+- A találatszám szövege (`catalog.results`) nyelvenként három alakban áll: `one` (1), `few` és `other` – a böngésző a nyelv
+  szabálya szerint választ közülük (franciául „1 article”, románul 20-tól „de”: „26 de articole”). Magyarul és németül
+  mindhárom ugyanaz; új nyelvnél mindhármat ki kell tölteni.
 - Egyedi darabok: kétféleképp vihetők fel (lásd lent) – a bejelentkezős kezelővel az oldalon (`/kezelo/`),
   vagy mappából (`darabok/`, darabonként egy mappa fotókkal és kitöltött `adatok.txt`-vel)
 - Cégadatok, címek, űrlap-végpont: `data/site.json`

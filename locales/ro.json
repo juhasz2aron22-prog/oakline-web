@@ -289,7 +289,6 @@
     "help": "Aveți întrebări? Sunați-ne:"
   },
   "catalog": {
-    "title": "Căutare cherestea",
     "intro": "Filtrați după specie, tip și grosime sau scrieți ce căutați.",
     "search": "Căutare",
     "searchPlaceholder": "ex. stejar 52 netivit",
@@ -299,7 +298,6 @@
     "drying": "Uscare",
     "width": "Lățime",
     "length": "Lungime",
-    "all": "Toate",
     "types": {
       "unedged": "Cherestea netivită",
       "edged": "Cherestea tivită",
@@ -309,10 +307,13 @@
       "air": "Uscată natural",
       "kiln": "Uscată în uscător"
     },
-    "results": "{n} articole",
+    "results": {
+      "one": "{n} articol",
+      "few": "{n} articole",
+      "other": "{n} de articole"
+    },
     "none": "Niciun articol nu corespunde căutării. Scrieți-ne de ce aveți nevoie – executăm și dimensiuni la comandă.",
     "reset": "Resetați filtrele",
-    "quote": "Ofertă",
     "sample": "Date exemplificative: lista arată cum funcționează căutarea, oferta reală urmează să fie încărcată.",
     "showAll": "Afișează toate dimensiunile"
   },

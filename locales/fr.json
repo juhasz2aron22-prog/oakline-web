@@ -289,7 +289,6 @@
     "help": "Une question ? Appelez-nous :"
   },
   "catalog": {
-    "title": "Recherche de sciages",
     "intro": "Filtrez par essence, type et épaisseur, ou saisissez ce que vous cherchez.",
     "search": "Recherche",
     "searchPlaceholder": "ex. chêne 52 non déligné",
@@ -299,7 +298,6 @@
     "drying": "Séchage",
     "width": "Largeur",
     "length": "Longueur",
-    "all": "Tous",
     "types": {
       "unedged": "Plateau non déligné",
       "edged": "Avivé",
@@ -309,10 +307,13 @@
       "air": "Séché à l'air",
       "kiln": "Séché en séchoir"
     },
-    "results": "{n} articles",
+    "results": {
+      "one": "{n} article",
+      "few": "{n} articles",
+      "other": "{n} articles"
+    },
     "none": "Aucun article ne correspond à votre recherche. Indiquez-nous votre besoin : nous débitons aussi sur mesure.",
     "reset": "Réinitialiser les filtres",
-    "quote": "Devis",
     "sample": "Données d'exemple : cette liste illustre le fonctionnement de la recherche, l'offre réelle reste à saisir.",
     "showAll": "Afficher toutes les dimensions"
   },

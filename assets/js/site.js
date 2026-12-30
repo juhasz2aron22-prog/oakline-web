@@ -9,35 +9,55 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   // Megérkezés horgonnyal (pl. …/termekek/#kereso): amíg a látogató maga nem görget, a hivatkozott rész a helyén marad akkor is, ha fölötte
-  // még változik az elrendezés (betűk betöltése, élő darablista). A böngésző saját kiegyenlítése ki van kapcsolva (site.css, overflow-anchor),
-  // mert a betöltés közben változó részek mellett kiszámíthatatlanul mozdította el a lapot – ami számít, azt itt igazítjuk.
+  // még változik az elrendezés (betűk, képek, élő darablista). A böngésző saját kiegyenlítése ki van kapcsolva (site.css: html.js,
+  // overflow-anchor), mert a betöltés közben változó részek mellett kiszámíthatatlanul mozdította el a lapot – ami számít, azt itt igazítjuk.
   // Visszalépésnél és újratöltésnél a böngésző a korábbi helyet állítja vissza: ott nem a horgonyhoz igazítunk.
   const entry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
   const restored = !!entry && (entry.type === 'reload' || entry.type === 'back_forward'); // a böngésző a korábbi görgetési helyet állítja vissza
   let away = restored; // a látogató már nem a címben álló horgonyra tart
   let stirred = false; // ezen a betöltésen belül a látogató már maga görgetett vagy kattintott
+  let aimed = null;    // a lap helye közvetlenül a legutóbbi igazításunk után
+  let holding = true;  // az igazítás él (a sima görgetés bekapcsolásával végleg leáll)
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, () => { away = true; stirred = true; }, { passive: true }));
+  // A görgetősáv húzása nem ad egér- vagy billentyűeseményt: ha a lap nem ott áll, ahová legutóbb igazítottuk, a látogató maga görgetett.
+  // (Nem az, ha csak a lap lett rövidebb, és ezért áll feljebb, a lap legalján.) Csak a lap betöltése után figyeljük: addig a böngésző
+  // maga is újra meg újra a horgonyhoz igazít, és az ő mozdítását nem szabad a látogatóénak nézni.
+  window.addEventListener('scroll', () => {
+    if (pending.has('load') || aimed === null || Math.abs(window.scrollY - aimed) <= 2) return;
+    if (window.scrollY < aimed && window.scrollY >= doc.scrollHeight - window.innerHeight - 2) return;
+    away = true; stirred = true;
+  }, { passive: true });
   // lapon belüli hivatkozásra kattintott: innentől annak a célja a mérvadó
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href*="#"]');
-    if (a && a.hash.length > 1 && a.pathname === location.pathname && a.search === location.search) away = false;
+    if (a && a.hash.length > 1 && a.pathname === location.pathname && a.search === location.search) { away = false; aimed = null; }
   });
   const aim = () => {
-    if (away || location.hash.length < 2) return false;
+    if (!holding || away || location.hash.length < 2) return false;
     let el = null;
     try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* hibás kódolású horgony: nincs teendő */ }
     if (!el) return false;
     el.scrollIntoView({ behavior: 'instant' });
+    aimed = window.scrollY;
     return true;
   };
+  // Minden elrendezés-változás után (ha a lap magassága változik), még a kirajzolás előtt újra a helyére igazítunk – így a cél betöltés
+  // közben sem áll máshol egyetlen képkockán sem, bármi változott is fölötte.
+  const watcher = 'ResizeObserver' in window ? new ResizeObserver(() => { aim(); }) : null;
+  if (watcher) watcher.observe(document.body);
 
   // Sima görgetés csak a látogató saját, lapon belüli ugrásainál van, és csak a végleges oldalon: ha a lap betöltődött, a betűk megjöttek,
   // és az élő darablista is megérkezett. Addig minden ugrás azonnali – a mozgásban lévő sima görgetésre a fenti igazítás rárakódna,
-  // és a lap rossz helyen, akár a legalján állna meg.
+  // és a lap rossz helyen, akár a legalján állna meg. Ezért amint a sima görgetés bekapcsol, az igazítás végleg leáll.
   let acted = false; // a látogató már hozzányúlt az oldalhoz
   const pending = new Set(['load', 'fonts']); // ami még mozdíthat az elrendezésen
   if (document.getElementById('pieces-live')) pending.add('pieces');
-  const smooth = () => { if (acted && !pending.size) doc.classList.add('is-smooth'); };
+  const smooth = () => {
+    if (!acted || pending.size) return;
+    if (watcher) watcher.disconnect();
+    holding = false;
+    doc.classList.add('is-smooth');
+  };
   const done = (what) => { aim(); pending.delete(what); smooth(); };
   ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((ev) => window.addEventListener(ev, () => { acted = true; smooth(); }, { once: true, passive: true, capture: true }));
   if (document.readyState === 'complete') done('load'); else window.addEventListener('load', () => done('load'), { once: true });
@@ -1010,18 +1030,30 @@
       }
       return li;
     };
+    // Újratöltés és visszalépés: a szakasz legutóbbi magasságát az előzmény-bejegyzés őrzi (lásd `settle`), és a darabok megérkezéséig
+    // előre lefoglaljuk. Így a lap már betöltéskor akkora, mint amekkora volt: a böngésző pontosan oda tud visszaállni, ahol a látogató
+    // járt (a lap legalján is), és a megérkező darabok nem tolnak el semmit. Más ablakszélességnél a mentett magasság nem érvényes.
+    const past = restored && history.state && typeof history.state === 'object' ? history.state : null;
+    const kept = past && past.w === innerWidth && past.ph > 0 ? past.ph : 0;
+    if (kept) section.style.minHeight = `${kept}px`;
     // A darabok megjelenése megnöveli a szakaszt. Aki a címben álló horgonyra tart (megérkezéskor, vagy mert a darabok megérkezése előtt
     // lapon belüli hivatkozásra kattintott – pl. a fűrészáru csempéjére), annál a hivatkozott rész a helyére kerül. Aki már a szakasz alatt
     // jár, annál az oldal nem mozdulhat el alóla: a következő szakasz elmozdulásával visszagörgetünk. Újratöltés és visszalépés után, amíg
-    // a látogató nem nyúl az oldalhoz, nem igazítunk: a böngésző által visszaállított hely már a végleges (darabokkal együtt mért) elrendezéshez tartozik.
+    // a látogató nem nyúl az oldalhoz, lefoglalt hely nélkül nem igazítunk: a böngésző a darabokkal együtt mért helyet állította vissza.
     const settle = (change) => {
+      if (!pending.has('pieces')) { change(); return; } // egyszer már megtörtént: a lapot többé nem mozdítjuk
       const next = section.nextElementSibling;
       const before = next ? next.getBoundingClientRect().top : Infinity;
       change();
-      if (!aim() && (stirred || !restored)) {
+      section.style.minHeight = '';
+      if (!aim() && (stirred || !restored || kept)) {
         const moved = next ? next.getBoundingClientRect().top - before : 0;
         if (before < 200 && Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' });
       }
+      try {
+        const now = history.state && typeof history.state === 'object' ? history.state : {};
+        history.replaceState({ ...now, ph: section.hidden ? 0 : section.offsetHeight, w: innerWidth }, '');
+      } catch { /* a böngésző nem engedi: újratöltéskor nincs lefoglalt hely */ }
       done('pieces'); // innentől a lapon belüli ugrás már lehet sima
     };
     const finish = (text) => {

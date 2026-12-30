@@ -227,17 +227,25 @@
     });
   }
 
-  // fűrészáru-kereső: szabad szavas keresés + szűrők a táblázat sorain
+  // fűrészáru-kereső: választógombok + szabad szavas keresés a táblázat sorain. Egy csoporton belül több gomb is bejelölhető
+  // (bármelyik megfelel), a csoportok egymást szűkítik. Amelyik gomb a többi szűrő mellett egyetlen sort sem adna, az halvány
+  // és nem választható; ha egy már bejelölt gomb a többi csoport miatt válik ilyenné (tölgy + akác mellé a műszárított:
+  // műszárított akác nincs), az lekapcsol. Így üres keresőmező mellett gombokkal nem lehet üres listába jutni. A beírt
+  // keresőszó viszont soha nem vesz le jelölést: ha a szó és a jelölések együtt semmit nem adnak, azt az üzenet mondja meg.
   const cat = document.getElementById('cat-filters');
   if (cat) {
-    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    // ékezet, kis- és nagybetű nem számít, és a méret írásmódja sem: „100x100”, „100 x 100” és „100 × 100”, illetve
+    // „27mm” és „27 mm” ugyanaz (gépelés közben a félkész „100 x” is találat marad)
+    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+      .replace(/(\d)\s*[x×]\s*(?=\d)/g, '$1×').replace(/(\d)\s*[x×](?=\s|$)/g, '$1×').replace(/(\d)\s+(?=mm\b)/g, '$1');
     const rows = [...document.querySelectorAll('#cat-table tbody tr')];
     // a keresett szöveg a sor celláiból áll össze; a telefonos nézet kiegészítését (.c-more) nem olvassuk bele, mert az a többi
     // cella ismétlése a mezők nevével – különben a „hossz” szóra minden olyan sor találat lenne, amelyiknek van megadott hossza
     const cellText = (td) => [...td.childNodes].filter((n) => !(n.nodeType === 1 && n.classList.contains('c-more'))).map((n) => n.textContent).join('');
     rows.forEach((tr) => { tr._text = norm([...tr.cells].filter((td) => !td.classList.contains('cat-act')).map(cellText).join(' ')); });
     const q = document.getElementById('c-q');
-    const selects = [...cat.querySelectorAll('select')];
+    const boxes = [...cat.querySelectorAll('input[type=checkbox]')];
+    const keys = [...new Set(boxes.map((b) => b.name))];
     const count = document.getElementById('cat-count');
     const none = document.getElementById('cat-none');
     const reset = document.getElementById('cat-reset');
@@ -245,28 +253,80 @@
     const more = document.getElementById('cat-more');
     const SHORT = 10; // szűrés nélkül ennyi sor látszik
     let showAll = false;
+    // a találatszám a nyelv többesszám-szabálya szerint (franciául „1 article”, románul 20-tól „de”) – a build.mjs ugyanígy ír
+    const plural = window.Intl && Intl.PluralRules ? new Intl.PluralRules(doc.lang || 'hu') : null;
+    const countText = (n) => (count.dataset[plural ? plural.select(n) : 'other'] || count.dataset.other).replace('{n}', n);
+    // a szűrés pillanatnyi állása: megfelel-e egy sor, és él-e még egy gomb (noSearch: a keresőszó figyelmen kívül marad)
+    const state = (noSearch) => {
+      const words = noSearch ? [] : norm(q.value).split(/\s+/).filter(Boolean);
+      const picked = {};
+      keys.forEach((k) => { picked[k] = boxes.filter((b) => b.name === k && b.checked).map((b) => b.value); });
+      // megfelel-e a sor a keresésnek és a csoportoknak (a `skip` csoportot nem nézzük: ez kell a gombok elérhetőségéhez)
+      const hit = (tr, skip) => words.every((w) => tr._text.includes(w)) && keys.every((k) => k === skip || !picked[k].length || picked[k].includes(tr.dataset[k]));
+      // él a gomb, ha van sora úgy, hogy a többi csoport és a keresés is engedi
+      const live = (b) => rows.some((tr) => tr.dataset[b.name] === b.value && hit(tr, b.name));
+      return { words, hit, live };
+    };
+    // a bejelölt gombok közül lekapcsol, amelyiknek a többi csoport jelölései mellett nincs sora (addig ismételve, amíg akad
+    // ilyen). A keresőszót itt nem nézzük: a gépelés nem vehet le jelölést.
+    const prune = () => {
+      for (;;) {
+        const { live } = state(true);
+        const dead = boxes.filter((b) => b.checked && !live(b));
+        if (!dead.length) return;
+        dead.forEach((b) => { b.checked = false; });
+      }
+    };
     const apply = () => {
-      const words = norm(q.value).split(/\s+/).filter(Boolean);
-      const filtering = !!q.value || selects.some((s) => s.value);
+      const { words, hit, live } = state();
+      const filtering = words.length > 0 || boxes.some((b) => b.checked);
       const cut = !showAll && !filtering;
       let n = 0;
       rows.forEach((tr) => {
-        const ok = selects.every((s) => !s.value || tr.dataset[s.dataset.filter] === s.value) && words.every((w) => tr._text.includes(w));
+        const ok = hit(tr);
         if (ok) n++;
-        tr.hidden = !ok || (cut && n > SHORT);
+        tr.hidden = !ok;
+        // a rövidített lista többi sora csak a képernyőn marad rejtve: nyomtatásban a teljes lista szerepel (site.css)
+        tr.classList.toggle('is-cut', ok && cut && n > SHORT);
       });
-      count.textContent = count.dataset.tpl.replace('{n}', n);
+      // a bejelölt gomb mindig levehető marad. Ami nem választható, az le van tiltva (a Tab átugorja) – kivéve azt, amelyiken
+      // éppen a kijelölés áll: azt nem tiltjuk le, hogy a billentyűzettel haladó ne veszítse el a helyét, de ugyanúgy halvány,
+      // és nem jelölhető be (aria-disabled); amint a kijelölés továbblép róla, rendesen letiltódik.
+      boxes.forEach((b) => {
+        const dead = !b.checked && !live(b);
+        const held = dead && b === document.activeElement;
+        b.disabled = dead && !held;
+        if (held) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+      });
+      const text = countText(n);
+      if (count.textContent !== text) count.textContent = text;
       none.hidden = n > 0;
       table.hidden = n === 0;
       reset.hidden = !filtering;
       more.hidden = !cut || n <= SHORT;
     };
-    more.addEventListener('click', () => { showAll = true; apply(); });
-    apply();
+    more.addEventListener('click', () => {
+      showAll = true;
+      apply();
+      // a gomb eltűnik: a kijelölés az első most megjelent sorra kerül, hogy a billentyűzettel haladó ott folytassa
+      const next = rows[SHORT] && rows[SHORT].querySelector('[data-pick]:not([hidden])');
+      if (next) next.focus();
+    });
+    const refresh = () => { prune(); apply(); };
+    refresh();
     cat.hidden = false;
-    cat.addEventListener('input', apply);
+    q.addEventListener('input', apply);
+    cat.addEventListener('change', (e) => { if (e.target.type === 'checkbox') refresh(); });
+    // a halvány, de még kijelölt gomb nem jelölhető be; amikor a kijelölés továbblép róla, letiltódik
+    cat.addEventListener('click', (e) => { if (e.target.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+    cat.addEventListener('focusout', (e) => { if (e.target.getAttribute('aria-disabled') === 'true') apply(); });
     cat.addEventListener('submit', (e) => e.preventDefault());
-    reset.addEventListener('click', () => { cat.reset(); apply(); q.focus(); });
+    // a böngésző visszalépéskor vagy újratöltéskor visszaállíthatja a bejelöléseket: a lista ehhez igazodik (ha közben a
+    // kínálat változott, és a visszaállított jelölések együtt már semmit nem adnának, a sor nélküli jelölés lekapcsol)
+    window.addEventListener('pageshow', refresh);
+    // törlés után a kijelölés a találatszámra kerül: ott marad, ahol a gomb állt (a lap nem ugrik el, a felolvasóprogram
+    // bemondja az új darabszámot); a keresőmezőre azért nem, mert telefonon az felhozná a billentyűzetet
+    reset.addEventListener('click', () => { cat.reset(); apply(); count.focus(); });
   }
 
   // egyedi darab több fotóval: a kis képre kattintva az lesz a nagy kép

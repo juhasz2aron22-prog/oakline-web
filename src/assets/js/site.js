@@ -8,13 +8,40 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Sima görgetés csak a látogató saját, lapon belüli ugrásainál van, és csak akkor, ha az oldal már végleges (az élő darablista megérkezett).
-  // Megérkezéskor – horgonnyal a címben – a böngésző azonnal a helyére áll. Ha ilyenkor sima görgetés volna mozgásban, a később betöltődő
-  // részek miatti helyreigazítás rárakódna, és a lap rossz helyen, akár a legalján állna meg.
+  // Megérkezés horgonnyal (pl. …/termekek/#kereso): amíg a látogató maga nem görget, a hivatkozott rész a helyén marad akkor is, ha fölötte
+  // még változik az elrendezés (betűk betöltése, élő darablista). A böngésző saját kiegyenlítése ki van kapcsolva (site.css, overflow-anchor),
+  // mert a betöltés közben változó részek mellett kiszámíthatatlanul mozdította el a lapot – ami számít, azt itt igazítjuk.
+  // Visszalépésnél és újratöltésnél a böngésző a korábbi helyet állítja vissza: ott nem a horgonyhoz igazítunk.
+  const entry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  const restored = !!entry && (entry.type === 'reload' || entry.type === 'back_forward'); // a böngésző a korábbi görgetési helyet állítja vissza
+  let away = restored; // a látogató már nem a címben álló horgonyra tart
+  let stirred = false; // ezen a betöltésen belül a látogató már maga görgetett vagy kattintott
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, () => { away = true; stirred = true; }, { passive: true }));
+  // lapon belüli hivatkozásra kattintott: innentől annak a célja a mérvadó
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (a && a.hash.length > 1 && a.pathname === location.pathname && a.search === location.search) away = false;
+  });
+  const aim = () => {
+    if (away || location.hash.length < 2) return false;
+    let el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* hibás kódolású horgony: nincs teendő */ }
+    if (!el) return false;
+    el.scrollIntoView({ behavior: 'instant' });
+    return true;
+  };
+
+  // Sima görgetés csak a látogató saját, lapon belüli ugrásainál van, és csak a végleges oldalon: ha a lap betöltődött, a betűk megjöttek,
+  // és az élő darablista is megérkezett. Addig minden ugrás azonnali – a mozgásban lévő sima görgetésre a fenti igazítás rárakódna,
+  // és a lap rossz helyen, akár a legalján állna meg.
   let acted = false; // a látogató már hozzányúlt az oldalhoz
-  let steady = !document.getElementById('pieces-live'); // nincs olyan rész, amelyik betöltés után még megnő
-  const smooth = () => { if (acted && steady) doc.classList.add('is-smooth'); };
+  const pending = new Set(['load', 'fonts']); // ami még mozdíthat az elrendezésen
+  if (document.getElementById('pieces-live')) pending.add('pieces');
+  const smooth = () => { if (acted && !pending.size) doc.classList.add('is-smooth'); };
+  const done = (what) => { aim(); pending.delete(what); smooth(); };
   ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((ev) => window.addEventListener(ev, () => { acted = true; smooth(); }, { once: true, passive: true, capture: true }));
+  if (document.readyState === 'complete') done('load'); else window.addEventListener('load', () => done('load'), { once: true });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => done('fonts'), () => done('fonts'));
 
   // mobil menü
   const toggle = document.querySelector('.nav-toggle');
@@ -983,31 +1010,19 @@
       }
       return li;
     };
-    // Ha a látogató már a szakasz alatt jár (pl. a rendelés összeállítójára mutató hivatkozással érkezett), a darabok megjelenése
-    // ne tolja el alóla az oldalt: a következő szakasz elmozdulásával visszagörgetünk.
-    // A látogató a címben álló horgonyra tart, amíg maga nem görget: megérkezéskor, és akkor is, ha a darabok megérkezése előtt
-    // lapon belüli hivatkozásra kattintott (pl. a fűrészáru csempéjére vagy a „Rendelés összeállítása” gombra).
-    let touched = false; // a látogató maga görgetett vagy máshová kattintott
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, () => { touched = true; }, { passive: true }));
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest && e.target.closest('a[href*="#"]');
-      if (a && a.hash.length > 1 && a.pathname === location.pathname && a.search === location.search) touched = false;
-    });
+    // A darabok megjelenése megnöveli a szakaszt. Aki a címben álló horgonyra tart (megérkezéskor, vagy mert a darabok megérkezése előtt
+    // lapon belüli hivatkozásra kattintott – pl. a fűrészáru csempéjére), annál a hivatkozott rész a helyére kerül. Aki már a szakasz alatt
+    // jár, annál az oldal nem mozdulhat el alóla: a következő szakasz elmozdulásával visszagörgetünk. Újratöltés és visszalépés után, amíg
+    // a látogató nem nyúl az oldalhoz, nem igazítunk: a böngésző által visszaállított hely már a végleges (darabokkal együtt mért) elrendezéshez tartozik.
     const settle = (change) => {
       const next = section.nextElementSibling;
       const before = next ? next.getBoundingClientRect().top : Infinity;
-      doc.style.overflowAnchor = 'none'; // a böngésző saját kiegyenlítése helyett mi igazítunk, hogy mindenhol egyformán működjön
       change();
-      // hivatkozással érkezett egy lejjebb lévő részre (pl. #kereso), és még nem nyúlt az oldalhoz: újra odavisszük
-      const target = !touched && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-      if (target && !section.contains(target) && (section.compareDocumentPosition(target) & 4)) target.scrollIntoView({ behavior: 'instant' });
-      else {
+      if (!aim() && (stirred || !restored)) {
         const moved = next ? next.getBoundingClientRect().top - before : 0;
         if (before < 200 && Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' });
       }
-      void section.offsetHeight; // az elrendezés itt véglegesül, utána a böngésző saját kiegyenlítése újra élhet
-      doc.style.overflowAnchor = '';
-      steady = true; smooth(); // innentől a lapon belüli ugrás már lehet sima
+      done('pieces'); // innentől a lapon belüli ugrás már lehet sima
     };
     const finish = (text) => {
       settle(() => {

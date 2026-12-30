@@ -34,6 +34,11 @@ Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
   vagy mappából (`darabok/`, darabonként egy mappa fotókkal és kitöltött `adatok.txt`-vel)
 - Cégadatok, címek, űrlap-végpont: `data/site.json`
 - Dizájn és működés: `src/assets/`
+- Megérkezés horgonnyal (pl. `/termekek/#kereso`): a hivatkozott részt a szkript tartja a helyén, amíg a látogató maga
+  nem görget (`site.js`: `aim`, az élő darablistánál `settle`). A böngésző saját kiegyenlítése ezért ki van kapcsolva
+  (`overflow-anchor: none`), a sima görgetés pedig csak a látogató saját ugrásainál él (`html.is-smooth`, a szkript
+  adja, ha az oldal már végleges). Ha betöltés után magasságot váltó rész kerül az oldalra, ezt a kettőt kell szem előtt
+  tartani: sima görgetés közben ne fusson azonnali, programozott görgetés, mert a kettő összeadódik.
 
 ```
 npm install

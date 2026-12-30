@@ -35,10 +35,15 @@ Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
 - Cégadatok, címek, űrlap-végpont: `data/site.json`
 - Dizájn és működés: `src/assets/`
 - Megérkezés horgonnyal (pl. `/termekek/#kereso`): a hivatkozott részt a szkript tartja a helyén, amíg a látogató maga
-  nem görget (`site.js`: `aim`, az élő darablistánál `settle`). A böngésző saját kiegyenlítése ezért ki van kapcsolva
-  (`overflow-anchor: none`), a sima görgetés pedig csak a látogató saját ugrásainál él (`html.is-smooth`, a szkript
-  adja, ha az oldal már végleges). Ha betöltés után magasságot váltó rész kerül az oldalra, ezt a kettőt kell szem előtt
-  tartani: sima görgetés közben ne fusson azonnali, programozott görgetés, mert a kettő összeadódik.
+  nem görget (`site.js` eleje: `aim` – a lap magasságának minden változása után, még a kirajzolás előtt újra a helyére
+  igazít). A böngésző saját kiegyenlítése ezért ki van kapcsolva ott, ahol a `site.js` fut
+  (`html.js{overflow-anchor:none}` – a kezelőben megmarad), a sima görgetés pedig csak a látogató saját ugrásainál él
+  (`html.is-smooth`, a szkript adja, ha az oldal már végleges; ekkor az igazítás végleg leáll).
+  Újratöltéskor és visszalépéskor nincs horgonyhoz igazítás: a böngésző a korábbi helyet állítja vissza. Hogy ez a lap
+  alján is pontos legyen, az élő darablista szakaszának magasságát az előzmény-bejegyzés őrzi, és a darabok
+  megérkezéséig előre lefoglaljuk (`settle`).
+  Ha betöltés után magasságot váltó új rész kerül az oldalra: a változást a szkriptnek kell kiegyenlítenie (ahogy a
+  `settle` teszi), és sima görgetés közben ne fusson azonnali, programozott görgetés, mert a kettő összeadódik.
 
 ```
 npm install

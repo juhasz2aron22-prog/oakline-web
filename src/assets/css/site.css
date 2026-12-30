@@ -13,10 +13,12 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-/* overflow-anchor: a böngésző saját „helyben tartó” kiegyenlítése ki van kapcsolva – a betöltés közben változó részek (beúszó elemek, élő
-   darablista, szűrő) mellett a horgonyra érkező lapot néhány, olykor közel száz képponttal elmozdította. Ami számít, azt a szkript igazítja
-   (site.js: aim és settle), így minden böngészőben egyformán működik. */
-html{scroll-padding-top:var(--hh);overflow-x:clip;overflow-anchor:none;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:var(--hh);overflow-x:clip;-webkit-text-size-adjust:100%}
+/* overflow-anchor: ahol a site.js fut (html.js), ott a böngésző saját „helyben tartó” kiegyenlítése ki van kapcsolva – a betöltés közben
+   változó részek (beúszó elemek, élő darablista, szűrő) mellett a horgonyra érkező lapot néhány, olykor közel száz képponttal elmozdította.
+   Ami számít, azt a szkript igazítja (site.js: aim és settle), így minden böngészőben egyformán működik. Szkript nélkül és a kezelőben
+   (ott a site.js nem fut) a böngésző kiegyenlítése megmarad. */
+html.js{overflow-anchor:none}
 /* sima görgetés csak a látogató saját ugrásainál: az osztályt a szkript adja, miután a látogató hozzányúlt az oldalhoz és az oldal végleges –
    megérkezéskor (horgonnyal a címben) a lap azonnal a helyére áll */
 @media(prefers-reduced-motion:no-preference){html.is-smooth{scroll-behavior:smooth}}

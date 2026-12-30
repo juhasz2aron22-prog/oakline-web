@@ -8,6 +8,14 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  // Sima görgetés csak a látogató saját, lapon belüli ugrásainál van, és csak akkor, ha az oldal már végleges (az élő darablista megérkezett).
+  // Megérkezéskor – horgonnyal a címben – a böngésző azonnal a helyére áll. Ha ilyenkor sima görgetés volna mozgásban, a később betöltődő
+  // részek miatti helyreigazítás rárakódna, és a lap rossz helyen, akár a legalján állna meg.
+  let acted = false; // a látogató már hozzányúlt az oldalhoz
+  let steady = !document.getElementById('pieces-live'); // nincs olyan rész, amelyik betöltés után még megnő
+  const smooth = () => { if (acted && steady) doc.classList.add('is-smooth'); };
+  ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((ev) => window.addEventListener(ev, () => { acted = true; smooth(); }, { once: true, passive: true, capture: true }));
+
   // mobil menü
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.getElementById('nav');
@@ -977,8 +985,14 @@
     };
     // Ha a látogató már a szakasz alatt jár (pl. a rendelés összeállítójára mutató hivatkozással érkezett), a darabok megjelenése
     // ne tolja el alóla az oldalt: a következő szakasz elmozdulásával visszagörgetünk.
-    let touched = false; // a látogató már maga görgetett vagy kattintott
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, () => { touched = true; }, { once: true, passive: true }));
+    // A látogató a címben álló horgonyra tart, amíg maga nem görget: megérkezéskor, és akkor is, ha a darabok megérkezése előtt
+    // lapon belüli hivatkozásra kattintott (pl. a fűrészáru csempéjére vagy a „Rendelés összeállítása” gombra).
+    let touched = false; // a látogató maga görgetett vagy máshová kattintott
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, () => { touched = true; }, { passive: true }));
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (a && a.hash.length > 1 && a.pathname === location.pathname && a.search === location.search) touched = false;
+    });
     const settle = (change) => {
       const next = section.nextElementSibling;
       const before = next ? next.getBoundingClientRect().top : Infinity;
@@ -993,6 +1007,7 @@
       }
       void section.offsetHeight; // az elrendezés itt véglegesül, utána a böngésző saját kiegyenlítése újra élhet
       doc.style.overflowAnchor = '';
+      steady = true; smooth(); // innentől a lapon belüli ugrás már lehet sima
     };
     const finish = (text) => {
       settle(() => {

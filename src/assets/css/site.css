@@ -13,7 +13,10 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:var(--hh);overflow-x:clip;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:var(--hh);overflow-x:clip;-webkit-text-size-adjust:100%}
+/* sima görgetés csak a látogató saját ugrásainál: az osztályt a szkript adja, miután a látogató hozzányúlt az oldalhoz és az oldal végleges –
+   megérkezéskor (horgonnyal a címben) a lap azonnal a helyére áll */
+@media(prefers-reduced-motion:no-preference){html.is-smooth{scroll-behavior:smooth}}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
 /* az oldalról beúszó elemek a megjelenésükig sem nyújthatják szélesebbre az oldalt */
 main{overflow-x:clip}
@@ -788,7 +791,6 @@ h1,h2,h3{overflow-wrap:break-word}
 }
 .js .reveal.is-in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
   .js .reveal{opacity:1;transform:none;transition:none}
   .js .offset::before{transform:none;transition:none}
   .audience img,.audience h2,.audience p{transition:none}

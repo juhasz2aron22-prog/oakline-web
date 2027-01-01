@@ -681,10 +681,10 @@ function catalogBlock(t, { href, lang }) {
   // bejelölhető. Egy csoport több sorból is állhat – a sima vastagságok és a keresztmetszetek külön sorba kerülnek; a mértékegység
   // a csoport felirata mellett áll, a gombokon csak a szám (a méret a gombon nem törik ketté).
   const sizes = uniq('size');
-  // a leghosszabb méret(ek) rejtve a fejlécbe is bekerülnek: az oszlop így mindig akkora, amekkorát a legszélesebb cella kíván,
-  // akkor is, ha az a sor éppen nem látszik (szűrés, rövidített lista) – a táblázat nem ugrál szűrés közben (site.css: c-sizer)
-  const longest = Math.max(...sizes.map((s) => mm(s).length));
-  const sizer = sizes.map(mm).filter((s) => s.length === longest).map(esc).join('<br>');
+  // minden oszlop fejlécében rejtve ott áll az oszlop összes értéke a cellák betűjével: az oszlopok így akkor is ugyanolyan szélesek,
+  // ha a legszélesebb sor éppen nem látszik (szűrés, rövidített lista) – szűrés közben a táblázat egyetlen oszlopa sem mozdul
+  // (site.css: c-sizer; `wrap`: az oszlop cellái törhetnek, a méretező is úgy törik)
+  const sizer = (values, wrap) => `<span class="c-sizer${wrap ? ' is-wrap' : ''}" aria-hidden="true">${[...new Set(values)].map((v) => `<span>${esc(v)}</span>`).join('')}</span>`;
   const isCross = (s) => /[×x]/i.test(s);
   const chipLine = (key, values, text) => `<span class="facet-line">${values.map((v) => `<label class="chip"><input type="checkbox" name="${key}" value="${esc(v)}"><span>${esc(text(v))}</span></label>`).join('')}</span>`;
   const facet = (key, label, lines, text, unit) => `<div class="facet" role="group" aria-labelledby="f-${key}">
@@ -692,13 +692,14 @@ function catalogBlock(t, { href, lang }) {
           <div class="facet-opts">${lines.filter((l) => l.length).map((l) => chipLine(key, l, text)).join('')}</div>
         </div>`;
   const rows = items.map((i) => {
+    // [felirat, érték, törés nélküli-e, az oszlop kulcsa (a kereső ebből tudja, melyik szó melyik oszlopra vonatkozik – site.js)]
     const cells = [
-      [c.species, t.products.items[i.species].name, 'c-fix'],
-      [c.type, c.types[i.type]],
-      [c.size, mm(i.size), 'c-fix'],
-      ...(hasW ? [[c.width, i.width || '–']] : []),
-      ...(hasL ? [[c.length, i.length || '–']] : []),
-      [c.drying, c.dryings[i.drying], 'c-fix'],
+      [c.species, t.products.items[i.species].name, 'c-fix', 'species'],
+      [c.type, c.types[i.type], '', 'type'],
+      [c.size, mm(i.size), 'c-fix', 'size'],
+      ...(hasW ? [[c.width, i.width || '–', '', 'width']] : []),
+      ...(hasL ? [[c.length, i.length || '–', '', 'length']] : []),
+      [c.drying, c.dryings[i.drying], 'c-fix', 'drying'],
     ];
     const text = cells.map(([, v]) => v).join(', ');
     // telefonon a sor három rövid sorból áll: fent a fafaj és a vastagság (a méret nem törik ketté), alatta a típus, a harmadik
@@ -708,7 +709,7 @@ function catalogBlock(t, { href, lang }) {
     const extra = { 0: ['c-main', ` ${mm(i.size).replace(/ /g, '\u00a0')}`], 1: ['c-sub', sub] };
     // c-fix: széles nézetben nem törik (fafaj, méret, szárítás) – ha szűk a hely, a típus neve törik, a vesszőnél
     const cls = (n, fix) => [extra[n] && extra[n][0], fix].filter(Boolean).join(' ');
-    return `<tr data-species="${i.species}" data-type="${i.type}" data-size="${esc(i.size)}" data-drying="${i.drying}">${cells.map(([k, v, fix], n) => `<td data-label="${esc(k)}"${cls(n, fix) ? ` class="${cls(n, fix)}"` : ''}>${esc(v)}${extra[n] ? `<span class="c-more">${esc(extra[n][1])}</span>` : ''}</td>`).join('')}<td class="cat-act"><button type="button" class="cat-pick" data-pick hidden aria-label="${esc(`${t.builder.choose}: ${text}`)}">${esc(t.builder.choose)}</button></td></tr>`;
+    return `<tr data-species="${i.species}" data-type="${i.type}" data-size="${esc(i.size)}" data-drying="${i.drying}">${cells.map(([k, v, fix, col], n) => `<td data-label="${esc(k)}" data-k="${col}"${cls(n, fix) ? ` class="${cls(n, fix)}"` : ''}>${esc(v)}${extra[n] ? `<span class="c-more">${esc(extra[n][1])}</span>` : ''}</td>`).join('')}<td class="cat-act"><button type="button" class="cat-pick" data-pick hidden aria-label="${esc(`${t.builder.choose}: ${text}`)}">${esc(t.builder.choose)}</button></td></tr>`;
   }).join('\n          ');
   return `      <div class="bench-main" id="gyakori">
       <h3>${esc(t.builder.commonTitle)}</h3>
@@ -720,9 +721,9 @@ function catalogBlock(t, { href, lang }) {
         ${facet('drying', c.drying, [uniq('drying')], (v) => c.dryings[v])}
         <div class="facet facet-search"><label class="facet-label" for="c-q">${esc(c.search)}</label><div class="facet-opts"><input id="c-q" type="search" placeholder="${esc(c.searchPlaceholder)}" autocomplete="off"></div></div>
       </form>
-      <p class="cat-meta"><span id="cat-count" role="status" aria-live="polite" tabindex="-1" data-one="${esc(c.results.one)}" data-few="${esc(c.results.few)}" data-other="${esc(c.results.other)}">${esc(countText(items.length))}</span> <button type="button" id="cat-reset" class="cat-reset" hidden>${esc(c.reset)}</button></p>
+      <p class="cat-meta"><span id="cat-count" role="status" aria-live="polite" tabindex="-1" data-one="${esc(c.results.one)}" data-few="${esc(c.results.few)}" data-other="${esc(c.results.other)}">${esc(countText(items.length))}</span> <button type="button" id="cat-reset" class="cat-reset" hidden>${esc(c.reset)}</button><span id="cat-note" class="vh" role="status" data-tpl="${esc(c.dropped)}"></span></p>
       <table class="cat-table" id="cat-table">
-        <thead><tr><th>${esc(c.species)}</th><th>${esc(c.type)}</th><th class="c-tight">${esc(c.size)}<span class="c-sizer" aria-hidden="true">${sizer}</span></th>${hasW ? `<th>${esc(c.width)}</th>` : ''}${hasL ? `<th>${esc(c.length)}</th>` : ''}<th>${esc(c.drying)}</th><th></th></tr></thead>
+        <thead><tr><th>${esc(c.species)}${sizer(items.map((i) => t.products.items[i.species].name))}</th><th>${esc(c.type)}${sizer(items.map((i) => c.types[i.type]), true)}</th><th class="c-tight">${esc(c.size)}${sizer(sizes.map(mm))}</th>${hasW ? `<th>${esc(c.width)}${sizer(items.map((i) => i.width || '–'), true)}</th>` : ''}${hasL ? `<th>${esc(c.length)}${sizer(items.map((i) => i.length || '–'), true)}</th>` : ''}<th>${esc(c.drying)}${sizer(items.map((i) => c.dryings[i.drying]))}</th><th></th></tr></thead>
         <tbody>
           ${rows}
         </tbody>

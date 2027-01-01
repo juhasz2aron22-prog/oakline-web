@@ -8,23 +8,99 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Megérkezés horgonnyal (pl. …/termekek/#kereso): amíg a látogató maga nem görget, a hivatkozott rész a helyén marad akkor is, ha fölötte
-  // még változik az elrendezés (betűk, képek, élő darablista). A böngésző saját kiegyenlítése ki van kapcsolva (site.css: html.js,
-  // overflow-anchor), mert a betöltés közben változó részek mellett kiszámíthatatlanul mozdította el a lapot – ami számít, azt itt igazítjuk.
-  // Visszalépésnél és újratöltésnél a böngésző a korábbi helyet állítja vissza: ott nem a horgonyhoz igazítunk.
+  // Megérkezés és visszatérés. Aki horgonnyal érkezik (pl. …/termekek/#kereso), annál a hivatkozott rész a helyén marad akkor is, ha
+  // fölötte még változik az elrendezés (betűk, képek, élő darablista) – amíg maga nem görget. Aki újratölt vagy visszalép, azt az oldal
+  // oda és úgy várja, ahol és ahogy otthagyta. A böngésző saját „helyben tartó” kiegyenlítése ki van kapcsolva (site.css: overflow-anchor),
+  // mert a betöltés közben változó részek mellett kiszámíthatatlanul mozdította el a lapot – ami számít, azt itt igazítjuk.
   const entry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
-  const restored = !!entry && (entry.type === 'reload' || entry.type === 'back_forward'); // a böngésző a korábbi görgetési helyet állítja vissza
+  const restored = !!entry && (entry.type === 'reload' || entry.type === 'back_forward'); // újratöltés vagy visszalépés (újra felépített oldallal)
+  // Amit ehhez az előzmény-bejegyzéshez megjegyzünk (history.state): a lap helye (y, a, o), a méretlista szűrője (f), a darabok fafaj-szűrője (pf).
+  // Újratöltésnél és visszalépésnél ebből áll vissza az oldal. A böngésző saját visszaállítása erre nem elég: a Chrome nem mindig a mentett
+  // helyre áll, hanem egy elemhez viszonyít, még a képek és a darablista megérkezése előtt (a lap alja közelében így száz-kétszáz képponttal
+  // feljebb állt meg), a szűrő mezőit pedig újratöltéskor kiüríti – más lista alatt ugyanaz a hely már mást mutat.
+  const past = restored && history.state && typeof history.state === 'object' ? history.state : {};
+  const spot = Number.isFinite(past.y) ? past.y : null; // a hely, ahol a látogató az oldalt otthagyta
+  // A hely a tartalomhoz kötve is megvan: melyik rész (azonosítós szakasz vagy a méretlista) kezdődik a képernyő felső harmadában vagy
+  // följebb (a), és a lap annak a tetejétől mennyivel állt lejjebb (o). Visszatéréskor ebből számolunk, amíg az a rész megvan: így akkor
+  // is ugyanaz a tartalom áll a képernyőn, ha közben fölötte más lett a lap magassága (kevesebb sor a kosárban, új darab a listán).
+  const mark = () => {
+    const limit = header.getBoundingClientRect().bottom + window.innerHeight / 3;
+    let hit = null;
+    document.querySelectorAll('main section[id], #gyakori').forEach((el) => {
+      if (!el.getClientRects().length) return;
+      const top = el.getBoundingClientRect().top;
+      if (top <= limit && (!hit || top >= hit.top)) hit = { el, top };
+    });
+    return hit;
+  };
+  // Az első szövegblokk, amelyik a fejléc vonala alatt kezdődik: ablakméret-váltáskor ez marad a helyén (a böngészők saját kiegyenlítése
+  // is egy ilyen elemhez igazít). A képernyőhöz tapadó doboz (az összeállító és a kosár oldalsó oszlopa, a kapcsolat és a feldolgozás
+  // oldalsó szövege) elemei nem jöhetnek szóba: azok a görgetéssel együtt járnak, hozzájuk igazítani nem lehet.
+  const loose = (el) => {
+    for (let a = el; a && a !== document.body; a = a.parentElement) if (/sticky|fixed/.test(getComputedStyle(a).position)) return false;
+    return true;
+  };
+  const look = () => {
+    const line = header.getBoundingClientRect().bottom;
+    for (const el of document.querySelectorAll('main h1,main h2,main h3,main h4,main p,main li,main tr,main figure')) {
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.top < line - 1 || r.top >= window.innerHeight || !loose(el)) continue;
+      return { el, gap: r.top - line };
+    }
+    return null;
+  };
+  let seen = null; // a legutóbb látott első szövegblokk – a feljegyzés írásakor frissül
+  const place = () => {
+    const el = past.a && Number.isFinite(past.o) ? document.getElementById(past.a) : null;
+    return el && el.getClientRects().length ? Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY + past.o)) : spot;
+  };
   let away = restored; // a látogató már nem a címben álló horgonyra tart
   let stirred = false; // ezen a betöltésen belül a látogató már maga görgetett vagy kattintott
-  let aimed = null;    // a lap helye közvetlenül a legutóbbi igazításunk után
+  let aimed = spot;    // a lap helye közvetlenül a legutóbbi igazításunk után
   let holding = true;  // az igazítás él (a sima görgetés bekapcsolásával végleg leáll)
+  let watching = false; // a betöltés végéig a böngésző maga is görget (horgonyhoz igazít, helyet állít vissza): addig a görgetés nem a látogatóé
+  const memo = {};
+  let memoTimer = 0;
+  let memoAt = -1e9; // az utolsó írás ideje
+  const writeMemo = () => {
+    clearTimeout(memoTimer);
+    memoTimer = 0;
+    memoAt = performance.now();
+    seen = look();
+    // amíg a korábbi helyet tartjuk (lásd keep), az marad feljegyezve: a betöltés közbeni, átmeneti hely nem írhatja felül
+    if (spot === null || stirred) {
+      const m = mark();
+      memo.y = Math.round(window.scrollY);
+      memo.a = m ? m.el.id : ''; // ha nincs ilyen rész (a lap teteje, azonosító nélküli szakaszok), marad a lap helye (y)
+      memo.o = m ? Math.round(-m.top) : 0;
+    }
+    try {
+      const now = history.state && typeof history.state === 'object' ? history.state : {};
+      if (Object.keys(memo).some((k) => JSON.stringify(now[k]) !== JSON.stringify(memo[k]))) history.replaceState({ ...now, ...memo }, '');
+    } catch { /* a böngésző nem engedi (például túl sűrű írás): marad a böngésző saját visszaállítása */ }
+  };
+  // Az írás ritkítva történik: csendes időszak után szinte azonnal, folyamatos görgetés vagy gépelés közben legfeljebb 400 ezredmásodpercenként,
+  // és az utolsó változás után még egyszer – a böngészők a túl sűrű előzmény-írást letiltják (a legszigorúbb 30 másodperc alatt százat enged).
+  // Újratöltéskor csak az számít, amit addig leírtunk: az oldal elhagyásakor írt bejegyzést a böngésző újratöltésnél nem őrzi meg.
+  const later = () => { if (!memoTimer) memoTimer = setTimeout(writeMemo, Math.max(0, 400 - (performance.now() - memoAt))); };
+  const remember = (key, value) => { memo[key] = value; later(); };
+  // Az oldal elhagyásakor csak a még le nem írt változás kerül be: ha a lap egy ideje áll, a feljegyzés már pontos, és nem mérünk újra –
+  // az elhagyás pillanatában az elrendezés már nem biztosan az, amit a látogató látott (a fejlesztői eszköz telefonos nézete ilyenkor
+  // visszavált). Ami görgetés nélkül változtat a lapon (megérkező darabok és betűk, a kosár módosulása, ablakméret), az maga kér új írást.
+  window.addEventListener('pagehide', () => { if (memoTimer) writeMemo(); });
+  window.addEventListener('hashchange', later); // lapon belüli ugrás: az új előzmény-bejegyzés is megkapja a feljegyzést
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, () => { away = true; stirred = true; }, { passive: true }));
   // A görgetősáv húzása nem ad egér- vagy billentyűeseményt: ha a lap nem ott áll, ahová legutóbb igazítottuk, a látogató maga görgetett.
-  // (Nem az, ha csak a lap lett rövidebb, és ezért áll feljebb, a lap legalján.) Csak a lap betöltése után figyeljük: addig a böngésző
-  // maga is újra meg újra a horgonyhoz igazít, és az ő mozdítását nem szabad a látogatóénak nézni.
+  // (Nem az, ha csak a lap lett rövidebb, és ezért áll feljebb, a lap legalján.) Csak a betöltés után figyeljük: addig a böngésző maga is
+  // újra meg újra görget, és az ő mozdítását nem szabad a látogatóénak nézni.
+  let watchedAt = 0; // mikor ért véget a betöltés alatti igazítás
   window.addEventListener('scroll', () => {
-    if (pending.has('load') || aimed === null || Math.abs(window.scrollY - aimed) <= 2) return;
+    later();
+    if (!watching || aimed === null || Math.abs(window.scrollY - aimed) <= 2) return;
     if (window.scrollY < aimed && window.scrollY >= doc.scrollHeight - window.innerHeight - 2) return;
+    // A böngésző a saját visszaállítását megkésve, a betöltés után is elvégezheti (telefonon így tesz): az pontosan a régi helyre tesz.
+    // Ha mi a tartalomhoz kötve máshová igazítottunk, ez nem a látogató görgetése – visszaigazítunk.
+    if (spot !== null && !stirred && Math.abs(window.scrollY - spot) <= 1 && performance.now() - watchedAt < 3000 && keep()) return;
     away = true; stirred = true;
   }, { passive: true });
   // lapon belüli hivatkozásra kattintott: innentől annak a célja a mérvadó
@@ -41,10 +117,42 @@
     aimed = window.scrollY;
     return true;
   };
+  // A lap a helyén marad: újratöltés és visszalépés után a feljegyzett helyen (amíg a látogató nem nyúl az oldalhoz), egyébként a címben
+  // álló horgonynál. Ha a lap még rövidebb a kelleténél, addig megy, ameddig tud – és amint megnő, a helyére áll.
+  const keep = () => {
+    if (!holding) return false;
+    if (spot === null || stirred) return aim();
+    const want = place();
+    if (Math.abs(window.scrollY - want) > 1) window.scrollTo({ top: want, behavior: 'instant' });
+    aimed = window.scrollY;
+    return true;
+  };
+  // Ablakméret-váltás, elforgatás: ugyanaz a szövegblokk marad ugyanott a fejléc alatt – a böngésző saját kiegyenlítése helyett, amely ki
+  // van kapcsolva. Csak a szélesség változása számít (telefonon a címsor eltűnése a magasságot változtatja, a lapot nem); a lap legtetején
+  // nincs mit igazítani; amíg a betöltés alatti igazítás él, azt a keep végzi.
+  let wide = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === wide) return;
+    wide = window.innerWidth;
+    later();
+    if (keep() || window.scrollY < 1 || !seen || !seen.el.isConnected) return;
+    const r = seen.el.getBoundingClientRect();
+    if (!r.height || !loose(seen.el)) { seen = look(); return; } // az új szélességnél nincs kint, vagy már a képernyőhöz tapad: innen újat keresünk
+    const want = Math.max(0, Math.round(r.top + window.scrollY - header.getBoundingClientRect().bottom - seen.gap));
+    if (Math.abs(window.scrollY - want) > 1) window.scrollTo({ top: want, behavior: 'instant' });
+  });
   // Minden elrendezés-változás után (ha a lap magassága változik), még a kirajzolás előtt újra a helyére igazítunk – így a cél betöltés
   // közben sem áll máshol egyetlen képkockán sem, bármi változott is fölötte.
-  const watcher = 'ResizeObserver' in window ? new ResizeObserver(() => { aim(); }) : null;
+  const watcher = 'ResizeObserver' in window ? new ResizeObserver(() => { keep(); }) : null;
   if (watcher) watcher.observe(document.body);
+  // Visszatérésnél akkor is, amikor ez a szkript végzett az oldal előkészítésével (szűrő, összeállító, rövidített lista: a lap ekkor kapja
+  // meg a szkriptes alakját), és a betöltés végéig minden képkocka kirajzolása előtt: a böngésző a saját visszaállításával közben is
+  // odébb teheti a lapot, és az a hely egyetlen képkockára se látsszon.
+  if (spot !== null) {
+    queueMicrotask(keep);
+    const everyFrame = () => { if (watching || stirred) return; keep(); requestAnimationFrame(everyFrame); };
+    requestAnimationFrame(everyFrame);
+  }
 
   // Sima görgetés csak a látogató saját, lapon belüli ugrásainál van, és csak a végleges oldalon: ha a lap betöltődött, a betűk megjöttek,
   // és az élő darablista is megérkezett. Addig minden ugrás azonnali – a mozgásban lévő sima görgetésre a fenti igazítás rárakódna,
@@ -58,9 +166,12 @@
     holding = false;
     doc.classList.add('is-smooth');
   };
-  const done = (what) => { aim(); pending.delete(what); smooth(); };
+  const done = (what) => { keep(); pending.delete(what); smooth(); later(); };
   ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((ev) => window.addEventListener(ev, () => { acted = true; smooth(); }, { once: true, passive: true, capture: true }));
-  if (document.readyState === 'complete') done('load'); else window.addEventListener('load', () => done('load'), { once: true });
+  // a betöltés után a böngésző még egyszer visszaállíthat egy helyet: azt a következő körben igazítjuk a sajátunkra, és onnantól figyeljük,
+  // görget-e a látogató
+  const loaded = () => { done('load'); setTimeout(() => { keep(); watching = true; watchedAt = performance.now(); later(); }, 0); };
+  if (document.readyState === 'complete') loaded(); else window.addEventListener('load', loaded, { once: true });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => done('fonts'), () => done('fonts'));
 
   // mobil menü
@@ -289,15 +400,40 @@
   // keresőszó viszont soha nem vesz le jelölést: ha a szó és a jelölések együtt semmit nem adnak, azt az üzenet mondja meg.
   const cat = document.getElementById('cat-filters');
   if (cat) {
-    // ékezet, kis- és nagybetű nem számít, és a méret írásmódja sem: „100x100”, „100 x 100” és „100 × 100”, illetve
-    // „27mm” és „27 mm” ugyanaz (gépelés közben a félkész „100 x” is találat marad)
+    // ékezet, kis- és nagybetű nem számít, és az írásmód sem: „100x100”, „100 x 100”, „100*100” és „100 × 100”, illetve „27mm”,
+    // „27 mm”, „27-es”, „27-esből” és „27er” ugyanaz (gépelés közben a félkész „100 x” is találat marad); a vessző, a pontosvessző
+    // és a mondatvégi pont szóköznek számít („tölgy, 52.”), az aposztróf minden formája egyforma („l’air”)
     const norm = (s) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
-      .replace(/(\d)\s*[x×]\s*(?=\d)/g, '$1×').replace(/(\d)\s*[x×](?=\s|$)/g, '$1×').replace(/(\d)\s+(?=mm\b)/g, '$1');
+      .replace(/[’‘`´]/g, "'").replace(/[,;]|\.(?=\s|$)/g, ' ')
+      .replace(/(\d)\s*[x×*]\s*(?=\d)/g, '$1×').replace(/(\d)\s*[x×*](?=\s|$)/g, '$1×').replace(/(\d)\s+(?=mm\b)/g, '$1')
+      .replace(/(\d|\dmm)-[a-z]+/g, '$1').replace(/(\d)(?:es|as|os|er)\b/g, '$1');
     const rows = [...document.querySelectorAll('#cat-table tbody tr')];
-    // a keresett szöveg a sor celláiból áll össze; a telefonos nézet kiegészítését (.c-more) nem olvassuk bele, mert az a többi
-    // cella ismétlése a mezők nevével – különben a „hossz” szóra minden olyan sor találat lenne, amelyiknek van megadott hossza
+    // a keresett szöveg a sor celláiból áll össze, oszloponként is (data-k: az oszlop kulcsa); a telefonos nézet kiegészítését
+    // (.c-more) nem olvassuk bele, mert az a többi cella ismétlése a mezők nevével – különben a „hossz” szóra minden olyan sor
+    // találat lenne, amelyiknek van megadott hossza
     const cellText = (td) => [...td.childNodes].filter((n) => !(n.nodeType === 1 && n.classList.contains('c-more'))).map((n) => n.textContent).join('');
-    rows.forEach((tr) => { tr._text = norm([...tr.cells].filter((td) => !td.classList.contains('cat-act')).map(cellText).join(' ')); });
+    rows.forEach((tr) => {
+      tr._cols = {};
+      [...tr.cells].forEach((td) => { if (td.dataset.k) tr._cols[td.dataset.k] = norm(cellText(td)); });
+      tr._text = Object.values(tr._cols).join(' ');
+    });
+    const cols = rows.length ? Object.keys(rows[0]._cols) : [];
+    const vals = {}; // oszloponként a különböző értékek
+    cols.forEach((k) => { vals[k] = [...new Set(rows.map((tr) => tr._cols[k]))]; });
+    // kötőszavak, amelyeket a kereső átlép („27 és 32”, „Eiche oder Robinie”)
+    const STOP = new Set(['es', 'vagy', 'meg', 'und', 'oder', 'et', 'ou', 'si', 'sau', 'and', 'or']);
+    // szó elején áll-e a keresett rész az értékben (előtte nincs betű vagy szám)
+    const lead = (v, w) => {
+      for (let i = v.indexOf(w); i !== -1; i = v.indexOf(w, i + 1)) if (i === 0 || !/[\p{L}\p{N}]/u.test(v[i - 1])) return true;
+      return false;
+    };
+    // „27-52”: tól–ig – a közte lévő vastagságok is (a keresztmetszetek nem); ha nincs közte semmi, a két szám külön szó
+    const span = (m, a, b) => {
+      const lo = Math.min(a, b);
+      const hi = Math.max(a, b);
+      const inside = (vals.size || []).filter((v) => /^\d+mm$/.test(v) && parseInt(v, 10) >= lo && parseInt(v, 10) <= hi);
+      return inside.length ? inside.join(' ') : `${a} ${b}`;
+    };
     const q = document.getElementById('c-q');
     const boxes = [...cat.querySelectorAll('input[type=checkbox]')];
     const keys = [...new Set(boxes.map((b) => b.name))];
@@ -313,11 +449,36 @@
     const countText = (n) => (count.dataset[plural ? plural.select(n) : 'other'] || count.dataset.other).replace('{n}', n);
     // a szűrés pillanatnyi állása: megfelel-e egy sor, és él-e még egy gomb (noSearch: a keresőszó figyelmen kívül marad)
     const state = (noSearch) => {
-      const words = noSearch ? [] : norm(q.value).split(/\s+/).filter(Boolean);
+      const words = noSearch ? [] : [...new Set(norm(q.value).replace(/(\d+)(?:mm)?\s*[-–—]\s*(\d+)(?:mm)?(?![\d×])/g, span).split(/\s+/).filter(Boolean))];
+      // A beírt szavak ugyanúgy működnek, mint a gombok: ami ugyanarra az oszlopra vonatkozik, abból bármelyik megfelel („27, 32”,
+      // „tölgy akác”), a különböző oszlopok szavai egymást szűkítik („tölgy 52”). Egy oszlopon belül az az érték felel meg, amelyik
+      // a legtöbb beírt szót tartalmazza: a „szélezetlen deszka” így csak a szélezetlent adja, nem minden deszkát. Amelyik szó több
+      // oszlopra is illik (vagy egyikre sem), annak a sor szövegében kell szerepelnie – ilyen a gépelés közbeni, félkész szó is.
+      const own = {};
+      const free = [];
+      words.forEach((w) => {
+        if (STOP.has(w)) return;
+        const at = cols.filter((k) => vals[k].some((v) => v.includes(w)));
+        if (at.length === 1) (own[at[0]] = own[at[0]] || []).push(w);
+        else free.push(w);
+      });
+      const fits = {};
+      Object.keys(own).forEach((k) => {
+        // egy szóra azok az értékek felelnek meg, amelyekben szó elején áll – ha ilyen nincs, azok, amelyekben bárhol:
+        // a „besäumt” így a „Besäumte…” típust adja, és nem az „Unbesäumte…”-t is, az „52” az 52 mm-t, és nem a 152-t is
+        const got = vals[k].map(() => []);
+        own[k].forEach((w) => {
+          const has = vals[k].map((v) => v.includes(w));
+          const first = vals[k].map((v, n) => has[n] && lead(v, w));
+          (first.some(Boolean) ? first : has).forEach((yes, n) => { if (yes) got[n].push(w); });
+        });
+        fits[k] = new Set(vals[k].filter((v, n) => got[n].length && !got.some((g) => g.length > got[n].length && got[n].every((w) => g.includes(w)))));
+      });
+      const found = (tr) => free.every((w) => tr._text.includes(w)) && Object.keys(fits).every((k) => fits[k].has(tr._cols[k]));
       const picked = {};
       keys.forEach((k) => { picked[k] = boxes.filter((b) => b.name === k && b.checked).map((b) => b.value); });
       // megfelel-e a sor a keresésnek és a csoportoknak (a `skip` csoportot nem nézzük: ez kell a gombok elérhetőségéhez)
-      const hit = (tr, skip) => words.every((w) => tr._text.includes(w)) && keys.every((k) => k === skip || !picked[k].length || picked[k].includes(tr.dataset[k]));
+      const hit = (tr, skip) => found(tr) && keys.every((k) => k === skip || !picked[k].length || picked[k].includes(tr.dataset[k]));
       // él a gomb, ha van sora úgy, hogy a többi csoport és a keresés is engedi
       const live = (b) => rows.some((tr) => tr.dataset[b.name] === b.value && hit(tr, b.name));
       return { words, hit, live };
@@ -325,11 +486,12 @@
     // a bejelölt gombok közül lekapcsol, amelyiknek a többi csoport jelölései mellett nincs sora (addig ismételve, amíg akad
     // ilyen). A keresőszót itt nem nézzük: a gépelés nem vehet le jelölést.
     const prune = () => {
+      const off = [];
       for (;;) {
         const { live } = state(true);
         const dead = boxes.filter((b) => b.checked && !live(b));
-        if (!dead.length) return;
-        dead.forEach((b) => { b.checked = false; });
+        if (!dead.length) return off;
+        dead.forEach((b) => { b.checked = false; off.push(b.nextElementSibling.textContent.trim()); });
       }
     };
     const apply = () => {
@@ -359,6 +521,7 @@
       table.hidden = n === 0;
       reset.hidden = !filtering;
       more.hidden = !cut || n <= SHORT;
+      remember('f', { q: q.value, on: boxes.filter((b) => b.checked).map((b) => `${b.name}:${b.value}`), all: showAll });
     };
     more.addEventListener('click', () => {
       showAll = true;
@@ -367,10 +530,21 @@
       const next = rows[SHORT] && rows[SHORT].querySelector('[data-pick]:not([hidden])');
       if (next) next.focus();
     });
-    const refresh = () => { prune(); apply(); };
+    // ha egy jelölés magától került le, a képernyőn látszik – a felolvasóprogramnak külön sor mondja meg (a találatszám mellett)
+    const note = document.getElementById('cat-note');
+    const refresh = () => { const off = prune(); apply(); note.textContent = off.length ? note.dataset.tpl.replace('{x}', off.join(', ')) : ''; };
+    // Újratöltés és visszalépés után a lista ugyanaz, mint amit a látogató otthagyott: a keresőszó, a jelölések és a teljes lista
+    // kinyitása az előzmény-bejegyzésből áll vissza (a Chrome újratöltéskor kiüríti az űrlapmezőket, a kinyitást pedig egyik böngésző
+    // sem őrzi meg) – különben a lap ugyanazon a helyen már más sorokat mutatna
+    const was = past.f && typeof past.f === 'object' ? past.f : null;
+    if (was) {
+      if (typeof was.q === 'string') q.value = was.q;
+      if (Array.isArray(was.on)) boxes.forEach((b) => { b.checked = was.on.includes(`${b.name}:${b.value}`); });
+      showAll = was.all === true;
+    }
     refresh();
     cat.hidden = false;
-    q.addEventListener('input', apply);
+    q.addEventListener('input', () => { note.textContent = ''; apply(); });
     cat.addEventListener('change', (e) => { if (e.target.type === 'checkbox') refresh(); });
     // a halvány, de még kijelölt gomb nem jelölhető be; amikor a kijelölés továbblép róla, letiltódik
     cat.addEventListener('click', (e) => { if (e.target.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
@@ -381,7 +555,7 @@
     window.addEventListener('pageshow', refresh);
     // törlés után a kijelölés a találatszámra kerül: ott marad, ahol a gomb állt (a lap nem ugrik el, a felolvasóprogram
     // bemondja az új darabszámot); a keresőmezőre azért nem, mert telefonon az felhozná a billentyűzetet
-    reset.addEventListener('click', () => { cat.reset(); apply(); count.focus(); });
+    reset.addEventListener('click', () => { cat.reset(); note.textContent = ''; apply(); count.focus(); });
   }
 
   // egyedi darab több fotóval: a kis képre kattintva az lesz a nagy kép
@@ -542,7 +716,7 @@
       if (!hashPiece()) return;
       // a cím még a darabra mutat: ha ezen az oldalon nyitották meg, egyet visszalépünk, különben csak levesszük a címről
       if (history.state && history.state.piece) { leaving = true; history.back(); }
-      else history.replaceState(null, '', location.pathname + location.search);
+      else { history.replaceState(null, '', location.pathname + location.search); later(); }
     });
     return { dlg, fill };
   };
@@ -563,9 +737,12 @@
     if (li) openPiece(li, false);
     else if (pview && pview.dlg.open) pview.dlg.close();
     else if (code && list && settled) {
-      // a hivatkozott darab már nincs a listán (elkelt vagy levették): a címről levesszük, és a darabok szakaszához visszük az oldalt
-      history.replaceState(null, '', location.pathname + location.search);
-      list.closest('section').scrollIntoView({ behavior: 'instant' });
+      // a hivatkozott darab már nincs a listán (elkelt vagy levették): a cím innentől a darabok szakaszára mutat, és oda visszük az oldalt
+      // (így a szakasz a betöltés végéig a helyén is marad, ugyanúgy, mint bármelyik horgonnyal érkezőnél)
+      const sec = list.closest('section');
+      history.replaceState(null, '', `${location.pathname}${location.search}${sec.id ? `#${sec.id}` : ''}`);
+      later();
+      if (!aim()) sec.scrollIntoView({ behavior: 'instant' });
     }
   };
   document.addEventListener('click', (e) => {
@@ -575,7 +752,7 @@
     if (!li || !li.dataset.code || li.closest('.pieces-teaser')) return; // a főoldali ízelítő a Termékek oldalra visz
     e.preventDefault();
     const hash = PIECE + encodeURIComponent(li.dataset.code);
-    if (location.hash !== hash) history.pushState({ piece: true }, '', hash);
+    if (location.hash !== hash) { history.pushState({ piece: true }, '', hash); later(); }
     openPiece(li, true);
   });
   window.addEventListener('popstate', () => { leaving = false; syncPiece(); });
@@ -583,6 +760,12 @@
 
   // az egyedi darabok „Érdekel” gombjait a kosár kezelője élesíti (lent); a darabok később is érkezhetnek
   let syncUnique = () => {};
+  // ugyanígy a darabok fafaj-szűrőjét; újratöltés és visszalépés után az a fafaj marad kiválasztva, amelyiket a látogató otthagyta
+  let showSpecies = () => {};
+  const backToSpecies = (pf) => {
+    const f = typeof past.pf === 'string' && past.pf ? [...pf.querySelectorAll('button')].find((x) => x.dataset.f === past.pf) : null;
+    if (f) showSpecies(f);
+  };
 
   // fejléc: kosár-számláló, ha van már tétel a kosárban
   const navList = document.getElementById('nav-list');
@@ -901,12 +1084,13 @@
       const pf = document.getElementById('piece-filter');
       if (pf) {
         pf.hidden = !pf.children.length; // élő listánál a szűrő a darabokkal együtt érkezik
-        pf.addEventListener('click', (e) => {
-          const f = e.target.closest('button');
-          if (!f) return;
+        showSpecies = (f) => {
           pf.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
           document.querySelectorAll('.piece').forEach((p) => { p.hidden = !!f.dataset.f && p.dataset.sp !== f.dataset.f; p.classList.add('is-in'); });
-        });
+          remember('pf', f.dataset.f || '');
+        };
+        pf.addEventListener('click', (e) => { const f = e.target.closest('button'); if (f) showSpecies(f); });
+        backToSpecies(pf); // a kész oldalba épített lista szűrői már megvannak
       }
       // a „Kiválasztom” gombok szkript nélkül nem működnének, ezért rejtve készülnek – itt kerülnek elő
       document.querySelectorAll('[data-pick]').forEach((btn) => { btn.hidden = false; });
@@ -928,9 +1112,18 @@
     if (box) {
       box.hidden = false; render();
       // a kosár máshol is változhat (másik lap, vagy visszalépés egy korábban megnyitott oldalra): a lista mindig a tárolt állapotot mutassa,
-      // különben a „Törlés” más tételt venne le, mint amelyik mellett áll, és más menne el rendelésként, mint ami látszik
-      window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
-      window.addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) { updateNavList(); render(); } });
+      // különben a „Törlés” más tételt venne le, mint amelyik mellett áll, és más menne el rendelésként, mint ami látszik.
+      // Keskenyebb képernyőn a kosár a méretlista fölött áll: aki már alatta jár, annál a lista hosszának változása nem mozdíthatja el,
+      // amit éppen néz (a böngésző saját kiegyenlítése ki van kapcsolva) – a doboz aljának elmozdulásával visszagörgetünk.
+      const redraw = () => {
+        const before = box.getBoundingClientRect().bottom;
+        render();
+        const moved = box.getBoundingClientRect().bottom - before;
+        if (before < 200 && Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' });
+        later();
+      };
+      window.addEventListener('pageshow', (e) => { if (e.persisted) redraw(); });
+      window.addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) { updateNavList(); redraw(); } });
     }
   }
 
@@ -1030,32 +1223,41 @@
       }
       return li;
     };
-    // Újratöltés és visszalépés: a szakasz legutóbbi magasságát az előzmény-bejegyzés őrzi (lásd `settle`), és a darabok megérkezéséig
-    // előre lefoglaljuk. Így a lap már betöltéskor akkora, mint amekkora volt: a böngésző pontosan oda tud visszaállni, ahol a látogató
-    // járt (a lap legalján is), és a megérkező darabok nem tolnak el semmit. Más ablakszélességnél a mentett magasság nem érvényes.
-    const past = restored && history.state && typeof history.state === 'object' ? history.state : null;
-    const kept = past && past.w === innerWidth && past.ph > 0 ? past.ph : 0;
+    // A szakasz legutóbbi magasságát a böngészőlap munkamenete őrzi (oldalanként, az ablak szélességével együtt), és a darabok
+    // megérkezéséig előre lefoglaljuk. Így a lap már betöltéskor akkora, mint amekkora volt: újratöltésnél és visszalépésnél a böngésző
+    // pontosan oda tud visszaállni, ahol a látogató járt (a lap legalján is), és a megérkező darabok semmit nem tolnak el. Más
+    // ablakszélességnél a mentett magasság nem érvényes; a fafajra szűrt lista magasságát nem jegyezzük meg (betöltéskor a teljes lista jön).
+    const HKEY = `oakline-ph:${location.pathname}`;
+    const store = () => {
+      if (pf && pf.querySelector('[aria-pressed="true"]:not([data-f=""])')) return;
+      try { sessionStorage.setItem(HKEY, JSON.stringify({ ph: section.hidden ? 0 : section.offsetHeight, w: doc.clientWidth })); } catch { /* nincs tároló: legközelebb nincs lefoglalt hely */ }
+    };
+    let kept = 0;
+    try {
+      const was = JSON.parse(sessionStorage.getItem(HKEY));
+      if (was && was.w === doc.clientWidth && was.ph > 0) kept = was.ph;
+    } catch { /* nincs tároló, vagy nem a miénk az érték */ }
     if (kept) section.style.minHeight = `${kept}px`;
     // A darabok megjelenése megnöveli a szakaszt. Aki a címben álló horgonyra tart (megérkezéskor, vagy mert a darabok megérkezése előtt
-    // lapon belüli hivatkozásra kattintott – pl. a fűrészáru csempéjére), annál a hivatkozott rész a helyére kerül. Aki már a szakasz alatt
-    // jár, annál az oldal nem mozdulhat el alóla: a következő szakasz elmozdulásával visszagörgetünk. Újratöltés és visszalépés után, amíg
-    // a látogató nem nyúl az oldalhoz, lefoglalt hely nélkül nem igazítunk: a böngésző a darabokkal együtt mért helyet állította vissza.
+    // lapon belüli hivatkozásra kattintott – pl. a fűrészáru csempéjére), annál a hivatkozott rész a helyére kerül; újratöltés és visszalépés
+    // után a visszaállított hely marad. Aki már a szakasz alatt jár, annál az oldal nem mozdulhat el alóla: a következő szakasz elmozdulásával
+    // visszagörgetünk. Ha újratöltés vagy visszalépés után a böngésző csak a betöltés végén állította vissza a helyet, és a szakasznak nem
+    // volt lefoglalt helye, nem igazítunk: a visszaállított hely a darabokkal együtt mért lapra vonatkozik.
     const settle = (change) => {
       if (!pending.has('pieces')) { change(); return; } // egyszer már megtörtént: a lapot többé nem mozdítjuk
       const next = section.nextElementSibling;
       const before = next ? next.getBoundingClientRect().top : Infinity;
       change();
       section.style.minHeight = '';
-      if (!aim() && (stirred || !restored || kept)) {
+      if (!keep() && (stirred || !restored || kept)) {
         const moved = next ? next.getBoundingClientRect().top - before : 0;
         if (before < 200 && Math.abs(moved) > 1) window.scrollBy({ top: moved, behavior: 'instant' });
       }
-      try {
-        const now = history.state && typeof history.state === 'object' ? history.state : {};
-        history.replaceState({ ...now, ph: section.hidden ? 0 : section.offsetHeight, w: innerWidth }, '');
-      } catch { /* a böngésző nem engedi: újratöltéskor nincs lefoglalt hely */ }
+      store();
       done('pieces'); // innentől a lapon belüli ugrás már lehet sima
     };
+    // ablakméret-váltás után (más szélességnél más a szakasz magassága) a megjegyzett érték is frissül
+    if ('ResizeObserver' in window) new ResizeObserver(() => { if (!pending.has('pieces')) store(); }).observe(section);
     const finish = (text) => {
       settle(() => {
         if (limit) { section.hidden = true; return; } // a főoldali ízelítő üresen nem marad kint
@@ -1093,6 +1295,7 @@
             const fbtn = (key, label, on) => { const b = el('button', '', label); b.type = 'button'; b.dataset.f = key; b.setAttribute('aria-pressed', String(on)); return b; };
             pf.replaceChildren(fbtn('', P.s.all, true), ...species.map((sp) => fbtn(sp, P.species[sp], false)));
             pf.hidden = false;
+            backToSpecies(pf);
           }
           syncUnique();
         });

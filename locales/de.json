@@ -314,6 +314,7 @@
     },
     "none": "Kein Artikel entspricht Ihrer Suche. Schreiben Sie uns, was Sie benötigen – wir fertigen auch Sondermaße.",
     "reset": "Filter zurücksetzen",
+    "dropped": "Mit den übrigen Filtern kein Artikel – entfernt: {x}.",
     "sample": "Beispieldaten: Die Liste zeigt die Funktionsweise der Suche, das tatsächliche Sortiment wird noch eingepflegt.",
     "showAll": "Alle Maße anzeigen"
   },

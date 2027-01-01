@@ -314,6 +314,7 @@
     },
     "none": "Nincs a keresésnek megfelelő tétel. Írja meg, mire van szüksége – egyedi méretet is vállalunk.",
     "reset": "Szűrők törlése",
+    "dropped": "A többi szűrővel együtt nem adna találatot, ezért lekapcsolt: {x}.",
     "sample": "Mintaadatok: a lista a kereső működését mutatja, a tényleges kínálat feltöltésre vár.",
     "showAll": "Összes méret mutatása"
   },

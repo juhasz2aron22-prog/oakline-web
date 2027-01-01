@@ -26,7 +26,14 @@ Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
   szárítás egy-egy választógomb, új sor felvételekor nincs vele külön teendő. A `×` jelet tartalmazó méret
   (keresztmetszet, pl. `100 × 100`) a sima vastagságok alatt külön sorba kerül; a gombokon csak a szám áll, a
   mértékegység (mm) a csoport felirata mellett. Ami a többi választás mellett nem kapható, az halvány; ha egy már
-  bejelölt gombnak nem marad sora, magától lekapcsol – gombokkal így nem lehet üres listába jutni.
+  bejelölt gombnak nem marad sora, magától lekapcsol – gombokkal így nem lehet üres listába jutni (a felolvasóprogramnak
+  ilyenkor külön sor mondja meg, mi kapcsolt le: `catalog.dropped`).
+  A kereső a beírt szavakat oszloponként érti (`site.js`: `state`): ami ugyanarra az oszlopra vonatkozik, abból bármelyik
+  megfelel („27, 32”), a különböző oszlopok szavai egymást szűkítik („tölgy 52”). Érti a hétköznapi írásmódot is:
+  „52-es”, „100*100”, „27-40” (tól–ig), vessző, mondatvégi pont, kötőszó („27 és 32”).
+  A táblázat oszlopai szűrés közben nem mozdulnak: minden fejlécben rejtve ott áll az oszlop összes értéke (`c-sizer`).
+  A táblázat nem a képernyő, hanem a saját helye szélessége szerint vált kártyás nézetre (`@container bench`, a
+  betűmérethez mérve) – így nagyobb alapbetűnél sem csúszik az összeállító doboza alá; nyomtatásban mindig táblázat.
 - A találatszám szövege (`catalog.results`) nyelvenként három alakban áll: `one` (1), `few` és `other` – a böngésző a nyelv
   szabálya szerint választ közülük (franciául „1 article”, románul 20-tól „de”: „26 de articole”). Magyarul és németül
   mindhárom ugyanaz; új nyelvnél mindhármat ki kell tölteni.
@@ -35,15 +42,29 @@ Statikus, többnyelvű (HU / FR / DE / RO) céges oldal saját generátorral.
 - Cégadatok, címek, űrlap-végpont: `data/site.json`
 - Dizájn és működés: `src/assets/`
 - Megérkezés horgonnyal (pl. `/termekek/#kereso`): a hivatkozott részt a szkript tartja a helyén, amíg a látogató maga
-  nem görget (`site.js` eleje: `aim` – a lap magasságának minden változása után, még a kirajzolás előtt újra a helyére
-  igazít). A böngésző saját kiegyenlítése ezért ki van kapcsolva ott, ahol a `site.js` fut
-  (`html.js{overflow-anchor:none}` – a kezelőben megmarad), a sima görgetés pedig csak a látogató saját ugrásainál él
-  (`html.is-smooth`, a szkript adja, ha az oldal már végleges; ekkor az igazítás végleg leáll).
-  Újratöltéskor és visszalépéskor nincs horgonyhoz igazítás: a böngésző a korábbi helyet állítja vissza. Hogy ez a lap
-  alján is pontos legyen, az élő darablista szakaszának magasságát az előzmény-bejegyzés őrzi, és a darabok
-  megérkezéséig előre lefoglaljuk (`settle`).
+  nem görget (`site.js` eleje: `aim`, `keep` – a lap magasságának minden változása után, még a kirajzolás előtt újra a
+  helyére igazít). A böngésző saját kiegyenlítése ezért minden nyilvános oldalon ki van kapcsolva
+  (`html{overflow-anchor:none}` – a kezelőben megmarad: `kezelo.css`), a sima görgetés pedig csak a látogató saját
+  ugrásainál él (`html.is-smooth`, a szkript adja, ha az oldal már végleges; ekkor az igazítás végleg leáll).
+  Újratöltéskor és visszalépéskor az oldal oda és úgy áll vissza, ahol és ahogy a látogató otthagyta. Ezt az
+  előzmény-bejegyzés őrzi (`history.state`): a lap helyét (`y`, és a tartalomhoz kötve: melyik rész kezdődött a képernyő
+  felső harmadában vagy följebb, és a lap ahhoz képest hol állt – `a`, `o`; így akkor is ugyanaz a tartalom áll vissza,
+  ha közben fölötte más lett a lap magassága, például rövidebb a kosár), a méretlista szűrőjét (`f`) és a darabok
+  fafaj-szűrőjét (`pf`). A böngésző saját visszaállítása erre nem elég pontos (a lap alja közelében száz-kétszáz
+  képponttal feljebb állt meg), a szűrőt pedig újratöltéskor kiüríti. A feljegyzés görgetés és szűrés közben, ritkítva
+  íródik (`later`: legfeljebb 400 ezredmásodpercenként); az oldal elhagyásakor csak a még le nem írt változás kerül be,
+  újramérés nélkül. Az élő darablista szakaszának magasságát a munkamenet-tároló őrzi (oldalanként és
+  szélességenként), és a darabok megérkezéséig előre lefoglaljuk (`settle`).
+  Ablakméret-váltáskor, elforgatáskor ugyanaz a szövegblokk marad ugyanott a fejléc alatt (`look`, a `resize` kezelője).
   Ha betöltés után magasságot váltó új rész kerül az oldalra: a változást a szkriptnek kell kiegyenlítenie (ahogy a
   `settle` teszi), és sima görgetés közben ne fusson azonnali, programozott görgetés, mert a kettő összeadódik.
+  A képek helye mindenütt előre le van foglalva (szélesség és magasság, vagy képarány a stíluslapban) – új képdoboznál
+  erre figyelni kell, különben a kép megérkezésekor megugrik alatta a lap.
+- Betűk: amíg a saját betűk (Manrope, Inter) megérkeznek, a gépen lévő Arial (Linuxon Liberation Sans, Androidon Roboto)
+  áll a helyükön, a saját betűk szélességére és sormagasságára igazítva (`site.css` eleje: `Inter Fallback`,
+  `Manrope Fallback`) – így a betűk megérkezésekor a sorok nem törnek át, a lap nem mozdul. Az igazítás mért érték;
+  betűcsere esetén újra kell mérni. Ugyanezért a szövegszélességek em-ben állnak, nem ch-ben: a ch a pótbetű nullás
+  számjegyéhez igazodna (1ch = 0,6309em az Internél, 0,642em a Manropénál – új szélességnél így kell átszámolni).
 
 ```
 npm install

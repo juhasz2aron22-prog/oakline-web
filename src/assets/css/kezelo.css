@@ -1,4 +1,7 @@
 /* OAKLINE – az egyedi darabok kezelője (/kezelo/). A betűk, színek és az alap űrlapelemek a site.css-ből jönnek. */
+/* a nyilvános oldalakon a böngésző „helyben tartó” kiegyenlítése ki van kapcsolva (site.css), mert ott a szkript igazít; itt nincs
+   ilyen szkript, és a lista mentés, törlés után a látogató alatt változik: itt a böngésző kiegyenlítése kell */
+html{overflow-anchor:auto}
 .page-admin{background:var(--paper);min-height:100vh}
 .adm-wrap{width:min(100% - 32px,860px);margin-inline:auto}
 .adm-head{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper)}

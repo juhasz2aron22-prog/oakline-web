@@ -12,13 +12,28 @@
   --wrap:1240px; --gut:clamp(20px,4vw,48px); --sec:clamp(72px,10vw,140px); --hh:76px;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
+/* Pótbetűk, amíg a saját betűk megérkeznek: a gépen lévő Arial (Linuxon Liberation Sans, Androidon Roboto), a saját betűk szélességére
+   és sormagasságára igazítva – így a betűk megérkezésekor a sorok nem törnek át, és a lap nem mozdul el (első látogatáskor, lassabb
+   hálózaton ez akár két-háromszáz képpont volt). Az igazítás mért érték: a saját betűvel és a pótbetűvel kirajzolt szövegek
+   szélességének aránya az oldalak teljes szövegén. A tartományuk a saját betűkével azonos: ami azon kívül esik (→, ≈), azt továbbra
+   is a rendszer betűje rajzolja, a kész oldal így semmiben nem változik. Ugyanezért a szövegszélességek em-ben állnak, nem ch-ben:
+   a ch a pótbetű nullás számjegyéhez igazodna (1ch = 0,6309em az Internél, 0,642em a Manropénál). */
+@font-face{font-family:"Inter Fallback";font-weight:100 549;src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("LiberationSans");size-adjust:106.38%;ascent-override:91.0745%;descent-override:22.6839%;line-gap-override:0%;unicode-range:U+0000-02CC,U+02CE-02D7,U+02DA,U+02DC-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2000-206F,U+20A0-20C0,U+2113,U+2122,U+2191,U+2193,U+2212,U+2215,U+2C60-2C7F,U+A720-A7FF,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter Fallback";font-weight:550 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:101.5%;ascent-override:95.4532%;descent-override:23.7745%;line-gap-override:0%;unicode-range:U+0000-02CC,U+02CE-02D7,U+02DA,U+02DC-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2000-206F,U+20A0-20C0,U+2113,U+2122,U+2191,U+2193,U+2212,U+2215,U+2C60-2C7F,U+A720-A7FF,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope Fallback";font-weight:200 549;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:97.7%;ascent-override:109.1198%;descent-override:30.7165%;line-gap-override:0%;unicode-range:U+0000-02CC,U+02CE-02D7,U+02DA,U+02DC-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2000-206F,U+20A0-20C0,U+2113,U+2122,U+2191,U+2193,U+2212,U+2215,U+2C60-2C7F,U+A720-A7FF,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope Fallback";font-weight:550 800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("LiberationSans-Bold");size-adjust:99.5%;ascent-override:107.1457%;descent-override:30.1608%;line-gap-override:0%;unicode-range:U+0000-02CC,U+02CE-02D7,U+02DA,U+02DC-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2000-206F,U+20A0-20C0,U+2113,U+2122,U+2191,U+2193,U+2212,U+2215,U+2C60-2C7F,U+A720-A7FF,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter Fallback Roboto";font-weight:100 900;src:local("Roboto"),local("Roboto-Regular");size-adjust:107.14%;ascent-override:90.4284%;descent-override:22.523%;line-gap-override:0%;unicode-range:U+0000-02CC,U+02CE-02D7,U+02DA,U+02DC-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2000-206F,U+20A0-20C0,U+2113,U+2122,U+2191,U+2193,U+2212,U+2215,U+2C60-2C7F,U+A720-A7FF,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope Fallback Roboto";font-weight:200 800;src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto"),local("Roboto-Regular");size-adjust:105.15%;ascent-override:101.3885%;descent-override:28.5402%;line-gap-override:0%;unicode-range:U+0000-02CC,U+02CE-02D7,U+02DA,U+02DC-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2000-206F,U+20A0-20C0,U+2113,U+2122,U+2191,U+2193,U+2212,U+2215,U+2C60-2C7F,U+A720-A7FF,U+FEFF,U+FFFD}
+/* csak ott, ahol a böngésző a méretigazítást ismeri (ezt a text-wrap:balance ismerete jelzi): másutt maradna az igazítatlan Arial,
+   ami rosszabb a rendszer betűjénél */
+@supports (text-wrap:balance){:root{--head:"Manrope","Manrope Fallback","Manrope Fallback Roboto",system-ui,"Segoe UI",sans-serif;--body:"Inter","Inter Fallback","Inter Fallback Roboto",system-ui,"Segoe UI",sans-serif}}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:var(--hh);overflow-x:clip;-webkit-text-size-adjust:100%}
-/* overflow-anchor: ahol a site.js fut (html.js), ott a böngésző saját „helyben tartó” kiegyenlítése ki van kapcsolva – a betöltés közben
-   változó részek (beúszó elemek, élő darablista, szűrő) mellett a horgonyra érkező lapot néhány, olykor közel száz képponttal elmozdította.
-   Ami számít, azt a szkript igazítja (site.js: aim és settle), így minden böngészőben egyformán működik. Szkript nélkül és a kezelőben
-   (ott a site.js nem fut) a böngésző kiegyenlítése megmarad. */
-html.js{overflow-anchor:none}
+/* overflow-anchor: a böngésző saját „helyben tartó” kiegyenlítése a nyilvános oldalakon ki van kapcsolva – a betöltés közben változó részek
+   (betűk, beúszó elemek, élő darablista, szűrő) mellett a horgonyra érkező lapot néhány, olykor közel száz képponttal elmozdította, szkript
+   nélkül is. Ami számít, azt a szkript igazítja (site.js: keep, aim, settle), így minden böngészőben egyformán működik. A kezelőben
+   (ott a site.js nem fut) a böngésző kiegyenlítése megmarad: lásd kezelo.css. */
+html{overflow-anchor:none}
 /* sima görgetés csak a látogató saját ugrásainál: az osztályt a szkript adja, miután a látogató hozzányúlt az oldalhoz és az oldal végleges –
    megérkezéskor (horgonnyal a címben) a lap azonnal a helyére áll */
 @media(prefers-reduced-motion:no-preference){html.is-smooth{scroll-behavior:smooth}}
@@ -44,7 +59,7 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .section{padding-block:var(--sec)}
 .lead{font-size:clamp(1.08rem,1.4vw,1.25rem);line-height:1.6}
 .section-head{display:grid;gap:20px 64px;margin-bottom:clamp(40px,6vw,80px)}
-.section-head p{max-width:56ch;margin:0;color:var(--muted)}
+.section-head p{max-width:35.3281em;margin:0;color:var(--muted)}
 @media(min-width:900px){.section-head{grid-template-columns:1fr 1fr;align-items:end}}
 :focus-visible{outline:2px solid var(--oak);outline-offset:3px}
 /* sötét, fotós vagy zöld alapon a tölgyszín keret alig látszana: ott világos a keret */
@@ -120,10 +135,10 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(23,25,24,.62) 0%,rgba(23,25,24,.2) 26%,rgba(23,25,24,.42) 52%,rgba(23,25,24,.9) 100%)}
 .hero-panel{width:100%}
 .hero-in{width:min(100% - 2*var(--gut),var(--wrap));margin-inline:auto;padding-block:calc(var(--hh) + 64px) clamp(40px,6.5vw,84px)}
-.hero h1{font-size:clamp(2.5rem,6.2vw,5.2rem);font-weight:600;letter-spacing:-.04em;line-height:1.02;max-width:14ch}
-.hero-sub{font-size:clamp(1.08rem,1.5vw,1.35rem);max-width:46ch;margin:26px 0 34px;color:rgba(244,242,237,.94)}
+.hero h1{font-size:clamp(2.5rem,6.2vw,5.2rem);font-weight:600;letter-spacing:-.04em;line-height:1.02;max-width:8.988em}
+.hero-sub{font-size:clamp(1.08rem,1.5vw,1.35rem);max-width:29.0195em;margin:26px 0 34px;color:rgba(244,242,237,.94)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero-note{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line-light);max-width:46ch;font:600 1rem var(--head)}
+.hero-note{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line-light);max-width:29.532em;font:600 1rem var(--head)}
 @media(min-width:900px){
   /* széles képernyőn a szöveg a bal oldalon áll, ezért ott sötétebb, a kép jobb fele tiszta marad */
   .hero::after{background:linear-gradient(180deg,rgba(23,25,24,.6) 0%,rgba(23,25,24,0) 24%),linear-gradient(0deg,rgba(23,25,24,.72) 0%,rgba(23,25,24,0) 46%),linear-gradient(90deg,rgba(23,25,24,.8) 0%,rgba(23,25,24,.52) 36%,rgba(23,25,24,.06) 70%)}
@@ -144,8 +159,8 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 
 /* rólunk */
 .about-in{display:grid;gap:48px}
-.about-text h2{margin-bottom:32px;max-width:14ch}
-.about-text p{max-width:58ch}
+.about-text h2{margin-bottom:32px;max-width:8.988em}
+.about-text p{max-width:36.5898em}
 .about-text p:not(.lead){color:var(--muted)}
 .about-media{aspect-ratio:4/5}
 @media(min-width:900px){.about-in{grid-template-columns:1.1fr .9fr;gap:clamp(48px,7vw,112px);align-items:center}}
@@ -162,7 +177,7 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .materials-grid{display:grid;gap:40px 24px}
 .material figure{aspect-ratio:4/3;margin-bottom:20px;background:#2a2c2b}
 .material h3{margin-bottom:8px}
-.material p{color:rgba(244,242,237,.72);font-size:.98rem;margin:0;max-width:44ch}
+.material p{color:rgba(244,242,237,.72);font-size:.98rem;margin:0;max-width:27.7578em}
 @media(min-width:700px){.materials-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){
   .materials-grid{grid-template-columns:repeat(6,1fr);gap:56px 24px}
@@ -174,13 +189,13 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 /* feldolgozás */
 .processing-in{display:grid;gap:48px}
 .processing-side h2{margin-bottom:24px}
-.processing-side .lead{max-width:40ch}
+.processing-side .lead{max-width:25.2344em}
 .processing-side figure{aspect-ratio:4/3}
 .processing-side .offset{margin-top:36px}
 .capabilities div{padding:28px 0;border-top:1px solid var(--line)}
 .capabilities div:last-child{border-bottom:1px solid var(--line)}
 .capabilities dt{font:600 clamp(1.25rem,2vw,1.6rem)/1.2 var(--head);letter-spacing:-.02em;margin-bottom:8px}
-.capabilities dd{color:var(--muted);max-width:52ch}
+.capabilities dd{color:var(--muted);max-width:32.8047em}
 @media(min-width:900px){.processing-in{grid-template-columns:.9fr 1.1fr;gap:clamp(48px,7vw,112px);align-items:start}.processing-side{position:sticky;top:calc(var(--hh) + 24px)}}
 
 /* miért */
@@ -195,8 +210,8 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 
 /* b2b */
 .b2b-in{display:grid;gap:48px}
-.b2b h2{margin-bottom:28px;max-width:18ch}
-.b2b .lead{max-width:50ch;margin-bottom:36px}
+.b2b h2{margin-bottom:28px;max-width:11.556em}
+.b2b .lead{max-width:31.543em;margin-bottom:36px}
 .b2b h3{margin-bottom:12px;font:500 1rem/1.4 var(--body);letter-spacing:0;color:var(--muted)}
 .plain-list li{padding:16px 0;border-top:1px solid var(--line);font:600 clamp(1.1rem,1.6vw,1.35rem)/1.3 var(--head);letter-spacing:-.01em}
 .plain-list li:last-child{border-bottom:1px solid var(--line)}
@@ -205,9 +220,12 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 /* kamionos tétel */
 .truck{display:grid;background:var(--forest);color:var(--paper)}
 .truck-media{min-height:320px;background:#1d2a24}
+/* egyhasábos elrendezésben a kép helye előre le van foglalva (a fotó ehhez igazodva töltődik ki): különben a késve betöltődő kép
+   megnövelné a dobozt, és odébb tolná, ami alatta van – a lap alján éppen akkor, amikor a látogató odaér */
+@media(max-width:899px){.truck-media{aspect-ratio:4/3}}
 .truck-body{padding:clamp(56px,8vw,120px) var(--gut)}
-.truck-body h2{margin-bottom:24px;max-width:15ch}
-.truck-body .lead{max-width:50ch;color:rgba(244,242,237,.86);margin-bottom:28px}
+.truck-body h2{margin-bottom:24px;max-width:9.63em}
+.truck-body .lead{max-width:31.543em;color:rgba(244,242,237,.86);margin-bottom:28px}
 .truck .plain-list{max-width:560px;margin-bottom:36px}
 .truck .plain-list li{border-color:var(--line-light);font-size:1.05rem;font-weight:500}
 @media(min-width:900px){.truck{grid-template-columns:1fr 1fr}.truck-body{padding-inline:clamp(40px,6vw,96px);max-width:760px}}
@@ -216,7 +234,7 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .contact{background:var(--ink);color:var(--paper)}
 .contact-in{display:grid;gap:48px}
 .contact-side h2{margin-bottom:24px}
-.contact-side .lead{color:rgba(244,242,237,.8);max-width:40ch}
+.contact-side .lead{color:rgba(244,242,237,.8);max-width:25.2344em}
 .contact-side h3{font:600 .82rem var(--head);letter-spacing:.04em;color:var(--bronze);margin:40px 0 8px}
 .contact-direct li{padding:6px 0;font:600 1.2rem var(--head)}
 .contact-direct a{text-decoration:none;border-bottom:1px solid var(--line-light)}
@@ -253,12 +271,15 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .logo-footer{color:var(--paper);margin-bottom:16px}
 .footer-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:24px;border-top:1px solid var(--line-light);font-size:.85rem}
 .footer-base p{margin:0}
-@media(min-width:800px){.footer-in{grid-template-columns:1.4fr 1fr 1fr}}
+/* három hasáb, ha van rá hely – a betűmérethez mérve (em): szokásos betűnél 700 képponttól; aki nagyobb alapbetűt állított be,
+   annál a hasábok tovább maradnak egymás alatt, és a hosszú szavak (e-mail-cím) nem tolják ki a lapot oldalra */
+@media(min-width:43.75em){.footer-in{grid-template-columns:1.4fr 1fr 1fr}}
+.site-footer a,.site-footer h2{overflow-wrap:anywhere}
 
 /* aloldalak */
 .page-plain main>section:first-child{padding-top:calc(var(--hh) + clamp(56px,7vw,96px))}
 .page-plain h1{font-size:clamp(2.4rem,5.4vw,4.2rem);font-weight:600;letter-spacing:-.035em;line-height:1.04}
-.about-text h1{margin-bottom:32px;max-width:14ch}
+.about-text h1{margin-bottom:32px;max-width:8.988em}
 .processing-side h1,.contact-side h1{margin-bottom:24px}
 .nav-links a[aria-current]{border-bottom-color:var(--oak)}
 .contact-side h2{font:600 1.05rem/1.3 var(--head);letter-spacing:-.005em;color:var(--paper);margin:40px 0 10px}
@@ -339,6 +360,8 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 @media(forced-colors:active){
   .chip input:checked+span{forced-color-adjust:none;background:Highlight;border-color:Highlight;color:HighlightText}
   .chip input:disabled+span,.chip input[aria-disabled=true]+span{border-color:GrayText;color:GrayText}
+  /* a bejelölt gombon a színek kézzel vannak megadva (fent), ezért a kijelölés kerete is: a szöveg rendszerszínével */
+  .chip input:checked:focus-visible+span{outline-color:CanvasText}
 }
 @media(prefers-reduced-motion:reduce){.chip span{transition:none}}
 /* a rövidített lista többi sora (site.js) csak a képernyőn rejtett */
@@ -353,35 +376,42 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 }
 .cat-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:28px 0 8px;font:600 .95rem var(--head)}
 .cat-reset{background:none;border:0;padding:4px 0;font:inherit;color:var(--oak-deep);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* a „Szűrők törlése” kattintható felülete nagyobb a szövegénél, de a sort nem teszi magasabbá (a felület a sor fölé és alá nyúlik):
+   így amikor az első jelölésnél megjelenik, a táblázat nem ugrik egyet lefelé */
+.cat-reset{margin-block:-4px}
+@media(pointer:coarse){.cat-reset{margin-block:-12px}}
+/* csak a felolvasóprogramnak szóló szöveg */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cat-table{width:100%;border-collapse:collapse;font-size:.97rem}
 .cat-table th{text-align:left;font:600 .85rem var(--head);letter-spacing:0;color:var(--muted);padding:12px 16px 12px 0;border-bottom:1px solid var(--ink)}
 .cat-table td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle}
 .cat-table td:first-child{font-weight:600}
-/* gyakori méretek táblázata széles nézetben: a sorok egysorosak maradnak, ameddig csak lehet. A fafaj, a méret és a szárítás
-   cellája nem törik (c-fix); a méret oszlopa a legszélesebb méretéhez igazodik, ezért hosszú fejléce törik két sorba – a
-   törtvonal után –, nem az adatok (c-tight). Ha így sem fér ki, egyedül a típus neve törik – a vesszőnél. A fejlécek az
-   aljukhoz igazodnak, így a kétsoros fejléc mellett is egy vonalon állnak. (Csak erre a táblázatra: a kosár listája
-   ugyanezt az osztályt viseli.)
-   c-sizer: a fejlécben rejtve ott áll a leghosszabb méret a cellák betűjével; az oszlop így akkor is ugyanakkora, ha a
-   legszélesebb sor éppen nem látszik (szűrés, rövidített lista) – a táblázat nem ugrál szűrés közben. */
-.c-sizer{display:block;height:0;overflow:hidden;visibility:hidden;white-space:nowrap;font:400 .97rem/1 var(--body)}
-@media(min-width:761px){
-  #cat-table th{vertical-align:bottom}
-  #cat-table th.c-tight{width:1%}
-  #cat-table td.c-fix{white-space:nowrap}
-}
+/* gyakori méretek táblázata: a sorok egysorosak maradnak, ameddig csak lehet. A fafaj, a méret és a szárítás cellája nem törik
+   (c-fix); a méret oszlopa a legszélesebb méretéhez igazodik, ezért hosszú fejléce törik két sorba – a törtvonal után –, nem az
+   adatok (c-tight). Ha így sem fér ki, egyedül a típus neve törik – a vesszőnél. A fejlécek az aljukhoz igazodnak, így a kétsoros
+   fejléc mellett is egy vonalon állnak. (Csak erre a táblázatra: a kosár listája ugyanezt az osztályt viseli.)
+   c-sizer: minden oszlop fejlécében rejtve ott áll az oszlop összes értéke a cellák betűjével (build.mjs); az oszlopok így akkor is
+   ugyanolyan szélesek, ha a legszélesebb sor éppen nem látszik (szűrés, rövidített lista) – szűrés közben egyik oszlop sem mozdul.
+   Ahol a cellák törhetnek (is-wrap), a méretező is úgy törik: az oszlop legkisebb és legnagyobb szélessége egyaránt állandó. */
+.c-sizer{display:block;height:0;overflow:hidden;visibility:hidden;font:400 .97rem/1 var(--body)}
+.c-sizer span{display:block;white-space:nowrap}
+.c-sizer.is-wrap span{white-space:normal}
+th:first-child .c-sizer{font-weight:600}
+#cat-table th{vertical-align:bottom}
+#cat-table th.c-tight{width:1%}
+#cat-table td.c-fix{white-space:nowrap}
 .cat-table tbody tr:hover{background:rgba(155,117,75,.07)}
 .cat-act{text-align:right;padding-right:0!important;white-space:nowrap}
-.cat-none{padding:32px 0;border-bottom:1px solid var(--line);color:var(--muted);max-width:60ch}
+.cat-none{padding:32px 0;border-bottom:1px solid var(--line);color:var(--muted);max-width:37.8516em}
 .cat-none a{color:var(--oak-deep);font-weight:600}
+/* a kosár listája (az összeállító alatt) telefonon: a cellák egymás alatt. A gyakori méretek táblázata nem a képernyő, hanem a
+   saját helye szélessége szerint vált – lásd lejjebb: „fűrészáru-táblázat keskeny helyen”. */
 @media(max-width:760px){
-  .cat-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  .cat-table,.cat-table tbody,.cat-table tr,.cat-table td{display:block}
-  .cat-table tr{padding:16px 0;border-bottom:1px solid var(--line)}
-  .cat-table tr[hidden]{display:none}
-  .cat-table td{display:grid;grid-template-columns:42% 1fr;gap:12px;padding:3px 0;border:0}
-  .cat-table td::before{content:attr(data-label);color:var(--muted);font-weight:400}
-  .cat-table td.cat-act{display:block;text-align:left;padding-top:10px}
+  .mylist-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .mylist-table,.mylist-table tbody,.mylist-table tr,.mylist-table td{display:block}
+  .mylist-table tr{padding:16px 0;border-bottom:1px solid var(--line)}
+  .mylist-table td{padding:3px 0;border:0}
+  .mylist-table td.cat-act{text-align:left;padding-top:10px}
 }
 
 /* a rendelés összeállítója */
@@ -417,7 +447,7 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 }
 .mylist{margin-top:clamp(40px,5vw,64px)}
 .mylist h3{font-size:clamp(1.4rem,2.2vw,1.8rem);margin-bottom:16px}
-.mylist-empty{color:var(--muted);max-width:60ch}
+.mylist-empty{color:var(--muted);max-width:37.8516em}
 .mylist-empty[hidden]{display:none}
 /* Kosár oldal: balra a képes tételsorok és a rendelés menete, jobbra az összesítés és a rendelés űrlapja.
    Üres kosárnál a jobb oldal és a lépések nem látszanak. */
@@ -425,11 +455,11 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .cart .section-head{margin-bottom:clamp(28px,4vw,44px)}
 .cart.is-empty .section-head p{display:none}
 .cart .mylist{margin-top:0}
-.cart .mylist-empty:not(.mylist-empty-cta):not(.mylist-empty-text){margin:0;font:600 clamp(1.3rem,2vw,1.6rem)/1.25 var(--head);letter-spacing:-.015em;color:var(--ink)}
+.cart .mylist-empty:not(.mylist-empty-cta):not(.mylist-empty-text){margin:0;max-width:38.52em;font:600 clamp(1.3rem,2vw,1.6rem)/1.25 var(--head);letter-spacing:-.015em;color:var(--ink)}
 /* szkript nélkül a kosár nem működik: ilyenkor ez a sor mondja meg, mi a teendő */
-.cart-noscript{max-width:62ch;margin:0 0 32px;padding:18px 22px;border-left:3px solid var(--oak);background:var(--white)}
+.cart-noscript{max-width:39.1133em;margin:0 0 32px;padding:18px 22px;border-left:3px solid var(--oak);background:var(--white)}
 .cart-noscript a{font-weight:600;white-space:nowrap}
-.cart .mylist-empty-text{margin:12px 0 0;max-width:58ch;color:var(--muted)}
+.cart .mylist-empty-text{margin:12px 0 0;max-width:36.5898em;color:var(--muted)}
 .mylist-empty-cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
 .cart-items{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .cart-items[hidden],.cart-side[hidden],.cart-next[hidden]{display:none}
@@ -503,7 +533,6 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .mylist-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .cat-pick{background:none;border:0;padding:4px 0;font:600 .9rem var(--head);color:var(--oak-deep);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .cat-pick:hover{color:var(--ink)}
-@media(max-width:760px){.mylist-table td::before{content:none}.mylist-table td{display:block}}
 .list-summary{padding:18px 20px;background:var(--white);border-left:3px solid var(--oak)}
 .list-summary[hidden]{display:none}
 .list-summary p{margin:0;font-size:.97rem}
@@ -532,7 +561,7 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
 .text-link{font:600 .95rem var(--head);color:var(--oak-deep);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:rgba(125,92,55,.34)}
 .text-link::after{content:"→";display:inline-block;margin-left:.42em;transition:transform .3s var(--ease)}
 .text-link:hover::after{transform:translateX(3px)}
-.contact-steps{margin-top:4px;max-width:40ch}
+.contact-steps{margin-top:4px;max-width:25.2344em}
 .contact-steps li{padding:12px 0;border-top:1px solid var(--line-light);color:rgba(244,242,237,.86);font-size:.98rem}
 .contact-steps li:last-child{border-bottom:1px solid var(--line-light)}
 /* nyelvajánló: csendes kártya a jobb alsó sarokban – nyelvkód, egy mondat, egy link */
@@ -561,7 +590,7 @@ ul,dl,dd{margin:0;padding:0;list-style:none}
   .print-list .cart-sum dt,.print-list .cart-sum dd small{color:var(--ink)}
   .print-list .cart-sum dl>div{border-color:var(--line)}
   .print-list .cart-item{break-inside:avoid}
-  .print-list .cart-item-qty input{width:6ch;height:auto;padding:0;border:0;background:none}
+  .print-list .cart-item-qty input{width:3.852em;height:auto;padding:0;border:0;background:none}
   .print-list .reveal{opacity:1!important;transform:none!important}
   .print-list .mylist::before{content:"OAKLINE";display:block;font:800 1.3rem var(--head);letter-spacing:.16em;margin-bottom:24px}
 }
@@ -578,7 +607,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .field-check{flex-direction:row;align-items:center;gap:12px;align-self:end;min-height:50px}
 .field-check input{width:20px;height:20px;flex:none;accent-color:var(--oak)}
 .field-check label{font:600 .95rem var(--head)}
-.team{max-width:40ch}
+.team{max-width:25.2344em}
 .team li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line-light)}
 .team li:last-child{border-bottom:1px solid var(--line-light)}
 .team img{width:72px;height:72px;object-fit:cover;flex:none}
@@ -589,7 +618,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .piece-thumbs button{width:64px;aspect-ratio:4/3;padding:0;border:0;background:none;cursor:pointer;opacity:.6;outline-offset:2px}
 .piece-thumbs button[aria-pressed=true]{opacity:1;outline:2px solid var(--oak)}
 .piece-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.piece-note{margin:6px 0 0;font-size:.95rem;max-width:44ch}
+.piece-note{margin:6px 0 0;font-size:.95rem;max-width:27.7578em}
 
 /* fafajok futó sorban (Termékek oldal): a kártyák folyamatosan haladnak, rámutatásra megállnak.
    JS nélkül és csökkentett mozgásnál ugyanez kézzel görgethető sor; a mozgást a site.js kapcsolja be (.is-live). */
@@ -705,7 +734,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .piece .btn.is-on:hover{border-color:var(--ink)}
 .piece-undo{font-weight:500;color:var(--oak-deep);text-decoration:underline;text-underline-offset:3px}
 .pieces-more{margin:clamp(32px,4vw,56px) 0 0}
-.pieces-state{margin:0;max-width:60ch;color:var(--muted)}
+.pieces-state{margin:0;max-width:37.8516em;color:var(--muted)}
 @media(min-width:640px){.pieces{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.pieces{grid-template-columns:repeat(3,1fr);gap:64px 32px}}
 
@@ -713,7 +742,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .cta-band{background:var(--ink);color:var(--paper)}
 .cta-in{display:grid;gap:20px 64px;align-items:start}
 .cta-in h2{margin:0}
-.cta-in .lead{max-width:48ch;margin:0}
+.cta-in .lead{max-width:30.2813em;margin:0}
 .cta-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
 @media(min-width:900px){.cta-in{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.cats img,.more::after{transition:none}.cats a:hover img,.cats a:hover .more::after{transform:none}}
@@ -758,8 +787,8 @@ h1,h2,h3{overflow-wrap:break-word}
 /* kép–szöveg blokk; a kép mögül oldalra kilógó háttérmező */
 .split{background:var(--white)}
 .split-in{display:grid;gap:48px}
-.split-text h2{margin-bottom:28px;max-width:17ch}
-.split-text .lead{max-width:52ch;margin-bottom:32px}
+.split-text h2{margin-bottom:28px;max-width:10.914em}
+.split-text .lead{max-width:32.8047em;margin-bottom:32px}
 .split-media{aspect-ratio:4/3}
 @media(min-width:900px){.split-in{grid-template-columns:.95fr 1.05fr;gap:clamp(48px,7vw,112px);align-items:center}}
 .offset{position:relative;margin:0 0 20px 20px}
@@ -780,7 +809,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .audience img{position:absolute;inset:0;z-index:-2;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .audience a::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(23,25,24,.68);transition:background-color .5s}
 .audience h2{font-size:clamp(1.5rem,2.1vw,1.95rem);margin-bottom:14px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.audience p{max-width:34ch;margin:0 0 26px;color:rgba(244,242,237,.9);font-size:1rem;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.audience p{max-width:21.4492em;margin:0 0 26px;color:rgba(244,242,237,.9);font-size:1rem;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .audience .btn{min-height:46px;padding:0 24px}
 .audience a:hover img,.audience a:focus-visible img{transform:scale(1.04)}
 .audience a:hover::after,.audience a:focus-visible::after{background:rgba(23,25,24,.6)}
@@ -824,7 +853,6 @@ h1,h2,h3{overflow-wrap:break-word}
   .b2b-in{grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
   .about-text h1{font-size:clamp(2rem,4.6vw,2.6rem)}
 }
-@media(min-width:700px) and (max-width:799px){.footer-in{grid-template-columns:1.4fr 1fr 1fr}}
 @media(min-width:600px) and (max-width:799px){.cats{grid-template-columns:1fr 1fr;gap:40px 24px}}
 @media(min-width:640px) and (max-width:999px){.pieces-teaser li:nth-child(3){display:none}}
 /* telefon: szöveg–kép–szöveg–kép sorrend, alacsonyabb képpel */
@@ -895,23 +923,46 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
 /* űrlapmezők egységes magassággal */
 .field input:not([type=checkbox]):not([type=radio]),.field select{height:52px;min-height:0}
 
-/* fűrészáru-táblázat telefonon: három rövid sor – fent a fafaj és a vastagság, alatta a típus, majd a szárítás –,
-   a „Kiválasztom” jobb oldalt; a kiegészítést a cellák végére írt .c-more hordozza (széles képernyőn nem látszik) */
+/* fűrészáru-táblázat keskeny helyen: három rövid sor – fent a fafaj és a vastagság, alatta a típus, majd a szárítás –,
+   a „Kiválasztom” jobb oldalt; a kiegészítést a cellák végére írt .c-more hordozza (táblázatos nézetben nem látszik).
+   A váltás nem a képernyő, hanem a táblázat saját helyének szélességén múlik, a betűmérethez mérve (rem): telefonon ugyanúgy
+   vált, mint eddig, de akkor is, ha valaki nagyobb alapbetűt állított be a böngészőjében, és a táblázat a mellette álló
+   összeállító miatt már nem férne ki – különben a sorok az összeállító doboza alá csúsznának, a „Kiválasztom” gombokkal együtt.
+   Nyomtatásban is ez dönt: álló A4-es lapon a táblázat kifér, így ott tömör táblázat marad. */
 .c-more{display:none}
-@media(max-width:760px){
-  #cat-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 16px;align-items:center;padding:13px 0}
-  #cat-table td{display:none;padding:0}
-  #cat-table td::before{content:none}
-  #cat-table td.c-main,#cat-table td.c-sub{display:block}
+.bench-main{container:bench/inline-size}
+@container bench (max-width:41rem){
+  #cat-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #cat-table,#cat-table tbody{display:block}
+  #cat-table tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+  #cat-table td{display:none;padding:0;border:0}
+  #cat-table td.c-main,#cat-table td.c-sub{display:block;white-space:normal}
   #cat-table td.c-sub{font-size:.93rem;line-height:1.45;color:var(--muted)}
   #cat-table .c-more{display:inline}
   #cat-table td.c-sub .c-more{display:block}
   #cat-table td.cat-act{display:block;grid-column:2;grid-row:1/span 2;padding:0}
 }
+/* nyomtatásban a hely szélessége nem számít: a lapon mindig tömör táblázat áll (a „Kiválasztom” gombok nélkül kifér),
+   szorosabb sorokkal – a teljes lista így nagyjából egy lapra fér */
+@media print{
+  .bench-main{container-type:normal}
+  #cat-table td{padding-block:7px;line-height:1.4}
+  #cat-table tr{break-inside:avoid}
+}
+/* régebbi böngésző (2022 előtti), amelyik a fenti feltételt még nem ismeri: telefonon egyszerű, egymás alatti sorok */
+@supports not (container-type:inline-size){
+  @media(max-width:760px){
+    #cat-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    #cat-table,#cat-table tbody,#cat-table tr,#cat-table td{display:block}
+    #cat-table tr{padding:13px 0;border-bottom:1px solid var(--line)}
+    #cat-table td,#cat-table td.c-fix{padding:2px 0;border:0;white-space:normal}
+    #cat-table td.cat-act{padding-top:8px;text-align:left}
+  }
+}
 
 /* térközök és ritmus */
 .truck-body{padding-block:clamp(56px,6.5vw,96px)}
-.truck-body h2{font-size:clamp(1.9rem,3.4vw,2.9rem);max-width:20ch}
+.truck-body h2{font-size:clamp(1.9rem,3.4vw,2.9rem);max-width:12.84em}
 @media(min-width:1000px){.contact-side{position:sticky;top:calc(var(--hh) + 32px)}}
 
 /* záró ajánlatkérő sáv világos alapon: nem olvad egybe a sötét lábléccel */
@@ -948,7 +999,7 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
 /* szakaszfejléc ezen az oldalon: cím és bevezető egymás alatt, a jobb szélen a szűrő vagy a gomb */
 .shop-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 48px;margin-bottom:clamp(28px,3.4vw,44px)}
 .shop-head h2{font-size:clamp(1.8rem,3vw,2.5rem)}
-.shop-head p{margin:12px 0 0;max-width:62ch;color:var(--muted)}
+.shop-head p{margin:12px 0 0;max-width:39.1133em;color:var(--muted)}
 .shop-head .piece-filter{margin:0}
 .shop-head .btn{flex:none}
 .products-head ~ .unique,.products-head ~ .products,.products-head ~ .builder-section{padding-block:clamp(56px,7vw,96px)}
@@ -991,7 +1042,7 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
 .bench .mylist h3{font-size:1.25rem;margin-bottom:10px}
 .bench-main{margin-top:clamp(40px,5vw,56px)}
 .bench-main h3{font-size:clamp(1.3rem,2vw,1.6rem)}
-.bench-intro{margin:8px 0 22px;color:var(--muted);max-width:60ch}
+.bench-intro{margin:8px 0 22px;color:var(--muted);max-width:37.8516em}
 @media(min-width:1200px){
   /* két hasáb csak akkor, ha a jobb oldali dobozban van mit mutatni (szkript nélkül a táblázat teljes szélességű marad) */
   .bench:has(.bench-side>:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) clamp(360px,30vw,410px);gap:clamp(32px,4vw,56px);align-items:start}
@@ -1049,7 +1100,7 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
 .truck-link:hover{color:var(--bronze);text-decoration-color:currentColor}
 .truck-link:hover::after{transform:translateX(3px)}
 /* Kapcsolat oldal: utalás a kosárra a bevezető alatt */
-.contact-hint{margin:18px 0 0;max-width:40ch;font-size:.98rem;color:rgba(244,242,237,.8)}
+.contact-hint{margin:18px 0 0;max-width:25.2344em;font-size:.98rem;color:rgba(244,242,237,.8)}
 .contact-hint a{color:var(--paper);font-weight:600;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:rgba(244,242,237,.45);white-space:nowrap;transition:color .2s,text-decoration-color .2s}
 .contact-hint a:hover{color:var(--bronze);text-decoration-color:currentColor}
 /* érintőképernyőn a szöveges gombok és a kapcsolati hivatkozások is kényelmesen eltalálhatók */
@@ -1079,7 +1130,7 @@ html:has(.pview[open]){overflow:hidden;scrollbar-gutter:stable}
 /* lábléc: nagyobb névjel, olvashatóbb sorok, több levegő */
 .footer-in{padding-block:clamp(56px,7vw,88px) clamp(40px,5vw,56px)}
 .logo-footer{font-size:1.45rem;margin-bottom:18px}
-.logo-footer+p{max-width:30ch;margin:0;font-size:1.02rem;line-height:1.55;color:rgba(244,242,237,.82)}
+.logo-footer+p{max-width:18.9258em;margin:0;font-size:1.02rem;line-height:1.55;color:rgba(244,242,237,.82)}
 .site-footer h2{margin-bottom:14px;font:600 1rem/1.3 var(--head);letter-spacing:0;color:var(--paper)}
 .footer-in li a,.footer-in li span{font-size:1rem;color:rgba(244,242,237,.8)}
 .footer-in li span{display:inline-block;padding-block:4px}

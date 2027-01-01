@@ -314,6 +314,7 @@
     },
     "none": "Aucun article ne correspond à votre recherche. Indiquez-nous votre besoin : nous débitons aussi sur mesure.",
     "reset": "Réinitialiser les filtres",
+    "dropped": "Aucun article avec les autres filtres – retiré : {x}.",
     "sample": "Données d'exemple : cette liste illustre le fonctionnement de la recherche, l'offre réelle reste à saisir.",
     "showAll": "Afficher toutes les dimensions"
   },
